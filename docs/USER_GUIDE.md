@@ -2,6 +2,7 @@
 
 ## Start here
 
+- **Flying with a group?** [Pick a Proud Phantom sortie](#fly-a-proud-phantom-group-mission).
 - **Already have a mission file?** [Install and fly a .miz](#install-a-miz-mission).
 - **New to DCS?** [Start the First Flight campaign](#install-the-first-flight-campaign).
 - **Ready to practice?** [Choose a drill in Fly Now](#practice-a-drill-in-fly-now).
@@ -12,21 +13,24 @@ saved missions and setups in **My missions** across devices.
 ## Install a .miz mission
 
 Copy the `.miz` to `%USERPROFILE%\Saved Games\DCS\Missions`, then open
-**Mission** in DCS and select the file.
+**Mission** in DCS for a single-player sortie. Host a mission with Client
+aircraft through **Multiplayer**. See [Proud Phantom group setup](#fly-a-proud-phantom-group-mission)
+for an example.
 
 1. **Download the mission.** In **Fly Now**, choose **Generate & download .miz**.
    In **Library**, open the mission or choose a sortie in a collection.
 2. **Check what it needs.** Confirm you have the listed terrain, aircraft and
    modules. Extract any ZIP to get the `.miz`. If your DCS profile uses a
    different Saved Games folder, copy the file to that profile’s `Missions` folder.
-3. **Fly or edit.** Select the file in **Mission** to fly it, or open it in
-   **Mission Editor** to inspect or change it.
+3. **Fly or edit.** Select the file in **Mission** or **Multiplayer**, as
+   listed on the mission page. Open it in **Mission Editor** to inspect or
+   change the native file.
 
 ### Which download do I use?
 
 | Download | Use it to | What to open |
 | --- | --- | --- |
-| **Mission (.miz)** | Fly one sortie | Open the .miz from **Mission** in DCS. |
+| **Mission (.miz)** | Fly one sortie | Open it from **Mission** or host it in **Multiplayer**, as listed on the mission page. |
 | **Campaign ZIP** | Fly a linked lesson sequence | Extract it, follow INSTALL.txt, then open **Campaigns** in DCS. |
 | **Mission Kit ZIP** | Keep the mission and its supporting files | Extract the ZIP. Use its .miz to fly and the other files to prepare. |
 | **Brief PDF** | Read the objective and setup | Open it in a PDF reader before you fly. |
@@ -50,7 +54,8 @@ base, weather and comms for the selected drill.
 
 ### Find a mission in the Library
 
-Open **Library** to browse **Historical missions** and planning starters.
+Start in **Library**. **Featured collection** highlights Proud Phantom. Open it
+to choose a group sortie, or browse **Historical missions** and planning starters.
 Search by date, operation, unit or airfield when the record includes those
 details. Choose **All missions** for the wider catalog, or open **Historical
 sources** for the readings and unit timelines. **Filters & sort** narrows
@@ -61,14 +66,47 @@ Those choices stay in this browser. **Compatible with my content** shows fixed
 collections whose requirements match and configurable missions with a compatible
 setup. Review the aircraft and map on the detail screen before downloading.
 
-Open the mission details to see the setting, source links and DCS adaptations.
-For a fixed collection, download the mission and briefing you want. Follow the
+Open a mission for the date, sources, DCS adaptations and required modules.
+For a fixed collection, choose a sortie and get its `.miz` and brief. Follow the
 sequence if the collection calls for one. Where entries offer solo and group
-versions, choose the one you want to fly. A configurable mission lets you
-generate from its detail screen or choose **Customize in Builder**. On a historical
-starter, choose **Download .miz & open DKS** to use the dated setup as shown. Open
-the starter in Builder to make changes first. Use **Save to My missions** to keep
-a mission or setup.
+versions, select the version you plan to fly. A configurable mission lets you
+generate from its details or open its settings in **Builder**. Use
+**Save to My missions** to keep a mission or setup.
+
+### Fly a Proud Phantom group mission
+
+Install **DCS: F-4E Phantom II** and the **Sinai** map. Open **Explore Proud Phantom**
+and choose any of the three sorties. The collection suggests an order.
+Each mission has its own brief and can be flown on its own.
+
+1. Read the **Briefing PDF** and check the requirements. **Copy mission link**
+   gives your group the sortie page. Use **Download original .miz** for the
+   published file. Keep the versioned collection ZIP if the wing needs the
+   same files and briefs for later sessions. A retired revision can become
+   unavailable through its link. Open the Library to review the current
+   revision, or use the files you kept.
+2. Put the `.miz` in your DCS profile’s `Missions` folder. The lead hosts a
+   private session through **Multiplayer → New Server** and selects that file.
+   The other players join the session.
+3. Put the two pilots in different F-4Es. A human weapons systems officer
+   (WSO) can take either rear seat. Heatblur’s AI JESTER fills an empty rear
+   seat. Check who is in each aircraft before you start.
+4. Follow the sortie brief and the embedded kneeboard. To try a different
+   night, host its file at the next session.
+
+The 1980 U.S.–Egyptian F-4E training deployment at Cairo West is documented.
+The group sorties interpret that setting for DCS. The briefs identify authored
+details such as parking, weather, route and events. Use the mission’s verification
+status to see which checks have been recorded.
+
+### Edit a Library mission in Builder
+
+When the sortie offers **Edit in Builder**, use it to open a prefilled setup.
+Change available settings such as weather, time of day or waypoints. Then
+check **Review** and generate a new `.miz` with its own Mission Kit. Use that
+kit to brief anyone flying your version. The original download contains the
+published sortie’s custom cues, historical brief and group setup. Use it for
+the collection as designed.
 
 ### Follow a training course
 
@@ -713,12 +751,23 @@ inside the affected application.
 
 ### Importing a mission into Digital Kneeboard Simulator
 
-On a historical starter, choose **Download .miz & open DKS**. The mission downloads
-and DKS opens in a new tab. You can also use the standalone .miz from a Library
-collection or extract `mission.miz` from a generated Mission Kit. In DKS choose
-**New kneeboard → Import**, select the .miz and the human flight, then review and
-create the design.
-An unpublished DKS design is visible to members of its wing.
+Choose **Download .miz & open DKS** where offered. Keep the downloaded file
+handy for manual import in the DKS tab. You can also use a Library `.miz` or
+extract `mission.miz` from a generated Mission Kit.
+
+1. Sign in to DKS and create a design in the intended wing. For Proud Phantom,
+   choose the F-4E and Sinai.
+2. From the design’s menu, choose **Mission → Import MIZ…**. Select the file
+   and the flight you want to plan. For a package, DKS also offers
+   **Add Flight → From Miz** for importing a flight from a mission file.
+   See the [DKS Designs manual](https://www.digitalkneeboardsimulator.com/manual/designs).
+3. Compare the detected flight, start location, route, radios and crew against
+   the sortie brief. For a group sortie, check both aircraft and assign players
+   to the correct positions in DKS. Fill in or correct details the import misses.
+   Members of the selected wing can see its designs before they are published.
+
+Use the original `.miz` in DCS and the DKS design for planning. If you apply
+changes from DKS to a new `.miz`, review that file with your group before flying.
 
 The v1.112.0 F-14B(U)/Caucasus test retained the player aircraft, takeoff and
 route coordinates, route altitude/speed/elapsed times, radio frequencies,
