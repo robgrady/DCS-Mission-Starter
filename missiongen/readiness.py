@@ -68,6 +68,9 @@ def selection_report(recipe, builder=None, context=None):
               'text':f'{human} human aircraft + {recipe.veteran_wingmen} veteran AI wingmen (High skill). ' + ('Single-player.' if human==1 else 'Multiplayer clients.')}
     if ctx.crew_ops or recipe.formation or (load_json('mission_templates').get(recipe.template) or {}).get('wk_ride'):
         flight = {'text':'Authored flight; actual human and AI aircraft are reported after generation.'}
+    elif recipe.separate_client_groups:
+        from .player_seats import flight_summary
+        flight['text'] = flight_summary(recipe)
     return {'schema_version':1, 'app_version':__version__, 'stage':'selection',
             'requirements':requirements, 'flight':flight, 'parking':parking,
             'crew': 'Aircraft counts exclude cockpit crew positions. Consult the authored briefing and module for crew-seat and multiplayer join settings.',
@@ -91,6 +94,8 @@ def generated_report(recipe, builder):
     ai = sum(u.skill not in (Skill.Player,Skill.Client) for g in groups for u in g.units)
     report['flight'] = {'human_aircraft':humans, 'ai_aircraft':ai,
                         'text':f'{humans} human aircraft + {ai} AI aircraft in the player flight. ' + ('Single-player.' if humans==1 else 'Multiplayer clients.')}
+    if recipe.separate_client_groups:
+        report['flight']['text'] = f'{humans} multiplayer client aircraft in separate groups. The lead group has {ai} AI aircraft.'
     report['stage'] = 'generated'
     report['validation']['generated_file'] = 'generated'
     report['equipment'] = builder.stats.get('player_loadout') or 'Consult the authored mission briefing for stores.'

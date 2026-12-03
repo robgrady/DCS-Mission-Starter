@@ -127,7 +127,7 @@ def builder_recipe(scenario, airport, points):
     editable = {
         "map": "sinai", "era": "coldwar", "lineup": "proud_phantom",
         "aircraft": "F_4E_45MC", "home_airbase": airport.name,
-        "slots": 2, "player_slot": "client", "player_arm": False,
+        "slots": 2, "player_slot": "client", "separate_client_groups": True, "player_arm": False,
         "start": scenario.start, "start_time": scenario.clock, "mission_date": scenario.date,
         "weather": scenario.weather, "time_of_day": "day", "mission_kind": "training",
         "bb_dressing": False, "bb_sams": False, "bb_tanker": False, "bb_awacs": False,
@@ -421,7 +421,7 @@ def assemble(directory):
             "unit": "347th Tactical Fighter Wing", "base": HOME,
             "premise": "Fly three independent, unarmed F-4E group missions at Cairo West in 1980. "
                        "Two pilots fly separate jets, with a human WSO or JESTER in each rear seat.",
-            "verification": {"dcs": "pending", "dks": "pending"},
+            "verification": {"dcs": "pending", "dks": "import_verified"},
         },
         "historical_context": {"coldwar": {"sinai": {
             "classification": "historically_inspired_adaptation", "label": "Historically inspired adaptation",

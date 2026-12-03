@@ -250,13 +250,15 @@ def place_player(builder: StarterBuilder, ctx: WorldContext, carrier: CarrierPla
                 # with a counterpart is built as a TWO-SHIP, and the old
                 # scripted second flight is gone.
                 _n_ship = max(2 if _wk_two_ship else 1, min(4, r.slots))
+                parking_slots = _fitting_slots(field, aircraft, _n_ship)
+                if r.separate_client_groups and parking_slots is None:
+                    continue  # Reserve the whole flight before consuming the first stand.
                 player_group = m.flight_group_from_airport(
                     own_country, flight_name,
                     aircraft, field,
                     start_type=START_TYPES[r.start],
                     group_size=_n_ship,
-                    parking_slots=_fitting_slots(
-                        field, aircraft, _n_ship))
+                    parking_slots=parking_slots)
                 if field is not home:
                     self.warnings.append(
                         f"no free {aircraft.id} parking at {home.name} - "
@@ -269,6 +271,9 @@ def place_player(builder: StarterBuilder, ctx: WorldContext, carrier: CarrierPla
             raise UnknownUnitError(
                 f"no friendly airbase on this preset has free parking for {aircraft.id}")
     if player_group is not None:
+        if r.separate_client_groups:
+            from ..player_seats import ready_group_edit
+            ready_group_edit(player_group, home, r)
         from ..precision import apply_air_start
         apply_air_start(r, m, player_group)
         # The callsign the FILE carries is the one the paperwork prints.
@@ -279,7 +284,7 @@ def place_player(builder: StarterBuilder, ctx: WorldContext, carrier: CarrierPla
         else:
             from ..player_seats import assign_seats, flight_summary
             assign_seats(player_group, r)
-            if r.veteran_wingmen:
+            if r.veteran_wingmen or r.separate_client_groups:
                 stats["flight_composition"] = flight_summary(r)
         fc = comms.freq("flight_common")
         # A VHF-ONLY JET GETS A VHF FLIGHT FREQUENCY. The self-check found

@@ -48,10 +48,12 @@ class StarterBuilder(FlightOperations, MissionBriefing):
         self.warnings = []
 
     def build(self) -> dcs.Mission:
+        r = self.recipe
+        if r.separate_client_groups:
+            r.validate()
         ctx = prepare_world(self)
         self.context = ctx
         stats = ctx.stats
-        r = self.recipe
         # --- carrier strike group (built FIRST so the boat can be home plate) --
         gfx = {"targets": [], "farps": [], "threats": []}   # map-graphics geometry
         from .phases.carrier import place_carrier
@@ -71,6 +73,9 @@ class StarterBuilder(FlightOperations, MissionBriefing):
         routes = place_routes(self, ctx, gfx, player)
         training = place_training(self, ctx, routes, carrier, gfx, player)
         presentation = place_presentation(self, ctx, targets, training, carrier, gfx, player)
+        if r.separate_client_groups:
+            from .player_seats import separate_clients
+            separate_clients(ctx.mission, ctx.own_country, player.player_group)
         self.phases = (carrier, player, environment, threats_support, targets, routes, training, presentation)
         return ctx.mission
 

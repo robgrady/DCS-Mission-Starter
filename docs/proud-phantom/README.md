@@ -36,6 +36,8 @@ three native missions, three PDFs, their separately downloadable PNG
 kneeboards, and a group guide. The pack manifest holds each sortie’s validated
 Builder seed. That seed is a starting point for a new mission. The original
 .miz carries the original group layout, progress cues, briefing and kneeboard.
+Editable copies keep the two human aircraft in separate native Client groups
+for unarmed cold or warm airfield starts.
 The pack belongs in the content store and can be installed through Library
 administration independently of the application deployment.
 
@@ -46,10 +48,14 @@ served files. It reads native Lua tables and verifies dates, clock, start and
 recovery fields, aircraft, unique parking, radio presets, clean pylons, route
 order, checkpoint dependencies, shared completion and embedded kneeboard bytes.
 
-Signed-in DKS import and Windows DCS remain acceptance tests. Use the exact
-release archive and record its hash, the host topology, and DCS, Sinai and F‑4E
-versions. For each mission, check a two-pilot start, a human WSO in the first
-aircraft, a human WSO in the second aircraft, and both human WSOs together.
+Signed-in guided DKS import passed for the three original mission files. Both
+named flights were offered for each and a selected flight imported per mission.
+Enter WSO identities manually. The embedded guide predates this check.
+
+Windows DCS remains an acceptance test. Use the exact release archive and
+record its hash, the host topology, and DCS, Sinai and F‑4E versions. For each
+mission, check a two-pilot start, a human WSO in the first aircraft, a human WSO
+in the second aircraft, and both human WSOs together.
 Check empty-seat JESTER, both aircraft’s cues, shared completion and restart.
 Use a later session with a different roster to verify independent access.
 Confirm which flights, route, map and radios DKS imports and which crew fields

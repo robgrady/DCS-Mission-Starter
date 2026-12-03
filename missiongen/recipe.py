@@ -144,6 +144,7 @@ class Recipe:
                                        # position picked by the template's
                                        # air_start flag — tanker/merge/generic)
     player_slot: Optional[str] = None # native Player (solo) or Client (multiplayer)
+    separate_client_groups: bool = False # independently selectable ramp-start aircraft
     map_view: Optional[dict] = None    # center, zoom, F10 visibility
     mission_date: Optional[str] = None # ISO YYYY-MM-DD, within selected era
     start_position: Optional[dict] = None # airborne lead: {lat, lon} or DCS {x, y}
@@ -474,6 +475,12 @@ class Recipe:
                 raise RecipeError(f"{name} must be {lower}-{upper}, got {value!r}.")
         if not (bounds["veteran_wingmen"][0] <= self.veteran_wingmen < self.slots):
             raise RecipeError("veteran_wingmen must be 0 to slots - 1; keep at least one human seat.")
+        if self.separate_client_groups:
+            if self.player_slot != "client" or self.start not in ("cold", "warm") or self.home_airbase == "CARRIER":
+                raise RecipeError("separate_client_groups requires multiplayer Client slots and cold or warm airfield parking.")
+            if (self.template or self.formation or self.cq_ride or self.bb_bfm or self.check_ride
+                    or self.timing_coach or self.timing_package or self.coach_gates or self.player_arm):
+                raise RecipeError("separate_client_groups is available for ordinary unarmed flights without a fixed lesson or coach.")
         if self.veteran_wingmen:
             from .build_context import CREW_OPS_TEMPLATES
             if self.cq_ride or self.template in CREW_OPS_TEMPLATES:
