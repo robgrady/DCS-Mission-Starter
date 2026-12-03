@@ -185,6 +185,7 @@ COLLAPSIBLE_BY_DESIGN = {
     "qsettings": "Fly Now keeps optional difficulty, BFM and seed settings in a disclosure.",
     "qrequirements": "Fly Now shows detailed requirements on demand beside its summary.",
     "libraryfilters": "Secondary Library filters collapse to keep missions near search; this is outside the Builder.",
+    "exercise-settings": "Optional Library edits leave the original mission download visible.",
     "libhistory": "Library evidence and adaptation notes, below the always-visible date and classification; not Builder controls",
     "cctx": "contact form: 'what we'll include with your message' — disclosure "
             "of auto-captured context, secondary to the act of writing",

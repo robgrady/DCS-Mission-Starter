@@ -15,7 +15,7 @@ from textwrap import wrap
 from unittest.mock import patch
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from missiongen import Recipe, authentic, callsign, packfmt, presets
+from missiongen import Recipe, __version__, authentic, callsign, packfmt, presets
 from missiongen.artifacts import _normalize_zip_times
 from missiongen.brand import COLORS, font
 from missiongen.commplan import default_mhz
@@ -35,7 +35,10 @@ from reportlab.platypus import Paragraph
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK_ID = "proud_phantom_groups"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
+# Keep the published .miz and embedded kneeboards byte-identical to the DKS-tested files.
+MISSION_VERSION = "1.0.0"
+EXERCISE_SETTINGS = ("weather",)
 TITLE = "Proud Phantom 1980 · Group Series"
 HOME = "Cairo West"
 RADIO = default_mhz("flight_common")
@@ -77,6 +80,8 @@ class Sortie:
     premise: str
     focus: str
     checkpoints: tuple[Checkpoint, ...]
+    briefing_task: str
+    debrief_prompt: str
 
     @property
     def stem(self):
@@ -92,19 +97,25 @@ SORTIES = (
            "Documented deployment opening",
            "Settle the flight at Cairo West and complete a short local orientation.",
            "Before departure, agree who will call each checkpoint. At debrief, compare the names each crew saw on its map.",
-           (Checkpoint("WELCOME", 285, 14, 1000), Checkpoint("FIELD VIEW", 330, 19, 1300))),
+           (Checkpoint("WELCOME", 285, 14, 1000), Checkpoint("FIELD VIEW", 330, 19, 1300)),
+           "Open the DCS F10 map together. Dodge calls WELCOME and Springfield calls FIELD VIEW. Both crews fly both checkpoints.",
+           "Compare the labels each crew saw. What would you rename or point out to someone joining next time?"),
     Sortie(2, "joint_familiarization", "Joint familiarization", "1980-08-20", "13:20", "warm", "scattered",
            "Representative mid-deployment day",
            "Two crews fly a shared local plan and trade the briefing lead for the return.",
            "Have the second crew introduce the return leg after SHARED VIEW. Compare each crew’s readback before returning.",
            (Checkpoint("MEET", 318, 17, 1500), Checkpoint("SHARED VIEW", 274, 28, 1700),
-            Checkpoint("HANDOVER", 245, 16, 1200))),
+            Checkpoint("HANDOVER", 245, 16, 1200)),
+           "Dodge briefs the outbound legs. After SHARED VIEW, Springfield briefs HANDOVER and the return. Dodge reads that plan back.",
+           "What did the readback clarify? Agree on one line to add to the next group briefing."),
     Sortie(3, "closing_flight", "Closing flight", "1980-10-03", "17:00", "warm", "clear",
            "Documented deployment closing",
            "Close the series with a late-day group circuit and a short crew debrief.",
            "Before start, pick one thing you want the other crew to watch. After recovery, exchange an observation and one briefing change.",
            (Checkpoint("DEPARTURE", 307, 13, 1400), Checkpoint("LAST LOOK", 288, 29, 1600),
-            Checkpoint("HOMEBOUND", 242, 16, 1200))),
+            Checkpoint("HOMEBOUND", 242, 16, 1200)),
+           "Each crew chooses one coordination detail for the other to observe. Agree how each crew will report its progress.",
+           "Share one observation per crew and agree on one change for your next group flight."),
 )
 
 
@@ -279,7 +290,7 @@ def kneeboard(scenario):
     width, height = 1024, 1366
     page = Image.new("RGB", (width, height), COLORS.paper)
     draw = ImageDraw.Draw(page)
-    authentic.pil_band(draw, width, "SORTIESTARTER / PROUD PHANTOM", f"{VERSION} / NIGHT {scenario.number}",
+    authentic.pil_band(draw, width, "SORTIESTARTER / PROUD PHANTOM", f"{MISSION_VERSION} / NIGHT {scenario.number}",
                        font("mono", 16), band_h=47, pad=36)
     draw.text((44, 76), scenario.title.upper(), font=font("banner", 58), fill=COLORS.navy)
     draw.text((47, 148), f"{scenario.date}  ·  {scenario.clock} LOCAL  ·  {scenario.start_label.upper()}",
@@ -351,27 +362,42 @@ def write_brief(scenario, path):
         [
             ("Crew and requirements", ["Heatblur F-4E Phantom II and DCS Sinai. Host or join a DCS multiplayer session.",
                                        join_text(), f"Flight common on channel 1: {RADIO:.3f} MHz AM."]),
-            ("Tonight’s route", [scenario.premise, route_strip(scenario), title_and_route(scenario)]),
-            ("What counts as complete", [completion_text(scenario), scenario.focus]),
+            ("Brief together", [scenario.premise, scenario.briefing_task]),
+            ("Fly the exercise", [route_strip(scenario), title_and_route(scenario),
+                                  "Each jet receives a cue when it records its next checkpoint. If a cue is missing, "
+                                  "check the sequence on the F10 map and revisit the missed checkpoint."]),
+            ("Finish and debrief", [
+                "After landing, find HOME APRON on the DCS F10 map and stop inside the marked area. "
+                "Each jet gets a stop cue. A shared message marks completion after both stops.",
+                scenario.debrief_prompt,
+            ]),
             ("Historical setting", [scenario.setting + ".", HISTORY, ADAPTATION]),
         ],
     )
 
 
 def series_guide(path):
+    docs = Paragraph(
+        '<link href="https://www.digitalkneeboardsimulator.com/manual/designs">DKS Designs manual</link>'
+        ' · <link href="https://www.digitalkneeboardsimulator.com/manual/changelog">DKS package import notes</link>',
+        authentic.styles()["small"],
+    )
     write_pdf(path, TITLE, "Three independent multiplayer flights · F-4E · Sinai", [
         ("Choose an evening", [
             f"{n.number}. {n.title} ({n.date}) — {n.premise}" for n in SORTIES
         ]),
-        ("Host or join", [
-            "Open the selected .miz as a private DCS multiplayer mission. Each player needs Heatblur F-4E and Sinai.",
+        ("Download and host", [
+            "Choose any night and download its .miz and briefing PDF. Use Edit mission settings in the Library to download a weather variant with the same exercise.",
+            "Place that .miz in the host’s DCS profile Missions folder. Choose Multiplayer → New Server and open the file. All players need Heatblur F-4E and Sinai.",
             join_text(),
-            "Pilots use the same mission revision. You can skip or replay any flight. Joining a rear seat at mission setup is the intended configuration.",
         ]),
-        ("Plan in Digital Kneeboard Simulator", [
-            "Use the native .miz from the collection. Open a DKS design, choose Mission → Import MIZ and select the downloaded file.",
-            "Compare the imported airframe, theater, groups, route and frequencies with the brief. Enter the pilot or WSO names in DKS as needed.",
-            "Use the original .miz to host. Signed-in DKS import passed for this collection. Live DCS multicrew checks remain open.",
+        ("Plan both flights in DKS", [
+            "Use the same .miz you’ll host. In your wing’s DKS design, choose Mission → Import MIZ and select Dodge or Springfield. A design imports one selected flight.",
+            "From that design’s menu, use Organize → Convert to Package. Choose Add Flight → From Miz and select the other flight from the same file. Check the map, route and radios before assigning pilots and WSOs.",
+            docs,
+        ]),
+        ("Finish or replay", [
+            "Follow the cues in order and stop each jet inside HOME APRON on the DCS F10 map. After the shared completion message, use the debrief prompts in the brief. Restart the mission to reset the exercise.",
         ]),
         ("The record and the simulation", [HISTORY, ADAPTATION]),
     ])
@@ -405,6 +431,7 @@ def assemble(directory):
             "n": scenario.number, "id": scenario.id, "label": scenario.title,
             "premise": scenario.premise, "scenario_date": scenario.date,
             "context_label": scenario.setting, "builder_recipe": recipe,
+            "exercise_settings": list(EXERCISE_SETTINGS),
             "files": {"mission": mission, "brief": brief, "kneeboard": kneeboard_path},
         })
     guide = directory / "guide.pdf"
@@ -414,7 +441,7 @@ def assemble(directory):
         "format": packfmt.FORMAT,
         "id": PACK_ID, "label": TITLE, "version": VERSION, "author": "SimTeam / SortieStarter",
         "requires": {"terrains": ["sinai"], "terrain_names": ["Sinai"], "modules": ["F-4E"]},
-        "built_with": {"app": "1.129.0", "generated": True, "spec": "scripts/build_proud_phantom_groups.py"},
+        "built_with": {"app": __version__, "generated": True, "spec": "scripts/build_proud_phantom_groups.py"},
         "library": {
             "role": "historic", "threat": 1, "players": "MP", "sequence": True, "featured": True,
             "maps": ["sinai"], "eras": ["coldwar"], "operation": "Proud Phantom",
@@ -456,14 +483,24 @@ def verify_progress(scenario, native, groups):
             expected = index * 10 + i - 1 if i > 1 else None
             require((previous or {}).get("flag") == expected, f"{scenario.id}: missing ordered checkpoint")
             require(rule["actions"][1]["flag"] == index * 10 + i, f"{scenario.id}: wrong progress flag")
+            cue = rule["actions"][2]
+            require(cue["predicate"] == "a_out_text_delay_g" and cue["group"] == group["groupId"],
+                    f"{scenario.id}: checkpoint cue group")
         stop = {item["predicate"]: item for item in rules[start + count]["rules"].values()}
         require(stop["c_flag_is_true"]["flag"] == index * 10 + count, f"{scenario.id}: premature stop")
         require(stop["c_unit_in_zone"]["zone"] == zones["HOME APRON"], f"{scenario.id}: wrong apron")
         require(stop["c_unit_speed_lower"]["speedU"] == 2 and
                 stop["c_unit_altitude_lower_AGL"]["altitude"] == 12, f"{scenario.id}: stop thresholds")
+        actions = rules[start + count]["actions"]
+        require(actions[1]["flag"] == index * 10 + 9, f"{scenario.id}: wrong stop flag")
+        require(actions[2]["predicate"] == "a_out_text_delay_g" and actions[2]["group"] == group["groupId"],
+                f"{scenario.id}: home stop cue group")
     ready = list(rules[-1]["rules"].values())
     require([(item["predicate"], item["flag"]) for item in ready] ==
             [("c_flag_is_true", 19), ("c_flag_is_true", 29)], f"{scenario.id}: wing finish dependencies")
+    finish = rules[-1]["actions"][1]
+    require(finish["predicate"] == "a_out_text_delay" and finish["seconds"] == 25,
+            f"{scenario.id}: shared finish cue")
 
 
 def verify(archive, path, directory):
@@ -474,6 +511,8 @@ def verify(archive, path, directory):
         require(manifest["id"] == PACK_ID and manifest["version"] == VERSION, "Wrong pack identity")
         require(len(manifest["syllabus"]) == len(SORTIES), "Installer dropped a sortie")
         for scenario, entry in zip(SORTIES, manifest["syllabus"]):
+            require(entry.get("exercise_settings") == list(EXERCISE_SETTINGS),
+                    f"{scenario.id}: published exercise settings")
             recipe = entry["builder_recipe"]
             Recipe.from_dict(recipe)
             route_names = [item.name for item in scenario.checkpoints]

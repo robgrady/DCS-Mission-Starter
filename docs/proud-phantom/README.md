@@ -7,14 +7,18 @@ rear seats. Start with any mission or fly them in the listed order.
 
 | Night | Scenario date | Start | Group objective |
 | --- | --- | --- | --- |
-| 1. Arrival and orientation | 1980-07-10 | Cold parking, 08:30 | Agree checkpoint calls and compare map naming after recovery. |
-| 2. Joint familiarization | 1980-08-20 | Warm parking, 13:20 | Exchange the briefing lead and cross-check the return plan. |
-| 3. Closing flight | 1980-10-03 | Warm parking, 17:00 | Close with a two-jet flight and compare one observation per crew. |
+| 1. Arrival and orientation | 1980-07-10 | Cold parking, 08:30 | Split checkpoint calls, then compare the names each crew saw. |
+| 2. Joint familiarization | 1980-08-20 | Warm parking, 13:20 | Hand the return briefing to Springfield and cross-check the plan. |
+| 3. Closing flight | 1980-10-03 | Warm parking, 17:00 | Ask the other crew to observe one coordination detail, then agree on one briefing change. |
 
-Both aircraft follow the named checkpoints in order. Each records a low-speed
-stop in the marked home apron. A shared completion cue appears after both.
-Landing technique belongs to the crew debrief. Restart the mission to reset
-its checkpoints. All flights are unarmed.
+Each download is a complete exercise. Brief the crew task, follow the named
+checkpoints in order, and recover together. Find **HOME APRON** on the DCS
+F10 map and stop both aircraft in the marked area. Each aircraft receives its
+own stop cue. A shared completion cue follows the second stop. Crews handle
+the handoff and debrief themselves. The mission records checkpoint passage
+and both stops. If a checkpoint cue is missing, revisit the missed marker.
+For a fresh attempt, restart the mission to clear all progress. All flights
+are unarmed.
 
 The 1980 deployment history supports the place, aircraft type and July–October
 window. The middle date is representative. The missions, parking locations,
@@ -30,16 +34,18 @@ PYTHONPATH=.:vendor python scripts/build_proud_phantom_groups.py
 PYTHONPATH=.:vendor python scripts/build_proud_phantom_groups.py --check-only
 ```
 
-The first command writes `content/releases/proud_phantom_groups-1.0.0.sspack`.
+The first command writes `content/releases/proud_phantom_groups-1.1.0.sspack`.
 Use `--out path/to/file.sspack` for another destination. The pack contains the
-three native missions, three PDFs, their separately downloadable PNG
-kneeboards, and a group guide. The pack manifest holds each sortie’s validated
-Builder seed. That seed is a starting point for a new mission. The original
-.miz carries the original group layout, progress cues, briefing and kneeboard.
-Editable copies keep the two human aircraft in separate native Client groups
-for unarmed cold or warm airfield starts.
-The pack belongs in the content store and can be installed through Library
-administration independently of the application deployment.
+three native missions, their printable briefs and kneeboards, and a group guide.
+The 1.1.0 collection updates the printable briefs, guide, and editing metadata.
+The original .miz files and their embedded kneeboards retain the 1.0.0 bytes
+used for the DKS import test.
+
+Each sortie offers an in-exercise weather setting. A weather copy retains the
+original aircraft, route, progress rules, briefing, and embedded kneeboard.
+The optional Builder seed can still initialize a separate sandbox for deeper
+customization. Install the .sspack through Library administration on the app
+that serves the catalog.
 
 ## Evidence and remaining tests
 
@@ -49,8 +55,11 @@ recovery fields, aircraft, unique parking, radio presets, clean pylons, route
 order, checkpoint dependencies, shared completion and embedded kneeboard bytes.
 
 Signed-in guided DKS import passed for the three original mission files. Both
-named flights were offered for each and a selected flight imported per mission.
-Enter WSO identities manually. See the [import record](DKS-IMPORT.md).
+named flights were offered for each, and a selected flight imported per mission.
+The group guide explains how to add the remaining flight to a DKS package
+with **Add Flight → From Miz**. Whole-package planning, crew assignment,
+and import of weather copies need their own observations. See the
+[import record](DKS-IMPORT.md) and [DKS Designs manual](https://www.digitalkneeboardsimulator.com/manual/designs).
 
 Windows DCS remains an acceptance test. Use the exact release archive and
 record its hash, the host topology, and DCS, Sinai and F‑4E versions. For each

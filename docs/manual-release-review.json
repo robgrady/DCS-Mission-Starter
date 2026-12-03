@@ -1,15 +1,15 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "documentation_required": true,
-  "reason": "Document the historical Library redesign, Proud Phantom group flights, editable Builder copies, and the guided DKS import.",
+  "reason": "Document standalone exercises, cloud cover edits that preserve them, saved sortie links, and both-flight DKS package planning.",
   "sections_reviewed": [
-    "Start here",
-    "Install a .miz mission",
     "Find a mission in the Library",
     "Fly a Proud Phantom group mission",
+    "Change settings and keep the exercise",
     "Edit a Library mission in Builder",
+    "Save and share missions",
     "Importing a mission into Digital Kneeboard Simulator"
   ],
-  "source_sha256": "e69f2d6bd449d53820616c16c486c6fab6cb08309189788bc0b3011326f64eab",
-  "previous_source_sha256": "7db5dbf76834cdd0e7154534b20be2759f9bcd43dff179029b46011ce4b5fc4e"
+  "source_sha256": "940d14a5d8a1395f12254e179787b62901d283535261afddbfdc51a839eddd55",
+  "previous_source_sha256": "e69f2d6bd449d53820616c16c486c6fab6cb08309189788bc0b3011326f64eab"
 }

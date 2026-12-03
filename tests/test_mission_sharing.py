@@ -1,6 +1,9 @@
 """Sharing is opt-in, scoped to chosen items and revocable across every route."""
+import io
 import json
 import logging
+from urllib.parse import parse_qs, urlsplit
+from zipfile import ZipFile
 
 import pytest
 from test_accounts import client, settings, login, headers, saved, ORIGIN
@@ -105,7 +108,8 @@ def test_my_missions_routes_auth_return_and_owner_routing(client,monkeypatch):
 def test_library_filter_metadata_uses_published_requirements_and_missing_packs_stay_visible(client,monkeypatch):
     from server import mission_sharing as sharing
     account,_,_=login(client,monkeypatch)
-    manifest={'requires':{'terrains':['sinai','caucasus'],'modules':['F-4E-45MC — Phantom II']}}
+    manifest={'requires':{'terrains':['sinai','caucasus'],'modules':['F-4E-45MC — Phantom II']},
+              'syllabus':[{'id':'one','files':{'mission':'one.miz'}}]}
     calls=[]
     def get_manifest(pid):
         calls.append(pid)
@@ -124,3 +128,59 @@ def test_library_filter_metadata_uses_published_requirements_and_missing_packs_s
     public=client.get('/api'+link).json()['items'][0]
     assert public['title']=='My descriptive sortie' and public['facets']==chosen['facets']
     assert public['download_path']==chosen['download_path']
+
+
+def test_saved_sortie_keeps_its_identity_across_library_publications(client, monkeypatch, tmp_path):
+    from missiongen import packs
+
+    account, _, _ = login(client, monkeypatch)
+    monkeypatch.setattr(packs, 'DATA_DIR', tmp_path / 'packs')
+
+    def publish(version, closing_path):
+        entries = [
+            {'id': 'arrival', 'label': 'Arrival', 'files': {'mission': 'arrival.miz'}},
+        ]
+        if closing_path:
+            entries.append({'id': 'closing', 'label': 'Closing flight', 'files': {'mission': closing_path}})
+        pack = {
+            'format': 2, 'id': 'group_flights', 'label': 'Group flights',
+            'version': version, 'syllabus': entries,
+        }
+        data = io.BytesIO()
+        with ZipFile(data, 'w') as zip_file:
+            zip_file.writestr('pack.json', json.dumps(pack))
+            for entry in entries:
+                zip_file.writestr(entry['files']['mission'], f"{version}:{entry['id']}")
+        packs.install(data.getvalue(), 'group_flights.sspack')
+        return packs.list_packs()[0]['revision']
+
+    revision = publish('1.0.0', 'missions/closing.miz')
+    previous = {'kind': 'pack', 'pack_id': 'group_flights', 'path': 'missions/closing.miz', 'pack_version': '1.0.0'}
+    legacy_id = account_store.save_selection(account['user']['id'], 'My closing flight', previous)
+    original = client.get('/api/account/library').json()['items'][0]
+    assert parse_qs(urlsplit(original['open_path']).query)['sortie'] == ['closing']
+    assert client.get(original['download_path']).content == b'1.0.0:closing'
+
+    incoming = {key: previous[key] for key in ('kind', 'pack_id', 'path')}
+    save = client.post('/api/account/selections', json={**incoming, 'revision': revision}, headers=headers(account))
+    assert save.status_code == 200 and save.json()['id'] == legacy_id
+    selected, = client.get('/api/account/selections').json()['selections']
+    assert selected['title'] == 'My closing flight'
+    assert selected['payload']['sortie_id'] == 'closing'
+
+    shared = client.post('/api/account/shares', json={'kind': 'selection', 'id': legacy_id}, headers=headers(account))
+    shared_url = '/api' + shared.json()['path']
+    publish('1.1.0', 'missions/closing-revised.miz')
+    retired = client.post('/api/account/selections', json={**incoming, 'revision': revision}, headers=headers(account))
+    assert retired.status_code == 409
+    private = client.get('/api/account/library').json()['items'][0]
+    public = client.get(shared_url).json()['items'][0]
+    for item in (private, public):
+        assert parse_qs(urlsplit(item['open_path']).query)['sortie'] == ['closing']
+        assert client.get(item['download_path']).content == b'1.1.0:closing'
+
+    publish('1.2.0', None)
+    unavailable = client.get('/api/account/library').json()['items'][0]
+    assert unavailable['title'] == 'My closing flight'
+    assert unavailable['available'] is False
+    assert 'open_path' not in unavailable and 'download_path' not in unavailable

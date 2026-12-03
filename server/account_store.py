@@ -208,6 +208,15 @@ def save_selection(user_id, title, payload):
                               (user_id, fingerprint)).fetchone()
         if existing:
             return existing['id']
+        if payload.get('sortie_id'):
+            legacy = {key: value for key, value in payload.items() if key != 'sortie_id'}
+            legacy_fingerprint = digest(json.dumps(legacy, sort_keys=True, separators=(',', ':')))
+            previous = db.execute('SELECT id FROM selections WHERE user_id=? AND fingerprint=?',
+                                  (user_id, legacy_fingerprint)).fetchone()
+            if previous:
+                db.execute('UPDATE selections SET payload=?,fingerprint=? WHERE id=?',
+                           (encoded, fingerprint, previous['id']))
+                return previous['id']
         if db.execute('SELECT COUNT(*) FROM selections WHERE user_id=?', (user_id,)).fetchone()[0] >= MAX_SELECTIONS:
             raise QuotaError('Your 100 saved selections are full. Remove one from My missions and try again.')
         sid = str(uuid.uuid4())

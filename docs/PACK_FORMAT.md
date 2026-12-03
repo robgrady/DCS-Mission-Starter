@@ -233,6 +233,20 @@ importer rejects invalid recipe fields and values. The published mission file
 and its briefing remain the original. Builder generates a separate mission
 from the current settings.
 
+To offer exercise-preserving cloud cover edits for a published file, give its
+syllabus entry a stable slug `id` and `"exercise_settings": ["weather"]`.
+Opt in only when the sortie can run under each offered cloud cover and its
+brief remains accurate. The importer validates a bounded native archive
+with a static DCS weather table. Existing entries can omit this field.
+
+The catalog exposes `exercise_settings` and the revision-specific
+`exercise_settings_url` for that sortie. Send JSON such as
+`{"weather": "overcast"}` to that URL with POST. The choices are `original`,
+`clear`, `scattered`, and `overcast`. The response is a downloadable .miz.
+`original` returns the original bytes. A changed copy patches the native
+cloud table and preserves the other mission data and archive resources. A
+retired revision returns HTTP 409.
+
 For current publications, the Library includes revision-specific download
 links. A retired revision returns an availability error if a different
 revision is now published. Keep the downloaded collection ZIP if your group

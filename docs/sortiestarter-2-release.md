@@ -12,19 +12,24 @@ seats by adding human weapons systems officers (WSOs).
 2. From the sortie page, compare **Download original .miz** with the file
    from **Download .miz & open DKS**. The hashes should match. Record the
    version or hash alongside the brief before distributing it to the group.
-3. Open **Edit in Builder**, check the prefilled setup, change a visible
-   setting, and generate. Verify that the new file and kit reflect the change.
-   Return to the sortie page and check the original hash again.
+3. From a link shared by the lead, choose Night 2. Read its brief and check
+   which flight and seat you will use. Save Night 3 to My missions, then
+   confirm that **View in Library** reopens Night 3.
+4. Open **Edit mission settings**, choose **Overcast** and download the copy.
+   Verify that only clouds change. Check that the same crews, route, brief,
+   kneeboard and progress cues are available. Return to the sortie and
+   confirm the original download still matches the published hash.
 
 ## Check the guided import
 
 Create a DKS design in a test wing with the intended members. From its menu,
 choose **Mission → Import MIZ…** and select the original file. Compare the
 aircraft type, Sinai theater, start, route and radios with the brief. Confirm
-that the two aircraft can be identified or selected and that pilots and WSOs
-can be placed in their intended roles in the wing’s design. Record any fields
-that need manual entry, including crew assignments or labels. For package
-planning, **Add Flight → From Miz** lets you select each flight separately.
+that the two aircraft can be identified. Choose **Organize → Convert to
+Package**, then **Add Flight → From Miz** and import the other flight from
+the same file. Confirm that both flights appear in one package and that the
+wing’s pilots and WSOs can be assigned to the intended seats. Record any
+fields that need manual entry.
 See the [DKS Designs manual](https://www.digitalkneeboardsimulator.com/manual/designs).
 
 If a map or flight fails to import, record the browser, DKS account or test

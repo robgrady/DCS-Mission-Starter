@@ -6,7 +6,7 @@ only shared content and the chosen display name, never identity/session data.
 import base64
 import json
 import secrets
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 from .account_store import database
 from missiongen import packs
@@ -55,6 +55,23 @@ def builder_link(recipe):
     return '/?r=' + encoded
 
 
+def _published_sortie(manifest, payload):
+    entries = manifest.get('syllabus') or []
+    saved_id = payload.get('sortie_id')
+    if saved_id:
+        matches = [entry for entry in entries if entry.get('id') == saved_id]
+    else:
+        matches = [entry for entry in entries if (entry.get('files') or {}).get('mission') == payload['path']]
+    if len(matches) != 1:
+        return None, None
+    event = matches[0]
+    filename = (event.get('files') or {}).get('mission')
+    event_id = event.get('id')
+    if not isinstance(event_id, str) or not event_id or sum(entry.get('id') == event_id for entry in entries) != 1:
+        event_id = filename
+    return event_id, filename
+
+
 def present(row, kind, share_token=None, private=False, catalog=None):
     item = {k: row[k] for k in ('title', 'created_at', 'version')}
     recipe = json.loads(row['recipe']) if kind == 'mission' else None
@@ -74,13 +91,21 @@ def present(row, kind, share_token=None, private=False, catalog=None):
         pid = payload['pack_id']
         if pid not in catalog:
             catalog[pid] = packs.get_manifest(pid) or {}
-        requirements = catalog[pid].get('requires') or {}
+        manifest = catalog[pid]
+        requirements = manifest.get('requires') or {}
         item['facets'] = {'maps': requirements.get('terrains') or [], 'aircraft': requirements.get('modules') or []}
         item['collection'] = not bool(payload.get('path'))
         item['pack_version'] = payload.get('pack_version')
-        item['open_path'] = '/?v=library&pack=' + quote(payload['pack_id'], safe='')
-        item['download_path'] = '/api/pack/' + quote(payload['pack_id'], safe='') + '/' + (
-            quote(payload['path'], safe='/') if payload.get('path') else 'all.zip')
+        query = {'v': 'library', 'pack': pid}
+        filename = 'all.zip'
+        if not item['collection']:
+            sortie_id, filename = _published_sortie(manifest, payload)
+            if sortie_id:
+                query['sortie'] = sortie_id
+        item['available'] = bool(manifest and filename)
+        if item['available']:
+            item['open_path'] = '/?' + urlencode(query)
+            item['download_path'] = '/api/pack/' + quote(pid, safe='') + '/' + quote(filename, safe='/')
     if private:
         item.update(id=row['id'], kind=kind, share_path='/shared/' + share_token if share_token else None)
     return item

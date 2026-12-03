@@ -462,6 +462,7 @@ def normalize(raw: dict | None, pid: str, files: dict) -> dict:
                 raise PackError(f'“{e.get("label") or f["mission"]}” has an invalid Builder recipe: {error}') from error
         e["files"] = f
         keep.append(e)
+    _validate_exercise_edits(keep, files)
     out["syllabus"] = keep
 
     # The integrity block always describes what is ACTUALLY here. An author's
@@ -471,6 +472,28 @@ def normalize(raw: dict | None, pid: str, files: dict) -> dict:
     out["files"] = file_list(files)
     out["digest"] = digest_of(out["files"])
     return out
+
+
+def _validate_exercise_edits(syllabus: list[dict], files: dict) -> None:
+    from .exercise_edits import ExerciseEditError, validate_weather_source
+
+    for entry in syllabus:
+        if "exercise_settings" not in entry:
+            continue
+        mission = entry["files"]["mission"]
+        label = entry.get("label") or mission
+        if entry["exercise_settings"] != ["weather"]:
+            raise PackError(f'“{label}” exercise_settings must be ["weather"].')
+        event_id = entry.get("id")
+        if (not isinstance(event_id, str) or not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,99}", event_id)
+                or sum(other.get("id") == event_id for other in syllabus) != 1):
+            raise PackError(f'“{label}” requires a unique sortie ID for exercise settings.')
+        if not mission.lower().endswith(".miz"):
+            raise PackError(f'“{label}” requires a native .miz to edit exercise settings.')
+        try:
+            validate_weather_source(files[mission])
+        except ExerciseEditError as error:
+            raise PackError(f'“{label}” cannot offer exercise settings: {error}') from error
 
 
 # --------------------------------------------------------------------------- #

@@ -214,6 +214,7 @@ class SelectionRequest(BaseModel):
     recipe: dict | None = None
     pack_id: str | None = Field(default=None, pattern=r'^[a-z0-9][a-z0-9_-]{0,99}$')
     path: str | None = Field(default=None, max_length=512)
+    revision: str | None = Field(default=None, pattern=r'^[0-9a-f]{64}$')
 
 
 @router.get('/api/account/selections')
@@ -226,7 +227,7 @@ def save_selection(req: SelectionRequest, user=Depends(require_user)):
     if any(ord(c) < 32 for c in req.name):
         raise HTTPException(400, 'Enter a name without control characters.')
     if req.kind == 'recipe':
-        if req.recipe is None or req.pack_id is not None or req.path is not None:
+        if req.recipe is None or req.pack_id is not None or req.path is not None or req.revision is not None:
             raise HTTPException(400, 'Choose mission settings to save.')
         try:
             recipe = Recipe.from_dict(req.recipe)
@@ -240,10 +241,26 @@ def save_selection(req: SelectionRequest, user=Depends(require_user)):
         pack = next((p for p in packs.list_packs() if p['id'] == req.pack_id), None)
         if not pack:
             raise HTTPException(404, 'This collection is no longer published. Refresh the Library.')
-        event = next((e for e in pack.get('events', []) if e.get('miz') == req.path), None) if req.path else None
-        if req.path and (not event or not packs.get_file(req.pack_id, req.path)):
-            raise HTTPException(404, 'This published mission is unavailable. Refresh the Library.')
+        revision = pack.get('revision')
+        if req.revision is not None and req.revision != revision:
+            raise HTTPException(409, 'This collection was updated. Reopen it before saving.')
+        event = None
+        if req.path:
+            events = pack.get('events', [])
+            event = next((entry for entry in events if entry.get('miz') == req.path), None)
+            if not event:
+                raise HTTPException(404, 'This published mission is unavailable. Refresh the Library.')
+            try:
+                mission = packs.get_file(req.pack_id, req.path, revision=revision)
+            except packs.PackRevisionMismatch as error:
+                raise HTTPException(409, 'This collection was updated. Reopen it before saving.') from error
+            if not mission:
+                raise HTTPException(404, 'This published mission is unavailable. Refresh the Library.')
         payload = {'kind': 'pack', 'pack_id': req.pack_id, 'path': req.path, 'pack_version': pack.get('version')}
+        if event:
+            sortie_id = event.get('id')
+            if isinstance(sortie_id, str) and sortie_id and sum(entry.get('id') == sortie_id for entry in events) == 1:
+                payload['sortie_id'] = sortie_id
         title = (event.get('label') if event else pack.get('label')) or req.pack_id
     try:
         sid = store.save_selection(user['id'], (req.name.strip() or title)[:80], payload)

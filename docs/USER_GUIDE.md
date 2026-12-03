@@ -99,14 +99,20 @@ The group sorties interpret that setting for DCS. The briefs identify authored
 details such as parking, weather, route and events. Use the mission’s verification
 status to see which checks have been recorded.
 
+### Change settings and keep the exercise
+
+Open a Proud Phantom sortie and choose **Edit mission settings**. Pick its
+cloud cover and choose **Download mission copy**. The copy carries the same
+brief, route, aircraft groups, checkpoints and finish. Use **Download original
+.miz** for the published weather. If the wing is flying your edited copy, give
+the host that file and use the same sortie brief.
+
 ### Edit a Library mission in Builder
 
-When the sortie offers **Edit in Builder**, use it to open a prefilled setup.
-Change available settings such as weather, time of day or waypoints. Then
-check **Review** and generate a new `.miz` with its own Mission Kit. Use that
-kit to brief anyone flying your version. The original download contains the
-published sortie’s custom cues, historical brief and group setup. Use it for
-the collection as designed.
+When the sortie offers **Open as Builder starter** or **Edit in Builder**,
+use it to load a prefilled setup. Change the aircraft, timing, route or other
+available settings, then check **Review** and generate a new scenario and
+Mission Kit. Use that kit to brief the group on the new scenario.
 
 ### Follow a training course
 
@@ -266,6 +272,10 @@ If browser storage is blocked, sign in first, select the mission again and click
 Save. Cancelling sign-in does not save the selection.
 
 Open **My missions** in the header or Library, or bookmark **/my-missions**.
+For a saved Library sortie, **View in Library** opens that sortie in the
+current publication. **Download** gets that same sortie. An unavailable
+sortie stays listed so you can identify it.
+
 This is your personal page. Search by mission name, aircraft or map; filter
 **All missions**, **Original files**, **Saved setups**, **Library picks** or
 **Shared**, and sort by save date or mission name. Use the **Map** and
@@ -758,15 +768,15 @@ extract `mission.miz` from a generated Mission Kit.
 1. Sign in to DKS and create a design in the intended wing. For Proud Phantom,
    choose the F-4E and Sinai.
 2. From the design’s menu, choose **Mission → Import MIZ…**. Select the file
-   and the flight you want to plan. For a package, DKS also offers
-   **Add Flight → From Miz** for importing a flight from a mission file.
+   and the first flight you want to plan. To add the second flight, choose
+   **Organize → Convert to Package**, then **Add Flight → From Miz**. Select
+   the same file and the other flight.
    See the [DKS Designs manual](https://www.digitalkneeboardsimulator.com/manual/designs).
-3. Compare the detected flight, start location, route, radios and crew against
-   the sortie brief. For Proud Phantom, the signed-in test found both F-4E
-   flights under Sinai. A standalone design imports one selected flight at a
-   time. Choose each flight separately for a full group plan. Assign the pilots
-   and WSOs in DKS and fill in any other missing details. Members of the selected
-   wing can see its designs before they are published.
+3. Compare each flight’s start, route and radios against the sortie brief.
+   Assign the pilots and WSOs in DKS. The signed-in import check found both
+   F-4E flights under Sinai and imported one selected flight from each
+   original mission. Members of the selected wing can see its designs before
+   they are published.
 
 Use the original `.miz` in DCS and the DKS design for planning. If you apply
 changes from DKS to a new `.miz`, review that file with your group before flying.

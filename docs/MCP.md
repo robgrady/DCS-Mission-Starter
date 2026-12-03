@@ -1,6 +1,6 @@
 # Sortie Starter MCP
 
-Guide release: **v2.0.0** · reviewed **2026-12-02**. This is a release snapshot;
+Guide release: **v2.1.0** · reviewed **2026-12-03**. This is a release snapshot;
 confirm the live server version and canonical schema before authoring. Offline
 knowledge packs retain their own snapshot versions and cannot update themselves.
 

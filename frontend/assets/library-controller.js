@@ -472,6 +472,7 @@ document?.getElementById('library')?.addEventListener('click',event=>{
  history.replaceState(history.state,'',link.href);
  openDetail(link.dataset.libMission);
 });
+document?.getElementById('libdetail')?.addEventListener('submit', downloadExercise);
 document?.getElementById('libdetail')?.addEventListener('click',event=>{
  if(!ordinaryClick(event)||triggerDksDownload(event))return;
  const link=event.target.closest('[data-group-sortie],[data-group-latest]');
@@ -833,8 +834,62 @@ function packFile(pack, path){
 }
 function builderLink(event, showEvent=true){
  const href=localAppPath(event.builder_url);
- const label=showEvent?' aria-label="Edit in Builder · '+esc(event.label)+'"':'';
- return href?'<a href="'+esc(href)+'"'+label+'>Edit in Builder</a>':'';
+ const action=exerciseSettingsUrl(event)?'Open as Builder starter':'Edit in Builder';
+ const label=showEvent?' aria-label="'+action+' · '+esc(event.label)+'"':'';
+ return href?'<a href="'+esc(href)+'"'+label+'>'+action+'</a>':'';
+}
+function exerciseSettingsUrl(event){
+ return event.exercise_settings?.includes('weather')?localAppPath(event.exercise_settings_url):'';
+}
+function exerciseSettingsPanel(event){
+ const url=exerciseSettingsUrl(event);
+ if(!url)return '';
+ return '<details class="exercise-settings"><summary>Edit mission settings</summary>'+
+  '<p class="group-guidance">Set the cloud cover for your copy. The teams, route, brief and exercise cues carry over.</p>'+
+  '<form data-exercise-settings="'+esc(url)+'" data-filename="'+esc(event.id||'mission')+'">'+
+  '<label>Cloud cover <select name="weather">'+
+  '<option value="original">Published weather</option><option value="clear">Clear</option>'+
+  '<option value="scattered">Scattered</option><option value="overcast">Overcast</option>'+
+  '</select></label><button type="submit">Download mission copy</button>'+
+  '<p class="group-status" role="status"></p></form></details>';
+}
+async function downloadExercise(event){
+ const form=event.target.closest('form[data-exercise-settings]');
+ if(!form)return;
+ event.preventDefault();
+ const url=localAppPath(form.dataset.exerciseSettings);
+ const button=form.querySelector('button');
+ const status=form.querySelector('[role="status"]');
+ if(!url||button.disabled)return;
+ const weather=form.elements.weather.value;
+ button.disabled=true;
+ status.textContent='Preparing your copy…';
+ try{
+  const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({weather})});
+  if(!response.ok){
+   const info=await response.json().catch(()=>({}));
+   throw new Error(typeof info.detail==='string'?info.detail:'This copy could not be prepared. Try again or download the published mission.');
+  }
+  const name=response.headers.get('Content-Disposition')?.match(/filename="?([^";]+)"?/i)?.[1];
+  const blobUrl=window.URL.createObjectURL(await response.blob());
+  const link=document.createElement('a');
+  link.href=blobUrl;
+  link.download=name||form.dataset.filename+'.miz';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(()=>window.URL.revokeObjectURL(blobUrl),60000);
+  status.textContent='Mission copy download started.';
+ }catch(error){
+  status.textContent=error.message;
+ }finally{
+  button.disabled=false;
+ }
+}
+function savePackSortie(pack,event){
+ return globalThis.SortieAccount.saveSelection({kind:'pack',pack_id:pack.id,path:event.miz,
+   ...(pack.revision?{revision:pack.revision}:{})});
 }
 function packRequires(p){
   const r = (p && p.requires) || {};
@@ -909,8 +964,10 @@ function groupCollectionActions(t,event,index){
   builderLink(event,false)+(brief?'<a href="'+esc(brief)+'" download>Briefing PDF</a>':'')+
   '<button type="button" id="group-copy-link">Copy mission link</button>'+
   '<button type="button" id="group-save-event" data-save-event="'+index+'">Save to My missions</button>'+
-  '</div><p class="group-guidance">In DKS, open a design and choose <strong>Mission → Import MIZ</strong>. Select the downloaded file and review the flight.</p>'+
-  (event.builder_url?'<p class="group-guidance"><strong>Edit in Builder</strong> starts a customizable mission using this sortie’s settings. Use the original .miz for the published briefing, cues, and group exercise.</p>':'')+
+  '</div>'+exerciseSettingsPanel(event)+
+  '<p class="group-guidance">In DKS, use <strong>Mission → Import MIZ</strong> for the first flight. Convert to a package, then use <strong>Add Flight → From Miz</strong> for the other flight.</p>'+
+  (event.builder_url?'<p class="group-guidance"><strong>'+ (exerciseSettingsUrl(event)?'Open as Builder starter':'Edit in Builder')+
+  '</strong> uses this sortie’s setup to build a new scenario.</p>':'')+
   '<p class="group-status" id="group-action-status" role="status"></p>';
 }
 async function copyGroupLink(t,event){
@@ -938,14 +995,14 @@ function renderGroupCollection(t){
   '<div class="group-top"><div><p class="library-overline">Egypt · 1980</p><h2>Proud Phantom</h2>'+
   '<p class="dprem">Three sessions at Cairo West, set during the U.S.–Egyptian training deployment. The briefs distinguish documented history from the scenarios authored for DCS.</p>'+
   '<div class="group-flags"><p>DCS flight test: '+verificationStatus(pack.verification?.dcs)+'</p>'+
-  '<p>DKS import test: '+verificationStatus(pack.verification?.dks)+'</p></div></div>'+
+  '<p>DKS original import: '+verificationStatus(pack.verification?.dks)+'</p></div></div>'+
   '<dl class="group-facts"><div><dt>Map</dt><dd>'+esc(c.requirements.maps.map(m=>m.label).join(', ')||'Sinai')+'</dd></div>'+
   '<div><dt>Aircraft</dt><dd>Heatblur F-4E Phantom II</dd></div>'+
   '<div><dt>Crew</dt><dd>2 pilots in separate jets. Bring a human WSO in either jet or fly with JESTER.</dd></div></dl></div>'+
   '<div id="dHistorical">'+historyBlock+'</div>'+
   (wrongRevision?'<p class="group-unavailable" role="status">This mission link refers to an unavailable collection revision. <a href="'+
    esc(collectionLink(t))+'" data-group-latest>View the current collection</a>.</p>':
-    '<div class="group-layout"><aside aria-label="Group sorties"><h3>Choose a sortie</h3><p>Fly in order or join any session.</p>'+
+    '<div class="group-layout"><aside aria-label="Group sorties"><h3>Choose a sortie</h3><p>Each sortie has its own brief, exercise and finish. Join any session.</p>'+
      '<ol class="group-sorties">'+events.map((event,i)=>'<li><a href="'+esc(collectionLink(t,event))+
      '" data-group-sortie="'+i+'"'+(event===selected?' aria-current="true"':'')+'>'+
      '<span class="sortie-number" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span>'+
@@ -961,12 +1018,12 @@ function renderGroupCollection(t){
      '</div>');
  if(selected){
   document.getElementById('group-copy-link').onclick=()=>copyGroupLink(t,selected);
-  document.getElementById('group-save-event').onclick=()=>
-   globalThis.SortieAccount.saveSelection({kind:'pack',pack_id:pack.id,path:selected.miz});
+  document.getElementById('group-save-event').onclick=()=>savePackSortie(pack,selected);
  }
 }
 function collectionMissions(t){
  const pack=t.pack, ordered=pack.sequence===true, count=t.catalog.count;
+ const requested=new URLSearchParams(location.search).get('sortie');
  const heading=ordered?count+(count===1?' mission in flying order':' missions in flying order'):'Missions in this collection';
  const editable=(pack.events||[]).some(event=>localAppPath(event.builder_url));
  return '<h3 class="sechead">'+heading+'</h3>'+
@@ -974,13 +1031,14 @@ function collectionMissions(t){
   (pack.events||[]).map((event,index)=>{
    const facts=[dateMark(event.scenario_date,event.date_precision),esc(event.context_label)].filter(Boolean);
    const number=ordered?'<span class="evn">'+String(index+1).padStart(2,'0')+'</span>':'';
-   return '<div class="evrow'+(ordered?' ordered':'')+'">'+number+
+   const active=requested===String(event.id||event.miz);
+   return '<div class="evrow'+(ordered?' ordered':'')+'"'+(active?' data-active-sortie tabindex="-1" aria-current="true"':'')+'>'+number+
     '<div class="evt">'+esc(event.label)+(facts.length?'<p class="history-facts">'+facts.join(' · ')+'</p>':'')+
     '<small>'+esc(event.premise||'')+'</small></div>'+
     '<div class="evlinks"><button type="button" data-save-event="'+index+'" aria-label="Save mission '+esc(event.label)+'">Save</button>'+
     '<a href="'+esc(packFile(pack,event.miz))+'" aria-label="Download mission '+esc(event.label)+'" download>Mission</a>'+
     (event.brief_pdf?'<a href="'+esc(packFile(pack,event.brief_pdf))+'" aria-label="Download briefing '+esc(event.label)+'" download>Briefing</a>':'')+
-    builderLink(event)+'</div></div>';
+    builderLink(event)+'</div>'+exerciseSettingsPanel(event)+'</div>';
  }).join('')+
  '<div class="dnote">Published collection'+(pack.version?' v'+esc(pack.version):'')+
  (pack.size_mb?' · '+esc(pack.size_mb)+' MB':'')+'. Unzip into Saved Games\\DCS\\Missions.'+
@@ -1026,10 +1084,12 @@ function openDetail(k, pref){
    return globalThis.SortieAccount.saveSelection({kind:'recipe',name:c.title.slice(0,80),recipe:selected});
  };
  document.querySelectorAll('#dcardinner [data-save-event]').forEach(button=>{
-   button.onclick=()=>globalThis.SortieAccount.saveSelection({kind:'pack',pack_id:t.pack.id,path:t.pack.events[Number(button.dataset.saveEvent)].miz});
+   button.onclick=()=>savePackSortie(t.pack,t.pack.events[Number(button.dataset.saveEvent)]);
  });
  refreshDetailSummary(t);document.getElementById('dcardinner').scrollTop=0;
  document.getElementById('libdetail').classList.add('on');modalOpen(document.getElementById('libdetail'));syncGenerationButtons();
+ const activeSortie=card.querySelector('[data-active-sortie]');
+ if(activeSortie){activeSortie.focus({preventScroll:true});activeSortie.scrollIntoView({block:'nearest'});}
 }
 function prettyAc(key){ const a=(OPT.aircraft||[]).find(x=>x.key===key); return a?a.id:key; }
 function closeDetail(){

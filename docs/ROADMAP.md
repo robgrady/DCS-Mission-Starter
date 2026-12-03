@@ -28,6 +28,12 @@ somebody finishes the first one.
 
 ## Where the product is today
 
+**v2.1.0** makes each Proud Phantom sortie a standalone exercise with its
+own preparation, progress cues, recovery and debrief. Supported sorties offer
+cloud cover edits that keep authored mission behavior. My missions reopens
+the chosen sortie. Signed-in DKS import and Windows group flight are tracked
+separately from browser and native file checks.
+
 **v2.0.0** redesigns the historical Library for group flying. Proud Phantom
 launches as a three-sortie F-4E collection at Cairo West. Pilots can start on
 any night, share a revision-specific link, download the original, or create

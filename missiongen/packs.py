@@ -210,6 +210,10 @@ def get_file(pid: str, rel: str, *, revision: str | None = None) -> Path | None:
     if not base.is_dir():
         return None
     _require_revision(base, revision)
+    return _file_in_pack(base, rel)
+
+
+def _file_in_pack(base: Path, rel: str) -> Path | None:
     try:
         f = (base / rel).resolve()
     except Exception:
@@ -229,13 +233,32 @@ def get_manifest(pid: str) -> dict | None:
     reproduce from the repository — which is the property bundling exists to
     guarantee.
     """
-    mf = resolve_pack(DATA_DIR, packfmt.slug(pid)) / "pack.json"
+    return _read_manifest(resolve_pack(DATA_DIR, packfmt.slug(pid)))
+
+
+def _read_manifest(base: Path) -> dict | None:
+    mf = base / "pack.json"
     if not mf.is_file():
         return None
     try:
         return packfmt.upgrade(json.loads(mf.read_text(encoding="utf-8")))
     except Exception:
         return None
+
+
+@_serialized
+def get_exercise_file(pid: str, sortie: str, *, revision: str) -> Path | None:
+    """Find an editable event and its source in one immutable publication."""
+    base = resolve_pack(DATA_DIR, _slug(pid)).resolve()
+    if not base.is_dir():
+        return None
+    _require_revision(base, revision)
+    man = _read_manifest(base)
+    events = [entry for entry in (man or {}).get("syllabus", []) if entry.get("id") == sortie]
+    if len(events) != 1 or events[0].get("exercise_settings") != ["weather"]:
+        return None
+    source = (events[0].get("files") or {}).get("mission")
+    return _file_in_pack(base, source) if source else None
 
 
 @_serialized

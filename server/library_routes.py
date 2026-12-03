@@ -9,11 +9,13 @@ import tempfile
 from pathlib import Path
 from urllib.parse import quote
 
-from fastapi import APIRouter, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, HTTPException, Query
+from fastapi.responses import FileResponse, Response
+from pydantic import BaseModel, ConfigDict
 from starlette.background import BackgroundTask
 
 from missiongen import __version__
+from missiongen.exercise_edits import ExerciseEditError, MAX_ARCHIVE_BYTES, WeatherChoice, edit_weather
 from missiongen import tracks as _tracks_mod
 from missiongen import courses as _courses_mod
 
@@ -48,12 +50,19 @@ def _pack_events(man: dict) -> list[dict]:
     revision = man.get("revision")
     recipes = {entry.get("id"): entry["builder_recipe"]
                for entry in man.get("syllabus", []) if "builder_recipe" in entry}
+    adjustable = {entry["id"] for entry in man.get("syllabus", [])
+                  if entry.get("exercise_settings") == ["weather"]}
     events = []
     for event in man.get("events", []):
         row = dict(event)
         row["mission_url"] = _public_pack_url(man["id"], row["miz"], revision)
         if row.get("brief_pdf"):
             row["brief_url"] = _public_pack_url(man["id"], row["brief_pdf"], revision)
+        if revision and row.get("id") in adjustable:
+            pid = quote(man["id"], safe="")
+            sortie = quote(row["id"], safe="")
+            row["exercise_settings"] = ["weather"]
+            row["exercise_settings_url"] = f"/api/pack/{pid}/sorties/{sortie}/exercise-settings?revision={revision}"
         if row.get("id") in recipes:
             try:
                 recipe = Recipe.from_dict(recipes[row["id"]])
@@ -274,6 +283,33 @@ def api_track_zip(track: str, era: str = None, aircraft: str = None,
         "aircraft": t.get("aircraft"), "slots": 1, "threat_tier": None})())
     return FileResponse(str(path), media_type="application/zip",
                         filename=f"{track}_complete.zip")
+
+
+class ExerciseSettings(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    weather: WeatherChoice
+
+
+@router.post("/api/pack/{pack}/sorties/{sortie}/exercise-settings")
+def api_exercise_settings(pack: str, sortie: str, settings: ExerciseSettings,
+                          revision: str = Query(pattern=r"^[a-f0-9]{64}$")):
+    from missiongen import packs
+
+    try:
+        path = packs.get_exercise_file(pack, sortie, revision=revision)
+    except packs.PackRevisionMismatch as error:
+        raise HTTPException(status_code=409, detail="This mission revision is no longer available. Open the Library to see the latest published version.") from error
+    if path is None:
+        raise HTTPException(status_code=404, detail="Exercise settings are unavailable for this sortie.")
+    if path.stat().st_size > MAX_ARCHIVE_BYTES:
+        raise HTTPException(status_code=422, detail="This mission exceeds the size limit for editing.")
+    try:
+        data = edit_weather(path.read_bytes(), settings.weather)
+    except ExerciseEditError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    filename = f"{packs._slug(pack)}-{packs._slug(sortie)}-{settings.weather}.miz"
+    return Response(data, media_type="application/zip",
+                    headers={"Content-Disposition": f'attachment; filename="{filename}"'})
 
 
 @router.get("/api/pack/{pack}/{fname:path}")

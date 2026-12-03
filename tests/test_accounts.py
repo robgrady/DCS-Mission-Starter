@@ -325,7 +325,7 @@ def test_pack_references_validate_published_missions_without_archiving_files(cli
             'events':[{'miz':'missions/one.miz','label':'First sortie'}]}
     monkeypatch.setattr(routes.packs,'list_packs',lambda:[pack])
     mission = tmp_path/'one.miz';mission.write_bytes(b'published mission')
-    monkeypatch.setattr(routes.packs,'get_file',lambda pid,path:mission if path=='missions/one.miz' else None)
+    monkeypatch.setattr(routes.packs,'get_file',lambda pid,path,**kwargs:mission if path=='missions/one.miz' else None)
     for path in (None,'missions/one.miz'):
         response = client.post('/api/account/selections',json={'kind':'pack','pack_id':'test_pack','path':path},headers=headers(account))
         assert response.status_code == 200, response.text

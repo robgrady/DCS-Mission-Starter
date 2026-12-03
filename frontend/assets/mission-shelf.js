@@ -79,12 +79,15 @@
       const d=item.details||{};for(const text of [maps[d.map]||d.map,aircraftNames[d.aircraft]||d.aircraft?.replaceAll('_','-'),d.era==='coldwar'?'Cold War':d.era==='modern'?'Modern':d.era==='ww2'?'WWII':d.era])if(text)metadata.append(node('li',text));
       if(d.slots)metadata.append(node('li',d.slots+' aircraft'+(d.veteran_wingmen?' · '+d.veteran_wingmen+' veteran AI':'')));
       card.append(metadata);
-      const explanation=item.category==='original'?'Original .miz and matching Mission Kit, kept exactly as generated.':item.category==='setup'?'Saved settings and seed. Open in Builder to generate with the current release.':'A Library reference. Downloads use the currently published version.';
+      const unavailable=item.category==='library'&&item.available===false;
+      const explanation=item.category==='original'?'Original .miz and matching Mission Kit, kept exactly as generated.':item.category==='setup'?'Saved settings and seed. Open in Builder to generate with the current release.':
+        unavailable?(item.collection?'This collection is no longer published.':'This sortie is no longer published.'):
+          'A Library reference. Downloads use the currently published version.';
       card.append(node('p',explanation,'mission-description'));
       const actions=node('div',undefined,'actions');
       if(item.category==='original')actions.append(link('Download .miz',item.miz_path,true),link('Mission Kit',item.kit_path));
       else if(item.category==='setup')actions.append(link('Open in Builder',item.open_path,true));
-      else actions.append(link(item.collection?'Download collection':'Download mission',item.download_path,true),link('View in Library',item.open_path));
+      else if(!unavailable)actions.append(link(item.collection?'Download collection':'Download mission',item.download_path,true),link('View in Library',item.open_path));
       if(!publicView)actions.append(button(item.share_path?'Manage link':'Share',()=>shareMission(item)),button('Rename',()=>rename(item)));
       else if(item.share_path){const more=link('View mission',item.share_path);actions.append(more);}
       card.append(actions);

@@ -1,5 +1,12 @@
 # Changelog — DCS Sortie Starter
 
+## [2.1.0] — Customize the published exercise
+
+- Choose and download each Proud Phantom sortie as a standalone group exercise. The revised briefs cover preparation, checkpoints, recovery and debrief.
+- Set cloud cover on supported Library sorties and download a copy with the authored groups, routes, brief, kneeboard and mission triggers intact. The same settings can still seed a new Builder scenario.
+- Reopen the exact sortie selected in My missions. Saved picks follow the current publication and show when a sortie is unavailable.
+- Document planning both flights in one DKS package and retain the original mission for native multiplayer.
+
 ## [2.0.0] — Historical missions for groups
 
 - Make the historical Library the starting point for a group flight. Show the setting, required modules, crew roles, and available evidence before download.
