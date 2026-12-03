@@ -17,6 +17,10 @@ const ROLES={
 };
 let libState={shelf:'historical',role:"all",own:false,era:null,crew:"qualified",seed:1,cur:null,module:null,initd:false,aircraft:null};
 const SHELVES={historical:'Historical missions',practice:'Practice missions',all:'All missions'};
+const GROUP_COLLECTION='proud_phantom_groups';
+const DKS_HOME='https://www.digitalkneeboardsimulator.com/';
+const ARCHIVE_SOURCE='https://commons.wikimedia.org/wiki/File:F-4E_Egypt_347TFW.JPEG';
+
 const historyDateFormat=new Intl.DateTimeFormat('en-GB',{
   day:'numeric',month:'short',year:'numeric',timeZone:'UTC'
 });
@@ -392,13 +396,41 @@ function renderHistoricalStarters(){
   '<div class="history-links"><a href="'+esc(row.builder_url)+'">Open '+esc(row.base)+' starter in Builder</a>'+
   '<a href="'+esc(row.source_url)+'">View historical sources</a>'+
   '<a href="https://www.digitalkneeboardsimulator.com/" target="_blank" rel="noopener noreferrer" data-dks-download="'+esc(row.mission_url)+'">Download .miz &amp; open DKS</a></div>'+
-  '<p class="history-facts">In DKS, choose <strong>New kneeboard → Import</strong> and select the downloaded mission.</p></article>').join('');
+  '<p class="history-facts">In DKS, open a design and choose <strong>Mission → Import MIZ</strong>. Select the downloaded file.</p></article>').join('');
  return starters.length;
+}
+function collectionLink(t, event){
+ const params=new URLSearchParams({v:'library',mission:t.k});
+ if(libState.shelf!=='historical')params.set('shelf',libState.shelf);
+ if(event)params.set('sortie',String(event.id||event.miz));
+ if(t.pack?.revision)params.set('revision',t.pack.revision);
+ return '/?'+params;
+}
+function renderSpotlight(t){
+ const el=document.getElementById('library-spotlight');
+ if(!el)return;
+ el.hidden=!t;
+ el.innerHTML=t?'<article class="library-spotlight" aria-labelledby="spotlight-title">'+
+  '<div class="spotlight-copy"><p class="library-overline">Featured collection</p>'+
+  '<h2 id="spotlight-title">Proud Phantom</h2>'+
+  '<p>Fly the 1980 deployment to Egypt across three independent group sorties. Plan with your wing, then fly the original or build your own version.</p>'+
+  '<div class="spotlight-facts"><span>F-4E Phantom II</span><span>DCS Sinai</span><span>2–4 people</span></div>'+
+  '<div class="spotlight-actions"><a class="navbtn primary" href="'+esc(collectionLink(t))+
+  '" data-lib-mission="'+esc(t.k)+'">Explore Proud Phantom <span aria-hidden="true"> →</span></a></div></div>'+
+  '<figure class="spotlight-archive"><img src="/assets/proud-phantom-archive.webp" width="1280" height="849" '+
+  'alt="Egyptian and U.S. F-4Es fly together during Proud Phantom." loading="lazy">'+
+  '<figcaption><span>Proud Phantom · Egypt · 1980</span><a href="'+ARCHIVE_SOURCE+
+  '" target="_blank" rel="noopener noreferrer">U.S. Air Force archive ↗</a></figcaption></figure></article>':'';
 }
 function renderLib(){
  initLibFilters();const items=libItems(),g=id=>document.getElementById(id);
  const anyF=libState.module||libState.role!=='all'||['lfEra','lfDiff','lfType','lfAc','lfMap','lfFormat'].some(id=>g(id).value!=='all')||g('lfSearch').value.trim()||libState.own;
- const list=items.filter(libPasses).sort(libSort),featured=anyF?[]:list.filter(t=>t.featured).slice(0,3),keys=new Set(featured.map(t=>t.k));
+ const list=items.filter(libPasses).sort(libSort);
+ const spotlight=!anyF&&libState.shelf==='historical'&&list.find(t=>t.pack?.id===GROUP_COLLECTION);
+ renderSpotlight(spotlight);
+ const featured=anyF?[]:list.filter(t=>t.featured&&t!==spotlight).slice(0,3);
+ const keys=new Set(featured.map(t=>t.k));
+ if(spotlight)keys.add(spotlight.k);
  g('lfeatwrap').style.display=featured.length?'':'none';g('lfeat').innerHTML=featured.map(libCard).join('');
  const starterCount=renderHistoricalStarters();
  const results=list.filter(t=>!keys.has(t.k));
@@ -406,7 +438,9 @@ function renderLib(){
  g('lallhead').hidden=!results.length&&!!(starterCount||featured.length);
  g('lgrid').innerHTML=results.length?results.map(libCard).join(''):starterCount||featured.length?'':
   '<div class="lempty">No content matches these filters.<div class="dcta"><button class="ghost" onclick="clearFilters()">Clear filters</button><button class="prime" onclick="showView(\'builder\')">Open Builder</button></div></div>';
- g('libcount').textContent=(list.length+starterCount)+' items · '+list.filter(t=>!t.pack).length+' missions · '+list.filter(t=>t.pack).length+' collections'+(starterCount?' · '+starterCount+' planning '+(starterCount===1?'starter':'starters'):'');
+ const count=(n,singular)=>n+' '+singular+(n===1?'':'s');
+ g('libcount').textContent=[count(list.length+starterCount,'item'),count(list.filter(t=>!t.pack).length,'mission'),
+  count(list.filter(t=>t.pack).length,'collection'),starterCount&&count(starterCount,'planning starter')].filter(Boolean).join(' · ');
  document.querySelectorAll('[data-lib-shelf]').forEach(button=>{
   const selected=button.dataset.libShelf===libState.shelf;
   button.classList.toggle('on',selected);
@@ -416,23 +450,42 @@ function renderLib(){
 }
 document?.querySelectorAll('[data-lib-shelf]').forEach(button=>
  button.addEventListener('click',()=>setLibraryShelf(button.dataset.libShelf)));
+function ordinaryClick(event){
+ return event.button===0&&!event.ctrlKey&&!event.shiftKey&&!event.metaKey&&!event.altKey;
+}
+function triggerDksDownload(event){
+ const href=localAppPath(event.target.closest('[data-dks-download]')?.dataset.dksDownload);
+ if(!href||!ordinaryClick(event))return false;
+ const download=document.createElement('a');
+ download.href=href;
+ download.download='';
+ document.body.append(download);
+ download.click();
+ download.remove();
+ return true;
+}
 document?.getElementById('library')?.addEventListener('click',event=>{
- if(event.button!==0||event.ctrlKey||event.shiftKey||event.metaKey||event.altKey)return;
- const dks=event.target.closest('[data-dks-download]');
- if(dks){
-  const download=document.createElement('a');
-  download.href=dks.dataset.dksDownload;
-  download.download='';
-  document.body.append(download);
-  download.click();
-  download.remove();
-  return;
- }
+ if(!ordinaryClick(event)||triggerDksDownload(event))return;
  const link=event.target.closest('[data-lib-mission]');
  if(!link)return;
  event.preventDefault();
  history.replaceState(history.state,'',link.href);
  openDetail(link.dataset.libMission);
+});
+document?.getElementById('libdetail')?.addEventListener('click',event=>{
+ if(!ordinaryClick(event)||triggerDksDownload(event))return;
+ const link=event.target.closest('[data-group-sortie],[data-group-latest]');
+ if(!link)return;
+ const t=libFind(libState.cur);
+ if(!t||t.pack?.id!==GROUP_COLLECTION)return;
+ event.preventDefault();
+ history.replaceState(history.state,'',link.href);
+ renderGroupCollection(t);
+ if (window.matchMedia('(max-width: 620px)').matches) {
+  const panel=document.getElementById('group-sortie');
+  if(panel)panel.scrollIntoView({block:'nearest'});
+ }
+ document.getElementById('group-sortie-title')?.focus({preventScroll:true});
 });
 function inclLines(t){
   const rc=t.recipe||{}, L=[];
@@ -632,6 +685,7 @@ async function openReading(cid, doc){
   syncGenerationButtons();
 }
 function openTrack(id, pref){
+ document.getElementById('dcardinner').classList.remove('group-detail');
   const tr=(OPT.tracks||{})[id]; if(!tr) return;
   ga('track_open', {track: id});
   const pk=tr.picker||{};
@@ -766,6 +820,21 @@ function renderTrackWizard(){
 // shopping receipt, so `requires` from the pack manifest is rendered before
 // the thing that starts the download.
 function packHref(id,name){return '/api/pack/'+encodeURIComponent(id)+'/'+String(name).split('/').map(encodeURIComponent).join('/');}
+function localAppPath(path){
+ if(typeof path!=='string'||!path.startsWith('/'))return '';
+ try{
+  const target=new URL(path,location.href);
+  return target.origin===location.origin?target.pathname+target.search+target.hash:'';
+ }catch{return '';}
+}
+function packFile(pack, path, provided){
+ return localAppPath(provided)||packHref(pack.id,path);
+}
+function builderLink(event, showEvent=true){
+ const href=localAppPath(event.builder_url);
+ const label=showEvent?' aria-label="Edit in Builder · '+esc(event.label)+'"':'';
+ return href?'<a href="'+esc(href)+'"'+label+'>Edit in Builder</a>':'';
+}
 function packRequires(p){
   const r = (p && p.requires) || {};
   const terr = (r.terrain_names && r.terrain_names.length ? r.terrain_names
@@ -800,7 +869,7 @@ function verificationStatus(result){
  if(['pending','not_tested','unverified'].includes(result))return 'Pending';
  return 'No result supplied';
 }
-function historicalBlock(t, era){
+function historicalBlock(t, era, compact=false){
   const map=libState.map||((t.by_era||{})[era]||{}).map || t.default_map || S.map;
   const h=t.historical_context?.[era]?.[map]||(t.pack?t.catalog.historical[0]:null);
   const {operation,base,unit,scenario_date,verification}=t.pack||{};
@@ -822,24 +891,95 @@ function historicalBlock(t, era){
   const status=h?.classification==='fictional_exercise'&&!verification?'':
     '<p class="dnote">DCS flight testing: '+verificationStatus(verification?.dcs)+
     ' · DKS import testing: '+verificationStatus(verification?.dks)+'</p>';
-  return '<section class="history-evidence" aria-label="Historical context"><p class="history-facts">'+facts.join(' · ')+'</p>'+status+
+  return '<section class="history-evidence" aria-label="Historical context">'+
+    (compact?'':'<p class="history-facts">'+facts.join(' · ')+'</p>'+status)+
     '<details class="libhistory"><summary>Setting, sources &amp; adaptations</summary>'+
     (notes?'<ul>'+notes+'</ul>':'')+
     (links?'<ul class="source-links" aria-label="Historical sources">'+links+'</ul>':'<p class="dnote">No source links supplied for this setting.</p>')+
     '<a href="/api/historical-library">Browse historical sources</a></details></section>';
 }
+function groupCollectionActions(t,event,index){
+ const pack=t.pack;
+ const url=packFile(pack,event.miz,event.mission_url);
+ const brief=event.brief_pdf?packFile(pack,event.brief_pdf,event.brief_url):'';
+ return '<div class="group-actions">'+
+  '<a class="primary" href="'+esc(url)+'" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download original .miz</a>'+
+  '<a href="'+DKS_HOME+'" target="_blank" rel="noopener noreferrer" data-dks-download="'+esc(url)+'">Download .miz &amp; open DKS</a>'+
+  builderLink(event,false)+(brief?'<a href="'+esc(brief)+'" download>Briefing PDF</a>':'')+
+  '<button type="button" id="group-copy-link">Copy mission link</button>'+
+  '<button type="button" id="group-save-event" data-save-event="'+index+'">Save to My missions</button>'+
+  '</div><p class="group-guidance">In DKS, open a design and choose <strong>Mission → Import MIZ</strong>. Select the downloaded file and review the flight.</p>'+
+  (event.builder_url?'<p class="group-guidance"><strong>Edit in Builder</strong> starts a customizable mission using this sortie’s settings. Use the original .miz for the published briefing, cues, and group exercise.</p>':'')+
+  '<p class="group-status" id="group-action-status" role="status"></p>';
+}
+async function copyGroupLink(t,event){
+ const url=new URL(collectionLink(t,event),location.origin).href;
+ const status=document.getElementById('group-action-status');
+ try{
+  await navigator.clipboard.writeText(url);
+  status.textContent='Mission link copied.';
+ }catch{
+  prompt('Copy this mission link',url);
+ }
+}
+function renderGroupCollection(t){
+ const pack=t.pack,c=t.catalog,card=document.getElementById('dcardinner');
+ const events=pack.events||[], params=new URLSearchParams(location.search);
+ const received=params.get('sortie'), revision=params.get('revision');
+ libState.sortie=received;libState.revision=revision;
+ const wrongRevision=revision&&revision!==pack.revision;
+ const index=received?events.findIndex(event=>String(event.id||event.miz)===received):-1;
+ const selected=wrongRevision?null:events[received?index:0];
+ const historyBlock=historicalBlock(t,libState.era,true);
+ card.classList.add('group-detail');
+ card.innerHTML='<div class="detailhead"><span>Group collection'+(pack.version?' · v'+esc(pack.version):'')+'</span>'+
+  '<button class="dclose" aria-label="Close details" onclick="closeDetail()">×</button></div>'+
+  '<div class="group-top"><div><p class="library-overline">Egypt · 1980</p><h2>Proud Phantom</h2>'+
+  '<p class="dprem">Three sessions at Cairo West, set during the U.S.–Egyptian training deployment. The briefs distinguish documented history from the scenarios authored for DCS.</p>'+
+  '<div class="group-flags"><p>DCS flight test: '+verificationStatus(pack.verification?.dcs)+'</p>'+
+  '<p>DKS import test: '+verificationStatus(pack.verification?.dks)+'</p></div></div>'+
+  '<dl class="group-facts"><div><dt>Map</dt><dd>'+esc(c.requirements.maps.map(m=>m.label).join(', ')||'Sinai')+'</dd></div>'+
+  '<div><dt>Aircraft</dt><dd>Heatblur F-4E Phantom II</dd></div>'+
+  '<div><dt>Crew</dt><dd>2 pilots in separate jets. Bring a human WSO in either jet or fly with JESTER.</dd></div></dl></div>'+
+  '<div id="dHistorical">'+historyBlock+'</div>'+
+  (wrongRevision?'<p class="group-unavailable" role="status">This mission link refers to an unavailable collection revision. <a href="'+
+   esc(collectionLink(t))+'" data-group-latest>View the current collection</a>.</p>':
+    '<div class="group-layout"><aside aria-label="Group sorties"><h3>Choose a sortie</h3><p>Fly in order or join any session.</p>'+
+     '<ol class="group-sorties">'+events.map((event,i)=>'<li><a href="'+esc(collectionLink(t,event))+
+     '" data-group-sortie="'+i+'"'+(event===selected?' aria-current="true"':'')+'>'+
+     '<span class="sortie-number" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span>'+
+     '<span><strong>'+esc(event.label)+'</strong><small>'+esc(displayDate(event.scenario_date))+'</small></span></a></li>').join('')+
+     '</ol></aside><section class="group-sortie" id="group-sortie" aria-labelledby="group-sortie-title">'+
+     (selected?'<h3 id="group-sortie-title" tabindex="-1">'+esc(selected.label)+'</h3>'+
+      '<p class="group-sortie-info">'+esc(selected.premise)+'</p>'+
+      groupCollectionActions(t,selected,Math.max(0,index)):
+      '<h3 id="group-sortie-title" tabindex="-1">'+(events.length?'Sortie unavailable':'No sorties available')+'</h3>'+
+      (events.length?'<p class="group-sortie-info">Choose an available sortie from this collection.</p>':''))+'</section></div>'+
+     '<div class="group-actions group-bottom"><a href="'+esc(packFile(pack,'all.zip',pack.download_url))+'" download>Download collection ZIP</a>'+
+     (pack.guide_pdf?'<a href="'+esc(packFile(pack,pack.guide_pdf,pack.guide_url))+'" download>Collection guide</a>':'')+
+     '</div>');
+ if(selected){
+  document.getElementById('group-copy-link').onclick=()=>copyGroupLink(t,selected);
+  document.getElementById('group-save-event').onclick=()=>
+   globalThis.SortieAccount.saveSelection({kind:'pack',pack_id:pack.id,path:selected.miz});
+ }
+}
 function collectionMissions(t){
  const pack=t.pack, ordered=pack.sequence===true, count=t.catalog.count;
  const heading=ordered?count+(count===1?' mission in flying order':' missions in flying order'):'Missions in this collection';
- return '<h3 class="sechead">'+heading+'</h3>'+ (pack.events||[]).map((event,index)=>{
+ const editable=(pack.events||[]).some(event=>localAppPath(event.builder_url));
+ return '<h3 class="sechead">'+heading+'</h3>'+
+  (editable?'<p class="collection-edit-note">Edit in Builder opens a customizable starter based on the mission settings. Download the original mission to fly the published scenario.</p>':'')+
+  (pack.events||[]).map((event,index)=>{
    const facts=[dateMark(event.scenario_date,event.date_precision),esc(event.context_label)].filter(Boolean);
    const number=ordered?'<span class="evn">'+String(index+1).padStart(2,'0')+'</span>':'';
    return '<div class="evrow'+(ordered?' ordered':'')+'">'+number+
     '<div class="evt">'+esc(event.label)+(facts.length?'<p class="history-facts">'+facts.join(' · ')+'</p>':'')+
     '<small>'+esc(event.premise||'')+'</small></div>'+
     '<div class="evlinks"><button type="button" data-save-event="'+index+'" aria-label="Save mission '+esc(event.label)+'">Save</button>'+
-    '<a href="'+esc(packHref(pack.id,event.miz))+'" aria-label="Download mission '+esc(event.label)+'" download>Mission</a>'+
-    (event.brief_pdf?'<a href="'+esc(packHref(pack.id,event.brief_pdf))+'" aria-label="Download briefing '+esc(event.label)+'" download>Briefing</a>':'')+'</div></div>';
+    '<a href="'+esc(packFile(pack,event.miz,event.mission_url))+'" aria-label="Download mission '+esc(event.label)+'" download>Mission</a>'+
+    (event.brief_pdf?'<a href="'+esc(packFile(pack,event.brief_pdf,event.brief_url))+'" aria-label="Download briefing '+esc(event.label)+'" download>Briefing</a>':'')+
+    builderLink(event)+'</div></div>';
  }).join('')+
  '<div class="dnote">Published collection'+(pack.version?' v'+esc(pack.version):'')+
  (pack.size_mb?' · '+esc(pack.size_mb)+' MB':'')+'. Unzip into Saved Games\\DCS\\Missions.'+
@@ -851,10 +991,24 @@ function openDetail(k, pref){
  ga('library_open',{mission:k});libState.cur=k;libState.crew='qualified';libState.seed=1000+Math.floor(Math.random()*8999);
  const selected=libSelection(t,pref);libState.era=selected?.era||(t.eras||[])[0];libState.map=selected?.map||t.default_map;libState.aircraft=selected?.aircraft||acDefaultFor(t,libState.era);
  if(pref&&pref.aircraft&&acChoices(t, libState.era).includes(pref.aircraft))libState.aircraft=pref.aircraft;
+ const card=document.getElementById('dcardinner');
+ card.classList.remove('group-detail');
+ if(t.pack?.id===GROUP_COLLECTION){
+  renderGroupCollection(t);
+  card.scrollTop=0;
+  const dialog=document.getElementById('libdetail');
+  if(!dialog.classList.contains('on')){
+   dialog.classList.add('on');
+   modalOpen(dialog);
+  }
+  document.getElementById('library').inert=true;
+  return;
+ }
+ document.getElementById('library').inert=false;
  const req=libReq(t),eras=[...new Set(c.variants.map(v=>v.era))];
  const choices=!t.pack?'<div class="dblock"><h4>Era</h4><div class="pillrow" id="dEras">'+eras.map(e=>'<button class="pbtn '+(e===libState.era?'on':'')+'" data-era="'+e+'" aria-pressed="'+(e===libState.era)+'" onclick="pickEra(\''+e+'\')">'+esc(OPT.eras[e]?.label||e)+'</button>').join('')+'</div></div><div id="dMaps">'+detailMapRow(t)+'</div>'+acChoiceBlock(t):'';
  const crew=t.aircraft_locked?'<div class="dblock"><h4>Crew difficulty</h4><div class="pillrow">'+['qualified','trainee'].map(v=>'<button class="pbtn '+(v===libState.crew?'on':'')+'" onclick="pickCrew(\''+v+'\')">'+(v==='qualified'?'Qualified — your calls':'Trainee — crew hints')+'</button>').join('')+'</div></div>':'';
- const actions=t.pack?packRequires(t.pack)+'<div class="dcta"><a class="prime" href="/api/pack/'+t.pack.id+'/all.zip" download><svg class="icon"><use href="#i-download"/></svg> Download collection · '+c.count+' missions</a>'+(t.pack.guide_pdf?'<a class="ghost" href="'+packHref(t.pack.id,t.pack.guide_pdf)+'" download>In-flight guide</a>':'')+(t.pack.readme_pdf?'<a class="ghost" href="'+packHref(t.pack.id,t.pack.readme_pdf)+'" download>Read me first</a>':'')+'</div>':
+ const actions=t.pack?packRequires(t.pack)+'<div class="dcta"><a class="prime" href="'+esc(packFile(t.pack,'all.zip',t.pack.download_url))+'" download><svg class="icon"><use href="#i-download"/></svg> Download collection · '+c.count+' missions</a>'+(t.pack.guide_pdf?'<a class="ghost" href="'+packHref(t.pack.id,t.pack.guide_pdf)+'" download>In-flight guide</a>':'')+(t.pack.readme_pdf?'<a class="ghost" href="'+packHref(t.pack.id,t.pack.readme_pdf)+'" download>Read me first</a>':'')+'</div>':
   '<div id="library_readiness" class="readiness"></div><div class="dcta"><button class="prime" id="dgen" onclick="generateFromLib(\''+k+'\')"><svg class="icon"><use href="#i-download"/></svg> Generate &amp; Download</button><button class="ghost" onclick="openInBuilder(\''+k+'\')">Customize in Builder</button></div><p id="libstatus" role="status" aria-live="polite"></p><div id="libkit" class="revlist" style="display:none;margin-top:12px"></div>';
  const events=t.pack?collectionMissions(t):
   '<div class="dblock"><h4>What\'s set up for you</h4><ul class="incl">'+inclLines(t).map(x=>'<li><span class="k">✓</span>'+x+'</li>').join('')+'</ul></div><p class="dnote">Selections fill the Builder. Customize any setting before you fly.</p>';
@@ -879,10 +1033,13 @@ function openDetail(k, pref){
 function prettyAc(key){ const a=(OPT.aircraft||[]).find(x=>x.key===key); return a?a.id:key; }
 function closeDetail(){
  document.getElementById('libdetail').classList.remove('on');
+ document.getElementById('library').inert=false;
  const url=new URL(location.href);
  if(url.searchParams.get('v')==='library'&&(url.searchParams.has('mission')||url.searchParams.has('pack'))){
   url.searchParams.delete('mission');
   url.searchParams.delete('pack');
+  url.searchParams.delete('sortie');
+  url.searchParams.delete('revision');
   history.replaceState(history.state,'',url);
  }
  modalClose();

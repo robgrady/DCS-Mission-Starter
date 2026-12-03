@@ -784,6 +784,7 @@
   }
 </style>
 <link rel="stylesheet" href="/assets/accounts.css?v={{APP_VERSION}}">
+<link rel="stylesheet" href="/assets/library-experience.css?v={{APP_VERSION}}">
 <link rel="stylesheet" href="/assets/route-editor.css?v={{APP_VERSION}}">
 </head>
 <body data-mode="paper">
@@ -828,49 +829,36 @@
   <p>Mission options could not be loaded. Check your connection and try again.</p>
   <button type="button" id="loadretry" onclick="init()">Retry</button>
 </div>
-<section id="entry"><div class="entrywrap">
-  <div class="ehero">
-    <h1>Historical <span>DCS missions</span></h1>
-    <p>Browse source-backed settings, fly an authored mission, or take a dated starter into DKS to plan with your wing.</p>
-    <div class="home-actions">
-      <a id="home_historical" class="navbtn primary" href="/?v=library" onclick="showView('library');return false">Browse historical missions</a>
-      <a id="home_first_flight" class="home-train" href="/?v=train" onclick="showView('pipeline');return false">Start your training</a>
+<section id="entry"><div class="entrywrap home-v2">
+  <div class="home-feature">
+    <div class="home-feature-copy">
+      <p class="library-overline">DCS Mission Library</p>
+      <h2>Fly history<br>with your wing.</h2>
+      <p>Find a mission set in a documented place and time. Fly the published sortie together, or start from its settings in Builder.</p>
+      <div class="home-actions">
+        <a id="home_historical" class="navbtn primary" href="/?v=library" onclick="showView('library');return false">Browse historical missions</a>
+        <a class="library-text-action" href="/api/historical-library">Explore historical sources <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
+    <figure class="home-archive">
+      <img src="/assets/proud-phantom-archive.webp" width="1280" height="849" alt="An Egyptian Air Force F-4E and a U.S. Air Force F-4E fly in formation during Proud Phantom." fetchpriority="high">
+      <figcaption><span>Proud Phantom · Egypt · 1980</span><a href="https://commons.wikimedia.org/wiki/File:F-4E_Egypt_347TFW.JPEG" target="_blank" rel="noopener noreferrer">U.S. Air Force archive ↗</a></figcaption>
+    </figure>
   </div>
-  <div class="epaths four">
-    <div class="epath qk" role="button" tabindex="0" onclick="showView('quick')"><span class="tg">three clicks</span>
-      <div class="ei"><svg class="icon lg"><use href="#i-zap"/></svg></div><h3>Fly Now</h3>
-      <p>What do you want to practice — tanking, a merge, killing a defended target? Pick it, pick your jet, pick a map. Airborne in three clicks.</p>
-      <div class="go">Fly now →</div></div>
-    <div class="epath lib" role="button" tabindex="0" onclick="showView('library')"><span class="tg">curated</span>
-      <div class="ei"><svg class="icon lg"><use href="#i-library"/></svg></div><h3>Mission Library</h3>
-      <p>Explore historical missions, practice sorties, and collections you can fly with your DCS modules.</p>
-      <div class="go">Browse missions →</div></div>
-    <div class="epath trn" role="button" tabindex="0" onclick="showView('pipeline')"><span class="tg">in order</span>
-      <div class="ei"><svg class="icon lg"><use href="#i-gradcap"/></svg></div><h3>Train in the Pipeline</h3>
-      <p>Learn it, fly it, fight it: three schools with the rides attached, graded where the sim can see you. F-4E first; a kit for your squadron.</p>
-      <div class="go">Open the Pipeline →</div></div>
-    <div class="epath bld" role="button" tabindex="0" onclick="showView('builder')"><span class="tg">full control</span>
-      <div class="ei"><svg class="icon lg"><use href="#i-sliders"/></svg></div><h3>Build a Mission</h3>
-      <p>Set theater, era, coalition, aircraft, threats, support and comms yourself. The complete builder — total control, still in minutes.</p>
-      <div class="go">Open the Builder →</div></div>
-  </div>
-  <div class="concept">
-    <div class="sechead">Two flavors of mission</div>
-    <div class="cflav">
-      <div class="cflavcol"><span class="kindb full" style="margin:0">FULL MISSION</span>
-        <p>Waypoints, objectives and tasking set for you — a scripted flight to fly. Our crew-ops missions.</p></div>
-      <div class="cflavcol"><span class="kindb open" style="margin:0">OPEN STARTER</span>
-        <p>A dressed, living theater with your flight fueled and ready — no waypoints placed. Free-fly, or add tasking in the editor. The Builder's default.</p></div>
+  <section class="home-tracks" aria-labelledby="home-tracks-title">
+    <h2 id="home-tracks-title">More ways to fly</h2>
+    <div class="home-tracks-grid">
+      <a class="home-route" href="/?v=quick" onclick="showView('quick');return false">
+        <svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg><span><strong>Fly Now</strong><small>Choose an aircraft and get airborne.</small></span><span class="route-arrow" aria-hidden="true">→</span>
+      </a>
+      <a id="home_first_flight" class="home-route" href="/?v=train" onclick="showView('pipeline');return false">
+        <svg class="icon" aria-hidden="true"><use href="#i-gradcap"/></svg><span><strong>Train</strong><small>Start a lesson or follow a course.</small></span><span class="route-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="home-route" href="/?v=builder" onclick="showView('builder');return false">
+        <svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span><strong>Builder</strong><small>Set the theater, aircraft and route.</small></span><span class="route-arrow" aria-hidden="true">→</span>
+      </a>
     </div>
-  </div>
-  <div class="efoot" style="border-left:2px solid var(--amber,#e8b84a);padding-left:12px;text-align:left;margin-bottom:10px">
-    <b>This is a beta.</b> It builds real, flyable missions — but it is a small tool
-    covering a very large game, and you will find rough edges. Everything opens in the
-    DCS Mission Editor, so anything it gets wrong you can fix in a couple of minutes.
-    If something looks off, that is worth telling us about.
-  </div>
-  <div class="efoot"><b>Era</b> shapes both paths — filter the Library by it, or set it in the Builder. Every mission opens in the DCS editor for you to keep building.</div>
+  </section>
   <footer style="text-align:center;color:var(--dim);font-size:11.5px;padding:26px 0 40px">
     Developed by <b>Authentic Media LLC</b> · Flight testing &amp; feedback: <b>Tricker</b> · Free community tool, provided <b>as-is with no warranty and no liability</b> of any kind ·
     <a href="/api/packformat" style="color:var(--dim)">Pack format</a> ·
@@ -1005,14 +993,23 @@
 
 <section id="library">
   <div class="libwrap">
-    <div class="lhead"><div class="slantb"><span>Library</span></div><button type="button" id="library_saved">My missions</button></div>
-    <p class="libintro">Find a historical mission to fly or take a dated starter into DKS and plan your own route.</p>
+    <header class="library-masthead">
+      <div>
+        <h2>Mission Library</h2>
+        <p>Choose a historical setting, check what your group needs, and take the sortie into DCS or DKS.</p>
+      </div>
+      <button type="button" id="library_saved">My missions</button>
+    </header>
+    <p id="library_link_status" class="group-unavailable" role="status" hidden>This mission is unavailable. Browse the catalog to choose another mission.</p>
     <nav class="libshelves" aria-label="Library sections">
       <button type="button" class="rtab on" data-lib-shelf="historical" aria-pressed="true">Historical missions</button>
       <button type="button" class="rtab" data-lib-shelf="practice" aria-pressed="false">Practice missions</button>
       <button type="button" class="rtab" data-lib-shelf="all" aria-pressed="false">All missions</button>
-      <a href="/api/historical-library">Historical sources</a>
+      <a class="library-sources" href="/api/historical-library">Historical sources <span aria-hidden="true">↗</span></a>
     </nav>
+    <div id="library-spotlight" hidden></div>
+    <section class="library-catalog-wrap" aria-labelledby="library-catalog-title">
+    <h2 id="library-catalog-title">Browse the catalog</h2>
     <div class="lfilters">
       <div class="lsearchwrap"><span class="lsi"><svg class="icon"><use href="#i-search"/></svg></span><input id="lfSearch" class="lsearch" type="search" aria-label="Search missions by title, date, operation, unit, base or aircraft" placeholder="Search by date, operation, unit, base or aircraft…" oninput="renderLib()" autocomplete="off"></div>
       <div class="libformats" aria-label="Content format"><input type="hidden" id="lfFormat" value="all">
@@ -1041,6 +1038,7 @@
     <div id="lfeatwrap"><div class="sechead"><svg class="icon"><use href="#i-star"/></svg> Featured missions</div><div class="lgrid" id="lfeat"></div></div>
     <h2 class="sechead" id="lallhead">Historical missions</h2>
     <div class="lgrid" id="lgrid"></div>
+    </section>
   </div>
 </section>
 

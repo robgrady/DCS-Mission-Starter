@@ -1755,6 +1755,8 @@ function writeNavigation(v, screen, mode='push'){
     url.searchParams.delete('shelf');
     url.searchParams.delete('mission');
     url.searchParams.delete('pack');
+    url.searchParams.delete('sortie');
+    url.searchParams.delete('revision');
   }
   if(url.href===location.href && mode!=='replace') return;
   history[mode==='replace'?'replaceState':'pushState']({view:v,screen},'',url);
@@ -1858,8 +1860,12 @@ function renderCurrentView() {
     setLibraryShelf(params.get('shelf'), false);
     const pack = params.get('pack');
     const mission = params.get('mission') || (pack ? 'pack_' + pack : null);
-    if (mission && libFind(mission) && (!document.getElementById('libdetail').classList.contains('on')
-      || libState.cur!==mission))openDetail(mission);
+    const linkedMission = mission ? libFind(mission) : null;
+    document.getElementById('library_link_status').hidden = !mission || !!linkedMission;
+    if (linkedMission && (!document.getElementById('libdetail').classList.contains('on')
+      || libState.cur!==mission
+      || (mission==='pack_proud_phantom_groups'&&
+        (libState.sortie!==params.get('sortie')||libState.revision!==params.get('revision')))))openDetail(mission);
   }
   if (visible === 'quick') qfOpen();
   if (visible === 'pipeline') {
