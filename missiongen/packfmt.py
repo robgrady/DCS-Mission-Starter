@@ -454,6 +454,12 @@ def normalize(raw: dict | None, pid: str, files: dict) -> dict:
             if found_date and found_date != e["scenario_date"]:
                 raise PackError(f'“{e.get("label") or f["mission"]}” declares a scenario date '
                                 f'of {e["scenario_date"]}, but its mission uses {found_date}.')
+        if "builder_recipe" in e:
+            from .recipe import Recipe, RecipeError
+            try:
+                Recipe.from_dict(e["builder_recipe"])
+            except RecipeError as error:
+                raise PackError(f'“{e.get("label") or f["mission"]}” has an invalid Builder recipe: {error}') from error
         e["files"] = f
         keep.append(e)
     out["syllabus"] = keep
@@ -495,7 +501,7 @@ def card_view(man: dict) -> dict:
         "featured": bool(lib.get("featured")),
         "module": (req.get("modules") or [None])[0],
         "events": [
-            {"n": e.get("n"), "label": e.get("label"),
+            {"id": e.get("id"), "n": e.get("n"), "label": e.get("label"),
              "premise": e.get("premise", ""),
              "miz": (e.get("files") or {}).get("mission"),
              "brief_pdf": (e.get("files") or {}).get("brief"),

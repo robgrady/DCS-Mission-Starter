@@ -827,8 +827,9 @@ function localAppPath(path){
   return target.origin===location.origin?target.pathname+target.search+target.hash:'';
  }catch{return '';}
 }
-function packFile(pack, path, provided){
- return localAppPath(provided)||packHref(pack.id,path);
+function packFile(pack, path){
+ const href=packHref(pack.id,path);
+ return pack.revision?href+'?revision='+encodeURIComponent(pack.revision):href;
 }
 function builderLink(event, showEvent=true){
  const href=localAppPath(event.builder_url);
@@ -900,8 +901,8 @@ function historicalBlock(t, era, compact=false){
 }
 function groupCollectionActions(t,event,index){
  const pack=t.pack;
- const url=packFile(pack,event.miz,event.mission_url);
- const brief=event.brief_pdf?packFile(pack,event.brief_pdf,event.brief_url):'';
+ const url=packFile(pack,event.miz);
+ const brief=event.brief_pdf?packFile(pack,event.brief_pdf):'';
  return '<div class="group-actions">'+
   '<a class="primary" href="'+esc(url)+'" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download original .miz</a>'+
   '<a href="'+DKS_HOME+'" target="_blank" rel="noopener noreferrer" data-dks-download="'+esc(url)+'">Download .miz &amp; open DKS</a>'+
@@ -955,8 +956,8 @@ function renderGroupCollection(t){
       groupCollectionActions(t,selected,Math.max(0,index)):
       '<h3 id="group-sortie-title" tabindex="-1">'+(events.length?'Sortie unavailable':'No sorties available')+'</h3>'+
       (events.length?'<p class="group-sortie-info">Choose an available sortie from this collection.</p>':''))+'</section></div>'+
-     '<div class="group-actions group-bottom"><a href="'+esc(packFile(pack,'all.zip',pack.download_url))+'" download>Download collection ZIP</a>'+
-     (pack.guide_pdf?'<a href="'+esc(packFile(pack,pack.guide_pdf,pack.guide_url))+'" download>Collection guide</a>':'')+
+     '<div class="group-actions group-bottom"><a href="'+esc(packFile(pack,'all.zip'))+'" download>Download collection ZIP</a>'+
+     (pack.guide_pdf?'<a href="'+esc(packFile(pack,pack.guide_pdf))+'" download>Collection guide</a>':'')+
      '</div>');
  if(selected){
   document.getElementById('group-copy-link').onclick=()=>copyGroupLink(t,selected);
@@ -977,8 +978,8 @@ function collectionMissions(t){
     '<div class="evt">'+esc(event.label)+(facts.length?'<p class="history-facts">'+facts.join(' · ')+'</p>':'')+
     '<small>'+esc(event.premise||'')+'</small></div>'+
     '<div class="evlinks"><button type="button" data-save-event="'+index+'" aria-label="Save mission '+esc(event.label)+'">Save</button>'+
-    '<a href="'+esc(packFile(pack,event.miz,event.mission_url))+'" aria-label="Download mission '+esc(event.label)+'" download>Mission</a>'+
-    (event.brief_pdf?'<a href="'+esc(packFile(pack,event.brief_pdf,event.brief_url))+'" aria-label="Download briefing '+esc(event.label)+'" download>Briefing</a>':'')+
+    '<a href="'+esc(packFile(pack,event.miz))+'" aria-label="Download mission '+esc(event.label)+'" download>Mission</a>'+
+    (event.brief_pdf?'<a href="'+esc(packFile(pack,event.brief_pdf))+'" aria-label="Download briefing '+esc(event.label)+'" download>Briefing</a>':'')+
     builderLink(event)+'</div></div>';
  }).join('')+
  '<div class="dnote">Published collection'+(pack.version?' v'+esc(pack.version):'')+
@@ -1008,7 +1009,7 @@ function openDetail(k, pref){
  const req=libReq(t),eras=[...new Set(c.variants.map(v=>v.era))];
  const choices=!t.pack?'<div class="dblock"><h4>Era</h4><div class="pillrow" id="dEras">'+eras.map(e=>'<button class="pbtn '+(e===libState.era?'on':'')+'" data-era="'+e+'" aria-pressed="'+(e===libState.era)+'" onclick="pickEra(\''+e+'\')">'+esc(OPT.eras[e]?.label||e)+'</button>').join('')+'</div></div><div id="dMaps">'+detailMapRow(t)+'</div>'+acChoiceBlock(t):'';
  const crew=t.aircraft_locked?'<div class="dblock"><h4>Crew difficulty</h4><div class="pillrow">'+['qualified','trainee'].map(v=>'<button class="pbtn '+(v===libState.crew?'on':'')+'" onclick="pickCrew(\''+v+'\')">'+(v==='qualified'?'Qualified — your calls':'Trainee — crew hints')+'</button>').join('')+'</div></div>':'';
- const actions=t.pack?packRequires(t.pack)+'<div class="dcta"><a class="prime" href="'+esc(packFile(t.pack,'all.zip',t.pack.download_url))+'" download><svg class="icon"><use href="#i-download"/></svg> Download collection · '+c.count+' missions</a>'+(t.pack.guide_pdf?'<a class="ghost" href="'+packHref(t.pack.id,t.pack.guide_pdf)+'" download>In-flight guide</a>':'')+(t.pack.readme_pdf?'<a class="ghost" href="'+packHref(t.pack.id,t.pack.readme_pdf)+'" download>Read me first</a>':'')+'</div>':
+ const actions=t.pack?packRequires(t.pack)+'<div class="dcta"><a class="prime" href="'+esc(packFile(t.pack,'all.zip'))+'" download><svg class="icon"><use href="#i-download"/></svg> Download collection · '+c.count+' missions</a>'+(t.pack.guide_pdf?'<a class="ghost" href="'+packFile(t.pack,t.pack.guide_pdf)+'" download>In-flight guide</a>':'')+(t.pack.readme_pdf?'<a class="ghost" href="'+packFile(t.pack,t.pack.readme_pdf)+'" download>Read me first</a>':'')+'</div>':
   '<div id="library_readiness" class="readiness"></div><div class="dcta"><button class="prime" id="dgen" onclick="generateFromLib(\''+k+'\')"><svg class="icon"><use href="#i-download"/></svg> Generate &amp; Download</button><button class="ghost" onclick="openInBuilder(\''+k+'\')">Customize in Builder</button></div><p id="libstatus" role="status" aria-live="polite"></p><div id="libkit" class="revlist" style="display:none;margin-top:12px"></div>';
  const events=t.pack?collectionMissions(t):
   '<div class="dblock"><h4>What\'s set up for you</h4><ul class="incl">'+inclLines(t).map(x=>'<li><span class="k">✓</span>'+x+'</li>').join('')+'</ul></div><p class="dnote">Selections fill the Builder. Customize any setting before you fly.</p>';

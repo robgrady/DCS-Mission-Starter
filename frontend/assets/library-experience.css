@@ -242,6 +242,13 @@
   .home-tracks-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
+  .home-feature-copy { padding: 18px 20px; }
+  .home-feature .home-actions { margin-top: 14px; gap: 3px 12px; }
+  .home-archive img { height: 132px; }
+  .home-archive figcaption { padding: 6px 10px; }
+  .home-tracks { margin-top: 18px; }
+  .home-tracks h2 { margin-bottom: 8px; }
+  .home-route { padding: 10px 13px; }
   .library-masthead { align-items: flex-start; flex-wrap: wrap; }
   .libshelves .library-sources { margin-left: 0; }
   .library-spotlight, .group-top, .group-layout { grid-template-columns: minmax(0, 1fr); }

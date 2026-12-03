@@ -6,7 +6,7 @@ also served at `/api/options` → `version`.*
 
 ---
 
-> **This package is v1.129.0.** Verify a deploy with `GET /api/health` — it
+> **This package is v2.0.0.** Verify a deploy with `GET /api/health` — it
 > returns the running `version`, plus `data_pack_errors` (the endpoint returns
 > 503 when non-empty) and `liveries_verified`.
 
@@ -116,14 +116,10 @@ following must be preserved **exactly**:
    fully regenerates the mission.
 7. **Display the backend version** from `/api/options.version` in the UI (e.g.
    next to a BETA badge) so deployments are verifiable against `CHANGELOG.md`.
-8. **Never place player routing waypoints unless the mission calls for them** —
-   the north star is "we set the stage, you write the play." Three things
-   count as the mission calling: a routed strike template, the curated
-   training rides whose printed syllabus IS the route (White Knights carry
-   the squadron's own plan — the route is the lesson), and the pilot's own
-   `bb_route` tick ("Automatic waypoints" in the UI). `bb_route` is the
-   sanctioned opt-in (off by default) and the strike templates are the format
-   exception. Anything that routes a player without a request is a bug.
+8. **Keep player routing opt-in for generated missions.** Routed strike
+   templates and curated training rides with a route in the syllabus include
+   that route. Builder users can enter a route in the waypoint editor or select
+   **Automatic waypoints** (`bb_route`, off by default).
 
 ## 4. What changed — where to look
 

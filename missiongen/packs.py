@@ -52,6 +52,10 @@ DATA_DIR = Path(os.environ.get(
 MAX_UPLOAD_BYTES = 256 * 1024 * 1024
 ROLES = packfmt.ROLES
 
+
+class PackRevisionMismatch(LookupError):
+    """The requested publication is no longer the current public revision."""
+
 from .pack_revisions import CatalogLock, publish, sync_directory, resolve_pack, point_catalog
 _lock = CatalogLock(lambda: DATA_DIR)
 
@@ -163,7 +167,8 @@ def list_packs() -> list:
         if not mf.exists():
             continue
         try:
-            man = packfmt.upgrade(json.loads(mf.read_text(encoding="utf-8")))
+            raw = mf.read_bytes()
+            man = packfmt.upgrade(json.loads(raw))
         except Exception:
             # A manifest we cannot read is a pack we do not list. It is still
             # on disk and still downloadable by anyone with the id; hiding it
@@ -176,6 +181,7 @@ def list_packs() -> list:
         man["size_mb"] = round(
             sum(f.stat().st_size for f in d.rglob("*") if f.is_file()) / 1e6, 1)
         man["source"] = "installed"
+        man["revision"] = hashlib.sha256(raw).hexdigest()
         if not man["syllabus"]:
             continue
         # §2.2: two packs sharing an id are the same pack at different
@@ -190,12 +196,20 @@ def list_packs() -> list:
     return [packfmt.card_view(m) for _k, m in sorted(found.items())]
 
 
+def _require_revision(base: Path, revision: str | None) -> None:
+    if revision is not None:
+        manifest = base / "pack.json"
+        if not manifest.is_file() or hashlib.sha256(manifest.read_bytes()).hexdigest() != revision:
+            raise PackRevisionMismatch
+
+
 @_serialized
-def get_file(pid: str, rel: str) -> Path | None:
-    """Resolve a file inside a pack, refusing anything outside it."""
+def get_file(pid: str, rel: str, *, revision: str | None = None) -> Path | None:
+    """Resolve an installed pack file. A supplied revision prevents replacement."""
     base = resolve_pack(DATA_DIR, _slug(pid)).resolve()
     if not base.is_dir():
         return None
+    _require_revision(base, revision)
     try:
         f = (base / rel).resolve()
     except Exception:
@@ -281,7 +295,7 @@ def manifest_bytes(pid: str) -> bytes | None:
 
 
 @_serialized
-def all_zip(pid: str):
+def all_zip(pid: str, *, revision: str | None = None):
     """The whole pack as one download, zipped once and cached by mtime.
 
     Lives here rather than in the server because `packref` needs it too, and a
@@ -295,6 +309,7 @@ def all_zip(pid: str):
     base = resolve_pack(DATA_DIR, pid)
     if not base.is_dir():
         return None
+    _require_revision(base, revision)
     files = [f for f in base.rglob("*") if f.is_file()]
     if not files:
         return None

@@ -29,6 +29,7 @@ reportlab==4.4.10
 # mission actually flies. Reading the number back beats asserting that the
 # function was called. Install with `pip install pypdf` to run the suite.
 #
+# TEST-ONLY: numpy, scipy, and pypdfium2 support kneeboard and guide render checks.
 # TEST-ONLY, optional: `pytest-xdist`. The suite is ~3,500 tests and most of
 # the wall clock is spent generating .miz files, so it halves on two cores and
 # keeps going down on more. preflight.sh picks it up automatically if it is

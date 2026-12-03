@@ -226,6 +226,18 @@ episode or representative simulator date. `date_precision` can describe the
 precision of the evidence. A simulator calendar date alone establishes no
 historical claim.
 
+Set a stable `id` for each sortie that a pilot can link to. The optional
+`builder_recipe` object is a SortieStarter recipe that prefills **Edit in
+Builder**. Use it when you can describe the editable setup accurately. The
+importer rejects invalid recipe fields and values. The published mission file
+and its briefing remain the original. Builder generates a separate mission
+from the current settings.
+
+For current publications, the Library includes revision-specific download
+links. A retired revision returns an availability error if a different
+revision is now published. Keep the downloaded collection ZIP if your group
+needs the same files for a later session.
+
 Format 1 called this `events` and used a flat `miz`/`brief_pdf` pair. Both
 spellings are accepted on read (§4).
 

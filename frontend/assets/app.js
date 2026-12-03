@@ -55,7 +55,7 @@ const RECIPE_DEFAULTS = {map:"caucasus",era:"coldwar",coalition:"blue",aircraft:
 // Engine settings without Builder controls must survive opening a shared
 // recipe. Do not add their defaults to a template recipe: omission lets the
 // template supply its own defaults on the server.
-const RECIPE_ENGINE_FIELDS = ['waypoints','route_recovery','mission_date','start_position','start_altitude','start_speed','start_time','player_stores','allow_anachronistic_stores','player_slot','map_view','lineup','coach_gates','coach_ring','cq_ride',
+const RECIPE_ENGINE_FIELDS = ['waypoints','route_recovery','mission_date','start_position','start_altitude','start_speed','start_time','player_stores','allow_anachronistic_stores','player_slot','separate_client_groups','map_view','lineup','coach_gates','coach_ring','cq_ride',
   'formation','tanker_type','bb_branding','bb_dtc','bb_bfm','bfm_setup',
   'target_packages','published_corridors','check_ride','player_fit'];
 
@@ -131,8 +131,13 @@ function renderKinds(){
 // visible on the screens that own them rather than hidden in a parallel state.
 function retainAuthoredRoute(){
   const current=S.engineSettings||{};
-  return Array.isArray(current.waypoints)
+  const retained=Array.isArray(current.waypoints)
     ? {waypoints:JSON.parse(JSON.stringify(current.waypoints)),route_recovery:current.route_recovery??null} : {};
+  if(current.separate_client_groups){
+    retained.separate_client_groups=true;
+    retained.player_slot=current.player_slot;
+  }
+  return retained;
 }
 function pickKind(k, silent){
   S.engineSettings = retainAuthoredRoute();
@@ -606,6 +611,10 @@ function initializeOptions() {
   }
   document.getElementById('density').value='normal';
   document.getElementById('time_of_day').value='day';
+  document.getElementById('time_of_day').addEventListener('change', () => {
+    if(S.engineSettings) delete S.engineSettings.start_time;
+    sum();
+  });
   for (const [k,t,d,on,target] of BLOCKS){
     const box = document.getElementById(target);
     if (box) box.appendChild(el(`<label class="block"><input type="checkbox" id="${k}" ${on?'checked':''}><span><b>${t}</b><small>${d}</small></span></label>`));
@@ -1528,6 +1537,13 @@ function sum(){
   updateRail(); syncCardState(); saveState();
   if(!S.map||!S.era) return;
   const r = recipe();
+  const layout = document.getElementById('library-copy-layout');
+  if(layout){
+    layout.hidden = !S.engineSettings?.separate_client_groups;
+    layout.textContent = r.separate_client_groups && r.slots - r.veteran_wingmen > 1
+      ? 'Each human pilot starts in a separate aircraft group.'
+      : 'This setup uses the standard Builder flight layout. Separate human groups are available for unarmed cold or warm starts.';
+  }
   document.getElementById('summary').innerHTML =
     // r.aircraft is the recipe key ("FA_18C_hornet") — fine for the payload,
     // noise in the one strip that stays on screen the whole way through.

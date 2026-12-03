@@ -1,8 +1,16 @@
 # Sortie Starter MCP
 
-Guide release: **v1.129.0** · reviewed **2026-11-22**. This is a release snapshot;
+Guide release: **v2.0.0** · reviewed **2026-12-02**. This is a release snapshot;
 confirm the live server version and canonical schema before authoring. Offline
 knowledge packs retain their own snapshot versions and cannot update themselves.
+
+The six MCP tools and existing share links keep their contracts. The
+`separate_client_groups` recipe option lets eligible Builder copies give each
+human pilot a separate native Client group. Use it with `player_slot: client`
+for unarmed cold or warm starts at a land airfield. The groups use the same
+aircraft and route. The published Library file retains its original briefing,
+scenario cues, and group setup. Check the live schema and validation tool
+before submitting a recipe.
 
 Public agent guide: `/api/mcp-guide`. Discovery index: `/llms.txt`.
 MCP resource: `sortiestarter://integration-guide`. These expose this same source.

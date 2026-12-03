@@ -762,9 +762,11 @@ extract `mission.miz` from a generated Mission Kit.
    **Add Flight → From Miz** for importing a flight from a mission file.
    See the [DKS Designs manual](https://www.digitalkneeboardsimulator.com/manual/designs).
 3. Compare the detected flight, start location, route, radios and crew against
-   the sortie brief. For a group sortie, check both aircraft and assign players
-   to the correct positions in DKS. Fill in or correct details the import misses.
-   Members of the selected wing can see its designs before they are published.
+   the sortie brief. For Proud Phantom, the signed-in test found both F-4E
+   flights under Sinai. A standalone design imports one selected flight at a
+   time. Choose each flight separately for a full group plan. Assign the pilots
+   and WSOs in DKS and fill in any other missing details. Members of the selected
+   wing can see its designs before they are published.
 
 Use the original `.miz` in DCS and the DKS design for planning. If you apply
 changes from DKS to a new `.miz`, review that file with your group before flying.

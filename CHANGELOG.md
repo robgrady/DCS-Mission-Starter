@@ -1,5 +1,13 @@
 # Changelog — DCS Sortie Starter
 
+## [2.0.0] — Historical missions for groups
+
+- Make the historical Library the starting point for a group flight. Show the setting, required modules, crew roles, and available evidence before download.
+- Introduce the Proud Phantom group collection. Fly three independently playable F-4E sorties set during the 1980 deployment in Egypt, with two pilot aircraft and optional human WSOs.
+- Open supported Library sorties in Builder as editable copies. Keep the published mission, briefing, group setup, and in-mission cues with the original download.
+- Give the lead revision-specific mission and brief links, native downloads, and a guided DKS import path.
+- Preserve Fly Now, Train, Builder, saved missions, and the existing API and pack formats. Update the browser guide and downloadable manual.
+
 ## [1.129.0] — Balad historical planning starter
 
 - Add a two-pilot, unarmed F-16C planning starter at Balad on 28 January 2007. Open the starter in Builder or download its .miz and open DKS from the Library.

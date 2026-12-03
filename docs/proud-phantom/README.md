@@ -50,7 +50,7 @@ order, checkpoint dependencies, shared completion and embedded kneeboard bytes.
 
 Signed-in guided DKS import passed for the three original mission files. Both
 named flights were offered for each and a selected flight imported per mission.
-Enter WSO identities manually. The embedded guide predates this check.
+Enter WSO identities manually. See the [import record](DKS-IMPORT.md).
 
 Windows DCS remains an acceptance test. Use the exact release archive and
 record its hash, the host topology, and DCS, Sinai and F‑4E versions. For each

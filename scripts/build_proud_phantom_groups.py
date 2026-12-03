@@ -371,7 +371,7 @@ def series_guide(path):
         ("Plan in Digital Kneeboard Simulator", [
             "Use the native .miz from the collection. Open a DKS design, choose Mission → Import MIZ and select the downloaded file.",
             "Compare the imported airframe, theater, groups, route and frequencies with the brief. Enter the pilot or WSO names in DKS as needed.",
-            "Use the original .miz to host. Signed-in DKS import and live DCS multicrew checks remain open for this revision.",
+            "Use the original .miz to host. Signed-in DKS import passed for this collection. Live DCS multicrew checks remain open.",
         ]),
         ("The record and the simulation", [HISTORY, ADAPTATION]),
     ])

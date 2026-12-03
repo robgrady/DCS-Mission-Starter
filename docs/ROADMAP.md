@@ -1,16 +1,14 @@
 # DCS Sortie Starter — Roadmap
 
-*October 2026 · owner-only, in the app at `/admin/roadmap` · the past lives in
-CHANGELOG.md — this page is only ever about what's next, and why.*
+*December 2026 · owner view at `/admin/roadmap`. Release details live in
+CHANGELOG.md.*
 
-**North star:** *Select, don't search.* A DCS pilot gets a living,
-period-accurate mission in under a minute — no editor, no Lua. We set the
-stage, you write the play. **You are never given a flight plan you did not ask
-for**: there is no waypoint editor and none is planned. Waypoints appear only
-where a routed strike *is* the mission, where a curated training ride's
-printed syllabus *is* the flight plan (the route is the lesson, so the
-mission carries it), or where the pilot switched on **Automatic waypoints**
-(off by default).
+**Product direction.** Help DCS groups find a mission set in a documented
+place and time, check the modules they need, and take the same mission into
+DCS or DKS. Keep quick flying, training, and the existing Builder available.
+Use the Builder waypoint editor to enter your own route. Routed strike
+templates and training rides whose syllabus supplies a route include those
+waypoints. **Automatic waypoints** adds routing when the pilot enables it.
 
 **The engineering ethic, in one line:** the mission is generated and so is the
 paperwork, so the paperwork is recomputed from the mission and a disagreement
@@ -29,6 +27,13 @@ it end to end and the check ride grades, not when it stops being extensible.
 somebody finishes the first one.
 
 ## Where the product is today
+
+**v2.0.0** redesigns the historical Library for group flying. Proud Phantom
+launches as a three-sortie F-4E collection at Cairo West. Pilots can start on
+any night, share a revision-specific link, download the original, or create
+a separate Builder copy from the published settings. Guided DKS import
+passed on all three files. The Windows DCS group flight matrix remains open.
+Direct DKS transfer remains a follow-up to the guided workflow.
 
 **v1.129.0** adds a Balad planning starter with two unarmed DCS F-16Cs
 on 28 January 2007 and a source for the 14th EFS Block 50 deployment.

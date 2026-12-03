@@ -7,6 +7,7 @@ import logging
 import shutil
 import tempfile
 from pathlib import Path
+from urllib.parse import quote
 
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
@@ -35,6 +36,36 @@ def _published_tracks() -> dict:
     return out
 
 
+def _public_pack_url(pack: str, path: str, revision: str | None) -> str:
+    link = f"/api/pack/{quote(pack, safe='')}/{quote(path)}"
+    return f"{link}?revision={revision}" if revision else link
+
+
+def _pack_events(man: dict) -> list[dict]:
+    from missiongen.recipe import Recipe, RecipeError
+    from missiongen.share import encode_recipe
+
+    revision = man.get("revision")
+    recipes = {entry.get("id"): entry["builder_recipe"]
+               for entry in man.get("syllabus", []) if "builder_recipe" in entry}
+    events = []
+    for event in man.get("events", []):
+        row = dict(event)
+        row["mission_url"] = _public_pack_url(man["id"], row["miz"], revision)
+        if row.get("brief_pdf"):
+            row["brief_url"] = _public_pack_url(man["id"], row["brief_pdf"], revision)
+        if row.get("id") in recipes:
+            try:
+                recipe = Recipe.from_dict(recipes[row["id"]])
+            except RecipeError:
+                # Historical imports may predate optional edit-seed validation.
+                log.warning("Skipped unavailable Builder seed in %s/%s", man["id"], row["id"])
+            else:
+                row["builder_url"] = f"/?r={encode_recipe(recipe)}"
+        events.append(row)
+    return events
+
+
 def _pack_templates() -> dict:
     """Installed packs rendered as Library entries, same shape the frontend
     already understands for template cards."""
@@ -43,6 +74,8 @@ def _pack_templates() -> dict:
     for man in _packs.list_packs():
         pid = man["id"]
         track = _tracks_mod.get(pid) or {}
+        revision = man.get("revision")
+        docs = man.get("docs") or {}
         # A pack and a track sharing an id are the SAME syllabus — one authored
         # as a spec, the other as the artifact built from it. Rendering both
         # gives the pilot two cards for one thing, and the difference between
@@ -59,9 +92,13 @@ def _pack_templates() -> dict:
             "historical_authored": (man.get("role") == "historic" or bool(man.get("operation"))
                                     or track.get("historical_library") is True),
             "pack": {"id": pid, "image": man.get("image"),
-                     "guide_pdf": (man.get("docs") or {}).get("guide"),
-                     "readme_pdf": (man.get("docs") or {}).get("readme"),
-                     "events": man.get("events", []),
+                     "guide_pdf": docs.get("guide"),
+                     "readme_pdf": docs.get("readme"),
+                     **{f"{key}_url": _public_pack_url(pid, docs[key], revision)
+                        for key in ("guide", "readme") if docs.get(key)},
+                     "events": _pack_events(man),
+                     "revision": revision,
+                     "download_url": _public_pack_url(pid, "all.zip", revision),
                      "sequence": man.get("sequence") is True or (man.get("sequence") is None and bool(track)),
                      **{key: man[key] for key in ("operation", "unit", "base", "scenario_date", "verification")
                         if man.get(key)},
@@ -240,12 +277,15 @@ def api_track_zip(track: str, era: str = None, aircraft: str = None,
 
 
 @router.get("/api/pack/{pack}/{fname:path}")
-def api_pack_file(pack: str, fname: str, inline: bool = False):
+def api_pack_file(pack: str, fname: str, inline: bool = False, revision: str | None = None):
     """Serve a file from an installed pack. all.zip bundles the whole pack."""
     from missiongen import packs as _packs
-    if fname == "all.zip":
-        return _pack_all_zip(pack)
-    f = _packs.get_file(pack, fname)
+    try:
+        if fname == "all.zip":
+            return _pack_all_zip(pack, revision=revision)
+        f = _packs.get_file(pack, fname, revision=revision)
+    except _packs.PackRevisionMismatch as error:
+        raise HTTPException(status_code=409, detail="This mission revision is no longer available. Open the Library to see the latest published version.") from error
     if f is None:
         raise HTTPException(status_code=404, detail="Not Found")
     suffix = f.suffix.lower()
@@ -268,14 +308,14 @@ def api_pack_file(pack: str, fname: str, inline: bool = False):
     return FileResponse(str(f), filename=f.name, media_type=media)
 
 
-def _pack_all_zip(pack: str):
+def _pack_all_zip(pack: str, *, revision: str | None = None):
     """The whole pack as one download. ONE implementation, in `packs`.
 
     It used to be zipped here and zipped again in `packref` for the track
     route, which is the twin-function shape this codebase has paid for twice.
     """
     from missiongen import packs as _packs
-    p = _packs.all_zip(pack)
+    p = _packs.all_zip(pack, revision=revision)
     if p is None:
         raise HTTPException(status_code=404, detail="Not Found")
     return FileResponse(str(p), media_type="application/zip",

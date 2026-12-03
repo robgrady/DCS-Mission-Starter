@@ -85,7 +85,7 @@ def test_fly_now_rejects_stale_saved_pairing_and_keeps_mobile_train_in_bounds(si
         pw.expect(aircraft.locator('optgroup[label="Recent aircraft"]')).to_have_count(0)
 
         page.get_by_role("link", name="DCS SORTIE STARTER").click()
-        start = page.get_by_role("link", name="Start your training")
+        start = page.locator("#home_first_flight").and_(page.get_by_role("link"))
         pw.expect(start).to_be_visible()
         bounds = start.bounding_box()
         assert bounds and bounds["y"] + bounds["height"] <= 844
@@ -93,3 +93,28 @@ def test_fly_now_rejects_stale_saved_pairing_and_keeps_mobile_train_in_bounds(si
         pipeline = page.locator("#pipeline")
         pw.expect(pipeline.locator(".unit").first).to_be_visible()
         assert pipeline.evaluate("panel => panel.scrollWidth === panel.clientWidth")
+
+
+def test_a_builder_copy_uses_a_changed_time_of_day(site):
+    from missiongen.recipe import Recipe
+    from missiongen.share import encode_recipe
+
+    seed = Recipe.from_dict({"map": "sinai", "era": "coldwar", "lineup": "proud_phantom",
+                             "home_airbase": "Cairo West", "aircraft": "F_4E_45MC",
+                             "mission_date": "1980-07-10", "start_time": "08:30",
+                             "player_arm": False, "slots": 2, "player_slot": "client",
+                             "separate_client_groups": True})
+    pw = pytest.importorskip("playwright.sync_api")
+    with pw.sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        page.goto(site + "/?r=" + encode_recipe(seed) + "&step=flight")
+        page.wait_for_function('typeof NAV_READY !== "undefined" && NAV_READY')
+        assert page.evaluate("recipe().start_time") == "08:30"
+        page.locator("#time_of_day").select_option("dusk")
+        after = page.evaluate("recipe()")
+        assert after["time_of_day"] == "dusk"
+        assert "start_time" not in after
+        assert after["mission_date"] == "1980-07-10"
+        assert after["separate_client_groups"] is True
+        browser.close()

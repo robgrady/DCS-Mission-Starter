@@ -118,6 +118,14 @@ function recipe(){
   }
   r.corridors = (S.corridors||[]).slice();
   r.comms = commOverrides();
+  if(r.separate_client_groups){
+    if(r.slots === 1) delete r.player_slot;
+    const rampCopy = r.player_slot === 'client' && ['cold','warm'].includes(r.start)
+      && r.home_airbase !== 'CARRIER' && !r.template && !r.formation && !r.cq_ride
+      && !r.bb_bfm && !r.check_ride && !r.timing_coach && !r.timing_package
+      && !r.coach_gates && !r.player_arm;
+    if(!rampCopy) delete r.separate_client_groups;
+  }
   return r;
 }
 return { decodeRecipe, encodeRecipe, recipe, restoreState, saveState };

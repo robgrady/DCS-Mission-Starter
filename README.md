@@ -1,13 +1,15 @@
 # DCS Sortie Starter
 
-**Select, don't search.** A web-based mission *starter* for DCS World: pick a theater,
-era, coalition and aircraft, and get a downloadable `.miz` with airfields dressed in
-period-correct static aircraft and equipment, functional SAM sites, support flights
-(tanker/AWACS) on station with a real comms/TACAN plan, optional carrier strike group,
-threat tuning, and F10 map graphics.
+Choose a documented historical mission for your DCS group, open it in Digital
+Kneeboard Simulator (DKS) for planning, or use **Edit in Builder** to customize
+a copy. **Proud Phantom** opens the historical group Library with three F-4E
+sorties set in Egypt in 1980. Each sortie can be flown independently.
 
-**We set the stage — you write the play.** There is no waypoint editor and the starter never invents a flight plan: waypoints appear only where the mission itself calls for them — a routed strike, a curated training ride whose printed syllabus IS the route, or the opt-in Automatic waypoints tickbox.
-Open it in the DCS Mission Editor and build your mission on top.
+Fly Now, Train, and Builder remain available for quick flying, lessons,
+and custom missions. Use the **Builder waypoint editor** to enter your own
+route. Routed strike templates and training rides whose syllabus provides a
+route include those waypoints. For other generated sorties, choose
+**Automatic waypoints** when you want the mission to include routing.
 
 Developed by **Authentic Media LLC** — free community tool, provided as-is with no
 warranty. Not affiliated with Eagle Dynamics or Heatblur.

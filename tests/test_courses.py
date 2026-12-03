@@ -271,8 +271,8 @@ def test_the_site_has_the_fourth_door():
     assert '<section id="pipeline">' in INDEX
     assert "function renderPipeline" in INDEX and "function openReading" in INDEX
     assert "pipeline:'Training Pipeline'" in INDEX
-    assert 'class="epaths four"' in INDEX
-    assert "Train in the Pipeline" in INDEX
+    assert 'id="home_first_flight"' in INDEX
+    assert 'href="/?v=train"' in INDEX
 
 
 def test_progress_is_local_and_the_kit_is_a_download():
@@ -326,10 +326,9 @@ def test_the_readings_are_honest_about_what_they_are():
 
 
 def test_the_tagline_is_one_line_everywhere():
-    """Rob: "Learn it, fly it, fight it" — the door, the course, the reading,
-    the guide. One line, spelled one way."""
+    """Keep the course motto consistent in Train and its documentation."""
     tag = "Learn it, fly it, fight it"
-    assert INDEX.count(tag) >= 2
+    assert tag in INDEX
     assert courses.get("f4e_pipeline")["tagline"] == tag + "."
     assert tag in courses.resolve("f4e_pipeline")["premise"]
     assert tag in courses.reading_text("pipeline_howto")
