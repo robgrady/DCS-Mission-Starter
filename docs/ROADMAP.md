@@ -28,6 +28,11 @@ somebody finishes the first one.
 
 ## Where the product is today
 
+**v2.2.0** adds the Aerges F-104G Starfighter to Cold War Fly Now, Builder,
+and MCP generation. The User Guide covers module requirements, land and air
+starts, and the ARC-552 mission presets. Native DCS flight remains an
+acceptance check for the new module.
+
 **v2.1.0** makes each Proud Phantom sortie a standalone exercise with its
 own preparation, progress cues, recovery and debrief. Supported sorties offer
 cloud cover edits that keep authored mission behavior. My missions reopens

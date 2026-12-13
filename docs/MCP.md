@@ -1,8 +1,12 @@
 # Sortie Starter MCP
 
-Guide release: **v2.1.0** · reviewed **2026-12-03**. This is a release snapshot;
-confirm the live server version and canonical schema before authoring. Offline
+Guide release **v2.2.0** · reviewed **2026-12-13**. Check the live server
+version and canonical schema before authoring. Offline
 knowledge packs retain their own snapshot versions and cannot update themselves.
+
+The Aerges F-104G uses aircraft key `F_104G` and DCS type `F-104G`. Select
+`coldwar` and a land airfield or air start. Query the aircraft's stores and
+loadouts before supplying an exact fit.
 
 The six MCP tools and existing share links keep their contracts. The
 `separate_client_groups` recipe option lets eligible Builder copies give each

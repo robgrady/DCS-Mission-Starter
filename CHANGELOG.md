@@ -1,5 +1,11 @@
 # Changelog — DCS Sortie Starter
 
+## [2.2.0] — F-104G Starfighter
+
+- Select the Aerges F-104G in Cold War Fly Now and Builder missions. The MCP catalog and generator use the same aircraft record.
+- Generate land-based starts with the F-104G's parking dimensions, fuel capacity and supported stores. The ARC-552 receives mission presets and the TR-3 keeps its factory channels.
+- Document module requirements and the supported starts in the User Guide.
+
 ## [2.1.0] — Customize the published exercise
 
 - Choose and download each Proud Phantom sortie as a standalone group exercise. The revised briefs cover preparation, checkpoints, recovery and debrief.

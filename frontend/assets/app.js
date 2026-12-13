@@ -329,7 +329,7 @@ const AC_NAME = {
   A_10A:"Warthog", A_10C:"Warthog", A_10C_2:"Warthog II",
   AH_64D_BLK_II:"Apache", AJS37:"Viggen", AV8BNA:"Harrier",
   Bf_109K_4:"Messerschmitt", C_101CC:"Aviojet", C_101EB:"Aviojet",
-  C_130J_30:"Super Hercules", CH_47Fbl1:"Chinook", F_100D:"Super Sabre",
+  C_130J_30:"Super Hercules", CH_47Fbl1:"Chinook", F_100D:"Super Sabre", F_104G:"Starfighter",
   F_14A_135_GR:"Tomcat", F_14A_135_GR_Early:"Tomcat", F_14A_95_GR:"Tomcat",
   F_14B:"Tomcat", F_14B_U:"Tomcat", F_15C:"Eagle", F_15ESE:"Strike Eagle", F_16C_50:"Viper",
   F_4E_45MC:"Phantom II", F_5E_3:"Tiger II", F_5E_3_FC:"Tiger II",

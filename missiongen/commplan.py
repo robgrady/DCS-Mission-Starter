@@ -129,7 +129,7 @@ def radios_for(unit_type) -> list[dict]:
     """The UHF sets presets.apply() will program on this airframe."""
     pr = getattr(unit_type, "panel_radio", None) or {}
     out = []
-    for rid in _uhf_radio_ids(pr):
+    for rid in _uhf_radio_ids(pr, unit_type):
         chans = pr[rid].get("channels") or {}
         out.append({"id": rid, "channels": len(chans), "last": max(chans) if chans else None})
     return out

@@ -1,4 +1,4 @@
-__version__ = "2.1.0"
+__version__ = "2.2.0"
 
 # Preflight: vendored pydcs imports pyproj at import time (terrain projections).
 # Fail with instructions instead of a bare ModuleNotFoundError deep in pydcs.
@@ -12,6 +12,8 @@ except ImportError as _e:
 
 from . import _determinism  # noqa: F401  (patches pydcs for cross-process reproducibility)
 from . import pydcs_patches  # noqa: F401  (fields the Mission Editor writes and pydcs does not)
+from .aircraft_extensions import install as _install_aircraft
+_install_aircraft()
 from .terrains import install as _install_terrains
 _install_terrains()  # register extension maps (Afghanistan...) in pydcs's loader
 from .dtc import install_unit_dtc as _install_unit_dtc

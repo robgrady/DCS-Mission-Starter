@@ -157,7 +157,9 @@ def _store_names() -> dict:
                 idx.setdefault(v["clsid"], v.get("name", ""))
     except Exception:
         pass
-    for type_id in table():
+    from .aircraft_extensions import AIRCRAFT
+    aircraft_ids = dict.fromkeys((*table(), *(aircraft.id for aircraft in AIRCRAFT)))
+    for type_id in aircraft_ids:
         t = _plane_type(type_id)
         if t is None:
             continue

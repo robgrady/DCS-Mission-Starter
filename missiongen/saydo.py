@@ -87,7 +87,12 @@ def radio_bands(group) -> list[tuple[float, float]]:
     if group is None:
         return bands
     for u in getattr(group, "units", []):
-        for radio in (getattr(u, "radio", None) or {}).values():
+        radios = getattr(u, "radio", None) or {}
+        published = getattr(getattr(u, "unit_type", None), "radio_bands_mhz", ())
+        if radios and published:
+            bands.extend(published)
+            continue
+        for radio in radios.values():
             vals = [float(v) for v in (radio.get("channels") or {}).values()
                     if isinstance(v, (int, float))]
             if vals:
@@ -96,7 +101,10 @@ def radio_bands(group) -> list[tuple[float, float]]:
 
 
 def type_bands(unit_type) -> list[tuple[float, float]]:
-    """Same as radio_bands, from the airframe's factory template (pre-build)."""
+    """Published tuning ranges or estimated bands from factory presets."""
+    published = getattr(unit_type, "radio_bands_mhz", ())
+    if published:
+        return list(published)
     bands = []
     pr = getattr(unit_type, "panel_radio", None) or {}
     for radio in pr.values():

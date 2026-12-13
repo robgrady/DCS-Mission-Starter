@@ -30,7 +30,7 @@ def entries(kind, aircraft_key, era=None, on=None):
             window = load_json('eras')[era]['window']
             if not window[0] <= year <= window[1]:
                 raise RecipeError('on must fall within the selected era.')
-    provenance = {'source': 'vendored PyDCS aircraft station lists',
+    provenance = {'source': getattr(aircraft, 'store_source', 'vendored PyDCS aircraft station lists'),
                   'aircraft': aircraft_key, 'dcs_type': aircraft.id,
                   'installation_verified': False,
                   'combined_fit_certified': False}

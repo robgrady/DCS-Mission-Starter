@@ -101,7 +101,7 @@ def _uhf_fraction(radio, rid):
     return sum(1 for v in vals if UHF_LO <= v <= UHF_HI) / len(vals)
 
 
-def _uhf_radio_ids(radio):
+def _uhf_radio_ids(radio, aircraft=None):
     """Every radio in this airframe that can carry our 225-400 MHz ladder.
 
     Returns a sorted list of radio indices — usually one, two on the airframes
@@ -114,6 +114,9 @@ def _uhf_radio_ids(radio):
     from its ARC-164 (radio 2, 100%). See the module docstring for the measured
     table and for why three airframes fall back to the old best-radio rule.
     """
+    supported = getattr(aircraft, "mission_radio_ids", None)
+    if supported is not None:
+        return [rid for rid in supported if (radio or {}).get(rid, {}).get("channels")]
     fracs = {rid: _uhf_fraction(radio, rid) for rid in sorted((radio or {}).keys())}
     fracs = {rid: f for rid, f in fracs.items() if f is not None}
     pure = [rid for rid, f in fracs.items() if f == 1.0]
@@ -146,7 +149,7 @@ def apply(group, rows, guard_mhz):
             continue
         radio = u.radio or {}
         this = {}
-        for uhf in _uhf_radio_ids(radio):      # every UHF set in this cockpit
+        for uhf in _uhf_radio_ids(radio, u.unit_type):
             channels = radio[uhf].get("channels")
             if not channels:
                 continue

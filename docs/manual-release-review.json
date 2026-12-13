@@ -1,15 +1,11 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "documentation_required": true,
-  "reason": "Document standalone exercises, cloud cover edits that preserve them, saved sortie links, and both-flight DKS package planning.",
+  "reason": "Document how to select the F-104G, which DCS module and version it requires, and which starts and radio presets are supported.",
   "sections_reviewed": [
-    "Find a mission in the Library",
-    "Fly a Proud Phantom group mission",
-    "Change settings and keep the exercise",
-    "Edit a Library mission in Builder",
-    "Save and share missions",
-    "Importing a mission into Digital Kneeboard Simulator"
+    "Practice a drill in Fly Now",
+    "Build a custom mission"
   ],
-  "source_sha256": "940d14a5d8a1395f12254e179787b62901d283535261afddbfdc51a839eddd55",
-  "previous_source_sha256": "e69f2d6bd449d53820616c16c486c6fab6cb08309189788bc0b3011326f64eab"
+  "source_sha256": "b82b639bc3a98caf0742435375c02d1abe766c71a8ed3cefc59b96e553585923",
+  "previous_source_sha256": "940d14a5d8a1395f12254e179787b62901d283535261afddbfdc51a839eddd55"
 }

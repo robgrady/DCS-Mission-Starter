@@ -46,6 +46,12 @@ to set your map and module preferences. Expand **Mission readiness** beside
 the download button to check requirements. Fly Now restores the last valid
 setup on this device.
 
+Search for **F-104G** or **Starfighter** to fly the Aerges module. It appears
+with Cold War selections in Fly Now and Builder and requires **DCS: F-104**
+and DCS World 2.9.33 or later. Choose a land airfield for parking or runway
+starts. Air starts are also available. Mission radio presets use the ARC-552.
+The module's own livery defaults apply.
+
 ![Fly Now. Choose the drill, aircraft and map on the left. The blue download button is in the sortie summary.](img/guide-fly-now.png)
 
 Open **Mission settings** to change the BFM setup or **Spice** (opposition
