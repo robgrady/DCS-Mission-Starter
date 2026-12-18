@@ -36,6 +36,7 @@ def references(key, **settings):
 @pytest.fixture
 def fixture_base(tmp_path, monkeypatch):
     monkeypatch.delenv('FLY_APP_NAME', raising=False)
+    monkeypatch.delenv('SORTIE_HOSTED_TEMPLATES', raising=False)
     monkeypatch.setenv('SORTIE_TERRAIN_DIR', str(tmp_path))
     base = BASES['nevada']
     path = tmp_path / base.file
@@ -97,6 +98,25 @@ def test_catalog_and_validation_are_local_and_pinned(fixture_base, monkeypatch):
     monkeypatch.delenv('SORTIE_TERRAIN_DIR')
     assert not catalog()
     assert decode_recipe(encode_recipe(references('nevada'))).terrain_base is None
+
+
+def test_hosted_templates_require_opt_in_and_verify_local_bytes(fixture_base, monkeypatch):
+    monkeypatch.setenv('FLY_APP_NAME', 'dcs-mission-starter')
+    key = BASES['nevada'].key
+    with TestClient(app) as client:
+        assert client.get('/api/health').json()['terrain_bases'] == {}
+        monkeypatch.setenv('SORTIE_HOSTED_TEMPLATES', '1')
+        assert client.get('/api/health').json()['terrain_bases'] == {'nevada': key}
+        assert client.get('/api/options').json()['terrain_bases']['nevada']['id'] == key
+        payload = {'recipe': references('nevada', terrain_base=key).to_dict()}
+        resp = client.post('/api/generate', json=payload)
+        assert resp.status_code == 200
+        with ZipFile(BytesIO(resp.content)) as z:
+            assert b'Dark_S3ntry' in z.read('l10n/DEFAULT/dictionary')
+        fixture_base.write_bytes(b'tampered')
+        assert client.get('/api/health').json()['terrain_bases'] == {}
+        assert client.post('/api/generate', json=payload).status_code == 400
+        assert client.get('/' + fixture_base.name).status_code == 404
 
 
 @pytest.mark.parametrize('field,value', [('start','cold'),('era','coldwar'),('bb_tanker',True),

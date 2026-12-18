@@ -46,7 +46,7 @@ to set your map and module preferences. Expand **Mission readiness** beside
 the download button to check requirements. Fly Now restores the last valid
 setup on this device.
 
-When **Base template** appears below Map, choose **Standard map** to fly
+On supported maps, find **[Base template](#choose-a-base-template)** below Map. Choose **Standard map** to fly
 without additional references. The other choices add modern airspace,
 Blue navigation points, or both. They leave the drill and flight plan intact.
 
@@ -185,9 +185,11 @@ If the catalog fails to load, use **Retry**. You can switch sections while it lo
 ### Choose a base template
 
 In **Builder → Mission**, select a map and look below the map choices.
-**Dark_S3ntry** created the local templates for Afghanistan, Nevada (NTTR),
-Persian Gulf, Sinai and South Atlantic. The picker only appears for installed
-templates. New Modern selections start with **Airspace + Blue nav points**.
+**Dark_S3ntry** created the templates for Afghanistan, Nevada (NTTR),
+Persian Gulf, Sinai and South Atlantic. On SortieStarter.com, choose the
+template and generate your mission. No separate template installation is
+needed. You still need the matching DCS terrain and aircraft.
+New Modern selections start with **Airspace + Blue nav points**.
 
 - Choose **Airspace only** for shared F10 outlines, labels and altitude limits.
 - Choose **Blue nav points only** for Blue coalition references without the extra drawings.
@@ -202,8 +204,9 @@ Use **F10 → Map Drawings** to toggle the labels. See the brief for frequencies
 Choose a reference layer instead to set your own start and support.
 
 Saved settings and links store the template edition. The receiving server
-needs the same local file. If a template is missing, restore that edition
-or choose **Standard map**. This application package contains no template files.
+needs the same edition. On a self-hosted server, ask the operator to install
+the matching template or choose **Standard map**. The application ZIP
+excludes the original template files.
 
 ### Check requirements before generating
 

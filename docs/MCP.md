@@ -1,10 +1,10 @@
 # Sortie Starter MCP
 
-Guide release **v2.3.0** · reviewed **2026-12-18**. Check the live server
+Guide release **v2.4.0** · reviewed **2026-12-18**. Check the live server
 version and canonical schema before authoring. Offline
 knowledge packs retain their own snapshot versions and cannot update themselves.
 
-On local installations, a map's catalog entry can include a `terrain_base`
+On SortieStarter.com and configured local servers, a map's catalog entry can include a `terrain_base`
 object. Copy its `id` into the recipe's `terrain_base` string to add Dark_S3ntry's
 modern references, or append `-chart` or `-nav` for a single layer. Omit the
 field to keep the standard map and historical context. Only use a listed

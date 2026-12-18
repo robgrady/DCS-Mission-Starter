@@ -17,11 +17,11 @@ external provenance has no entry.
 
 ## 1. The simulator and the library
 
-### Local map templates by Dark_S3ntry
+### Map templates by Dark_S3ntry
 
 Dark_S3ntry created the airspace and navigation templates for Afghanistan v2,
 Nevada / NTTR v2, Persian Gulf v2 and Sinai v2.3 and the Falklands Peacetime
-Training v2 environment. The local importer checks the original edition
+Training v2 environment. The mission generator checks the original edition
 before use. Contemporary airspace is a simulation reference. A mission date
 alone cannot establish that a boundary was in force then.
 

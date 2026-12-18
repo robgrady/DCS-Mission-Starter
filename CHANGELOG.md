@@ -1,5 +1,11 @@
 # Changelog — DCS Sortie Starter
 
+## [2.4.0] — Dark_S3ntry templates on SortieStarter.com
+
+- Choose a base template on Afghanistan, Nevada, Persian Gulf, Sinai or South Atlantic in Builder and Fly Now. Select scripted Falklands training in Builder.
+- Keep the verified source maps on each server’s private volume. The health endpoint reports which editions are available on that machine.
+- Update the browser and offline guides with the hosted workflow. No separate template installation is needed when generating missions on the site.
+
 ## [2.3.0] — Local terrain templates by Dark_S3ntry
 
 - Choose airspace, Blue navigation points or both in Builder and Fly Now for Afghanistan, Nevada, Persian Gulf, Sinai and South Atlantic. New modern selections use installed charts. Historical missions and previous recipes keep their original settings.

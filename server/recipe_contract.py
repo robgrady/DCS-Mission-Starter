@@ -16,7 +16,7 @@ def recipe_json_schema() -> dict:
     schema = TypeAdapter(Recipe).json_schema()
     schema['additionalProperties'] = False
     schema['properties']['terrain_base']['description'] = (
-        'Optional local map template ID from the map catalog. Omit for a standard map. '
+        'Optional installed map template ID from the map catalog. Omit for a standard map. '
         'Suffix -chart for F10 only or -nav for Blue points only. Scripted training requires the listed training ID.')
     for name, values in RECIPE_ENUMS.items():
         schema['properties'][name]['enum'] = list(values)

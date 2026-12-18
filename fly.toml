@@ -35,6 +35,9 @@ primary_region = 'dfw'
   SPONSOR_DATA_DIR = '/data/sponsors'
   ANALYTICS_DATA_DIR = '/data/analytics'
   PACKS_DATA_DIR = '/data/packs'
+  # Generation can run on either machine. Install the pinned files on each volume.
+  SORTIE_TERRAIN_DIR = '/data/terrain-bases/s3ntry-2026-12'
+  SORTIE_HOSTED_TEMPLATES = '1'
   # All public catalog reads/uploads use this volume owner; other stores stay local.
   PACKS_OWNER_MACHINE = '2869d64a914208'
   # Contact messages (v1.64.0). Without this the inbox resets on every cold

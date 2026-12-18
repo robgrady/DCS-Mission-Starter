@@ -1,4 +1,4 @@
-"""Optional, version-pinned local terrain foundations. No upload or script execution."""
+"""Optional, version-pinned terrain foundations. No upload or script execution."""
 from dataclasses import dataclass
 from functools import lru_cache
 from hashlib import sha256
@@ -55,7 +55,10 @@ BASES = {
 
 def _read(base):
     folder = os.environ.get('SORTIE_TERRAIN_DIR')
-    if folder and not os.environ.get('FLY_APP_NAME'):
+    # Hosted deployments explicitly opt in. Each Fly volume has its own
+    # private copy and each generation checks the same pinned file as discovery.
+    hosted = bool(os.environ.get('FLY_APP_NAME'))
+    if folder and (not hosted or os.environ.get('SORTIE_HOSTED_TEMPLATES') == '1'):
         path = Path(folder) / base.file
         try:
             if not path.is_symlink() and path.is_file() and path.stat().st_size <= 6_000_000:
@@ -64,7 +67,7 @@ def _read(base):
                     return raw
         except OSError:
             pass
-    raise RecipeError(f'The local {AUTHOR} template is missing or changed. '
+    raise RecipeError(f'The {AUTHOR} template is missing or changed. '
                       f'Restore {base.file} or choose Standard map.')
 
 
@@ -105,7 +108,7 @@ def _parse(base, raw):
     with ZipFile(BytesIO(raw)) as archive:
         mission = lua.loads(archive.read('mission').decode())['mission']
     if mission['theatre'] != base.theatre:
-        raise RecipeError('The local template theatre does not match the terrain.')
+        raise RecipeError('The template theatre does not match the terrain.')
     return mission
 
 
