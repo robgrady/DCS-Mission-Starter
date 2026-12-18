@@ -14,6 +14,16 @@ route include those waypoints. For other generated sorties, choose
 Developed by **Authentic Media LLC** — free community tool, provided as-is with no
 warranty. Not affiliated with Eagle Dynamics or Heatblur.
 
+## Local terrain templates
+
+Set `SORTIE_TERRAIN_DIR` to a private directory containing the original Dark_S3ntry
+files listed in `missiongen/terrain_bases.py`. Start the app on 127.0.0.1.
+Only registered names and SHA-256 editions are accepted. Keep these files
+outside the source tree and deployment context. With the variable unset,
+or on Fly, the installation serves only standard maps. For local integration
+tests set `SORTIE_TEST_TERRAIN_DIR` to that directory and run
+`python3 -m pytest tests/test_terrain_bases.py`.
+
 ## Features
 
 - **11 theaters:** Caucasus, The Channel, Persian Gulf, Nevada (NTTR), Normandy, Syria,

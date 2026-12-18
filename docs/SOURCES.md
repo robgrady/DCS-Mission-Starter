@@ -17,6 +17,18 @@ external provenance has no entry.
 
 ## 1. The simulator and the library
 
+### Local map templates by Dark_S3ntry
+
+Dark_S3ntry created the airspace and navigation templates for Afghanistan v2,
+Nevada / NTTR v2, Persian Gulf v2 and Sinai v2.3 and the Falklands Peacetime
+Training v2 environment. The local importer checks the original edition
+before use. Contemporary airspace is a simulation reference. A mission date
+alone cannot establish that a boundary was in force then.
+
+- [Dark_S3ntry on DCS User Files](https://files.digitalcombatsimulator.com/en/files/filter/unit-is-other/user-is-Dark_S3ntry/apply/)
+- [Afghanistan](https://files.digitalcombatsimulator.com/en/files/3352309/) and [Persian Gulf](https://files.digitalcombatsimulator.com/en/files/3352311/) cite openAIP under CC BY-NC 4.0.
+- [Nevada](https://files.digitalcombatsimulator.com/en/files/3352310/) and [Sinai](https://files.digitalcombatsimulator.com/en/files/3352567/) supply additional reference layers. Sortie Starter retains its own dated Groom Lake boundary when present.
+
 ### pydcs
 The mission-file framework everything is built on.
 

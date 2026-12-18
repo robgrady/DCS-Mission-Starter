@@ -29,7 +29,7 @@ def document_facts(builder, ctx: WorldContext, home, carrier: CarrierPlacement,
     stats = ctx.stats
     starter = stats.get('planning_starter')
     own_fields, enemy_fields = ctx.own_fields, ctx.enemy_fields
-    if starter:
+    if starter or stats.get('training_world'):
         own_fields, enemy_fields = [home], []
     carrier_home = ctx.carrier_home
     csg = carrier.group
@@ -92,6 +92,9 @@ def document_facts(builder, ctx: WorldContext, home, carrier: CarrierPlacement,
         kneeboard_context['historical_notes'] = (brief_lines(ctx.historical)
             + reference_lines(stats.get('historical_references', []))
             + list(stats.get('airspace_notes', [])))
+    if stats.get('terrain_notes'):
+        kneeboard_context['historical_notes'] = (stats['terrain_notes'] + ['']
+                                                  + kneeboard_context['historical_notes'])
     return MissionFacts(ctx.mission.start_time.date(), ctx.historical, ctx.mission.start_time.hour * 3600
                         + ctx.mission.start_time.minute * 60 + ctx.mission.start_time.second,
                         home, comms, stats.get('route_legs'), stats.get('timing'),

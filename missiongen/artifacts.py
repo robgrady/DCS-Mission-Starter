@@ -9,6 +9,8 @@ from .recipe import Recipe
 
 def generate(recipe: Recipe, out_path: str, brief_dir: str = None) -> dict:
     from .builder import StarterBuilder
+    if recipe.terrain_base is not None:
+        recipe.validate()
     b = StarterBuilder(recipe)
     m = b.build()
     # F-14B(U) DTC: tag the player unit(s) BEFORE save so the mission tree carries
@@ -21,6 +23,9 @@ def generate(recipe: Recipe, out_path: str, brief_dir: str = None) -> dict:
         except Exception as e:
             b.warnings.append(f"DTC unit tag failed: {e}")
     m.save(out_path)
+    if recipe.terrain_base:
+        from .terrain_bases import apply_base
+        apply_base(recipe, out_path, b.stats)
     if recipe.bb_kneeboard:
         try:
             from .kneeboard import build_kneeboard

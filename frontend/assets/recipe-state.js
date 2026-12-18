@@ -65,6 +65,7 @@ function recipe(){
     seed:+document.getElementById('seed').value,
     mission_kind: S.kind || 'open',
   };
+  if (S.terrainBase) r.terrain_base = S.terrainBase;
   for (const [k] of BLOCKS) r[k]=document.getElementById(k).checked;
   r.threat_intensity = +document.getElementById('threat_intensity').value;
   r.threat_tier = document.getElementById('threat_tier').value;

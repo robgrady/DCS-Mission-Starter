@@ -36,6 +36,8 @@ class MissionBriefing:
                     f"{len(_cqb.RIDES)} — {_rd.get('name', '')}. You start in "
                     f"the procedure, not on the deck. "
                     f"REQUIRES {_cqb.REQUIRES_MODULE}.")
+            elif r.terrain_base and r.start == 'air':
+                flight_line = f">> YOUR FLIGHT: {ac}, airborne. Home field is {where}."
             else:
                 flight_line = (f">> YOUR FLIGHT: {ac} at {where}, {r.start} start. "
                                f"It's parked and ready — click Fly, or find it in the "
@@ -82,6 +84,10 @@ class MissionBriefing:
         elif stats.get("route_mode") == "authored":
             from ..authored_route import brief_lines
             lines += brief_lines(stats["route_legs"]) + ["", f"Home plate: {where}"]
+        elif stats.get('training_world'):
+            lines += ["Practice navigation and refueling or check in with Second Creek Range.",
+                      "Use the F10 Map Drawings menu to show or hide chart information.",
+                      f"Home plate: {where}"]
         else:
             lines += [
                 "This is a STARTER, not a scripted mission: the theater is dressed, air",
@@ -95,11 +101,12 @@ class MissionBriefing:
         if qnh_hpa:
             from .. import pressure
             lines.append(f"Altimeter (QNH): {pressure.format_qnh(qnh_hpa)} "
-                         f"- set it before you taxi.")
+                         + ("" if r.terrain_base and r.start == "air" else "- set it before you taxi."))
         lines += [
             f"Static objects placed: {stats['statics']}",
             f"Air defense groups: {len(stats['sam_sites'])}",
-            f"Support flights: {', '.join(stats['support']) or 'none'}",
+            ("Support services: " if stats.get("training_world") else "Support flights: ")
+            + (', '.join(stats['support']) or 'none'),
         ]
         if stats.get("nttr"):
             # THE CORRIDORS, in the text the pilot reads in the sim.

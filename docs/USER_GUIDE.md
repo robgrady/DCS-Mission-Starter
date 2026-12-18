@@ -46,6 +46,10 @@ to set your map and module preferences. Expand **Mission readiness** beside
 the download button to check requirements. Fly Now restores the last valid
 setup on this device.
 
+When **Base template** appears below Map, choose **Standard map** to fly
+without additional references. The other choices add modern airspace,
+Blue navigation points, or both. They leave the drill and flight plan intact.
+
 Search for **F-104G** or **Starfighter** to fly the Aerges module. It appears
 with Cold War selections in Fly Now and Builder and requires **DCS: F-104**
 and DCS World 2.9.33 or later. Choose a land airfield for parking or runway
@@ -177,6 +181,29 @@ include those waypoints. For other missions, use **Automatic waypoints** or
 use the Builder waypoint editor to enter your own route.
 
 If the catalog fails to load, use **Retry**. You can switch sections while it loads.
+
+### Choose a base template
+
+In **Builder → Mission**, select a map and look below the map choices.
+**Dark_S3ntry** created the local templates for Afghanistan, Nevada (NTTR),
+Persian Gulf, Sinai and South Atlantic. The picker only appears for installed
+templates. New Modern selections start with **Airspace + Blue nav points**.
+
+- Choose **Airspace only** for shared F10 outlines, labels and altitude limits.
+- Choose **Blue nav points only** for Blue coalition references without the extra drawings.
+- Choose **Standard map** to keep your original graphics. Historical and previously saved missions keep their existing settings unless you opt in. Modern references can differ from period boundaries.
+
+For a complete training environment, select **Modern → South Atlantic →
+Falklands Peacetime Training**. The original Lua scripts run in DCS.
+Start airborne near Mount Pleasant at 14:50 local on 11 October 2026.
+Choose aircraft and crew in **Flight**. The template supplies weather,
+airfield facilities, two tankers, ATIS, defenses and Second Creek Range.
+Use **F10 → Map Drawings** to toggle the labels. See the brief for frequencies.
+Choose a reference layer instead to set your own start and support.
+
+Saved settings and links store the template edition. The receiving server
+needs the same local file. If a template is missing, restore that edition
+or choose **Standard map**. This application package contains no template files.
 
 ### Check requirements before generating
 

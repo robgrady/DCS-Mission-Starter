@@ -15,6 +15,9 @@ const { SUP_NAMES, sel, updateRail, recipe, saveState } = callbacks;
 // carries the recipe — so a link reproduces the mission without the profile.
 let COMM = { key:null, rows:[], radios:[], errs:{}, warns:{}, timer:null };
 const COMM_NEEDS = { bb_carrier:'Carrier', bb_tanker:'Tanker', bb_awacs:'AWACS', carrier_cap:'Carrier CAP', carrier_aew:'Carrier AEW' };
+function fixedTraining(){
+  return !!S.terrainBase && S.terrainBase === OPT.terrain_bases?.[S.map]?.training;
+}
 function commPresent(){
   const g = id => !!document.getElementById(id)?.checked;
   return { aircraft: document.getElementById('aircraft').value,
@@ -26,6 +29,7 @@ function commOverrides(){
   const o = {};
   for (const [k,v] of Object.entries(S.comms||{})){
     if (v === '' || v == null) continue;
+    if (fixedTraining() && !['flight_common','tactical'].includes(k)) continue;
     const f = parseFloat(v); if (Number.isFinite(f)) o[k] = f; else o[k] = v;   // bad text still goes up: the server names it
   }
   return Object.keys(o).length ? o : null;
@@ -50,7 +54,7 @@ function setCommOverrides(o, unfold){
   renderCommRows(); commValidateSoon();
 }
 async function refreshCommTable(){
-  const p = commPresent(); const key = JSON.stringify(p);
+  const p = commPresent(); const key = JSON.stringify([p, fixedTraining()]);
   if (key === COMM.key) return;
   COMM.key = key;
   try {
@@ -66,7 +70,8 @@ function renderCommRows(){
   const hv = document.getElementById('hv_comms'); if (hv) hv.textContent = commSummary();
   if (!COMM.rows.length){ tb.innerHTML = '<tr><td colspan="5" class="note">Pick an aircraft to see its comm plan.</td></tr>'; return; }
   const radios = COMM.radios.map(r=>`R${r.id}`).join('+');
-  tb.innerHTML = COMM.rows.map(r=>{
+  const rows = fixedTraining() ? COMM.rows.filter(r=>['flight_common','tactical','guard'].includes(r.key)) : COMM.rows;
+  tb.innerHTML = rows.map(r=>{
     const v = S.comms[r.key]; const set = v != null && v !== '';
     const ch = r.channel === 'last' ? 'last' : (r.channel==null ? '—' : 'CH '+r.channel);
     const locked = !r.editable;

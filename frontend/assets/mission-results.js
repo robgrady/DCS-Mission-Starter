@@ -26,6 +26,7 @@ function kitRows(kit, fname, warn, rc, savedId){
           : 'Single-player. Install path: <span class="kitpath">Saved Games\\DCS\\Missions</span> — then Mission → fly.',
     '<span class="kitok">DOWNLOAD STARTED ✓</span>');
   if(kit.flight) row('plane', 'Your flight', esc(kit.flight.text));
+  if(kit.terrain_credit) row('compass', 'Terrain template', esc(kit.terrain_credit));
   row('file', savedId ? 'Original Mission Kit — mission + documents' : 'Briefing pack — PDF + Markdown',
     savedId ? 'The original mission, matching briefing, kneeboard pages and manifest, archived together.' : 'The full mission brief as documents: situation, comms &amp; TACAN card, threat picture. Print it or second-screen it.',
     '<button class="kitbtn kit_brief">Download</button>');

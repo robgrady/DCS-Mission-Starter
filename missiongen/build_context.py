@@ -145,6 +145,12 @@ def prepare_world(builder: "StarterBuilder") -> WorldContext:
     # --- time & weather -------------------------------------------------
     from .precision import dated_setting
     preset = dated_setting(r, preset, era_cfg)
+    if r.terrain_base:
+        from .terrain_bases import TRAINING
+        if r.terrain_base == TRAINING:
+            preset = {**preset, 'frontline_hint': 'Falklands Peacetime Training',
+                      'historical_classification': 'fictional_exercise',
+                      'historical_notes': ['Training environment by Dark_S3ntry with an added player flight.']}
     when = scenario_date(preset, era_cfg)
     m.start_time = datetime(when.year, when.month, when.day, TIME_PRESETS[r.time_of_day], 0)
     if r.start_time is not None:

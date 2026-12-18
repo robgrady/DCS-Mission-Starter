@@ -434,6 +434,12 @@
   .qgrid { display:grid; grid-template-columns:minmax(0, 3fr) minmax(0, 2fr); gap:16px; }
   .qpanel { min-width:0; padding:26px 28px; background:var(--panel); border:1px solid var(--line);
             border-radius:var(--radius); }
+  .terrain-picker { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); min-width:0; }
+  .terrain-picker label { color:var(--text); font-family:var(--font-body); display:block; font-size:16px; font-weight:600; margin-bottom:6px; }
+  .terrain-picker select { width:100%; max-width:100%; min-width:0; box-sizing:border-box; min-height:44px; }
+  .terrain-picker p { color:var(--dim); font-size:14px; line-height:1.4; margin:7px 0 0; }
+  .training-world :is(#tog_carrier,#tog_pattern,#sup_air,#sup_tgt)[inert] { opacity:.62; }
+  .training-world .rstep.dim { display:none; }
   .qfields { display:grid; align-content:start; gap:22px; }
   .qfield { min-width:0; }
   .qlabel, .qfields label.qlabel { display:block; margin:0 0 8px; color:var(--text);
@@ -950,6 +956,11 @@
         <label class="qlabel" for="qf_maps">Map</label>
         <select id="qf_maps" aria-describedby="qf_map_help"></select>
         <p id="qf_map_help"></p>
+        <div id="qf_base_wrap" class="terrain-picker" hidden>
+          <label for="qf_base">Base template</label>
+          <select id="qf_base" aria-describedby="qf_base_info"></select>
+          <p id="qf_base_info" aria-live="polite"></p>
+        </div>
       </div>
       <details class="qsettings">
         <summary>Mission settings</summary>
@@ -1128,7 +1139,13 @@
     <div class="cards" id="kinds"></div>
     <p class="kindwhat" id="kind_what"></p>
   </div>
-  <div class="step" id="sec_map"><h2><span class="n">2</span>Map<span class="hdrval" id="hv_map"></span><span class="chev">▾</span></h2><div class="cards" id="maps"></div></div>
+  <div class="step" id="sec_map"><h2><span class="n">2</span>Map<span class="hdrval" id="hv_map"></span><span class="chev">▾</span></h2><div class="cards" id="maps"></div>
+    <div id="terrain_base_wrap" class="terrain-picker" hidden>
+      <label for="terrain_base">Base template</label>
+      <select id="terrain_base" aria-describedby="terrain_base_info"></select>
+      <p id="terrain_base_info" aria-live="polite"></p>
+    </div>
+  </div>
   <!-- v3 (F4): corridors fold when none are selected — expert-optional and the
        longest block on the longest screen. Header click toggles; auto-unfolds
        when a share link arrives carrying corridors. -->
@@ -1138,6 +1155,7 @@
   <div class="step" id="sec_basing"><h2><span class="n">3</span>Coalition &amp; basing<span class="hdrval" id="hv_basing"></span><span class="chev">▾</span></h2>
     <div class="subcat" style="margin-top:0">Who's flying</div>
     <div class="cards" id="flightmode"></div>
+    <p id="training_world" class="dnote" hidden>Falklands Peacetime Training by Dark_S3ntry · Blue air start at 14:50 local, 11 October 2026. The template sets the airfield, weather and services. Choose your aircraft and crew below. Change the base template on Mission to unlock the environment.</p>
     <p class="dnote" id="library-copy-layout" role="status" hidden></p>
     <input type="hidden" id="slots" value="1">
     <div class="row">
@@ -1239,6 +1257,7 @@
   <div class="step" id="sec_support"><h2><span class="n">5</span>Support &amp; extras<span class="hdrval" id="hv_support"></span></h2>
     <p class="screenhint">On-station assets and briefing aids — turn on what the mission needs.</p>
     <div class="subcat">Air support</div>
+    <p class="dnote" id="training_support" hidden>Dark_S3ntry provides two tankers, Mount Pleasant ATIS and Second Creek Range. The scripted services use fixed frequencies. Flight and Tactical remain editable.</p>
     <div class="blocks" id="sup_air"></div>
 
     <div class="subcat">Targets &amp; ranges</div>
@@ -1525,6 +1544,7 @@
 <script src="/assets/readiness.js"></script>
 <script src="/assets/route-editor.js?v={{APP_VERSION}}"></script>
 <script src="/assets/fly-now.js"></script>
+<script src="/assets/terrain-bases.js"></script>
 <script src="/assets/app.js"></script>
 <script src="/assets/accounts.js"></script>
 

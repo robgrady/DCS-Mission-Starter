@@ -1,11 +1,12 @@
 {
-  "version": "2.2.0",
+  "version": "2.3.0",
   "documentation_required": true,
-  "reason": "Document how to select the F-104G, which DCS module and version it requires, and which starts and radio presets are supported.",
+  "reason": "Document the local map choice, historical defaults, author attribution, scripted Falklands restrictions and link portability.",
   "sections_reviewed": [
     "Practice a drill in Fly Now",
-    "Build a custom mission"
+    "Build a custom mission",
+    "Choose a base template"
   ],
-  "source_sha256": "b82b639bc3a98caf0742435375c02d1abe766c71a8ed3cefc59b96e553585923",
-  "previous_source_sha256": "940d14a5d8a1395f12254e179787b62901d283535261afddbfdc51a839eddd55"
+  "source_sha256": "91c7af9924568ae09b8f075527be57a6d32300ba338619c53373904f11a527f0",
+  "previous_source_sha256": "b82b639bc3a98caf0742435375c02d1abe766c71a8ed3cefc59b96e553585923"
 }

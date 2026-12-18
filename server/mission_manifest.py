@@ -36,6 +36,8 @@ def kit_manifest(stats: dict) -> dict:
                        "fit": a["fit"], "imp": a["implication"]}
                       for a in _lo.summarize(stats.get("enemy_air"))[:3]],
     }
+    if stats.get('terrain_notes'):
+        kit['terrain_credit'] = stats['terrain_notes'][0]
     # The header has a hard budget and a TRUNCATED payload is worse than a
     # missing one (JSON.parse fails, the panel silently loses every row), so
     # shed enemy_air rows until it fits instead of slicing the string.

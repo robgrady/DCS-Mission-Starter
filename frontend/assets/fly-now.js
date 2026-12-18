@@ -80,6 +80,8 @@ function createFlyNowControls({
         !aircraftOptions(setup.type, [setup.map]).aircraft.some(aircraft => aircraft.key === setup.ac)) return;
     const {type, ac, map, seed} = setup;
     Object.assign(state, {type, ac, map});
+    state.baseContext = map + '/' + qfEra(type, map, ac);
+    state.terrainBase = typeof setup.terrainBase === 'string' ? setup.terrainBase : null;
     if (bfm.some(option => option.k === setup.bfm)) state.bfm = setup.bfm;
     if (spice.some(option => option.k === setup.spice)) state.spice = setup.spice;
     if (Number.isInteger(seed) && seed >= 1 && seed <= 99999) state.seed = seed;
@@ -154,7 +156,7 @@ function createFlyNowControls({
     recent = [ac, ...recent.filter(key => key !== ac)].slice(0, historyLimit);
     try {
       localStorage.setItem(storageKey, JSON.stringify({
-        setup: {type: state.type, ac, map: state.map, bfm, spice, seed}, recent,
+        setup: {type: state.type, ac, map: state.map, bfm, spice, seed, terrainBase: state.terrainBase || null}, recent,
       }));
     } catch {
       // The picker remains usable with storage disabled.

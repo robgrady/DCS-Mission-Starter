@@ -43,6 +43,15 @@ def place_presentation(builder: StarterBuilder, ctx: WorldContext, targets: Scen
     # --- bullseye ---------------------------------------------------------
     midpoint = mapping.Point((own_center.x + enemy_center.x) / 2,
                              (own_center.y + enemy_center.y) / 2, m.terrain)
+    if r.terrain_base:
+        from ..terrain_bases import TRAINING, briefing
+        stats['terrain_notes'] = briefing(r)
+        stats['terrain_base'] = r.terrain_base
+        stats['training_world'] = r.terrain_base == TRAINING
+        if stats['training_world']:
+            from ..falklands_training import prepare
+            center = prepare(builder, ctx)
+            midpoint = mapping.Point(center['x'], center['y'], m.terrain)
     for coal in m.coalition.values():
         coal.bullseye = {"x": midpoint.x, "y": midpoint.y}
     gfx["bullseye"] = midpoint
@@ -159,7 +168,11 @@ def place_presentation(builder: StarterBuilder, ctx: WorldContext, targets: Scen
             brief += "\n" + navpoints.briefing_block(nav_pts)
         if airspace_brief:
             brief += "\n" + airspace_brief
+        if r.terrain_base:
+            brief += "\n\n" + "\n".join(stats['terrain_notes'])
         m.set_description_text(brief)
+    elif r.terrain_base:
+        m.set_description_text("\n".join(stats['terrain_notes']))
 
     # --- brand splash (cosmetic sponsor logo on launch) ------------------
     # The active sponsor (admin-managed) is baked in; with no sponsor store

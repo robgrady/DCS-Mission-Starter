@@ -71,7 +71,8 @@ pickKind('training');console.log(JSON.stringify({template:S.template,engine:S.en
 def test_reopening_carrier_recipe_restores_hull_deck_support_and_aircraft(deck, template):
     out = run_js("""
 const sel=()=>{};
-let S={}, RECIPE_ENGINE_FIELDS=[], BLOCKS=[['bb_carrier']], events=[];
+const terrainBases={restore:r=>{S.terrainBase=r.terrain_base || null;}};
+let S={terrainBase:'s3ntry-falklands-v2-training'}, RECIPE_ENGINE_FIELDS=[], BLOCKS=[['bb_carrier']], events=[];
 const nodes={bb_carrier:{checked:false},
  carrier_cap:{checked:false},
  carrier_hull:{value:'',options:[]},
@@ -95,12 +96,12 @@ applyRecipe({era:'coldwar',map:'germany',aircraft:'Tomcat',home_airbase:'CARRIER
  template:TEMPLATE,
  bb_carrier:true,carrier_hull:'Forrestal',carrier_layout:'launch',
  carrier_deck_aircraft:DECK,carrier_equipment:false,carrier_cap:true,carrier_aew:true,carrier_strike:true});
-console.log(JSON.stringify({events,hull:nodes.carrier_hull.value,layout:nodes.carrier_layout.value,
+console.log(JSON.stringify({events,base:S.terrainBase,hull:nodes.carrier_hull.value,layout:nodes.carrier_layout.value,
  aircraft:nodes.aircraft.value,deck:deck.filter(c=>c.checked).map(c=>c.value),
  equipment:nodes.carrier_equipment.checked,cap:nodes.carrier_cap.checked,
  aew:nodes.carrier_aew.checked,strike:nodes.carrier_strike.checked}));
 """.replace('DECK', json.dumps(deck)).replace('TEMPLATE', json.dumps(template)), ['applyRecipe', 'restoreCarrierRecipe'])
-    assert out == {'events': [True], 'hull': 'Forrestal', 'layout': 'launch',
+    assert out == {'events': [True], 'base': None, 'hull': 'Forrestal', 'layout': 'launch',
                    'aircraft': 'Tomcat', 'deck': deck, 'equipment': False,
                    'cap': True, 'aew': True, 'strike': True}
 

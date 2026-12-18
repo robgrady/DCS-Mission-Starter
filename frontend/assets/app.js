@@ -36,7 +36,7 @@ const BLOCKS = [
 ];
 
 // --- share links: recipe <-> base64url(JSON of non-default fields) ---
-const RECIPE_DEFAULTS = {map:"caucasus",era:"coldwar",coalition:"blue",aircraft:"F_16C_50",
+const RECIPE_DEFAULTS = {map:"caucasus",era:"coldwar",terrain_base:null,coalition:"blue",aircraft:"F_16C_50",
   home_airbase:null,slots:1,veteran_wingmen:0,start:"cold",time_of_day:"day",weather:"clear",density:"normal",
   dress_fill:null,dress_aircraft:true,dress_gse:true,dress_infra:true,dress_theme:null,
   map_layers:null,dress_overrides:{},dress_aircraft_mode:"static",dress_mix:null,
@@ -578,7 +578,7 @@ function initializeOptions() {
   const maps = document.getElementById('maps');
   for (const [k,v] of Object.entries(OPT.maps)){
     const c = el(`<div class="card" data-k="${k}"><b>${v.label}</b><small>${v.free?'Free terrain':'Paid terrain'}</small></div>`);
-    c.onclick = ()=>{ if(S.map!==k) S.engineSettings=retainAuthoredRoute(); S.map=k; sel(maps,c); refreshEraGating(); fillHome(); refreshDressUI(); renderCorridors(); sum(); };
+    c.onclick = ()=>{ terrainBases.switchContext(k,S.era); if(S.map!==k) S.engineSettings=retainAuthoredRoute(); S.map=k; sel(maps,c); refreshEraGating(); fillHome(); refreshDressUI(); renderCorridors(); sum(); };
     maps.appendChild(c);
   }
   // Library era filter, built from OPT.eras rather than typed into the HTML.
@@ -591,11 +591,12 @@ function initializeOptions() {
   const eras = document.getElementById('eras');
   for (const [k,v] of Object.entries(OPT.eras)){
     const c = el(`<div class="card" data-k="${k}"><b>${v.label}</b></div>`);
-    c.onclick = ()=>{ if(S.era!==k) S.engineSettings=retainAuthoredRoute(); S.era=k; sel(eras,c);
+    c.onclick = ()=>{ terrainBases.switchContext(S.map,k); if(S.era!==k) S.engineSettings=retainAuthoredRoute(); S.era=k; sel(eras,c);
       // era drives everything: if the current map has no preset for it, jump
       // to the first map that does
       if (!S.map || !OPT.maps[S.map].presets[k]) {
         const valid = Object.keys(OPT.maps).find(mk=>OPT.maps[mk].presets[k]);
+        terrainBases.switchContext(valid,k);
         S.map = valid;
         sel(document.getElementById('maps'), document.querySelector(`#maps .card[data-k="${valid}"]`));
       }
@@ -723,6 +724,7 @@ function defaultSelection(){
 function applyRecipe(r){
   // Imported/shared recipes may omit defaults; normalize before touching selects.
   r = {...(typeof RECIPE_DEFAULTS === 'object' ? RECIPE_DEFAULTS : {}), ...r};
+  S.terrainBase = null;
   S.engineSettings = {};
   S.template = r.template || null;
   // Restore the kind FIRST and silently: it stamps defaults, and the explicit
@@ -797,6 +799,7 @@ function applyRecipe(r){
     .filter(k => Object.hasOwn(r, k)).map(k => [k, r[k]]));
   refreshWingmen();
   globalThis.routeEditor?.restore();
+  terrainBases.restore(r);
 }
 function sel(container, card){
   container.querySelectorAll('.card').forEach(c=>c.classList.remove('sel'));
@@ -1063,6 +1066,7 @@ const SCREENS = [
   {key:"theater", num:1, label:"Mission", cols:2, steps:["sec_era","sec_kind","sec_map","sec_corridors"], val:()=>{
       if(!S.era) return null;
       let s = OPT.eras[S.era].label + (S.map? ` · ${OPT.maps[S.map].label}`:'');
+      if(S.terrainBase) s += ' · ' + document.getElementById('terrain_base').selectedOptions[0].text + ' by Dark_S3ntry';
       if(S.kind) s += ` · ${kindDef(S.kind).label}`;
       if(S.corridors&&S.corridors.length) s += ` · ${S.corridors.length} corridor${S.corridors.length>1?'s':''}`;
       return s; }},
@@ -1080,17 +1084,18 @@ const SCREENS = [
                 : (ld && ld.value !== 'standard' ? ` · ${ld.value} load` : ''));
       return k ? `${document.getElementById('coalition').value} · ${flightModeLabel()} · ${acLabel(k)}`
                  + (h ? ` · ${h.text.replace('⚓ ','')}` : '') + a : null; }},
-  {key:"opposition", num:3, label:"Opposition", steps:["threatstep"],
+  {key:"opposition", num:3, cond:()=>!terrainBases.training(), label:"Opposition", steps:["threatstep"],
       val:()=>threatsSummary()},
   // Airfields is its own screen, not a passenger. What parks on your ramps is a
   // real decision for anyone building a scenario, and at full width it is a
   // 620px block — it only looked unmanageable when squeezed into half a column
   // next to Support. Six screens that each fit beats four where one is a
   // filing cabinet.
-  {key:"airfields", num:4, label:"Airfields", steps:["dressstep"],
+  {key:"airfields", num:4, cond:()=>!terrainBases.training(), label:"Airfields", steps:["dressstep"],
       val:()=>airfieldsSummary()},
   {key:"world", num:5, label:"Support & presentation", cols:2,
-      steps:["sec_support","sec_comms","gfxstep"], val:()=>supportSummary(3)},
+      steps:["sec_support","sec_comms","gfxstep"], val:()=>terrainBases.training() ?
+        'Texaco · Arco · ATIS · Second Creek Range' : supportSummary(3)},
   {key:"review", num:6, label:"Review", steps:["sec_review"], val:()=>"ready"},
 ];
 
@@ -1158,6 +1163,8 @@ let CUR_SCREEN = "theater";
 // Flight always matters, but the carrier deck only exists if you are flying off
 // a carrier. Without this the deck panel showed on landlocked maps.
 const STEP_COND = {
+  sec_kind: () => !terrainBases.training(),
+  sec_corridors: () => !terrainBases.training(),
   carrierstep: () => {
     const cb = document.getElementById('bb_carrier');
     const home = document.getElementById('home');
@@ -1167,15 +1174,15 @@ const STEP_COND = {
 };
 
 function showScreen(key, historyMode='push'){
-  const scr = SCREENS.find(s=>s.key===key);
+  let scr = SCREENS.find(s=>s.key===key);
   if(!scr) return;
-  if(scr.cond && !scr.cond()) key = "theater";   // don't land on a hidden screen
+  if(scr.cond && !scr.cond()){ key = "theater"; scr = SCREENS.find(s=>s.key===key); }   // don't land on a hidden screen
   // navigating anywhere dismisses the Mission Kit panel (it's a moment, not a screen)
   const kp = document.getElementById('sec_kit');
   if (kp && kp.style.display !== 'none'){ kp.style.display='none';
     document.getElementById('screennav').style.display=''; }
   CUR_SCREEN = key;
-  const show = new Set(SCREENS.find(s=>s.key===key).steps);
+  const show = new Set(scr.steps);
   ALL_STEP_IDS.forEach(id=>{ const e=document.getElementById(id);
     if(!e) return;
     const ok = show.has(id) && (!STEP_COND[id] || STEP_COND[id]());
@@ -1258,7 +1265,8 @@ function updateScreenNav(){
 function buildRail(){
   const c = document.getElementById('railsteps');
   c.innerHTML = '';
-  for (const scr of visScreens()){
+  // Build all steps once. updateRail handles transitions into and out of training.
+  for (const scr of SCREENS){
     const r = el(`<div class="rstep" data-key="${scr.key}"><div class="dot">${scr.num}</div><div><b>${scr.label}</b><small>—</small></div></div>`);
     r.onclick = () => { if(!r.classList.contains('dim')) showScreen(scr.key); };
     c.appendChild(r);
@@ -1531,6 +1539,7 @@ function onThemeChange(){
 function sum(){
   globalThis.routeEditor?.sync();
   if(!OPT) return;
+  terrainBases.sync();
   refreshWingmen();
   syncThreatPreset();
   refreshCommTable();
@@ -1679,6 +1688,7 @@ function qfRender(){
 
   const ready = QF.type && QF.ac && QF.map;
   const era = ready ? qfEra(QF.type, QF.map, QF.ac) : null;
+  terrainBases.quickSelection(era);
   const effectiveRecipe = era ? qfRecipe() : null;
   document.getElementById('qf_fly').disabled = GENERATING || !effectiveRecipe;
   document.getElementById('qf_requirements').hidden = !effectiveRecipe;
@@ -1713,6 +1723,7 @@ function qfRecipe(){
   rc.template = QF.type;
   rc.aircraft = QF.ac;
   rc.map = QF.map;
+  if (QF.terrainBase) rc.terrain_base = QF.terrainBase;
   rc.era = qfEra(QF.type, QF.map, QF.ac);
   rc.coalition = 'blue';
   rc.slots = 1;
@@ -2097,6 +2108,10 @@ Object.defineProperties(window, {
   MISSION_RESULTS:{get:()=>missionResultsController.results}
 });
 const readinessController = createReadinessController({document,fetch,ownedMaps,ownedAc,ownedModules,esc});
+const terrainBases = createTerrainBases({
+  state:S, options:()=>OPT, quick:QF, read:()=>recipe(),
+  apply:r=>applyRecipe(r), changed:sum, refreshQuick:qfRender,
+});
 window.routeEditor = createRouteEditor({state:S,document,fetch,changed:()=>{refreshTimingUI();sum();}});
 renderPrivacy();
 showURLView('replace');

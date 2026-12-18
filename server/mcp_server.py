@@ -168,6 +168,9 @@ def sortiestarter_get_historical_references(params: HistoryParams) -> dict[str, 
 
 def _catalog(kind: CatalogKind, data: dict) -> dict[str, Any]:
     value = data[kind]
+    if kind == 'maps' and data.get('terrain_bases'):
+        return {k: {**v, 'terrain_base': data['terrain_bases'][k]} if k in data['terrain_bases'] else v
+                for k, v in value.items() if not k.startswith('_')}
     if isinstance(value, list):
         return {item.get('key') or item.get('id'): item for item in value}
     return {key: item for key, item in value.items() if not key.startswith("_")}

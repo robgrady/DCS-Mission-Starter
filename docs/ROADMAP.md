@@ -28,6 +28,11 @@ somebody finishes the first one.
 
 ## Where the product is today
 
+**v2.3.0** adds local, versioned map templates by Dark_S3ntry. Builder and
+Fly Now offer airspace and Blue navigation references on five terrains.
+The full Falklands training world is an explicit Builder choice. Verify its
+radio services, F10 controls and crew joins in DCS before public release.
+
 **v2.2.0** adds the Aerges F-104G Starfighter to Cold War Fly Now, Builder,
 and MCP generation. The User Guide covers module requirements, land and air
 starts, and the ARC-552 mission presets. Native DCS flight remains an

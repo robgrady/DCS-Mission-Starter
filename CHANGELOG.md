@@ -1,5 +1,11 @@
 # Changelog — DCS Sortie Starter
 
+## [2.3.0] — Local terrain templates by Dark_S3ntry
+
+- Choose airspace, Blue navigation points or both in Builder and Fly Now for Afghanistan, Nevada, Persian Gulf, Sinai and South Atlantic. New modern selections use installed charts. Historical missions and previous recipes keep their original settings.
+- Start a separate Falklands Peacetime Training flight from Builder with the original scripted world, Mount Pleasant ATIS, Second Creek Range, tankers and F10 menus.
+- Credit Dark_S3ntry in the picker, Mission Kit, DCS briefing, printed brief, kneeboard, Sources and User Guide. The original files remain outside the application package.
+
 ## [2.2.0] — F-104G Starfighter
 
 - Select the Aerges F-104G in Cold War Fly Now and Builder missions. The MCP catalog and generator use the same aircraft record.

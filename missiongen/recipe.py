@@ -334,6 +334,7 @@ class Recipe:
                                        # Misty for the Hun...). User-editable.
 
     seed: int = 1
+    terrain_base: Optional[str] = None  # edition-specific local terrain, independent of scenario
 
     def to_dict(self):
         return asdict(self)
@@ -356,6 +357,10 @@ class Recipe:
         # otherwise crashes the dictionary lookup before validate() can run.
         if validate:
             cls._validate_field_types(d)
+        if d.get('terrain_base'):
+            from .terrain_bases import TRAINING, TRAINING_SETTINGS
+            if d['terrain_base'] == TRAINING:
+                d = {**TRAINING_SETTINGS, **d}
         d = cls._with_template_defaults(d)
         # Reject unknown fields instead of silently dropping them: a typo'd or
         # stale field (e.g. a renamed option) used to vanish without a trace,
@@ -429,6 +434,9 @@ class Recipe:
             raise RecipeError(f"map={self.map!r} is not a known theater.")
         if self.era not in load_json("eras"):
             raise RecipeError(f"era={self.era!r} is not a known era.")
+        if self.terrain_base is not None:
+            from .terrain_bases import validate
+            validate(self)
         if self.lineup:
             ups = (load_json("maps")[self.map].get("lineups") or {})
             if self.lineup not in ups:

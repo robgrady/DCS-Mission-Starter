@@ -44,7 +44,7 @@ def _mhz(v) -> float | None:
 
 def known_frequencies(m, player_group=None) -> set[float]:
     """Every frequency the FILE can be heard on, in MHz."""
-    known = set()
+    known = set(getattr(m, "terrain_frequencies", ()))
     for coal in m.coalition.values():
         for country in coal.countries.values():
             for g in (list(country.plane_group) + list(country.helicopter_group)

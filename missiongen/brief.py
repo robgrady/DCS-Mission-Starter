@@ -155,6 +155,10 @@ def _smea(ctx):
     r = ctx["recipe"]; stats = ctx["stats"]
     if starter := stats.get('planning_starter'):
         return starter['setting'], starter['description'], starter['instructions']
+    if stats.get('training_world'):
+        return (stats['terrain_notes'][0] + '. Airborne start near Mount Pleasant.',
+                'Practice navigation and refueling or visit Second Creek Range. The range instructor uses 271.800 AM.',
+                'Use F10 > Map Drawings to toggle aerodrome and airspace information. Check the comms card for Texaco and Arco.')
     n_enemy = len(ctx.get("enemy_fields", []))
     threat = stats.get("threat_level", "unassessed")
     tier = (r.threat_tier or "auto")
@@ -643,6 +647,13 @@ def page_comms_nav(ctx, comms, nav_points, qnh_hpa):
 
 
 # ------------------------------------------------------- page 4: airfield guide
+def _recovery_line(ctx, table, home_name):
+    from . import fieldguide
+    if ctx['stats'].get('training_world'):
+        return 'Mount Pleasant • RWY 28 per template. Check ATIS 128.550 AM before recovery.'
+    return fieldguide.nordo_line(table, home_name)
+
+
 def page_airfield_guide(ctx):
     """Channelization, runways, elevation, parking and the divert order for
     the fields this mission uses — read out of the terrain (fieldguide.py),
@@ -705,7 +716,7 @@ def page_airfield_guide(ctx):
     y += 30
     d.text((60, y), "NORDO", font=f["h3"], fill=NAVY); y += 52
     home_name = "THE CARRIER" if ctx["carrier_home"] else ctx["home"].name
-    for ln in _wrap(d, f["mono_s"], fg.nordo_line(table, home_name), W - 150):
+    for ln in _wrap(d, f["mono_s"], _recovery_line(ctx, table, home_name), W - 150):
         d.text((90, y), ln, font=f["mono_s"], fill=INK); y += 34
     y += 24
     for ln in _wrap(d, f["small"],
@@ -816,11 +827,12 @@ def brief_markdown(ctx, comms, nav_points, qnh_hpa):
                  f"{fg.fmt_mhz(r['atc']['vhf'])} | {fg.fmt_rwy(r)} | {elev} | {r['stands']} | "
                  f"{from_home} |")
     home_name = "THE CARRIER" if ctx["carrier_home"] else ctx["home"].name
-    L += ["", fg.nordo_line(table, home_name), "",
+    L += ["", _recovery_line(ctx, table, home_name), "",
           "*Runway designators are magnetic as DCS names them. A dash under Elev means "
           "no elevation is on record for that field. TACAN/ILS are not printed: the "
           "terrain data this is read from does not carry them.*"]
-    L += ["", "## Enemy picture", ""]
+    if not stats.get('training_world'):
+        L += ["", "## Enemy picture", ""]
     for ap in ctx["enemy_fields"]:
         L.append(f"- {ap.name}" + (f" — {align[ap.name]}" if ap.name in align else ""))
     L += ["", f"Threat: {stats.get('threat_level', '—')}", ""]
@@ -1004,4 +1016,6 @@ def build_brief(brief_ctx, kb_ctx, pdf_path, md_path=None):
     if md_path:
         with open(md_path, "w") as fh:
             fh.write(brief_markdown(ctx, comms, nav_points, qnh))
+            if ctx['stats'].get('terrain_notes'):
+                fh.write('\n## Terrain template\n\n' + '\n\n'.join(ctx['stats']['terrain_notes']) + '\n')
     return len(pages)

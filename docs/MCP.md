@@ -1,8 +1,16 @@
 # Sortie Starter MCP
 
-Guide release **v2.2.0** · reviewed **2026-12-13**. Check the live server
+Guide release **v2.3.0** · reviewed **2026-12-18**. Check the live server
 version and canonical schema before authoring. Offline
 knowledge packs retain their own snapshot versions and cannot update themselves.
+
+On local installations, a map's catalog entry can include a `terrain_base`
+object. Copy its `id` into the recipe's `terrain_base` string to add Dark_S3ntry's
+modern references, or append `-chart` or `-nav` for a single layer. Omit the
+field to keep the standard map and historical context. Only use a listed
+`training` ID for an explicitly requested scripted Falklands exercise.
+Its `settings` define the compatible environment. Recipe links require that
+same template edition on the receiving server.
 
 The Aerges F-104G uses aircraft key `F_104G` and DCS type `F-104G`. Select
 `coldwar` and a land airfield or air start. Query the aircraft's stores and

@@ -159,7 +159,9 @@ def options():
     # Request-scoped immutable inputs: never cache the live pack/account stores.
     historical_data = {'maps': maps, 'eras': eras, 'templates': templates}
     from missiongen.historical_world import preview, template_previews
+    from missiongen.terrain_bases import catalog
     return {
+        "terrain_bases": catalog(),
         "version": __version__,
         # Formation departures (pattern_lineup) exist only when lineup.py
         # holds a verified DCS encoding; the Builder hides the knob otherwise.
