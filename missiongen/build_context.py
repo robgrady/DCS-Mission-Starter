@@ -131,7 +131,22 @@ def prepare_world(builder: "StarterBuilder") -> WorldContext:
 
     crew_ops = r.template in CREW_OPS_TEMPLATES
     formation_stage = getattr(r, "formation", None)
-    if not crew_ops and not aircraft_in_era(r.aircraft, era_cfg):
+    # Only a designated deck start may use a training aircraft outside the era.
+    training_aircraft = ()
+    carrier_note = None
+    if ((r.bb_carrier or r.home_airbase == "CARRIER") and r.coalition == "blue"
+            and r.carrier_hull and map_cfg.get("carrier")):
+        hull = load_json("carrier_decks")["hulls"].get(r.carrier_hull)
+        if not hull:
+            raise EraViolation("Unknown carrier. Choose a ship from the carrier catalog.")
+        from .deck import available_eras
+        if r.era in available_eras(hull) and r.era not in hull["eras"]:
+            carrier_note = (f"Cross-era training: {hull['label']} uses its modeled ship and air wing "
+                            "outside their historical period. The mission remains Cold War.")
+            builder.warnings.append(carrier_note)
+        if r.home_airbase == "CARRIER":
+            training_aircraft = hull.get("training_aircraft", {}).get(r.era, ())
+    if not crew_ops and r.aircraft not in training_aircraft and not aircraft_in_era(r.aircraft, era_cfg):
         svc = load_json("aircraft_service").get(r.aircraft)
         raise EraViolation(
             f"{r.aircraft} was not in service during {era_cfg['label']} "
@@ -278,6 +293,8 @@ def prepare_world(builder: "StarterBuilder") -> WorldContext:
 
     historical = snapshot(r.map, r.era, m.start_time.date(), preset)
     if bb_carrier and r.coalition == "blue":
+        if carrier_note:
+            historical = replace(historical, notes=historical.notes + (carrier_note,))
         if note := map_cfg.get("carrier", {}).get("historical_note"):
             historical = replace(historical, notes=historical.notes + (note,))
     return WorldContext(

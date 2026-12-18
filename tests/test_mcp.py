@@ -75,6 +75,11 @@ def test_catalog_pagination_and_era_map_filters():
     assert not aircraft['items']
     boats = call('sortiestarter_list_catalog', {'params':{'kind':'carriers','limit':50}}).structured_content
     assert all(not item['key'].startswith('_') for item in boats['items'])
+    cold = call('sortiestarter_list_catalog', {'params':{'kind':'carriers','era':'coldwar','limit':50}}).structured_content
+    hulls = {item['key']:item for item in cold['items']}
+    assert set(hulls) == {item['key'] for item in boats['items']}
+    assert 'coldwar' not in hulls['stennis']['historical_eras']
+    assert hulls['essex']['training_aircraft']['coldwar'] == ['F4U_1D']
     germany = call('sortiestarter_get_catalog_item', {'params':{'kind':'maps','key':'germany'}}).structured_content
     assert 'coldwar' in germany['item']['presets']
     caucasus = call('sortiestarter_get_catalog_item', {'params':{'kind':'maps','key':'caucasus'}}).structured_content

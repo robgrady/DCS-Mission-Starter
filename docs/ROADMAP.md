@@ -28,6 +28,9 @@ somebody finishes the first one.
 
 ## Where the product is today
 
+**v2.5.0** opens every supported carrier to Cold War training while
+keeping the period-specific choices recognizable.
+
 **v2.4.2** fixes Carrier ops so the flight starts on the selected deck.
 Builder names USS Forrestal in the Cold War home-base list.
 

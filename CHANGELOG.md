@@ -1,5 +1,11 @@
 # Changelog — DCS Sortie Starter
 
+## [2.5.0] — All carriers in Cold War missions
+
+- Choose any supported carrier while keeping the Cold War setting. USS Forrestal stays the default.
+- Identify cross-era ships in Builder, mission readiness and the historical notes. The MCP catalog distinguishes selectable eras from historical ones.
+- Fly the Corsair from Essex in Cold War training. Other aircraft, deck and map restrictions remain in force.
+
 ## [2.4.2] — Cold War carrier starts
 
 - Selecting Carrier ops in Builder now puts the flight on the carrier and selects a compatible aircraft if needed.

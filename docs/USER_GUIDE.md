@@ -558,10 +558,15 @@ Choose a Tomcat such as the F-14A or F-14B(U). Switch ships under
 the selected deck. Changing a land-based flight to a deck start can change
 the aircraft, so check the selected jet before downloading.
 
-The Cold War catalog covers 1965–1985. Its US deck is USS Forrestal.
-For Nimitz-class ships, select **Modern** or **GWOT**. To fly from land
-with a carrier offshore, enable **Carrier strike group** and keep a land
-airfield as home.
+**All eight carriers are selectable in Cold War.** Forrestal is the default.
+You can also choose HMS Invincible, USS Essex, or any of the five Nimitz-class
+ships, including USS John C. Stennis. To fly from land with a carrier offshore,
+enable **Carrier strike group** and keep a land airfield as home.
+
+**Cross-era training** keeps the Cold War setting and uses the ship’s own
+deck and air wing. These combinations are training adaptations. Check the
+required modules before downloading. Essex allows a Corsair deck start
+in Cold War training. The usual aircraft dates still apply at land bases.
 
 Pick a hull and you get its **real strike group**: the Roosevelt sails as CSG-9 with
 USS Lake Erie (CG-70) and DESRON 23 destroyers; the Truman as CSG-8 with USS

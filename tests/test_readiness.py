@@ -26,6 +26,9 @@ def test_selection_humans_carrier_and_survey_limits():
 
 
 @pytest.mark.parametrize('recipe, phrase',[
+ ({'era':'coldwar','aircraft':'F4U_1D','bb_carrier':True,'carrier_hull':'essex'},'not in service'),
+ ({'era':'coldwar','aircraft':'F4U_1D','home_airbase':'CARRIER','carrier_hull':'cvn_71'},'not in service'),
+ ({'era':'coldwar','aircraft':'F_14A_135_GR','home_airbase':'CARRIER','carrier_hull':'essex'},'cannot operate'),
  ({'map':'bogus'},'known theater'),({'slots':4,'veteran_wingmen':4},'veteran_wingmen'),
  ({'era':'modern','aircraft':'F_16C_50','home_airbase':'CARRIER','carrier_hull':'cvn_71'},'cannot operate'),
  ({'era':'modern','home_airbase':'CARRIER','coalition':'red'},'blue coalition')])

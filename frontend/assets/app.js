@@ -859,7 +859,8 @@ function refreshAircraft(){
     const hull = document.getElementById('carrier_hull')?.value || eraHull();
     const cls = OPT.carrier_capable.hull_class[hull];
     const allowed = OPT.carrier_capable.classes[cls] || [];
-    pool = pool.filter(a=>allowed.includes(a.key));
+    const training = OPT.carriers[hull]?.training_aircraft?.[S.era] || [];
+    pool = OPT.aircraft.filter(a=>allowed.includes(a.key) && (inEra(a) || training.includes(a.key)));
   }
   for (const a of pool)
     ac.appendChild(el(`<option value="${a.key}">${a.upcoming?'⏳ ':''}${acDisplay(a.key,a.id)}${a.kind==='helicopter'?' (helo)':''}</option>`));
@@ -874,14 +875,17 @@ function refreshCarrierUI(){
   if (!on) return;
   const hs = document.getElementById('carrier_hull');
   document.getElementById('carrier_hint').hidden = S.era !== 'coldwar';
-  const prev = hs.value;
+  const prev = hs.dataset.era === S.era ? hs.value : '';
+  hs.dataset.era = S.era;
   hs.innerHTML = '';
   const preferred = eraHull();
   const hulls = Object.entries(OPT.carriers);
   hulls.sort(([a],[b]) => Number(b===preferred) - Number(a===preferred));
   for (const [k,v] of hulls){
     if (k === '_layouts' || (S.era && !v.eras.includes(S.era))) continue;
-    hs.appendChild(el(`<option value="${k}">${v.label}${v.module?` — ${v.module}`:''}</option>`));
+    const training = S.era && !(v.historical_eras || v.eras).includes(S.era);
+    const label = [v.label, training && 'Cross-era training', v.module].filter(Boolean).join(' — ');
+    hs.appendChild(new Option(label, k));
   }
   // Default to a CATOBAR deck (full fixed-wing air wing), NOT the first option
   // in the list — in Cold War that's the V/STOL Invincible, which silently
@@ -989,7 +993,7 @@ function eraHull(){
   // default hull for the current era — prefer a CATOBAR deck (full fixed-wing
   // air wing) over a V/STOL deck (Harrier-only), so choosing the carrier does
   // not needlessly collapse the jet list to the AV-8B.
-  const ents = Object.entries(OPT.carriers).filter(([k,v])=>k!=='_layouts'&&v.eras.includes(S.era));
+  const ents = Object.entries(OPT.carriers).filter(([k,v])=>k!=='_layouts'&&(v.historical_eras || v.eras).includes(S.era));
   if(!ents.length) return null;
   const cat = ents.find(([k])=>(OPT.carrier_capable.hull_class||{})[k]==='catobar');
   return (cat||ents[0])[0];

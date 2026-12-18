@@ -1,6 +1,6 @@
 # Sortie Starter MCP
 
-Guide release **v2.4.2** · reviewed **2026-12-18**. Check the live server
+Guide release **v2.5.0** · reviewed **2026-12-18**. Check the live server
 version and canonical schema before authoring. Offline
 knowledge packs retain their own snapshot versions and cannot update themselves.
 
@@ -11,6 +11,12 @@ field to keep the standard map and historical context. Only use a listed
 `training` ID for an explicitly requested scripted Falklands exercise.
 Its `settings` define the compatible environment. Recipe links require that
 same template edition on the receiving server.
+
+For the carriers catalog, `eras` lists selectable settings. The Cold War
+filter returns every ship. Check `historical_eras` before describing a
+deployment. A carrier outside its listed historical eras is a training
+adaptation. The `training_aircraft` field lists deck-only exceptions by
+era, including `F4U_1D` on `essex` in `coldwar`.
 
 The Aerges F-104G uses aircraft key `F_104G` and DCS type `F-104G`. Select
 `coldwar` and a land airfield or air start. Query the aircraft's stores and

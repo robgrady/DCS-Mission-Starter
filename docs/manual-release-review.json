@@ -1,11 +1,11 @@
 {
-  "version": "2.4.2",
+  "version": "2.5.0",
   "documentation_required": true,
-  "reason": "Show the named carrier home option, deck selection, Cold War ship availability and the difference between starting aboard and flying from land.",
+  "reason": "Explain the full Cold War carrier selection, cross-era training label and Essex deck exception.",
   "sections_reviewed": [
     "Build a custom mission",
     "The carrier strike group"
   ],
-  "source_sha256": "617b2ef279338438edb4c57bdd89ca720017487d6e849bbaabc0acea7f265c9b",
-  "previous_source_sha256": "f8c63f35c945c0713d04bd4bacc7501ae6b2bf8f7eedda2d6bad189c44436b6a"
+  "source_sha256": "849941d9c659c6ebdf528626dc60e7b9c4679c3d672bb71d1b530424601a3022",
+  "previous_source_sha256": "617b2ef279338438edb4c57bdd89ca720017487d6e849bbaabc0acea7f265c9b"
 }

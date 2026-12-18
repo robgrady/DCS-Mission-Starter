@@ -596,6 +596,7 @@
     "essex": {
       "label": "CV-9 USS Essex (TF 58, 1944)",
       "ship": "ships.Essex",
+      "training_aircraft": {"coldwar": ["F4U_1D"]},
       "module": "WWII Assets / Marianas",
       "eras": [
         "wwii"

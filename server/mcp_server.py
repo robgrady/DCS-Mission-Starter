@@ -231,7 +231,7 @@ def sortiestarter_list_catalog(params: CatalogParams) -> dict[str, Any]:
                 continue
         # Keep list pages small; full metadata is retrieved by exact key.
         summary = {k: v for k, v in item.items() if k in
-                   ('label', 'id', 'kind', 'eras', 'maps', 'free', 'has_carrier',
+                   ('label', 'id', 'kind', 'eras', 'historical_eras', 'training_aircraft', 'maps', 'free', 'has_carrier',
                     'needs_carrier', 'needs_acls', 'default_map', 'service', 'upcoming', 'published', 'window')}
         if item.get('library'):
             summary['premise'] = item['library'].get('premise')

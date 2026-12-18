@@ -57,13 +57,20 @@ def _load_hull(hull_key: str) -> dict:
     return hull
 
 
+def available_eras(hull):
+    """Cold War allows cross-era training without changing the dated roster."""
+    return list(dict.fromkeys([*hull["eras"], "coldwar"]))
+
+
 def hulls_for_options() -> dict:
     """Hull metadata for /api/options (wizard hull picker)."""
     data = load_json("carrier_decks")
     out = {}
     for key in data["hulls"]:
         h = _load_hull(key)
-        out[key] = {"label": h["label"], "eras": h["eras"], "module": h["module"],
+        out[key] = {"label": h["label"], "eras": available_eras(h),
+                    "historical_eras": h["eras"], "module": h["module"],
+                    "training_aircraft": h.get("training_aircraft", {}),
                     "deck_aircraft": h["deck_aircraft"]}
     out["_layouts"] = {k: v["label"] for k, v in data["layouts"].items()}
     return out

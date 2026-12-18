@@ -30,7 +30,7 @@ def _offset(pos, meters, bearing_deg):
 def add_carrier_group(m, country, era, side, map_cfg, weather, comms, warnings,
                       hull_key=None):
     from .resolver import resolve
-    from .deck import _load_hull
+    from .deck import _load_hull, available_eras
     anchor_cfg = map_cfg.get("carrier")
     if not anchor_cfg:
         warnings.append("map has no carrier anchor - carrier group skipped")
@@ -41,7 +41,7 @@ def add_carrier_group(m, country, era, side, map_cfg, weather, comms, warnings,
         warnings.append(f"no {era}/{side} carrier defined - carrier group skipped")
         return None, None
     hull = _load_hull(hull_key)
-    if era not in hull["eras"]:
+    if era not in available_eras(hull):
         warnings.append(f"{hull['label']} is not a {era} hull - carrier skipped")
         return None, None
 

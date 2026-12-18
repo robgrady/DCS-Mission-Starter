@@ -235,3 +235,55 @@ def test_cold_war_carrier_ops_selects_forrestal_and_links_the_flight(site, tmp_p
     player = next(g for g in groups('plane') if any(
         u['skill'] in ('Player', 'Client') for u in g['units'].values()))
     assert player['route']['points'][1]['linkUnit'] == ship['unitId']
+
+
+def test_every_cold_war_deck_survives_sharing_and_generation(site, tmp_path):
+    import zipfile
+    from dcs import lua
+    from missiongen import Recipe, generate
+    from missiongen.resolver import load_json, resolve
+    from missiongen.readiness import selection_report
+
+    hulls = load_json('carrier_decks')['hulls']
+    pw = pytest.importorskip('playwright.sync_api')
+    with pw.sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        page.goto(site + '/?v=builder&step=theater')
+        page.click('#eras [data-k=coldwar]')
+        page.click('#maps [data-k=syria]')
+        page.click('#kinds [data-k=carrier]')
+        page.click('.rstep[data-key=flight]')
+        assert page.input_value('#carrier_hull') == 'forrestal'
+        choices = page.locator('#carrier_hull option').evaluate_all(
+            'opts => Object.fromEntries(opts.map(o => [o.value, o.text]))')
+        assert choices.keys() == hulls.keys()
+        for key, hull in hulls.items():
+            training = 'coldwar' not in hull['eras']
+            assert ('Cross-era training' in choices[key]) == training
+            page.select_option('#carrier_hull', key)
+            rc = page.evaluate('decodeRecipe(encodeRecipe(recipe()))')
+            assert rc['carrier_hull'] == key and rc['era'] == 'coldwar'
+            assert rc['home_airbase'] == 'CARRIER' and rc['aircraft']
+            if key == 'essex':
+                assert rc['aircraft'] == 'F4U_1D'
+            recipe = Recipe.from_dict(rc)
+            warnings = selection_report(recipe)['warnings']
+            assert any('Cross-era training' in w for w in warnings) == training
+            path = tmp_path / f'{key}.miz'
+            generate(recipe, str(path))
+            with zipfile.ZipFile(path) as archive:
+                m = lua.loads(archive.read('mission').decode())['mission']
+            countries = m['coalition']['blue']['country'].values()
+            ships = [u for c in countries for g in c.get('ship', {}).get('group', {}).values()
+                     for u in g['units'].values() if u['type'] == resolve(hull['ship']).id]
+            assert len(ships) == 1, key
+            player = next(g for c in countries for g in c.get('plane', {}).get('group', {}).values()
+                          if any(u.get('skill') in ('Player', 'Client') for u in g['units'].values()))
+            assert player['route']['points'][1]['linkUnit'] == ships[0]['unitId']
+            assert 1965 <= m['date']['Year'] <= 1985
+        page.select_option('#carrier_hull', 'stennis')
+        page.reload()
+        page.wait_for_function("document.getElementById('carrier_hull').value === 'stennis'")
+        assert page.evaluate("recipe().home_airbase") == 'CARRIER'
+        browser.close()
