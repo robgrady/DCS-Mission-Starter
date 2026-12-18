@@ -183,3 +183,55 @@ def test_manual_capture_waits_for_slow_options_and_initial_navigation(site):
         page.wait_for_timeout(400)
         assert page.locator('main').is_visible()
         browser.close()
+
+
+@pytest.mark.parametrize('width', [390, 1280])
+def test_cold_war_carrier_ops_selects_forrestal_and_links_the_flight(site, tmp_path, width):
+    import zipfile
+    from dcs import lua
+    from missiongen import Recipe, generate
+
+    pw = pytest.importorskip('playwright.sync_api')
+    with pw.sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={'width': width, 'height': 900})
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto(site + '/?v=builder&step=theater')
+        page.click('#eras [data-k=coldwar]')
+        page.click('#maps [data-k=syria]')
+        assert 'USS Forrestal' in page.locator('#home option[value=CARRIER]').inner_text()
+        assert page.input_value('#home') != 'CARRIER'
+        page.click('#kinds [data-k=carrier]')
+        page.click('.rstep[data-key=flight]')
+        assert page.is_visible('#carrier_hull')
+        assert page.input_value('#carrier_hull') == 'forrestal'
+        assert page.input_value('#home') == 'CARRIER'
+        assert page.input_value('#aircraft').startswith('F_14')
+        page.select_option('#carrier_hull', 'invincible')
+        assert page.input_value('#aircraft') == 'AV8BNA'
+        assert 'Invincible' in page.locator('#home option:checked').inner_text()
+        page.select_option('#carrier_hull', 'forrestal')
+        page.select_option('#aircraft', 'F_14B_U')
+        rc = page.evaluate('decodeRecipe(encodeRecipe(recipe()))')
+        assert rc['home_airbase'] == 'CARRIER' and rc['carrier_hull'] == 'forrestal'
+        assert rc['bb_carrier'] and rc['aircraft'] == 'F_14B_U'
+        page.select_option('#coalition', 'red')
+        assert page.locator('#home option[value=CARRIER]').count() == 0
+        assert not page.is_visible('#carrier_hull')
+        assert not errors
+        browser.close()
+
+    path = tmp_path / 'forrestal.miz'
+    generate(Recipe.from_dict(rc), str(path))
+    with zipfile.ZipFile(path) as archive:
+        mission = lua.loads(archive.read('mission').decode())['mission']
+    countries = mission['coalition']['blue']['country'].values()
+    def groups(kind):
+        for country in countries:
+            yield from country.get(kind, {}).get('group', {}).values()
+    ship = next(u for g in groups('ship') for u in g['units'].values()
+                if 'Forrestal' in u['name'])
+    player = next(g for g in groups('plane') if any(
+        u['skill'] in ('Player', 'Client') for u in g['units'].values()))
+    assert player['route']['points'][1]['linkUnit'] == ship['unitId']

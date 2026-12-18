@@ -1,14 +1,11 @@
 {
-  "version": "2.4.1",
-  "documentation_required": false,
-  "reason": "Only the test workflow and release checks changed. Mission generation, downloads, settings and pilot instructions are unchanged.",
+  "version": "2.4.2",
+  "documentation_required": true,
+  "reason": "Show the named carrier home option, deck selection, Cold War ship availability and the difference between starting aboard and flying from land.",
   "sections_reviewed": [
-    "Start here",
-    "Practice a drill in Fly Now",
-    "Fly a Proud Phantom group mission",
     "Build a custom mission",
-    "Choose a base template"
+    "The carrier strike group"
   ],
-  "source_sha256": "f8c63f35c945c0713d04bd4bacc7501ae6b2bf8f7eedda2d6bad189c44436b6a",
+  "source_sha256": "617b2ef279338438edb4c57bdd89ca720017487d6e849bbaabc0acea7f265c9b",
   "previous_source_sha256": "f8c63f35c945c0713d04bd4bacc7501ae6b2bf8f7eedda2d6bad189c44436b6a"
 }

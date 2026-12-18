@@ -769,7 +769,7 @@
       "identity_note": "pennant R05 -> TACAN 5X; RN voice callsign not publicly documented - keeps 'Mother'"
     },
     "forrestal": {
-      "label": "CV-59 Forrestal (CVW-6, 1980s Med)",
+      "label": "CV-59 USS Forrestal (CVW-6, 1980s Med)",
       "ship": "ships.Forrestal",
       "module": "F-14 Tomcat",
       "eras": [

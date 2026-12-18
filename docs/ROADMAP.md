@@ -28,6 +28,9 @@ somebody finishes the first one.
 
 ## Where the product is today
 
+**v2.4.2** fixes Carrier ops so the flight starts on the selected deck.
+Builder names USS Forrestal in the Cold War home-base list.
+
 **v2.4.1** shortens development checks with feature-specific test runs
 and shared test missions. Release checks continue to cover the full suite.
 

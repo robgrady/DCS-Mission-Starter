@@ -1167,7 +1167,7 @@
     <div class="row">
       <div><label for="coalition">Your side</label><select id="coalition">
         <option value="blue">Blue</option><option value="red">Red</option></select></div>
-      <div><label for="home">Home airbase</label><select id="home"></select></div>
+      <div><label for="home">Home airbase or carrier</label><select id="home"></select></div>
       <div><label for="aircraft">Aircraft (full DCS roster)</label><select id="aircraft"></select></div>
       <div><label for="callsign">Flight callsign</label>
         <input type="text" id="callsign" maxlength="20" placeholder="Gypsy"
@@ -1457,7 +1457,8 @@
   </div>
   <div class="step" id="carrierstep"><h2><span class="n">6</span>Carrier deck configuration<span class="hdrval" id="hv_carrier"></span></h2>
     <div class="row">
-      <div><label for="carrier_hull">Hull</label><select id="carrier_hull"></select></div>
+      <div><label for="carrier_hull">Carrier ship</label><select id="carrier_hull" aria-describedby="carrier_hint"></select>
+        <small id="carrier_hint" hidden>USS Forrestal is the US deck for 1965–1985. For Nimitz-class carriers, choose Modern or GWOT.</small></div>
       <div><label for="carrier_layout">Deck layout (real-world states)</label><select id="carrier_layout"></select></div>
     </div>
     <label id="deckac_label">Aircraft on deck</label>

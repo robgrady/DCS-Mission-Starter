@@ -88,7 +88,7 @@ const MISSION_KINDS = [
    patch:{bb_targets:true, bb_sams:true, threat_tier:"heavy", threat_intensity:4,
           bb_tanker:true, bb_awacs:true, bb_range:false}},
   {k:"carrier", label:"Carrier ops", blurb:"Off the deck of a real strike group",
-   what:"You start on the deck of a real strike group, with the air wing's tanker and Hawkeye up.",
+   what:"Start on the carrier. In Flight, choose the ship and a compatible aircraft. Tanker and AWACS support are enabled.",
    patch:{bb_carrier:true, bb_tanker:true, bb_awacs:true, bb_targets:false,
           bb_range:false}},
   {k:"training", label:"Training", blurb:"Range work with the threats turned down",
@@ -99,16 +99,9 @@ const MISSION_KINDS = [
 
 function kindDef(k){ return MISSION_KINDS.find(m=>m.k===k) || MISSION_KINDS[0]; }
 
-// Carrier ops needs a carrier-capable airframe AND a map with a sea to sail
-// on. Rather than let the card fail after the fact, it's disabled with the
-// reason on it — a control that explains why it can't be used beats one that
-// silently doesn't work.
+// Use the same available bases as Flight, including coalition and map gates.
 function kindAvailable(k){
-  if (k !== "carrier") return true;
-  try { return !!(OPT && OPT.maps[S.map] && OPT.maps[S.map].carrier !== false
-                  && document.getElementById('bb_carrier')
-                  && !document.getElementById('bb_carrier').closest('.block')?.classList.contains('dis')); }
-  catch(e){ return true; }
+  return k !== "carrier" || !!document.querySelector('#home option[value="CARRIER"]');
 }
 
 function renderKinds(){
@@ -118,7 +111,7 @@ function renderKinds(){
   for (const m of MISSION_KINDS){
     const ok = kindAvailable(m.k);
     const c = el(`<div class="card${ok?'':' dis'}${S.kind===m.k?' sel':''}" data-k="${m.k}">`
-      + `<b>${m.label}</b><small>${ok ? m.blurb : 'Needs a carrier-capable jet and a coastal map'}</small></div>`);
+      + `<b>${m.label}</b><small>${ok ? m.blurb : 'Choose Blue in Flight and a map with carrier waters'}</small></div>`);
     if (ok) c.onclick = ()=>pickKind(m.k);
     box.appendChild(c);
   }
@@ -158,6 +151,10 @@ function pickKind(k, silent){
       el_.value = v;
     }
     el_.dispatchEvent(new Event('change', {bubbles:true}));
+  }
+  if (k === 'carrier' && !silent && kindAvailable(k)){
+    document.getElementById('home').value = 'CARRIER';
+    onHomeChange();
   }
   if (m.patch.threat_intensity != null && typeof setIntensityLabel === 'function')
     setIntensityLabel(m.patch.threat_intensity);
@@ -578,7 +575,7 @@ function initializeOptions() {
   const maps = document.getElementById('maps');
   for (const [k,v] of Object.entries(OPT.maps)){
     const c = el(`<div class="card" data-k="${k}"><b>${v.label}</b><small>${v.free?'Free terrain':'Paid terrain'}</small></div>`);
-    c.onclick = ()=>{ terrainBases.switchContext(k,S.era); if(S.map!==k) S.engineSettings=retainAuthoredRoute(); S.map=k; sel(maps,c); refreshEraGating(); fillHome(); refreshDressUI(); renderCorridors(); sum(); };
+    c.onclick = ()=>{ terrainBases.switchContext(k,S.era); if(S.map!==k) S.engineSettings=retainAuthoredRoute(); S.map=k; sel(maps,c); fillHome(); refreshEraGating(); refreshDressUI(); renderCorridors(); sum(); };
     maps.appendChild(c);
   }
   // Library era filter, built from OPT.eras rather than typed into the HTML.
@@ -600,7 +597,7 @@ function initializeOptions() {
         S.map = valid;
         sel(document.getElementById('maps'), document.querySelector(`#maps .card[data-k="${valid}"]`));
       }
-      refreshEraGating(); fillHome(); refreshDressUI(); renderCorridors(); sum(); };
+      fillHome(); refreshEraGating(); refreshDressUI(); renderCorridors(); sum(); };
     eras.appendChild(c);
   }
   initFlightMode();
@@ -660,7 +657,7 @@ function initializeOptions() {
   refreshCarrierUI();
   document.getElementById('carrier_hull').onchange = ()=>{ refreshDeckAircraft(); refreshAircraft(); sum(); };
   bindCarrierRecipeChanges();
-  document.getElementById('coalition').onchange = ()=>{ fillHome(); refreshDressUI(); sum(); };
+  document.getElementById('coalition').onchange = ()=>{ fillHome(); refreshAircraft(); refreshDressUI(); sum(); };
   document.getElementById('bb_dressing').addEventListener('change', refreshDressUI);
   document.getElementById('dress_theme').onchange = ()=>{
     onThemeChange();
@@ -876,9 +873,13 @@ function refreshCarrierUI(){
   const on = document.getElementById('bb_carrier')?.checked;
   if (!on) return;
   const hs = document.getElementById('carrier_hull');
+  document.getElementById('carrier_hint').hidden = S.era !== 'coldwar';
   const prev = hs.value;
   hs.innerHTML = '';
-  for (const [k,v] of Object.entries(OPT.carriers)){
+  const preferred = eraHull();
+  const hulls = Object.entries(OPT.carriers);
+  hulls.sort(([a],[b]) => Number(b===preferred) - Number(a===preferred));
+  for (const [k,v] of hulls){
     if (k === '_layouts' || (S.era && !v.eras.includes(S.era))) continue;
     hs.appendChild(el(`<option value="${k}">${v.label}${v.module?` — ${v.module}`:''}</option>`));
   }
@@ -887,7 +888,7 @@ function refreshCarrierUI(){
   // collapses the jet roster to the AV-8B. eraHull() prefers a catobar hull;
   // the Invincible/Harrier is still selectable for a deliberate V/STOL mission.
   if ([...hs.options].some(o=>o.value===prev)) hs.value = prev;
-  else { const def = eraHull(); if (def && [...hs.options].some(o=>o.value===def)) hs.value = def; }
+  else if (preferred) hs.value = preferred;
   refreshDeckAircraft();
 }
 function restoreCarrierRecipe(r){
@@ -1010,16 +1011,28 @@ function fillHome(){
   // users onto the boat, which also collapsed the jet list to carrier-capable
   // only (and to the AV-8B when the era's default hull was a Harrier deck).
   list.forEach(n=>h.appendChild(el(`<option value="${n}">${n}${civ.has(n)?' — civilian':''}</option>`)));
-  if (side==='blue' && OPT.maps[S.map].has_carrier && eraHull())
-    h.appendChild(el(`<option value="CARRIER">⚓ The carrier (start on the boat)</option>`));
+  if (side==='blue' && OPT.maps[S.map].has_carrier && eraHull()){
+    h.appendChild(new Option('', 'CARRIER'));
+    syncCarrierName();
+  }
   if ([...h.options].some(o=>o.value===prev)) h.value = prev;
   else h.selectedIndex = 0;     // default to the first land base, never the carrier
   h.onchange = onHomeChange;
+}
+function syncCarrierName(){
+  const option = document.querySelector('#home option[value="CARRIER"]');
+  if (!option) return;
+  const selected = OPT.carriers[document.getElementById('carrier_hull').value];
+  const hull = selected?.eras.includes(S.era) ? selected : OPT.carriers[eraHull()];
+  const label = '⚓ ' + hull.label.split(' (')[0] + ' — carrier deck';
+  if (option.textContent !== label) option.textContent = label;
 }
 function onHomeChange(){
   const isCarrier = document.getElementById('home').value === 'CARRIER';
   const cb = document.getElementById('bb_carrier');
   if (isCarrier && !cb.checked){ cb.checked = true; refreshCarrierUI(); }
+  if (isCarrier && document.getElementById('start').value === 'air')
+    document.getElementById('start').value = 'warm';
   refreshAircraft();
   sum();
 }
@@ -1540,6 +1553,7 @@ function sum(){
   globalThis.routeEditor?.sync();
   if(!OPT) return;
   terrainBases.sync();
+  syncCarrierName();
   refreshWingmen();
   syncThreatPreset();
   refreshCommTable();

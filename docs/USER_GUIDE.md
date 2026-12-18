@@ -550,6 +550,19 @@ the API (`{"comms": {"tanker": 271.5}}`).
 
 ## The carrier strike group
 
+**To start on USS Forrestal**, choose **Cold War**, a map with carrier
+waters such as Syria, and **Carrier ops** in Builder. In **Flight**, use
+**Blue** and check **Home airbase or carrier** for **CV-59 USS Forrestal**.
+Choose a Tomcat such as the F-14A or F-14B(U). Switch ships under
+**Carrier deck configuration → Carrier ship**. The aircraft list follows
+the selected deck. Changing a land-based flight to a deck start can change
+the aircraft, so check the selected jet before downloading.
+
+The Cold War catalog covers 1965–1985. Its US deck is USS Forrestal.
+For Nimitz-class ships, select **Modern** or **GWOT**. To fly from land
+with a carrier offshore, enable **Carrier strike group** and keep a land
+airfield as home.
+
 Pick a hull and you get its **real strike group**: the Roosevelt sails as CSG-9 with
 USS Lake Erie (CG-70) and DESRON 23 destroyers; the Truman as CSG-8 with USS
 Gettysburg; the Forrestal as a 1980s Med battle group with USS Ticonderoga. Screen
@@ -557,7 +570,7 @@ stations follow doctrine: plane-guard destroyer astern, AAW cruiser on the beam,
 pickets on the bow quarters. The group steams into wind on BRC.
 
 **Iraq also supports carriers in the Gulf.** In Builder, enable Carrier strike
-group and select **CARRIER** as home base for a carrier-capable aircraft. The
+group and select the named carrier as home base for a carrier-capable aircraft. The
 authored position is offshore at 28.8°N / 49.65°E; the steaming heading stays
 within the checked sea-room window. Regional scenery detail varies. The
 strike group is a training adaptation, not a verified naval deployment; Cold

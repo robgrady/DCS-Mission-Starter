@@ -1,5 +1,10 @@
 # Changelog — DCS Sortie Starter
 
+## [2.4.2] — Cold War carrier starts
+
+- Selecting Carrier ops in Builder now puts the flight on the carrier and selects a compatible aircraft if needed.
+- Find CV-59 USS Forrestal by name in Flight. Changing ships updates the home-base label and aircraft list. The Cold War picker explains where to find Nimitz-class carriers.
+
 ## [2.4.1] — Faster development checks
 
 - Choose a quick check, one or more of 21 feature areas, or the full release suite. The release script requires pytest and runs the entire suite.

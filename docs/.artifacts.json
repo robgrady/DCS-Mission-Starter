@@ -1,11 +1,11 @@
 {
  "docs/DCS_Mission_Starter_Guide.pdf": {
-  "docs/USER_GUIDE.md": "f8c63f35c945c071",
+  "docs/USER_GUIDE.md": "617b2ef279338438",
   "docs/img/guide-first-flight-0.3.0.png": "15b29db1a1aaad9f",
   "docs/img/guide-fly-now.png": "ec4a85cd85a9ccbb",
-  "docs/img/hero.png": "caadb08919fd8397",
-  "docs/img/review.png": "2659e377c5330fd6",
-  "missiongen/__init__.py": "d128952dabbfc0b5",
+  "docs/img/hero.png": "c6f89c92aff3a711",
+  "docs/img/review.png": "af7d975a83345726",
+  "missiongen/__init__.py": "e597afdf4d34025d",
   "missiongen/authentic.py": "bb016757ea3cf784",
   "missiongen/data/brand/LICENSE-lucide.txt": "b495047bd93a9b06",
   "missiongen/data/brand/authentic_media.png": "2911b84231788ed2",
@@ -40,7 +40,7 @@
   "scripts/build_wk_voiceover_sheet.py": "054021c012eda7a4"
  },
  "docs/historical_coverage.html": {
-  "missiongen/__init__.py": "d128952dabbfc0b5",
+  "missiongen/__init__.py": "e597afdf4d34025d",
   "missiongen/corridor_chart.py": "d98a5d9f8e7edfd7",
   "missiongen/data/eras.json": "3ca3c51d40275450",
   "missiongen/data/historical_coverage.json": "71262d9d7725d130",
@@ -53,7 +53,7 @@
  },
  "docs/historical_library.html": {
   "frontend/assets/historical-library.js": "97726417a3436634",
-  "missiongen/__init__.py": "d128952dabbfc0b5",
+  "missiongen/__init__.py": "e597afdf4d34025d",
   "missiongen/data/historical_library.json": "e22b7145e869741b",
   "missiongen/data/maps.json": "7af05a830d97b3ae",
   "missiongen/historical_library.py": "3a01123f594a6aed",
@@ -67,7 +67,7 @@
  "docs/img/hero.png": {
   "frontend/assets/accounts.css": "05dab03dcf7e4bb8",
   "frontend/assets/accounts.js": "1d5432ed64cc410f",
-  "frontend/assets/app.js": "7535c6be29068778",
+  "frontend/assets/app.js": "e8b7bfee25ead84e",
   "frontend/assets/comm-controller.js": "8b845b47eda667d0",
   "frontend/assets/first-flight.js": "5deb1fd2d3258b89",
   "frontend/assets/fly-now.js": "43f567162048fed9",
@@ -85,7 +85,7 @@
   "frontend/assets/route-editor.js": "45ce2cb3c2378e39",
   "frontend/assets/terrain-bases.js": "e8166399ef1ac1cc",
   "frontend/assets/user-guide.css": "0ba79a67309a4441",
-  "frontend/index.html": "88d6616b3cc1ecad",
+  "frontend/index.html": "3841e9ee05e8f1a0",
   "scripts/artifacts.py": "0cc2fd80ef637737",
   "scripts/capture_screenshots.py": "d499f9a0b9e71a0a"
  },
@@ -101,7 +101,7 @@
   "scripts/build_corridor_charts.py": "9963c541e9f4a3ab"
  },
  "docs/research/HISTORICAL_AIRSPACE_RESEARCH.md": {
-  "missiongen/__init__.py": "d128952dabbfc0b5",
+  "missiongen/__init__.py": "e597afdf4d34025d",
   "missiongen/data/historical_coverage.json": "71262d9d7725d130",
   "missiongen/historical_coverage.py": "e658a6f672a6c9db",
   "scripts/artifacts.py": "0cc2fd80ef637737",
@@ -131,7 +131,7 @@
   "scripts/build_wk_coach_cards.py": "94c929ceb10266c6"
  },
  "packs/wk_proud_phantom.sspack": {
-  "missiongen/__init__.py": "d128952dabbfc0b5",
+  "missiongen/__init__.py": "e597afdf4d34025d",
   "missiongen/_determinism.py": "06395ce0d27e8e62",
   "missiongen/aar.py": "aa86bfe82da61e81",
   "missiongen/aar_grade.py": "7b289c17d8184251",
@@ -201,7 +201,7 @@
   "missiongen/data/brand/fonts/SourceSerif4-VF.ttf": "97b2d4da6e3cb494",
   "missiongen/data/callsigns.json": "37dce0bf9dfa854d",
   "missiongen/data/carrier_capable.json": "3024d319caa57c85",
-  "missiongen/data/carrier_decks.json": "db78304e094d22ea",
+  "missiongen/data/carrier_decks.json": "187b5a47d94df1b2",
   "missiongen/data/checkride/checkride_crit_1.png": "534346efaf606680",
   "missiongen/data/checkride/checkride_crit_2.png": "3aaa26d7389663ac",
   "missiongen/data/checkride/checkride_crit_3.png": "1b2b80777f0fc7f0",
