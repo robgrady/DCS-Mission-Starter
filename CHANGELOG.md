@@ -1,5 +1,10 @@
 # Changelog — DCS Sortie Starter
 
+## [2.6.0] — Park A-6E Intruders on US carrier decks
+
+- Select the A-6E Intruder on the five Nimitz-class ships. Forrestal retains its existing Intruders. The parked aircraft list now shows recognizable names.
+- Keep parked aircraft choices when refreshing the same deck. Intruders use large spots on Nimitz-class layouts and get priority when parking space is limited.
+
 ## [2.5.0] — All carriers in Cold War missions
 
 - Choose any supported carrier while keeping the Cold War setting. USS Forrestal stays the default.

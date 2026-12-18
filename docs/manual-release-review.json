@@ -1,11 +1,10 @@
 {
-  "version": "2.5.0",
+  "version": "2.6.0",
   "documentation_required": true,
-  "reason": "Explain the full Cold War carrier selection, cross-era training label and Essex deck exception.",
+  "reason": "Explain A-6E parking, supported decks and the difference between parked aircraft and the player flight.",
   "sections_reviewed": [
-    "Build a custom mission",
     "The carrier strike group"
   ],
-  "source_sha256": "849941d9c659c6ebdf528626dc60e7b9c4679c3d672bb71d1b530424601a3022",
-  "previous_source_sha256": "617b2ef279338438edb4c57bdd89ca720017487d6e849bbaabc0acea7f265c9b"
+  "source_sha256": "b4e3c9a2f1768e063ac5feffde1541db95e3e761cc6167e5082e8cd58c25ece3",
+  "previous_source_sha256": "849941d9c659c6ebdf528626dc60e7b9c4679c3d672bb71d1b530424601a3022"
 }

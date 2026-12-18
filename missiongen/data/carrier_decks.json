@@ -10,6 +10,7 @@
         "gwot"
       ],
       "deck_aircraft": [
+        "planes.A6E",
         "planes.FA_18C_hornet",
         "planes.F_14B",
         "planes.E_2C",

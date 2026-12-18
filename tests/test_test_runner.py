@@ -58,7 +58,7 @@ def test_target_selection_preserves_order_without_repeating_overlaps():
     assert 'tests/test_every_map_builds.py' in args
     assert 'tests/test_accounts.py' not in args
     assert args[-4:] == ['-n', '4', '--dist', 'loadfile']
-    assert runner.worker_count(False, cpus=14, targets=['carrier']) == 3
+    assert runner.worker_count(False, cpus=14, targets=['carrier']) == 4
 
 
 def test_template_matrix_can_spread_independent_builds_across_workers():
@@ -88,7 +88,7 @@ def test_cli_passes_through_filters_exit_status_and_isolates_data(monkeypatch):
         assert cwd == runner.ROOT
         assert cmd[1:3] == ['-m', 'pytest']
         assert cmd[3:] == ['tests/test_boat_card.py', 'tests/test_case3.py',
-                           'tests/test_iraq_carrier.py', '-q', '--durations=20', '-k', 'smoke']
+                           'tests/test_iraq_carrier.py', 'tests/test_intruder_deck.py', '-q', '--durations=20', '-k', 'smoke']
         for store in ('ACCOUNTS', 'PACKS', 'CREDITS', 'SPONSOR', 'CONTACT', 'ANALYTICS'):
             stores.append(Path(env[f'{store}_DATA_DIR']))
         assert len(set(stores)) == 6

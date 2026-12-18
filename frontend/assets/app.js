@@ -953,14 +953,24 @@ function refreshPatternUI(){
     if (helo.disabled && kind.value === 'helicopter') kind.value = 'fighter';
   }
 }
+const DECK_LABELS = {
+  A6E: 'A-6E Intruder', F_14A: 'F-14A Tomcat', F_14B: 'F-14B Tomcat',
+  FA_18C_hornet: 'F/A-18C Hornet', E_2C: 'E-2C Hawkeye', S_3B: 'S-3B Viking',
+  SH_60B: 'SH-60B Seahawk', AV8BNA: 'AV-8B Harrier', F4U_1D: 'F4U-1D Corsair'
+};
 function refreshDeckAircraft(){
-  const hull = OPT.carriers[document.getElementById('carrier_hull').value];
+  const ship = document.getElementById('carrier_hull').value;
+  const hull = OPT.carriers[ship];
   const da = document.getElementById('deck_aircraft');
+  if (da.dataset.ship === ship) return;
+  da.dataset.ship = ship;
   da.innerHTML = '';
   if (!hull) return;
   for (const ref of hull.deck_aircraft){
     const key = ref.split('.').pop();
-    da.appendChild(el(`<label class="block"><input type="checkbox" class="deckac" value="${key}" checked><span><b>${key.replace(/_/g,'-')}</b><small>parked on deck</small></span></label>`));
+    const name = DECK_LABELS[key] || key.replace(/_/g,'-');
+    const checked = key !== 'A6E' || ship === 'forrestal';
+    da.appendChild(el(`<label class="block"><input type="checkbox" class="deckac" value="${key}" ${checked?'checked':''}><span><b>${name}</b><small>parked on deck</small></span></label>`));
   }
 }
 function refreshEraGating(){

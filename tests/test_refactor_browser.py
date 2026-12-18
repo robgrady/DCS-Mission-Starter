@@ -287,3 +287,34 @@ def test_every_cold_war_deck_survives_sharing_and_generation(site, tmp_path):
         page.wait_for_function("document.getElementById('carrier_hull').value === 'stennis'")
         assert page.evaluate("recipe().home_airbase") == 'CARRIER'
         browser.close()
+
+
+@pytest.mark.parametrize('width', [390, 1440])
+def test_intruder_is_optional_on_nimitz_and_persists_without_changing_player(site, width):
+    pw = pytest.importorskip('playwright.sync_api')
+    with pw.sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={'width': width, 'height': 900})
+        page.goto(site + '/?v=builder&step=theater')
+        page.click('#eras [data-k=coldwar]')
+        page.click('#maps [data-k=syria]')
+        page.click('#kinds [data-k=carrier]')
+        page.click('.rstep[data-key=flight]')
+        option = page.get_by_role('checkbox', name='A-6E Intruder')
+        assert option.is_checked()
+        page.select_option('#carrier_hull', 'stennis')
+        assert not option.is_checked()
+        player = page.input_value('#aircraft')
+        option.check()
+        page.select_option('#carrier_layout', 'recovery')
+        assert page.input_value('#aircraft') == player
+        assert page.evaluate("decodeRecipe(encodeRecipe(recipe())).carrier_deck_aircraft.includes('A6E')")
+        page.reload()
+        page.wait_for_function("document.getElementById('carrier_hull').value === 'stennis'")
+        page.click('.rstep[data-key=flight]')
+        assert option.is_checked()
+        option.uncheck()
+        assert not page.evaluate("recipe().carrier_deck_aircraft.includes('A6E')")
+        page.select_option('#carrier_hull', 'invincible')
+        assert option.count() == 0
+        browser.close()

@@ -130,7 +130,9 @@ def _place_linked_raw(m, country, name, type_str, ship_unit, brc_deg,
 
 
 # minimum clear distance between parked aircraft centers, by size class (meters)
-LARGE_TYPES = ("F-14", "E-2", "S-3")
+# Keep Intruders in Tomcat-spaced positions. The deck roster puts the
+# optional A6E first so it also gets a spot on single-row layouts.
+LARGE_TYPES = ("F-14", "E-2", "S-3", "A6E")
 MIN_SEP = {"small-small": 9.0, "mixed": 11.0, "large-large": 13.0}
 
 

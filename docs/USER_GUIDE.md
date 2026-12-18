@@ -592,7 +592,15 @@ complete; a DCS flight check remains.
 - **Launch** — cats, JBDs, and taxi flow clear; spares spotted aft.
 - **Packed** — port-visit deck, everything fouled including the angle. No-fly.
 
-Check the aircraft types you want on deck; rows are spotted one squadron per row.
+**To park an A-6E Intruder**, open **Flight → Carrier deck configuration →
+Aircraft on deck**. Check **A-6E Intruder** on any Nimitz-class ship.
+Forrestal includes it by default. This adds parked aircraft and leaves your
+own flight unchanged. Essex and Invincible use different deck rosters.
+
+The layout limits how many types fit. On Nimitz-class ships a selected
+Intruder gets the first large spot or row. Clear its checkbox to give
+that space back to the other aircraft. Choose **Packed** for display only.
+
 Deck equipment (tugs, MJ-1 loaders, crash gear) sits at real stations. Optionally
 launch the air wing's **CAP** (2-ship on the threat axis at 25k, e.g. VFA-146
 Blue Diamonds) and **E-2 Hawkeye** AEW orbit covering the force.

@@ -33,7 +33,7 @@ TARGETS = {
     'accounts': 'accounts account_browser mission_sharing contact credits',
     'aircraft': 'f104g pending_aircraft loadout_shape loadouts player_loadout static_liveries pydcs_patches',
     'builder': 'builder_ux recipe_contract architecture_contracts readiness exact_authoring precision_recipe veteran_wingmen separate_client_groups',
-    'carrier': 'boat_card case3 iraq_carrier',
+    'carrier': 'boat_card case3 iraq_carrier intruder_deck',
     'comms': 'commplan comms_truth fieldguide saydo',
     'docs': 'admin_docs user_guide_browser docs_fresh sources release_identity theater_chart',
     'engine': 'determinism generation_capacity phase_contracts placement_baselines red_air_placement regressions pydcs_patches',
