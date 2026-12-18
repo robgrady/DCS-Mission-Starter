@@ -1,12 +1,14 @@
 {
-  "version": "2.4.0",
-  "documentation_required": true,
-  "reason": "Explain how to use the hosted Dark_S3ntry templates, required DCS terrain and aircraft, and how saved links work across servers.",
+  "version": "2.4.1",
+  "documentation_required": false,
+  "reason": "Only the test workflow and release checks changed. Mission generation, downloads, settings and pilot instructions are unchanged.",
   "sections_reviewed": [
+    "Start here",
     "Practice a drill in Fly Now",
+    "Fly a Proud Phantom group mission",
     "Build a custom mission",
     "Choose a base template"
   ],
   "source_sha256": "f8c63f35c945c0713d04bd4bacc7501ae6b2bf8f7eedda2d6bad189c44436b6a",
-  "previous_source_sha256": "91c7af9924568ae09b8f075527be57a6d32300ba338619c53373904f11a527f0"
+  "previous_source_sha256": "f8c63f35c945c0713d04bd4bacc7501ae6b2bf8f7eedda2d6bad189c44436b6a"
 }

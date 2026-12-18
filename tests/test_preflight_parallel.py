@@ -1,91 +1,55 @@
-"""The release gate runs the suite in parallel — correctly, and optionally.
-
-Two ways to get this wrong, and both are silent:
-
-1. Parallelise with the DEFAULT distribution. Several modules share a
-   module-scoped fixture that generates an entire mission (`built`,
-   `built_green`, `built_drag`, `built_full_ramp`). pytest-xdist's default
-   `--dist load` hands out individual tests, so a module split across N
-   workers builds its mission N times. That is not just slower than
-   `--dist loadfile`; on a two-core box it can be slower than running
-   serially, while looking exactly like a speed-up in the command line.
-
-2. Make pytest-xdist REQUIRED. preflight.sh has to work on a fresh unzip of
-   the release, on Rob's machine, before the launcher has built its venv —
-   that is the entire reason the pytest step is written as "skip if pytest
-   isn't importable" rather than "fail". A hard `-n auto` turns the release's
-   own recovery check into an install error.
-
-These are text guards on the script, which is a weaker instrument than
-reading a number back out of an artifact. They are here because the failure
-they describe leaves no artifact to read: the wrong distribution produces a
-correct, green, slow test run.
-"""
-
-import re
+"""Exercise the real shell and test runner with an isolated, recording pytest."""
+import json
+import os
 from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-PREFLIGHT = ROOT / "scripts" / "preflight.sh"
 
 
-@pytest.fixture(scope="module")
-def src():
-    return PREFLIGHT.read_text()
-
-
-def _pytest_invocation(src):
-    """The line that actually runs the suite (not the advice in the note)."""
-    lines = [l for l in src.splitlines()
-             if "python3 -m pytest tests" in l and ">" in l]
-    assert len(lines) == 1, (
-        f"expected exactly one line in preflight.sh that RUNS the suite, "
-        f"found {len(lines)}: {lines}")
-    return lines[0]
-
-
-def test_preflight_runs_the_suite_at_all(src):
-    _pytest_invocation(src)
-
-
-def test_the_parallel_flag_is_built_from_a_variable_not_hardcoded(src):
-    """A hardcoded -n makes xdist mandatory; the flags must come from the probe."""
-    line = _pytest_invocation(src)
-    assert "$PAR" in line, (
-        "preflight's pytest line must take its parallel flags from $PAR, which "
-        f"is empty when xdist is missing. Line was: {line.strip()}")
-    assert not re.search(r"-n\s+(auto|\d)", line), (
-        "preflight hardcodes -n on the pytest line, so a fresh unzip without "
-        f"pytest-xdist fails instead of running serially: {line.strip()}")
-
-
-def test_parallel_is_only_switched_on_if_xdist_imports(src):
-    """The probe, and the assignment it guards."""
-    assert "import xdist" in src, (
-        "preflight must probe for xdist before using it — otherwise it either "
-        "hardcodes -n or never parallelises")
-    m = re.search(r"if python3 -c 'import xdist'.*?\n(.*?)\n\s*fi", src, re.S)
-    assert m, "the xdist probe is not an `if` block guarding the assignment"
-    assert "PAR=" in m.group(1), (
-        "the xdist probe does not set PAR inside its own if-block, so the "
-        "parallel flags are applied whether or not xdist is installed")
-
-
-def test_the_distribution_is_by_file(src):
-    """--dist loadfile, because module-scoped fixtures build whole missions."""
-    m = re.search(r'PAR="([^"]*-n[^"]*)"', src)
-    assert m, "could not find the PAR assignment that carries the -n flag"
-    par = m.group(1)
-    assert "--dist" in par, (
-        f"preflight parallelises without choosing a distribution ({par!r}); the "
-        "default splits modules across workers and rebuilds their .miz fixtures "
-        "once per worker")
-    assert "--dist loadfile" in par, (
-        f"preflight uses a distribution other than loadfile ({par!r}). Only "
-        "loadfile keeps a module's tests on one worker, which is what makes the "
-        "module-scoped mission fixtures build once each.")
+@pytest.mark.skipif(not shutil.which("bash"), reason="preflight requires bash")
+@pytest.mark.parametrize("status", [0, 1])
+def test_preflight_runs_all_tests_and_propagates_failures(tmp_path, status):
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    for name in ("preflight.sh", "test.py"):
+        shutil.copy(ROOT / "scripts" / name, scripts)
+    (scripts / "artifacts.py").write_text("def stale(version): return []")
+    (tmp_path / "missiongen").mkdir()
+    (tmp_path / "missiongen/__init__.py").write_text('__version__ = "9.9.9"')
+    (tmp_path / "CHANGELOG.md").write_text("## [9.9.9] Test")
+    (tmp_path / "tests").mkdir()
+    shutil.copy(ROOT / "fly.toml", tmp_path)
+    (tmp_path / "xdist.py").touch()
+    (tmp_path / "pytest.py").write_text("""
+import json, os, sys
+from pathlib import Path
+if __name__ == "__main__":
+    Path("invocation.json").write_text(json.dumps([sys.argv[1:], os.getenv("PYTEST_ADDOPTS")]))
+    print("recorded suite result")
+    sys.exit(int(os.environ["TEST_EXIT"]))
+""")
+    env = dict(os.environ, PYTHONPATH=str(tmp_path), PYTEST_ADDOPTS="-k never",
+               TEST_WORKERS="2", TEST_EXIT=str(status), TEST_REPORT="" if status else "report file.xml",
+               PATH=str(Path(sys.executable).parent) + os.pathsep + os.environ["PATH"])
+    result = subprocess.run(["bash", "scripts/preflight.sh"], cwd=tmp_path, env=env,
+                            capture_output=True, text=True, timeout=30)
+    assert result.returncode == status, result.stdout + result.stderr
+    args, opts = json.loads((tmp_path / "invocation.json").read_text())
+    assert not opts
+    expected = ["tests", "-q", "-n", "2", "--dist", "loadfile"]
+    if not status:
+        expected.append("--junitxml=report file.xml")
+    assert args == expected
+    log = tmp_path / "outputs/releases/9.9.9/pytest-failed.log"
+    assert log.exists() == bool(status)
+    if status:
+        assert "recorded suite result" in log.read_text()
 
 
 def test_the_module_scoped_mission_fixtures_this_protects_still_exist():
@@ -109,7 +73,7 @@ def test_the_module_scoped_mission_fixtures_this_protects_still_exist():
         f"are why --dist loadfile is required. Found: {found}")
 
 
-def test_requirements_documents_xdist_as_optional_and_test_only(src):
+def test_requirements_documents_xdist_as_optional_and_test_only():
     """The zip's own dependency file is where someone looks to reproduce a run."""
     req = (ROOT / "requirements.txt").read_text()
     i = req.find("pytest-xdist")

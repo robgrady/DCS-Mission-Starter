@@ -115,14 +115,9 @@ test, deployment, hosting migration, or Discord integration was performed.
 
 ## Faster test workflow
 
-`python3 scripts/test.py` runs focused development checks in temporary storage.
-`python3 scripts/test.py --full` retains the entire release suite, with up to
-four workers when optional pytest-xdist is installed; otherwise it runs serially.
-`--workers` or `TEST_WORKERS` overrides the count. `--dist loadfile` keeps each
-module's expensive mission fixture on one worker. `--profile` reports durations.
-The preflight script uses the same bounded parallel policy and still checks all
-tests. Most slow checks generate and compare multiple ramp missions; no such
-coverage was removed or replaced with a permissive assertion.
+For the current quick, targeted and full workflows, see
+[Development checks](../README.md#development-checks). Release preflight
+uses the same runner and discovers the entire suite.
 
 ## Integration and subsequent work
 

@@ -17,6 +17,7 @@ unit the pilot flies and the unit the brief prints, not the true airspeed the
 file happens to store. That conversion is the entire fix, so it is the thing
 under test.
 """
+from functools import cache
 import math
 import re
 import tempfile
@@ -87,16 +88,35 @@ def test_the_conversion_is_a_conversion_and_not_the_identity():
         f"300 KIAS at 20,000 ft should be well over 380 kt true; got {tas_20k:.0f}")
 
 
+@pytest.fixture(scope="module")
+def tanker_card(tmp_path_factory):
+    """Reuse the native archive, parsing fresh Lua tables for each reader."""
+    folder = tmp_path_factory.mktemp("aar")
+
+    @cache
+    def build(key, era):
+        rc = effective_recipe(key, era)
+        rc.setdefault("map", TEMPLATES[key].get("default_map", "caucasus"))
+        rc.update(era=era, template=key, seed=7)
+        path = folder / f"{key}-{era}.miz"
+        generate(Recipe.from_dict(rc), str(path))
+        return path, rc["map"]
+
+    def read(key, era):
+        path, map_key = build(key, era)
+        with zipfile.ZipFile(path) as z:
+            return lua.loads(z.read("mission").decode())["mission"], map_key
+
+    return read
+
+
 @pytest.mark.parametrize("key", AAR_CARDS)
-def test_an_aar_card_puts_the_tanker_where_it_says(key, tmp_path):
+def test_an_aar_card_puts_the_tanker_where_it_says(key, tanker_card):
     """Read back out of the file, in KIAS, against the card's own tanker
     table — the number the procedure card prints for the pilot to fly."""
     v = TEMPLATES[key]
     for era in v["eras"]:
-        rc = effective_recipe(key, era)
-        rc.setdefault("map", v.get("default_map", "caucasus"))
-        rc.update(era=era, template=key, seed=7)
-        m = _build(rc, tmp_path, f"{key}-{era}.miz")
+        m, map_key = tanker_card(key, era)
         tk, tk_group, _p = _tanker_and_player(m)
         assert tk is not None, f"{key}/{era}: an AAR card with no tanker"
         ias, alt_ft = _track_kias(tk_group)
@@ -108,7 +128,7 @@ def test_an_aar_card_puts_the_tanker_where_it_says(key, tmp_path):
         # NOT `want["alt_ft"]` — that is the tanker's own preferred block, and
         # terrain can push the track above it. The card prints the raised
         # number, so the file must contain the raised number.
-        want_alt = aar.track_alt_ft(tk_key, rc["map"])
+        want_alt = aar.track_alt_ft(tk_key, map_key)
         assert abs(alt_ft - want_alt) <= 100, (
             f"{key}/{era}: {tk['type']} is at {alt_ft:.0f} ft, the card "
             f"briefs {want_alt}")
@@ -116,7 +136,7 @@ def test_an_aar_card_puts_the_tanker_where_it_says(key, tmp_path):
 
 @pytest.mark.parametrize("key", [k for k in AAR_CARDS
                                  if TEMPLATES[k].get("air_start") == "astern_tanker"])
-def test_the_sortie_starts_at_the_boom(key, tmp_path):
+def test_the_sortie_starts_at_the_boom(key, tanker_card):
     """The point of the whole set. A pilot practising refuelling wants
     repetitions of the last thirty seconds; the old card spent fifteen minutes
     getting there. Pre-contact is 1 nm astern and 1,000 ft below — BELOW,
@@ -124,10 +144,7 @@ def test_the_sortie_starts_at_the_boom(key, tmp_path):
     thing up there you must not climb into."""
     v = TEMPLATES[key]
     for era in v["eras"]:
-        rc = effective_recipe(key, era)
-        rc.setdefault("map", v.get("default_map", "caucasus"))
-        rc.update(era=era, template=key, seed=7)
-        m = _build(rc, tmp_path, f"{key}-{era}-astern.miz")
+        m, _ = tanker_card(key, era)
         tk, _g, player = _tanker_and_player(m)
         assert tk and player
         nm = math.hypot(player["x"] - tk["x"], player["y"] - tk["y"]) / 1852.0
@@ -364,16 +381,10 @@ def test_the_known_dcs_defect_is_named_so_pilots_stop_blaming_themselves():
 def test_the_hardware_page_rides_only_on_the_refuelling_cards(tmp_path):
     """It is read once, on the ground. Stapling two pages of settings advice to
     every mission that happens to have a tanker buries the procedure."""
-    m = _build(dict(map="caucasus", era="modern", aircraft="F_16C_50",
-                    coalition="blue", slots=1, seed=7, bb_tanker=True),
-               tmp_path, "plain.miz")
-    import zipfile as _z
-    # rebuild to read the dictionary rather than the parsed mission
-    path = str(tmp_path / "plain2.miz")
-    generate(Recipe.from_dict(dict(map="caucasus", era="modern",
-                                   aircraft="F_16C_50", coalition="blue",
-                                   slots=1, seed=7, bb_tanker=True)), path)
-    with _z.ZipFile(path) as z:
+    path = str(tmp_path / "plain.miz")
+    generate(Recipe.from_dict(dict(map="caucasus", era="modern", aircraft="F_16C_50",
+                                   coalition="blue", slots=1, seed=7, bb_tanker=True)), path)
+    with zipfile.ZipFile(path) as z:
         txt = z.read("l10n/DEFAULT/dictionary").decode("utf-8")
     assert "AIR REFUELLING" in txt, "the procedure card should still be there"
     assert "YOUR HARDWARE" not in txt, \

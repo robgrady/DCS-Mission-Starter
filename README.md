@@ -171,26 +171,33 @@ screenshot and the recipe/seed) are just as valuable as code.
 
 ## Development checks
 
-Use the focused development check while editing generation, recipes, parking,
-or the Mission Kit. It exercises generated archives and the browser's actual
-JavaScript functions, with temporary test storage:
+Run the quick checks while editing, then check the feature you touched.
+Release preflight always runs the full suite when pytest is installed.
 
-```sh
-python3 scripts/test.py
-```
+| When | Command | Local time goal |
+| --- | --- | --- |
+| During edits | `python3 scripts/test.py` or `python3 scripts/test.py --quick` | Under 15 seconds |
+| One feature | `python3 scripts/test.py --targeted templates` | Under a minute |
+| Before release | `python3 scripts/test.py --full` | Under three minutes |
 
-Before release, run the entire suite:
+Use `python3 scripts/test.py --list-targets` to find an area.
+Combine areas with `--targeted maps parking`. Overlapping files run once.
+Quick checks include real archive generation, recipe handling and parking.
+The runner uses temporary stores for test data. Add `--profile` to see the
+20 slowest steps. Actual times depend on the machine and optional dependencies.
 
-```sh
-python3 scripts/test.py --full
-python3 scripts/test.py --full --profile
-```
+Install `pytest-xdist` for parallel runs. By default quick runs use one
+worker, targeted runs use up to four and full runs use up to seven.
+Set `--workers 2` or `TEST_WORKERS=2` to override the count. Without xdist,
+checks run serially. Full runs keep each file together to reuse expensive
+mission builds. The standalone templates check distributes independent
+combinations across workers.
 
-With `pytest-xdist` installed, full runs use at most four workers and keep each
-test file on one worker to reuse expensive mission fixtures. Override with
-`--workers 2` or `TEST_WORKERS=2`; without xdist, tests run serially. Additional
-pytest options pass through, for example `--full -k carrier`. A filtered run
-does not replace the full release check in `scripts/preflight.sh`.
+Extra pytest options such as `-k carrier` narrow a local run. The release
+script requires pytest and clears inherited pytest filters for preflight.
+Set `TEST_REPORT` to an XML file path outside the checkout to save timings
+and results during preflight. See [the agent handbook](docs/AGENT_HANDBOOK.md)
+for development dependencies.
 
 ## License
 

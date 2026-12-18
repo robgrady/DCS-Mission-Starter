@@ -13,6 +13,7 @@ computed:
      MISSION on both maps, not off the function that writes it.
   3. THE USUAL SAY/DO GAP. No card may claim a grade the triggers cannot see.
 """
+from functools import cache
 import zipfile
 
 import pytest
@@ -27,14 +28,22 @@ CHECKOUT = [k for _n, k, _v in wk.rides_in("wk_checkout")]
 PROUD = [k for _n, k, _v in wk.rides_in("wk_proud_phantom")]
 
 
-def _build(key, map_key, tmp_path, seed=31):
-    rc = effective_recipe(key, "coldwar", map_key)
-    rc.update(template=key, seed=seed)
-    r = Recipe.from_dict(rc)
-    r.validate()
-    out = tmp_path / f"{key}-{map_key}.miz"
-    generate(r, str(out))
-    return out
+@pytest.fixture(scope="module")
+def wk_archive(tmp_path_factory):
+    """Read-only archives for brief, flight, stores and diagram checks."""
+    folder = tmp_path_factory.mktemp("white-knights")
+
+    @cache
+    def build(key, map_key):
+        rc = effective_recipe(key, "coldwar", map_key)
+        rc.update(template=key, seed=31)
+        recipe = Recipe.from_dict(rc)
+        recipe.validate()
+        out = folder / f"{key}-{map_key}.miz"
+        generate(recipe, str(out))
+        return out
+
+    return build
 
 
 def _card(path):
@@ -145,21 +154,21 @@ def test_an_unlisted_theatre_fails_closed_to_the_most_restrictive_floor():
 
 @pytest.mark.parametrize("key", ["wk_4_lineabreast", "wk_5_commout",
                                  "wk_6_ridge", "wk_7_threats"])
-def test_the_built_mission_briefs_the_floor_that_governs_there(key, tmp_path):
+def test_the_built_mission_briefs_the_floor_that_governs_there(key, wk_archive):
     """Read out of the .miz on BOTH maps. This is the guard that would have
     caught a card hard-coding one theater's number."""
-    de = _card(_build(key, "germany", tmp_path))
-    eg = _card(_build(key, "sinai", tmp_path))
+    de = _card(wk_archive(key, "germany"))
+    eg = _card(wk_archive(key, "sinai"))
     assert "500' AGL" in de or "500 FEET GOVERNS" in de, de[:400]
     assert "300' AGL" in eg, eg[:400]
     assert "FEET GOVERNS" not in eg, \
         "Egypt has no host-nation floor and must not claim one"
 
 
-def test_the_germany_card_does_not_quietly_replace_the_squadrons_number(tmp_path):
+def test_the_germany_card_does_not_quietly_replace_the_squadrons_number(wk_archive):
     """It must print BOTH. Substituting somebody else's floor for the 70th's
     own would be putting words in a dead man's mouth."""
-    c = _card(_build("wk_4_lineabreast", "germany", tmp_path))
+    c = _card(wk_archive("wk_4_lineabreast", "germany"))
     assert "YOUR SQUADRON:" in c, "the squadron's own paragraph has gone"
     assert "FORMATIONS TO 300'" in c, "the squadron's own number has gone"
     assert "Single ship to 100'" in c, "the single-ship number has gone"
@@ -184,8 +193,8 @@ def test_every_other_checkout_ride_does_travel():
     assert len(travel) == len(CHECKOUT) - 1, travel
 
 
-def test_the_abort_card_explains_the_omission_rather_than_just_omitting(tmp_path):
-    c = _card(_build("wk_8_abort", "germany", tmp_path))
+def test_the_abort_card_explains_the_omission_rather_than_just_omitting(wk_archive):
+    c = _card(wk_archive("wk_8_abort", "germany"))
     assert "GERMANY ONLY" in c
     assert "2,500' MSL" in c, "the squadron's own worked example has gone"
 
@@ -195,16 +204,16 @@ def test_the_abort_card_explains_the_omission_rather_than_just_omitting(tmp_path
 # --------------------------------------------------------------------------- #
 @pytest.mark.parametrize("key,map_key",
                          [(k, m) for k in ALL_RIDES for m in maps_for(k)])
-def test_every_advertised_combination_actually_builds(key, map_key, tmp_path):
-    p = _build(key, map_key, tmp_path)
+def test_every_advertised_combination_actually_builds(key, map_key, wk_archive):
+    p = wk_archive(key, map_key)
     assert p.exists() and p.stat().st_size > 1000
 
 
 @pytest.mark.parametrize("key", ALL_RIDES)
-def test_every_ride_puts_its_own_card_in_the_mission(key, tmp_path):
+def test_every_ride_puts_its_own_card_in_the_mission(key, wk_archive):
     """Not a generic brief — the ride's own. Pinned on the ride title, which is
     unique per card."""
-    c = _card(_build(key, maps_for(key)[0], tmp_path))
+    c = _card(wk_archive(key, maps_for(key)[0]))
     assert wk.RIDES[key]["title"].upper()[:18] in c.upper(), key
 
 
@@ -566,11 +575,11 @@ def _player_group(path):
     return None
 
 
-def test_the_flight_is_called_REX_on_paper_and_by_its_dcs_name_on_the_radio(tmp_path):
+def test_the_flight_is_called_REX_on_paper_and_by_its_dcs_name_on_the_radio(wk_archive):
     """Standards Section II: "REX 1, loud and clear". The card said REX and the
     mission called the flight Oyster. Since v1.92.0 the mission calls it the
     DCS name REX maps to (the sim cannot say REX), and the card says both."""
-    g = _player_group(_build("wk_4_lineabreast", "germany", tmp_path))
+    g = _player_group(wk_archive("wk_4_lineabreast", "germany"))
     assert g is not None and g.name.startswith(wk.RADIO_CALLSIGN), g.name if g else None
     assert wk.CALLSIGN == "REX"
     from missiongen import callsign as _cs
@@ -580,19 +589,19 @@ def test_the_flight_is_called_REX_on_paper_and_by_its_dcs_name_on_the_radio(tmp_
 
 
 @pytest.mark.parametrize("key", [k for k in ALL_RIDES if k != "wk_3_cqt"])
-def test_every_flying_ride_has_a_real_flight_plan(key, tmp_path):
+def test_every_flying_ride_has_a_real_flight_plan(key, wk_archive):
     """Every ride shipped with ONE waypoint — the parking spot — while its card
     described an IP, a pop and an egress."""
-    g = _player_group(_build(key, maps_for(key)[0], tmp_path))
+    g = _player_group(wk_archive(key, maps_for(key)[0]))
     assert g is not None, key
     assert len(g.points) >= 3, (key, len(g.points))
 
 
-def test_the_quick_turn_ride_has_no_flight_plan_and_says_why(tmp_path):
+def test_the_quick_turn_ride_has_no_flight_plan_and_says_why(wk_archive):
     """It is a ramp, a taxiway and a stopwatch. Waypoints on the F10 map for a
     sortie that never leaves the chocks would be decoration."""
     from missiongen import wk_route
-    g = _player_group(_build("wk_3_cqt", "germany", tmp_path))
+    g = _player_group(wk_archive("wk_3_cqt", "germany"))
     assert len(g.points) == 1, len(g.points)
     assert wk_route.legs_for("wk_3_cqt", "germany") == []
     c = "\n".join(wk_route.brief_lines("wk_3_cqt", "germany", []))
@@ -656,12 +665,12 @@ def test_the_route_ground_reference_is_labelled_as_ours_not_measured():
 
 
 @pytest.mark.parametrize("key", ["wk_4_lineabreast", "pp_8_bnai"])
-def test_the_ride_card_is_on_the_kneeboard_not_only_in_the_briefing(key, tmp_path):
+def test_the_ride_card_is_on_the_kneeboard_not_only_in_the_briefing(key, wk_archive):
     """In a Phantom at three hundred feet you have a kneeboard and nothing
     else. A card that only lives in the mission briefing is a card the pilot
     cannot read at the moment it matters."""
     import zipfile as _z
-    p = _build(key, maps_for(key)[0], tmp_path)
+    p = wk_archive(key, maps_for(key)[0])
     pages = [n for n in _z.ZipFile(p).namelist() if n.startswith("KNEEBOARD/")]
     assert len(pages) > 4, (key, len(pages))
 
@@ -680,14 +689,14 @@ def test_a_non_white_knights_card_keeps_reference_pages_and_adds_context(tmp_pat
     assert len(pages) == 5, len(pages)
 
 
-def test_no_kneeboard_page_runs_text_off_the_right_edge(tmp_path):
+def test_no_kneeboard_page_runs_text_off_the_right_edge(wk_archive):
     """A clipped line on a kneeboard means the pilot reads half a rule and
     believes it. Measured in pixels, out of the rendered page."""
     import zipfile as _z
     import numpy as np
     from PIL import Image
     import io as _io
-    p = _build("wk_4_lineabreast", "germany", tmp_path)
+    p = wk_archive("wk_4_lineabreast", "germany")
     z = _z.ZipFile(p)
     names = sorted(n for n in z.namelist() if n.startswith("KNEEBOARD/"))
     assert len(names) > 4
@@ -804,16 +813,16 @@ def _expected_pages(key, map_key):
 
 @pytest.mark.parametrize("key", [k for k, v in wk.RIDES.items()
                                  if v.get("attack")])
-def test_an_attack_ride_carries_its_diagram_as_a_kneeboard_page(key, tmp_path):
-    assert len(_kb_pages(_build(key, "sinai", tmp_path))) == \
+def test_an_attack_ride_carries_its_diagram_as_a_kneeboard_page(key, wk_archive):
+    assert len(_kb_pages(wk_archive(key, "sinai"))) == \
         _expected_pages(key, "sinai"), key
 
 
-def test_a_ride_with_no_attack_gets_no_diagram_page(tmp_path):
+def test_a_ride_with_no_attack_gets_no_diagram_page(wk_archive):
     """Only the five attacks have one. A delivery ride ends on its card."""
     key = "pp_4_hidrag"
     assert not wk.RIDES[key].get("attack")
-    assert len(_kb_pages(_build(key, "sinai", tmp_path))) == \
+    assert len(_kb_pages(wk_archive(key, "sinai"))) == \
         _expected_pages(key, "sinai")
 
 
@@ -904,14 +913,14 @@ def _groups(path, prefix=None):
 @pytest.mark.parametrize("key", [k for k in ALL_RIDES
                                  if k not in SOLO_RIDES])
 def test_the_wingman_the_card_promises_is_actually_in_the_mission(key,
-                                                                  tmp_path):
+                                                                  wk_archive):
     """THE DEFECT ROB FOUND BY FLYING IT — twice, in two designs. First the
     cards promised a separate flight and the missions carried one airplane;
     then the separate flight existed and "doesn't fly with me at all",
     because DCS gives an independent flight no way to hold position on a
     human. Seat two of the player's own group is the one native mechanism
     that does. So: ONE flight, TWO airplanes, and the second one is AI."""
-    gs = _groups(_build(key, maps_for(key)[0], tmp_path))
+    gs = _groups(wk_archive(key, maps_for(key)[0]))
     assert len(gs) == 1, (key, [g.name for g in gs])
     assert len(gs[0].units) == 2, (key, len(gs[0].units))
     skills = [str(u.skill).split(".")[-1] for u in gs[0].units]
@@ -949,11 +958,11 @@ def test_the_promise_and_the_aeroplane_come_from_one_function():
 
 
 @pytest.mark.parametrize("key", SOLO_RIDES)
-def test_the_solo_rides_have_no_wingman_and_do_not_claim_one(key, tmp_path):
+def test_the_solo_rides_have_no_wingman_and_do_not_claim_one(key, wk_archive):
     assert not wk.has_counterpart(key, "germany")
     card = "\n".join(wk.brief_lines(key, "germany"))
     assert "IN YOUR FLIGHT, on your wing" not in card
-    gs = _groups(_build(key, "germany", tmp_path))
+    gs = _groups(wk_archive(key, "germany"))
     assert len(gs) == 1 and len(gs[0].units) == 1, \
         (key, len(gs), len(gs[0].units))
 
@@ -971,11 +980,11 @@ def test_the_two_ship_predicate_still_reads_the_squadron_geometry():
 
 @pytest.mark.parametrize("key", [k for k, v in wk.RIDES.items()
                                  if v.get("delivery") or v.get("attack")])
-def test_a_ride_that_drops_something_carries_something_to_drop(key, tmp_path):
+def test_a_ride_that_drops_something_carries_something_to_drop(key, wk_archive):
     """The sheet said 6 x MK-82LD and the jet carried four Sparrows and three
     Sidewinders. `mission_kind` was never set, so every ride composed the
     air-to-air fit."""
-    gs = _groups(_build(key, "sinai", tmp_path))
+    gs = _groups(wk_archive(key, "sinai"))
     for g in gs:
         st = {int(k): (v or {}).get("CLSID", "")
               for k, v in (g.units[0].pylons or {}).items()}
@@ -984,13 +993,13 @@ def test_a_ride_that_drops_something_carries_something_to_drop(key, tmp_path):
 
 @pytest.mark.parametrize("key", [k for k, v in wk.RIDES.items()
                                  if v.get("delivery") or v.get("attack")])
-def test_the_stores_on_the_card_are_the_stores_on_the_pylons(key, tmp_path):
+def test_the_stores_on_the_card_are_the_stores_on_the_pylons(key, wk_archive):
     """Read back out of the .miz. The composed CAP fit used to run first and
     leave a tank and two AIM-9P5s hanging beside the MER, so the card listed
     one thing and the jet wore another."""
     want = wk.loadout_for(key)
     assert want, key
-    g = _groups(_build(key, "sinai", tmp_path))[0]
+    g = _groups(wk_archive(key, "sinai"))[0]
     got = {int(k): (v or {}).get("CLSID", "")
            for k, v in (g.units[0].pylons or {}).items()}
     assert got == want, (key, sorted(got.items()), sorted(want.items()))

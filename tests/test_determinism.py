@@ -18,6 +18,7 @@ that matter are the ones that shell out to a **fresh interpreter** with a
 different `PYTHONHASHSEED`. A same-process comparison would have passed
 throughout the entire period the bug existed.
 """
+from functools import cache
 import hashlib
 import os
 import subprocess
@@ -48,13 +49,26 @@ def _sha(path):
 
 # --- same process -----------------------------------------------------------
 
+@pytest.fixture(scope="module")
+def baseline(tmp_path_factory):
+    """Reuse only the reference side. Every comparison builds a fresh second file."""
+    directory = tmp_path_factory.mktemp("determinism")
+
+    @cache
+    def first(label):
+        out = directory / f"{label}.miz"
+        generate(Recipe.from_dict({**RECIPES[label], "bb_ambient": False}), str(out))
+        return out
+
+    return first
+
+
 @pytest.mark.parametrize("label", sorted(RECIPES))
-def test_the_same_recipe_builds_the_same_bytes(label, tmp_path):
-    rc = {**RECIPES[label], "bb_ambient": False}
-    a, b = str(tmp_path / "a.miz"), str(tmp_path / "b.miz")
-    generate(Recipe.from_dict(rc), a)
-    generate(Recipe.from_dict(rc), b)
-    assert _sha(a) == _sha(b), f"{label}: two builds of one recipe differ"
+def test_the_same_recipe_builds_the_same_bytes(label, baseline, tmp_path):
+    first = _sha(baseline(label))
+    second = str(tmp_path / "repeat.miz")
+    generate(Recipe.from_dict({**RECIPES[label], "bb_ambient": False}), second)
+    assert first == _sha(second), f"{label}: two builds of one recipe differ"
 
 
 def test_a_different_seed_builds_a_different_mission(tmp_path):
@@ -67,14 +81,12 @@ def test_a_different_seed_builds_a_different_mission(tmp_path):
     assert _sha(a) != _sha(b), "the seed no longer changes anything"
 
 
-def test_zip_timestamps_are_pinned(tmp_path):
-    """Byte-determinism is impossible if the archive records build time. Every
-    entry is pinned to the zip epoch (1980-01-01)."""
-    out = str(tmp_path / "t.miz")
-    generate(Recipe.from_dict({**RECIPES["modern"], "bb_ambient": False}), out)
-    for info in zipfile.ZipFile(out).infolist():
-        assert info.date_time == (1980, 1, 1, 0, 0, 0), \
-            f"{info.filename} carries a wall-clock timestamp {info.date_time}"
+def test_zip_timestamps_are_pinned(baseline):
+    """Check every member for timestamps that would break byte determinism."""
+    with zipfile.ZipFile(baseline("modern")) as archive:
+        for info in archive.infolist():
+            assert info.date_time == (1980, 1, 1, 0, 0, 0), (
+                f"{info.filename} carries a wall-clock timestamp {info.date_time}")
 
 
 # --- fresh process, different hash seed: the check that would have caught it -
@@ -132,14 +144,14 @@ def test_a_share_link_round_trips(label):
 
 
 @pytest.mark.parametrize("label", sorted(RECIPES))
-def test_a_share_link_rebuilds_the_same_mission(label, tmp_path):
+def test_a_share_link_rebuilds_the_same_mission(label, baseline, tmp_path):
     """Round-tripping the dataclass is not the promise. Building the same
     mission is."""
     rc = Recipe.from_dict({**RECIPES[label], "bb_ambient": False})
-    a, b = str(tmp_path / "a.miz"), str(tmp_path / "b.miz")
-    generate(rc, a)
-    generate(decode_recipe(encode_recipe(rc)), b)
-    assert _sha(a) == _sha(b), f"{label}: the shared link built a different mission"
+    first = _sha(baseline(label))
+    shared = str(tmp_path / "shared.miz")
+    generate(decode_recipe(encode_recipe(rc)), shared)
+    assert first == _sha(shared), f"{label}: the shared link built a different mission"
 
 
 def test_a_link_carries_only_what_was_changed():

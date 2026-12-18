@@ -28,6 +28,8 @@ most of this file builds missions and counts what is standing on the ramp.
 """
 from ui_source import ui_source, server_source
 import collections
+from copy import deepcopy
+from functools import cache
 import zipfile
 
 import pytest
@@ -76,13 +78,24 @@ def _statics_by_field(m, fields=NEVADA_FIELDS):
     return out
 
 
-def _build(tmp_path, seed, **rc):
-    out = str(tmp_path / f"n{seed}.miz")
-    base = dict(map="nevada", era="modern", aircraft="FA_18C_hornet",
-                home_airbase="Nellis", bb_ambient=False, seed=seed)
-    base.update(rc)
-    generate(Recipe.from_dict(base), out)
-    return _statics_by_field(_mission(out))
+@pytest.fixture(scope="module")
+def nevada_ramp(tmp_path_factory):
+    """Generate each seed and setting once. Each assertion gets fresh counters."""
+    folder = tmp_path_factory.mktemp("nevada-ramps")
+
+    @cache
+    def counts(seed, settings):
+        base = dict(map="nevada", era="modern", aircraft="FA_18C_hornet",
+                    home_airbase="Nellis", bb_ambient=False, seed=seed)
+        base.update(settings)
+        out = str(folder / f"ramp-{seed}.miz")
+        generate(Recipe.from_dict(base), out)
+        return _statics_by_field(_mission(out))
+
+    def ramp(seed, **settings):
+        return deepcopy(counts(seed, tuple(sorted(settings.items()))))
+
+    return ramp
 
 
 SEEDS = range(6)
@@ -199,11 +212,11 @@ def test_the_test_sites_do_not_inherit_the_exercise_ramp():
             f"on the map gets a surge exercise ramp")
 
 
-def test_groom_lake_gets_no_awacs(tmp_path):
+def test_groom_lake_gets_no_awacs(nevada_ramp):
     """The end-to-end version: the E-3A exists only in the red_flag pool, so
     finding one at Groom Lake proves the per-field theme stopped working."""
     for seed in SEEDS:
-        fields = _build(tmp_path, seed, ramp_heavies="surge")
+        fields = nevada_ramp(seed, ramp_heavies="surge")
         # Not vacuous: the field must actually be dressed, or "no Sentry here"
         # is true of an empty ramp and this test guards nothing.
         assert sum(fields["Groom Lake"].values()) >= 5, \
@@ -216,11 +229,11 @@ def test_groom_lake_gets_no_awacs(tmp_path):
 
 # --- the thing Rob actually reported ----------------------------------------
 
-def test_nellis_reliably_has_tankers_or_awacs_on_the_ramp(tmp_path):
+def test_nellis_reliably_has_tankers_or_awacs_on_the_ramp(nevada_ramp):
     """The headline. Before the fix this was zero on every seed."""
     counts = []
     for seed in SEEDS:
-        nellis = _build(tmp_path, seed)["Nellis"]
+        nellis = nevada_ramp(seed)["Nellis"]
         counts.append(sum(v for k, v in nellis.items() if k in TANKER_AWACS))
     assert all(c >= 1 for c in counts), \
         f"Nellis had no tanker or AWACS on some seeds: {counts}"
@@ -229,11 +242,11 @@ def test_nellis_reliably_has_tankers_or_awacs_on_the_ramp(tmp_path):
         f"the base Red Flag is named after"
 
 
-def test_a_surge_ramp_is_visibly_bigger_than_a_normal_one(tmp_path):
+def test_a_surge_ramp_is_visibly_bigger_than_a_normal_one(nevada_ramp):
     """The control has to do something a pilot would notice, in the direction
     the label promises."""
     def heavies(mode):
-        return sum(sum(v for k, v in _build(tmp_path, s, ramp_heavies=mode)["Nellis"].items()
+        return sum(sum(v for k, v in nevada_ramp(s, ramp_heavies=mode)["Nellis"].items()
                        if k in HEAVY) for s in SEEDS)
     none_, light, auto, surge = (heavies(m) for m in ("none", "light", "auto", "surge"))
     assert none_ == 0, f"'none' still parked {none_} heavies"
@@ -241,24 +254,24 @@ def test_a_surge_ramp_is_visibly_bigger_than_a_normal_one(tmp_path):
         f"the control is not monotonic: light={light} auto={auto} surge={surge}"
 
 
-def test_turning_heavies_off_leaves_the_fighters_alone(tmp_path):
+def test_turning_heavies_off_leaves_the_fighters_alone(nevada_ramp):
     """A reservation that changes the total population is a fill control in
     disguise. It should change WHO parks, not HOW MANY."""
     for seed in SEEDS:
-        on = _build(tmp_path, seed, ramp_heavies="surge")["Nellis"]
-        off = _build(tmp_path, seed, ramp_heavies="none")["Nellis"]
+        on = nevada_ramp(seed, ramp_heavies="surge")["Nellis"]
+        off = nevada_ramp(seed, ramp_heavies="none")["Nellis"]
         assert abs(sum(on.values()) - sum(off.values())) <= 2, (
             f"seed {seed}: Nellis holds {sum(on.values())} aircraft on surge and "
             f"{sum(off.values())} with heavies off — the reservation is adding "
             f"aircraft rather than substituting them")
 
 
-def test_the_ramp_never_becomes_all_heavies(tmp_path):
+def test_the_ramp_never_becomes_all_heavies(nevada_ramp):
     """A share with no ceiling reserved every heavy-capable stand at 60% fill
     and parked thirty of them, ten being B-1Bs. A heavy line is a feature of a
     ramp, not the ramp."""
     for seed in SEEDS:
-        nellis = _build(tmp_path, seed, ramp_heavies="surge", dress_fill=60)["Nellis"]
+        nellis = nevada_ramp(seed, ramp_heavies="surge", dress_fill=60)["Nellis"]
         heavy = sum(v for k, v in nellis.items() if k in HEAVY)
         total = sum(nellis.values())
         assert total, f"seed {seed}: Nellis is empty"
@@ -269,13 +282,13 @@ def test_the_ramp_never_becomes_all_heavies(tmp_path):
             f"seed {seed}: {heavy} of {total} aircraft at Nellis are heavies"
 
 
-def test_no_single_heavy_type_takes_the_whole_ramp(tmp_path):
+def test_no_single_heavy_type_takes_the_whole_ramp(nevada_ramp):
     """The reservation is small and a heavy block is 2-3 deep, so an unguarded
     weighted draw hands the entire heavy line to one type — measured at 1.8
     B-1Bs against 0.6 KC-135s from a pool where both carried weight 2."""
     seen = collections.Counter()
     for seed in SEEDS:
-        nellis = _build(tmp_path, seed, ramp_heavies="surge")["Nellis"]
+        nellis = nevada_ramp(seed, ramp_heavies="surge")["Nellis"]
         heavies = {k: v for k, v in nellis.items() if k in HEAVY}
         if sum(heavies.values()) >= 4:
             assert len(heavies) >= 2, \
@@ -284,12 +297,12 @@ def test_no_single_heavy_type_takes_the_whole_ramp(tmp_path):
     assert len(seen) >= 3, f"only {len(seen)} heavy types ever appear: {dict(seen)}"
 
 
-def test_small_fields_get_a_smaller_heavy_line_than_nellis(tmp_path):
+def test_small_fields_get_a_smaller_heavy_line_than_nellis(nevada_ramp):
     """The floor is what makes a big base work, and it has to scale or a
     48-stand test site reserves the same heavy line as Nellis's 247."""
     big, small = 0, 0
     for seed in SEEDS:
-        f = _build(tmp_path, seed)
+        f = nevada_ramp(seed)
         big += sum(v for k, v in f["Nellis"].items() if k in HEAVY)
         small += sum(v for k, v in f["Groom Lake"].items() if k in HEAVY)
     assert big > small, \

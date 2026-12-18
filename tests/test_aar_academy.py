@@ -13,6 +13,7 @@ has actually shipped before:
      assertion here pins an absolute value or a named element; none compares
      two derived values to each other.
 """
+from functools import cache
 import json
 import re
 import pathlib
@@ -377,31 +378,39 @@ def test_the_track_itself_is_named_in_full(tid):
 ALL_RIDES = [(tid, n, k) for tid in ALL_TRACKS for n, k, _v in tracks.rides(tid)]
 
 
+@pytest.fixture(scope="module")
+def academy_ride(tmp_path_factory):
+    """Check the tanker, triggers and briefing in the very same sortie."""
+    folder = tmp_path_factory.mktemp("academy")
+
+    @cache
+    def build(key, n):
+        rc = effective_recipe(key, "modern")
+        rc.update(template=key, seed=4400 + n)
+        recipe = Recipe.from_dict(rc)
+        recipe.validate()
+        out = folder / f"{key}-{n}.miz"
+        result = generate(recipe, str(out))
+        return out, result["stats"].get("aar")
+
+    return build
+
+
 @pytest.mark.parametrize("tid,n,key", ALL_RIDES)
-def test_every_ride_builds(tid, n, key, tmp_path):
-    rc = effective_recipe(key, "modern")
-    rc["template"] = key
-    rc["seed"] = 4400 + n
-    r = Recipe.from_dict(rc)
-    r.validate()
-    res = generate(r, str(tmp_path / f"{key}.miz"))
-    assert res["stats"].get("aar"), f"{key} placed no tanker"
+def test_every_ride_builds(tid, n, key, academy_ride):
+    _, tanker = academy_ride(key, n)
+    assert tanker, f"{key} placed no tanker"
 
 
 @pytest.mark.parametrize("tid,n,key", [x for x in ALL_RIDES
                                        if load_json("mission_templates")[x[2]]
                                        .get("aar_grade")])
-def test_a_graded_ride_writes_grading_triggers_into_the_miz(tid, n, key, tmp_path):
+def test_a_graded_ride_writes_grading_triggers_into_the_miz(tid, n, key, academy_ride):
     """Not 'the stats dict says graded' — the actual mission file. A stat that
     reports a trigger nobody wrote is the vacuous-test pattern."""
-    rc = effective_recipe(key, "modern")
-    rc["template"] = key
-    rc["seed"] = 4400 + n
-    r = Recipe.from_dict(rc)
-    r.validate()
-    out = tmp_path / f"{key}.miz"
-    generate(r, str(out))
-    txt = zipfile.ZipFile(out).read("mission").decode("utf-8", "replace")
+    out, _ = academy_ride(key, n)
+    with zipfile.ZipFile(out) as z:
+        txt = z.read("mission").decode("utf-8", "replace")
     comments = set(re.findall(r'\["comment"\]\s*=\s*"(AAR[^"]*)"', txt))
     assert "AAR grade: in tolerance" in comments, comments
     assert "AAR grade: 15 s gate" in comments
@@ -410,39 +419,28 @@ def test_a_graded_ride_writes_grading_triggers_into_the_miz(tid, n, key, tmp_pat
         "the F10 self-requested hints are missing"
 
 
-def test_an_ungraded_ride_writes_no_grading_triggers(tmp_path):
+def test_an_ungraded_ride_writes_no_grading_triggers(academy_ride):
     """The other half of the guard: prove the triggers are absent when the
     card did not ask for them, so the test above is testing the flag and not
     the module import."""
     key = "aar_boom_9_transfer"
-    rc = effective_recipe(key, "modern")
-    rc["template"] = key
-    rc["seed"] = 4409
-    r = Recipe.from_dict(rc)
-    r.validate()
-    out = tmp_path / f"{key}.miz"
-    generate(r, str(out))
-    txt = zipfile.ZipFile(out).read("mission").decode("utf-8", "replace")
+    out, _ = academy_ride(key, 9)
+    with zipfile.ZipFile(out) as z:
+        txt = z.read("mission").decode("utf-8", "replace")
     assert '"AAR grade: in tolerance"' not in txt
 
 
 @pytest.mark.parametrize("tid,n,key", [x for x in ALL_RIDES
                                        if load_json("mission_templates")[x[2]]
                                        .get("aar_grade")])
-def test_a_graded_rides_brief_admits_what_is_not_measured(tid, n, key, tmp_path):
+def test_a_graded_rides_brief_admits_what_is_not_measured(tid, n, key, academy_ride):
     """The say/do guard. A graded card whose briefing never mentions that the
     plug is unmeasured is promising what the mission does not contain."""
-    rc = effective_recipe(key, "modern")
-    rc["template"] = key
-    rc["seed"] = 4400 + n
-    r = Recipe.from_dict(rc)
-    r.validate()
-    out = tmp_path / f"{key}.miz"
-    generate(r, str(out))
+    out, _ = academy_ride(key, n)
     # Briefing text lives in the l10n dictionary, not in `mission` — reading
     # the wrong member is how this assertion could have passed vacuously.
-    z = zipfile.ZipFile(out)
-    txt = z.read("l10n/DEFAULT/dictionary").decode("utf-8", "replace")
+    with zipfile.ZipFile(out) as z:
+        txt = z.read("l10n/DEFAULT/dictionary").decode("utf-8", "replace")
     assert "cannot see a refuelling event" in txt, \
         f"{key} grades the pilot without saying what it cannot see"
 

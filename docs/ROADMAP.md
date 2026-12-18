@@ -28,6 +28,9 @@ somebody finishes the first one.
 
 ## Where the product is today
 
+**v2.4.1** shortens development checks with feature-specific test runs
+and shared test missions. Release checks continue to cover the full suite.
+
 **v2.4.0** makes the five Dark_S3ntry templates introduced in v2.3.0
 available on SortieStarter.com in Builder and Fly Now. The full Falklands
 training world is an explicit Builder choice. Native DCS verification of its

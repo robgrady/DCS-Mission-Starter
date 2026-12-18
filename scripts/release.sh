@@ -47,6 +47,8 @@ if [ -z "$VERSION" ]; then
 fi
 echo "$VERSION" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$' || bad "version must be X.Y.Z"
 
+python3 -c 'import pytest' >/dev/null 2>&1 || bad "install pytest to run the full release suite"
+
 # ---------------------------------------------------------------- 1. version
 step "Version"
 sed -i.bak "s/^__version__ = \".*\"/__version__ = \"$VERSION\"/" missiongen/__init__.py

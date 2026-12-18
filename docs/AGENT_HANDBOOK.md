@@ -44,28 +44,33 @@ ground-clearance coverage. Never globally cache mutable terrain/parking objects.
 | Frontend | `frontend/index.html` + `frontend/assets/*.js` — vanilla JS with explicit controller adapters | No build step, no framework. |
 | Cards/pages | Pillow (`scripts/build_wk_coach_cards.py`, `build_wk_brief_pages.py`) | Committed PNGs; regenerate via the scripts, never hand-edit. |
 | PDFs | reportlab (`wk_guide.py`, `aar_guide.py`, `scripts/build_guide_pdf.py`) | |
-| Tests | pytest (~3,500 tests; ~20 min serial, ~10 min with two workers), Playwright/Chromium for real-browser guards | `pip install pypdf` for the PDF-readback tests. `pip install pytest-xdist` and run `-n auto --dist loadfile` — `loadfile` is required, not a preference (see below). `PYTHONDONTWRITEBYTECODE=1` in harnesses. |
+| Tests | pytest, Playwright and Chromium for browser checks | Install `pytest pytest-xdist pypdf numpy scipy pypdfium2 playwright` and run `playwright install chromium`. Use Node.js for JavaScript checks. |
 
-Run anything like this:
+### Choose a test run
 
 ```bash
-PYTHONPATH=.:vendor python3 -m pytest tests/test_wk_coach.py -q
-PYTHONPATH=.:vendor python3 scripts/build_pack.py wk_proud_phantom
-
-# the whole suite, the way scripts/preflight.sh runs it
-PYTHONPATH=.:vendor python3 -m pytest tests -q -n auto --dist loadfile
+python3 scripts/test.py --quick
+python3 scripts/test.py --list-targets
+python3 scripts/test.py --targeted white-knights refueling
+python3 scripts/test.py --full --profile
 ```
 
-**`--dist loadfile` is load-bearing.** Several test modules share a
-module-scoped fixture that generates an entire mission (`built`, `built_green`,
-`built_drag`, `built_full_ramp`). xdist's default `--dist load` hands out
-individual tests, so a module split across N workers builds its mission N
-times — on a two-core box that can be *slower* than serial while looking like a
-speed-up. Whole files to whole workers keeps one build per fixture.
-`scripts/preflight.sh` probes for xdist and falls back to serial if it is
-missing, because preflight has to work on a fresh unzip of the release zip
-before anything is installed. Guards: `tests/test_preflight_parallel.py`,
-`scripts/mutate_preflight.sh`.
+The default is quick. Select the areas that match the change. Keep every
+test module in at least one area. Full discovery is independent of the area
+list. Use `-k` only for investigation. Release preflight clears
+`PYTEST_ADDOPTS` and runs the unfiltered suite.
+
+The runner uses one worker for quick runs, up to four for feature areas and
+up to seven for full runs. Override with `--workers` or `TEST_WORKERS`.
+Without pytest-xdist all tests run serially. Full runs use `--dist loadfile`
+so each worker can reuse a module's mission archives. Only the standalone
+templates area splits its independent builds across workers. Keep cached files
+read-only, scope them to a test run and build a fresh comparison file when
+checking determinism. Run `bash scripts/mutate_preflight.sh` to check that
+the runner tests detect broken preflight behavior in a disposable copy.
+
+To build one pack locally, run
+`PYTHONPATH=.:vendor python3 scripts/build_pack.py wk_proud_phantom`.
 
 ## 3. The map of the code
 

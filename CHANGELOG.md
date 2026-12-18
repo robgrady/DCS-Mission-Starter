@@ -1,5 +1,11 @@
 # Changelog — DCS Sortie Starter
 
+## [2.4.1] — Faster development checks
+
+- Choose a quick check, one or more of 21 feature areas, or the full release suite. The release script requires pytest and runs the entire suite.
+- Reuse identical test missions within a test file for White Knights, refueling, ramp and archive checks. Independent rebuilds still verify repeatability and shared links.
+- Keep mission generation and pilot controls unchanged.
+
 ## [2.4.0] — Dark_S3ntry templates on SortieStarter.com
 
 - Choose a base template on Afghanistan, Nevada, Persian Gulf, Sinai or South Atlantic in Builder and Fly Now. Select scripted Falklands training in Builder.
