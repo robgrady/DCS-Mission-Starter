@@ -1,5 +1,11 @@
 # Changelog — DCS Sortie Starter
 
+## [2.7.0] — Historical air wings and live deck preview
+
+- Choose among 19 dated parked-aircraft presets across eight ships. Each includes a deployment reference, selected squadrons and modeling notes.
+- Preview the parking layout, highlight aircraft by type and check for selections without spots. Change aircraft, equipment or layout and retain edits in shared recipes.
+- Use selected squadron markings where available. Presets preserve the flight, date, support and escorts.
+
 ## [2.6.0] — Park A-6E Intruders on US carrier decks
 
 - Select the A-6E Intruder on the five Nimitz-class ships. Forrestal retains its existing Intruders. The parked aircraft list now shows recognizable names.

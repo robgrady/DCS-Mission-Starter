@@ -28,6 +28,9 @@ somebody finishes the first one.
 
 ## Where the product is today
 
+**v2.7.0** adds deployment-based deck presets, editable aircraft lists and
+a web preview driven by the same parking plan as the mission download.
+
 **v2.6.0** adds optional parked A-6E Intruders on Nimitz-class ships,
 preserves the Forrestal selection and names the aircraft in the deck picker.
 

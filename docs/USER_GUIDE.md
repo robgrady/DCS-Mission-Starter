@@ -568,7 +568,22 @@ deck and air wing. These combinations are training adaptations. Check the
 required modules before downloading. Essex allows a Corsair deck start
 in Cold War training. The usual aircraft dates still apply at land bases.
 
-Pick a hull and you get its **real strike group**: the Roosevelt sails as CSG-9 with
+**Preview a historical deck** in **Flight → Carrier deck configuration**.
+
+1. Pick a **Carrier ship**, then a **Deployment year**. The matching **Air wing** appears automatically. You can also choose a dated wing directly.
+2. Open **Deployment record** to see the source. The year selects parked aircraft only. Your mission date, flight, escorts and support settings stay unchanged.
+3. Change **Deck layout**, **Aircraft on deck** or **Deck equipment**. The preview shows how many aircraft will be parked. Select a type in the legend to highlight its spots. Choose **Enlarge** and scroll to inspect both ends.
+4. Use **Clear aircraft** to start empty or **Restore preset** to undo changes to the aircraft list. **Custom deck** keeps your choices and removes the historical association. Saved and shared recipes keep your edits.
+
+The schematic shows ship-relative positions and headings for parked objects.
+A zero means the layout has no spot for that selection. **Packed** is for
+display only. Outlines are approximate and cannot establish taxi clearance.
+The preview excludes player aircraft and active flights. Presets represent
+selected types from the deployment, with squadron markings where available.
+Counts follow the chosen layout. Invincible uses the AV-8B as a Sea Harrier
+stand-in.
+
+The ship determines the **strike group**: the Roosevelt sails as CSG-9 with
 USS Lake Erie (CG-70) and DESRON 23 destroyers; the Truman as CSG-8 with USS
 Gettysburg; the Forrestal as a 1980s Med battle group with USS Ticonderoga. Screen
 stations follow doctrine: plane-guard destroyer astern, AAW cruiser on the beam,

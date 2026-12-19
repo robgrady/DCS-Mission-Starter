@@ -1,0 +1,276 @@
+{
+  "forrestal": {
+    "forrestal-1982-cvw-17": {
+      "year": 1982,
+      "wing": "CVW-17",
+      "aircraft": [
+        "A6E",
+        "E_2C"
+      ],
+      "units": "VA-85 · VAW-125",
+      "note": "No F-4S, A-7E or S-3A on this deck.",
+      "liveries": {},
+      "source": "https://www.navysite.de/cvn/cv59deploy.htm"
+    },
+    "forrestal-1986-cvw-6": {
+      "year": 1986,
+      "wing": "CVW-6",
+      "aircraft": [
+        "F_14A",
+        "A6E",
+        "E_2C"
+      ],
+      "units": "VF-11 · VF-31 · VA-176 · VAW-122",
+      "note": "A-7E and S-3A omitted.",
+      "liveries": {},
+      "source": "https://www.navysite.de/cvn/cv59deploy.htm"
+    },
+    "forrestal-1991-cvw-6": {
+      "year": 1991,
+      "wing": "CVW-6",
+      "aircraft": [
+        "F_14A",
+        "A6E",
+        "E_2C",
+        "S_3B"
+      ],
+      "units": "VF-11 · VF-31 · VA-176 · VAW-122 · VS-28",
+      "note": "This deck omits the wing’s F/A-18Cs.",
+      "liveries": {},
+      "source": "https://www.navysite.de/cvn/cv59deploy.htm"
+    }
+  },
+  "cvn_71": {
+    "cvn_71-1991-cvw-8": {
+      "year": 1991,
+      "wing": "CVW-8",
+      "aircraft": [
+        "A6E",
+        "E_2C",
+        "S_3B"
+      ],
+      "units": "VA-65 · VA-36 · VAW-124 · VS-24",
+      "note": "F-14A and F/A-18A omitted.",
+      "liveries": {},
+      "source": "https://www.navysite.de/cvn/cvn71deploy.htm"
+    },
+    "cvn_71-2001-cvw-1": {
+      "year": 2001,
+      "wing": "CVW-1",
+      "aircraft": [
+        "FA_18C_hornet",
+        "F_14B",
+        "E_2C",
+        "S_3B"
+      ],
+      "units": "VF-102 · VFA-82 · VFA-86 · VMFA-251 · VAW-123 · VS-32",
+      "note": "",
+      "liveries": {
+        "F-14B": "VF-102 Diamondbacks"
+      },
+      "source": "https://www.navysite.de/cvn/cvn71deploy.htm"
+    },
+    "cvn_71-2008-cvw-8": {
+      "year": 2008,
+      "wing": "CVW-8",
+      "aircraft": [
+        "FA_18C_hornet",
+        "E_2C"
+      ],
+      "units": "VFA-15 · VAW-124",
+      "note": "Super Hornets omitted.",
+      "liveries": {},
+      "source": "https://www.navysite.de/cvn/cvn71deploy.htm"
+    }
+  },
+  "cvn_72": {
+    "cvn_72-1991-cvw-11": {
+      "year": 1991,
+      "wing": "CVW-11",
+      "aircraft": [
+        "A6E",
+        "FA_18C_hornet",
+        "E_2C",
+        "S_3B"
+      ],
+      "units": "VA-95 · VFA-22 · VFA-94 · VAW-117 · VS-29",
+      "note": "F-14A omitted.",
+      "liveries": {},
+      "source": "https://www.navysite.de/cvn/cvn72deploy.htm"
+    },
+    "cvn_72-2003-cvw-14": {
+      "year": 2003,
+      "wing": "CVW-14",
+      "aircraft": [
+        "FA_18C_hornet",
+        "E_2C",
+        "S_3B"
+      ],
+      "units": "VFA-25 · VFA-113 · VAW-113 · VS-35",
+      "note": "F-14D and Super Hornets omitted.",
+      "liveries": {},
+      "source": "https://www.navysite.de/cvn/cvn72deploy.htm"
+    },
+    "cvn_72-2008-cvw-2": {
+      "year": 2008,
+      "wing": "CVW-2",
+      "aircraft": [
+        "FA_18C_hornet",
+        "E_2C",
+        "SH_60B"
+      ],
+      "units": "VFA-151 · VFA-34 · VAW-116 · HSL-47 det.",
+      "note": "Super Hornets omitted.",
+      "liveries": {},
+      "source": "https://www.navysite.de/cvn/cvn72deploy.htm"
+    }
+  },
+  "cvn_73": {
+    "cvn_73-1994-cvw-7": {
+      "year": 1994,
+      "wing": "CVW-7",
+      "aircraft": [
+        "F_14B",
+        "A6E",
+        "FA_18C_hornet",
+        "E_2C",
+        "S_3B"
+      ],
+      "units": "VF-143 · VF-142 · VA-34 · VFA-136 · VFA-131 · VAW-121 · VS-31",
+      "note": "",
+      "liveries": {
+        "F-14B": "VF-143 Pukin Dogs Low Vis"
+      },
+      "source": "https://www.navysite.de/cvn/cvn73deploy.htm"
+    },
+    "cvn_73-2000-cvw-17": {
+      "year": 2000,
+      "wing": "CVW-17",
+      "aircraft": [
+        "F_14B",
+        "FA_18C_hornet",
+        "E_2C",
+        "S_3B"
+      ],
+      "units": "VF-103 · VFA-34 · VFA-81 · VFA-83 · VAW-125 · VS-30",
+      "note": "",
+      "liveries": {},
+      "source": "https://www.navysite.de/cvn/cvn73deploy.htm"
+    },
+    "cvn_73-2004-cvw-7": {
+      "year": 2004,
+      "wing": "CVW-7",
+      "aircraft": [
+        "F_14B",
+        "FA_18C_hornet",
+        "E_2C",
+        "S_3B"
+      ],
+      "units": "VF-143 · VF-11 · VFA-136 · VFA-131 · VAW-121 · VS-31",
+      "note": "",
+      "liveries": {
+        "F-14B": "VF-143 Pukin Dogs Low Vis"
+      },
+      "source": "https://www.navysite.de/cvn/cvn73deploy.htm"
+    }
+  },
+  "stennis": {
+    "stennis-2001-cvw-9": {
+      "year": 2001,
+      "wing": "CVW-9",
+      "aircraft": [
+        "FA_18C_hornet",
+        "E_2C",
+        "S_3B"
+      ],
+      "units": "VMFA-314 · VFA-146 · VFA-147 · VAW-112 · VS-33",
+      "note": "F-14A omitted.",
+      "liveries": {},
+      "source": "https://www.navysite.de/cvn/cvn74deploy.htm"
+    },
+    "stennis-2004-cvw-14": {
+      "year": 2004,
+      "wing": "CVW-14",
+      "aircraft": [
+        "FA_18C_hornet",
+        "E_2C",
+        "S_3B"
+      ],
+      "units": "VFA-113 · VFA-25 · VAW-113 · VS-35",
+      "note": "F-14D and Super Hornets omitted.",
+      "liveries": {},
+      "source": "https://www.navysite.de/cvn/cvn74deploy.htm"
+    },
+    "stennis-2011-cvw-9": {
+      "year": 2011,
+      "wing": "CVW-9",
+      "aircraft": [
+        "FA_18C_hornet",
+        "E_2C"
+      ],
+      "units": "VFA-97 · VFA-192 · VAW-112",
+      "note": "Super Hornets omitted.",
+      "liveries": {},
+      "source": "https://www.navysite.de/cvn/cvn74deploy.htm"
+    }
+  },
+  "cvn_75": {
+    "cvn_75-2003-cvw-3": {
+      "year": 2003,
+      "wing": "CVW-3",
+      "aircraft": [
+        "F_14B",
+        "FA_18C_hornet",
+        "E_2C",
+        "S_3B"
+      ],
+      "units": "VF-32 · VMFA-115 · VFA-37 · VFA-105 · VAW-126 · VS-22",
+      "note": "",
+      "liveries": {
+        "F-14B": "VF-32 Fighting Swordsmen 101",
+        "FA-18C_hornet": "VFA-37"
+      },
+      "source": "https://www.navysite.de/cvn/cvn75deploy.htm"
+    },
+    "cvn_75-2007-cvw-3": {
+      "year": 2007,
+      "wing": "CVW-3",
+      "aircraft": [
+        "FA_18C_hornet",
+        "E_2C"
+      ],
+      "units": "VFA-37 · VAW-126",
+      "note": "Super Hornets omitted.",
+      "liveries": {
+        "FA-18C_hornet": "VFA-37"
+      },
+      "source": "https://www.navysite.de/cvn/cvn75deploy.htm"
+    }
+  },
+  "essex": {
+    "essex-1945-air-group-4": {
+      "year": 1945,
+      "wing": "Air Group 4",
+      "aircraft": [
+        "F4U_1D"
+      ],
+      "units": "VMF-124 · VMF-213",
+      "note": "Corsair detachments only.",
+      "liveries": {},
+      "source": "https://airgroup4.com/berg.htm"
+    }
+  },
+  "invincible": {
+    "invincible-1982-801-nas": {
+      "year": 1982,
+      "wing": "801 NAS",
+      "aircraft": [
+        "AV8BNA"
+      ],
+      "units": "801 Naval Air Squadron",
+      "note": "The AV-8B stands in for the Sea Harrier.",
+      "liveries": {},
+      "source": "https://www.hmsinvincible82.co.uk/public-photos/"
+    }
+  }
+}

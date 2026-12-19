@@ -297,6 +297,7 @@ class Recipe:
 
     # carrier deck configuration (when bb_carrier)
     carrier_hull: Optional[str] = None          # key into carrier_decks.json; None = era default
+    carrier_air_wing: Optional[str] = None      # dated deck preset, independent of mission_date
     carrier_layout: str = "recovery"            # recovery | launch | packed
     carrier_deck_aircraft: List[str] = field(default_factory=list)  # pydcs keys to park
     carrier_equipment: bool = True              # tugs, MJ-1s, crash gear
@@ -362,6 +363,11 @@ class Recipe:
             if d['terrain_base'] == TRAINING:
                 d = {**TRAINING_SETTINGS, **d}
         d = cls._with_template_defaults(d)
+        if d.get("carrier_air_wing") and "carrier_deck_aircraft" not in d:
+            from .resolver import load_json
+            wing = load_json("carrier_wings").get(d.get("carrier_hull"), {}).get(d["carrier_air_wing"])
+            if wing:
+                d = dict(d, carrier_deck_aircraft=list(wing["aircraft"]))
         # Reject unknown fields instead of silently dropping them: a typo'd or
         # stale field (e.g. a renamed option) used to vanish without a trace,
         # so the caller got a *different* mission than they described. Fail loud.
@@ -413,6 +419,10 @@ class Recipe:
         side ('blue' if coalition=='blue' else red), and weather='banana' was
         applied as nothing. Returns self so it can be chained."""
         self._validate_field_types(vars(self))
+        if self.carrier_air_wing is not None:
+            from .resolver import load_json as load_catalog
+            if self.carrier_air_wing not in load_catalog("carrier_wings").get(self.carrier_hull, {}):
+                raise RecipeError("carrier_air_wing must match the selected carrier_hull.")
         for name in ("dress_overrides", "dress_mix"):
             for key, count in (getattr(self, name) or {}).items():
                 if not isinstance(key, str) or type(count) is not int or count < 0:

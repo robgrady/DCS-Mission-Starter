@@ -26,6 +26,35 @@ router = APIRouter()
 from pydantic import BaseModel, ConfigDict, Field
 
 
+class DeckPreview(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    hull: str = Field(max_length=32)
+    layout: str = Field(max_length=24)
+    aircraft: list[str] = Field(max_length=16)
+    equipment: bool = True
+    wing: str | None = Field(default=None, max_length=64)
+
+
+@router.post("/api/deck-preview")
+def deck_preview(request: DeckPreview):
+    """Preview the same linked statics as export without constructing a mission."""
+    from missiongen.resolver import resolve
+    hulls = _deck.hulls_for_options()
+    hull = hulls.get(request.hull)
+    if not hull or request.hull == "_layouts" or request.layout not in hulls["_layouts"]:
+        raise HTTPException(422, "Choose a supported ship and layout.")
+    types = {resolve(ref).id: ref.split(".")[-1] for ref in hull["deck_aircraft"]}
+    if (not set(request.aircraft).issubset(types.values()) or
+            (request.wing is not None and request.wing not in hull["wings"])):
+        raise HTTPException(422, "Choose aircraft and an air wing for this ship.")
+    warnings = []
+    spots = _deck.plan_deck(request.hull, request.layout, request.aircraft,
+                            request.equipment, warnings, request.wing)
+    return {"spots": [{"key": None if s.equipment else types[s.type_id],
+                       "type": s.type_id, "x": s.x, "y": s.y, "heading": s.heading,
+                       "livery": s.livery} for s in spots], "warnings": warnings}
+
+
 class RoutePreview(BaseModel):
     model_config = ConfigDict(extra='forbid')
     map: str = Field(max_length=40)

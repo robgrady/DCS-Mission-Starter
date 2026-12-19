@@ -40,7 +40,7 @@ def place_carrier(ctx: WorldContext, recipe: Recipe, rng: Random,
                 deck_statics = deck.configure_deck(
                     ctx.mission, ctx.own_country, group, brc, hull_key,
                     recipe.carrier_layout, recipe.carrier_deck_aircraft,
-                    recipe.carrier_equipment, rng, warnings)
+                    recipe.carrier_equipment, rng, warnings, recipe.carrier_air_wing)
                 carrier_pos = group.units[0].position
                 # Flight ops => plane guard first, before the first cat shot.
                 if recipe.carrier_layout in ('launch', 'recovery'):

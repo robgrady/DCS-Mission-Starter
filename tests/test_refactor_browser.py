@@ -318,3 +318,39 @@ def test_intruder_is_optional_on_nimitz_and_persists_without_changing_player(sit
         page.select_option('#carrier_hull', 'invincible')
         assert option.count() == 0
         browser.close()
+
+
+@pytest.mark.parametrize('width', [390, 1440])
+def test_wing_preview_and_custom_deck_share(site, width):
+    pw = pytest.importorskip('playwright.sync_api')
+    with pw.sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={'width': width, 'height': 900})
+        page.set_default_timeout(8000)
+        page.goto(site + '/?v=builder&step=theater')
+        page.click('#eras [data-k=coldwar]')
+        page.click('#maps [data-k=syria]')
+        page.click('#kinds [data-k=carrier]')
+        page.click('.rstep[data-key=flight]')
+        page.select_option('#carrier_hull', 'cvn_75')
+        player = page.input_value('#aircraft')
+        page.select_option('#wing-year', '2003')
+        page.select_option('#carrier_layout', 'packed')
+        page.wait_for_selector('#deck-map .plane[data-key="F_14B"]')
+        page.click('#deck-zoom')
+        assert page.evaluate('document.body.scrollWidth <= innerWidth')
+        page.click('#deck-legend button:has-text("F-14B")')
+        assert page.locator('#deck-map .faded').count()
+        page.click('#deck-clear')
+        page.wait_for_function("document.querySelector('#deck-count').textContent.startsWith('0 parked')")
+        assert page.input_value('#aircraft') == player
+        page.reload()
+        page.wait_for_function("document.getElementById('carrier_hull').value === 'cvn_75'")
+        page.click('.rstep[data-key=flight]')
+        assert page.input_value('#wing-year') == '2003'
+        assert page.evaluate('recipe().carrier_deck_aircraft') == []
+        page.click('#wing-reset')
+        page.wait_for_selector('#deck-map .plane')
+        page.select_option('#carrier_hull', 'forrestal')
+        assert page.evaluate('recipe().carrier_air_wing') is None
+        browser.close()

@@ -49,7 +49,7 @@ const RECIPE_DEFAULTS = {map:"caucasus",era:"coldwar",terrain_base:null,coalitio
   timing_anchor:"takeoff",timing_at:null,timing_hold_min:0,timing_coach:false,timing_package:false,
   bb_pattern:false,pattern_mode:"landing",pattern_kind:"fighter",pattern_count:2,pattern_lineup:false,
   bb_historical_airspace:false,bb_alignment:true,
-  carrier_hull:null,carrier_layout:"recovery",carrier_deck_aircraft:[],carrier_equipment:true,
+  carrier_hull:null,carrier_air_wing:null,carrier_layout:"recovery",carrier_deck_aircraft:[],carrier_equipment:true,
   carrier_cap:false,carrier_aew:false,carrier_strike:false,template:null,crew_difficulty:"qualified",
   callsign:null,seed:1,mission_kind:"open",comms:null};
 // Engine settings without Builder controls must survive opening a shared
@@ -907,6 +907,7 @@ function restoreCarrierRecipe(r){
   const layout = document.getElementById('carrier_layout');
   if (r.carrier_layout && [...layout.options].some(o=>o.value===r.carrier_layout))
     layout.value = r.carrier_layout;
+  globalThis.deckPreview?.restore(r.carrier_air_wing);
   if (Array.isArray(r.carrier_deck_aircraft))
     document.querySelectorAll('.deckac').forEach(c=>c.checked=r.carrier_deck_aircraft.includes(c.value));
   document.getElementById('carrier_equipment').checked = r.carrier_equipment !== false;
@@ -1238,6 +1239,7 @@ function showScreen(key, historyMode='push'){
   document.querySelectorAll('.rstep').forEach(r=>r.classList.toggle('active', r.dataset.key===key));
   renderRailOutline();
   window.scrollTo({top:0, behavior:'smooth'});
+  if(key==="flight") globalThis.deckPreview?.sync();
   if(key==="review") buildReview();
   updateScreenNav(); syncCardState();
   if(CURRENT_VIEW==='builder') writeNavigation('builder',key,historyMode);
@@ -1565,6 +1567,7 @@ function onThemeChange(){
 
 function sum(){
   globalThis.routeEditor?.sync();
+  globalThis.deckPreview?.sync();
   if(!OPT) return;
   terrainBases.sync();
   syncCarrierName();

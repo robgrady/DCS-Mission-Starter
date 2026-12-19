@@ -110,6 +110,7 @@ function recipe(){
   r.map_layers = on.length === gl.length ? null : on;   // null = auto/all
   if (r.bb_carrier){
     r.carrier_hull = document.getElementById('carrier_hull').value || null;
+    r.carrier_air_wing = window.deckPreview?.selected() || null;
     r.carrier_layout = document.getElementById('carrier_layout').value;
     r.carrier_deck_aircraft = [...document.querySelectorAll('.deckac:checked')].map(c=>c.value);
     r.carrier_equipment = document.getElementById('carrier_equipment').checked;

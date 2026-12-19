@@ -791,6 +791,7 @@
 </style>
 <link rel="stylesheet" href="/assets/accounts.css?v={{APP_VERSION}}">
 <link rel="stylesheet" href="/assets/library-experience.css?v={{APP_VERSION}}">
+<link rel="stylesheet" href="/assets/deck-preview.css?v={{APP_VERSION}}">
 <link rel="stylesheet" href="/assets/route-editor.css?v={{APP_VERSION}}">
 </head>
 <body data-mode="paper">
@@ -1461,6 +1462,29 @@
         <small id="carrier_hint" hidden>All carriers are available. Cross-era training keeps the Cold War setting and uses the selected ship’s own deck and air wing.</small></div>
       <div><label for="carrier_layout">Deck layout (real-world states)</label><select id="carrier_layout"></select></div>
     </div>
+    <div id="wing-panel">
+      <div class="row">
+        <div><label for="wing-year">Deployment year</label><select id="wing-year"></select></div>
+        <div><label for="wing-choice">Air wing</label><select id="wing-choice"></select></div>
+      </div>
+      <p class="screenhint">Choose a deployment to fill the parked aircraft list. Mission date, flight, escorts and support stay as configured.</p>
+      <div id="wing-info" hidden>
+        <strong id="wing-name"></strong> · <a id="wing-source" target="_blank" rel="noopener">Deployment record ↗</a>
+        <div id="wing-units"></div><div id="wing-note"></div>
+        <button type="button" id="wing-reset">Restore preset</button>
+      </div>
+      <div class="deck-heading"><strong id="deck-count" role="status">Deck preview</strong>
+        <button id="deck-zoom" type="button" aria-pressed="false">Enlarge</button>
+      </div>
+      <div id="deck-scroll" tabindex="0" role="region" aria-label="Flight deck schematic">
+        <svg id="deck-map" role="img" aria-label="Parked aircraft and equipment, bow to the right"></svg>
+      </div>
+      <div id="deck-legend"></div>
+      <div id="deck-status" class="screenhint"></div>
+      <button type="button" id="deck-retry" hidden>Retry preview</button>
+      <button type="button" id="deck-clear">Clear aircraft</button>
+      <small>Ship-relative parking positions. Outlines are approximate. Player and AI flights are excluded.</small>
+    </div>
     <label id="deckac_label">Aircraft on deck</label>
     <p class="screenhint">Choose parked aircraft. Available space depends on the deck layout. These choices do not change your flight.</p>
     <div class="blocks" id="deck_aircraft" role="group" aria-labelledby="deckac_label"></div>
@@ -1547,6 +1571,7 @@
 <script src="/assets/route-editor.js?v={{APP_VERSION}}"></script>
 <script src="/assets/fly-now.js"></script>
 <script src="/assets/terrain-bases.js"></script>
+<script src="/assets/deck-preview.js?v={{APP_VERSION}}"></script>
 <script src="/assets/app.js"></script>
 <script src="/assets/accounts.js"></script>
 

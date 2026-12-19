@@ -1,10 +1,10 @@
 {
-  "version": "2.6.0",
+  "version": "2.7.0",
   "documentation_required": true,
-  "reason": "Explain A-6E parking, supported decks and the difference between parked aircraft and the player flight.",
+  "reason": "Describe historical deck presets, custom aircraft selections, preview controls and simulation limits.",
   "sections_reviewed": [
     "The carrier strike group"
   ],
-  "source_sha256": "b4e3c9a2f1768e063ac5feffde1541db95e3e761cc6167e5082e8cd58c25ece3",
-  "previous_source_sha256": "849941d9c659c6ebdf528626dc60e7b9c4679c3d672bb71d1b530424601a3022"
+  "source_sha256": "2543e59236295d5d46bf40aada4455a08f897e6fe845092a0d434b633b596451",
+  "previous_source_sha256": "b4e3c9a2f1768e063ac5feffde1541db95e3e761cc6167e5082e8cd58c25ece3"
 }

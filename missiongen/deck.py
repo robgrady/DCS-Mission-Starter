@@ -6,6 +6,7 @@ linkUnit=<ship unit id> + offsets{x, y, angle}. pydcs doesn't serialize
 linkUnit/offsets, so DeckStatic extends Static.dict() with them.
 """
 import math
+from dataclasses import dataclass, replace
 from dcs import mapping
 from dcs.unit import Static
 from dcs.point import StaticPoint
@@ -65,12 +66,14 @@ def available_eras(hull):
 def hulls_for_options() -> dict:
     """Hull metadata for /api/options (wizard hull picker)."""
     data = load_json("carrier_decks")
+    wings = load_json("carrier_wings")
     out = {}
     for key in data["hulls"]:
         h = _load_hull(key)
         out[key] = {"label": h["label"], "eras": available_eras(h),
                     "historical_eras": h["eras"], "module": h["module"],
                     "training_aircraft": h.get("training_aircraft", {}),
+                    "wings": wings.get(key, {}),
                     "deck_aircraft": h["deck_aircraft"]}
     out["_layouts"] = {k: v["label"] for k, v in data["layouts"].items()}
     return out
@@ -152,8 +155,22 @@ def _sep_ok(placed_pts, x, y, type_id):
     return True
 
 
-def configure_deck_formation(m, country, csg_group, brc_deg, hull_key, layout_key,
-                             aircraft_keys, want_equipment, rng, warnings):
+@dataclass(frozen=True)
+class Spot:
+    kind: object  # PyDCS class for zone decks, native type ID for measured decks
+    x: float
+    y: float
+    heading: float
+    equipment: bool = False
+    category: str | None = None
+    livery: str | None = None
+
+    @property
+    def type_id(self):
+        return self.kind if isinstance(self.kind, str) else self.kind.id
+
+
+def _formation(hull_key, layout_key, aircraft_keys, want_equipment, warnings):
     """Supercarrier hulls: editor-MEASURED formation templates (Redkite data).
 
     RULES enforced here:
@@ -168,29 +185,22 @@ def configure_deck_formation(m, country, csg_group, brc_deg, hull_key, layout_ke
     fm = load_json("deck_formations")
     formation = fm["formations"].get(layout_key) or fm["formations"]["underway"]
     hull = _load_hull(hull_key)
-    ship_unit = csg_group.units[0]
-    placed = 0
+    spots = []
     placed_pts = []   # (x, y, type_id) of every aircraft on deck
-    i = 0
 
     valid = [r for r in hull["deck_aircraft"] if r.split(".")[-1] in aircraft_keys]
     jets = [r for r in valid if not r.startswith("helicopters.")
             and not r.split(".")[-1].startswith("E_2")]
 
     def put(type_id, spot, category="Planes", livery=None):
-        nonlocal placed, i
         if category in ("Planes", "Helicopters"):
             if not _sep_ok(placed_pts, spot["x"], spot["y"], type_id):
                 warnings.append(f"deck separation rule: dropped a {type_id} at "
                                 f"({spot['x']:.0f},{spot['y']:.0f}) - too close to another aircraft")
                 return
             placed_pts.append((spot["x"], spot["y"], type_id))
-        i += 1
-        _place_linked_raw(m, country, f"DECK {hull_key} {i} {type_id}",
-                          type_id, ship_unit, brc_deg,
-                          spot["x"], spot["y"], spot["hdg"],
-                          category=category, livery=livery)
-        placed += 1
+        spots.append(Spot(type_id, spot["x"], spot["y"], spot["hdg"],
+                          category=category, livery=livery))
 
     # areas: ONE variant each, chosen by the type assigned to that area
     for ai, area_name in enumerate(formation["areas"]):
@@ -229,31 +239,26 @@ def configure_deck_formation(m, country, csg_group, brc_deg, hull_key, layout_ke
                 put(sp["type"], sp, category=cat, livery=sp.get("livery"))
 
     if want_equipment:
-        for j, eq in enumerate(fm["equipment"]):
-            i += 1
-            _place_linked_raw(m, country, f"DECKEQ {hull_key} {j+1}",
-                              eq["type"], ship_unit, brc_deg,
-                              eq["x"], eq["y"], eq["hdg"],
-                              category=eq.get("category"),
-                              livery=eq.get("livery"))
-            placed += 1
-    return placed
+        for eq in fm["equipment"]:
+            spots.append(Spot(eq["type"], eq["x"], eq["y"], eq["hdg"], True,
+                              eq.get("category"), eq.get("livery")))
+    return spots
 
 
-def configure_deck(m, country, csg_group, brc_deg, hull_key, layout_key,
-                   aircraft_keys, want_equipment, rng, warnings):
-    """Fill the selected layout with the chosen aircraft + default gear.
-    Supercarrier hulls use measured formation templates; other hulls use zones."""
-    fm = load_json("deck_formations")
-    if hull_key in fm["applies_to_hulls"]:
-        return configure_deck_formation(m, country, csg_group, brc_deg, hull_key,
-                                        layout_key, aircraft_keys, want_equipment,
-                                        rng, warnings)
+def plan_deck(hull_key, layout_key, aircraft_keys, want_equipment, warnings, wing=None):
+    """Compute ship-relative positions once for both the preview and mission."""
+    if hull_key in load_json("deck_formations")["applies_to_hulls"]:
+        spots = _formation(hull_key, layout_key, aircraft_keys, want_equipment, warnings)
+        if wing:
+            # Do not carry unrelated template squadron markings into dated decks.
+            skins = load_json("carrier_wings")[hull_key][wing]["liveries"]
+            return [s if s.equipment else replace(s, livery=skins.get(s.type_id))
+                    for s in spots]
+        return spots
     data = load_json("carrier_decks")
     hull = _load_hull(hull_key)
     layout = data["layouts"].get(layout_key) or data["layouts"]["recovery"]
-    ship_unit = csg_group.units[0]
-    placed = 0
+    spots = []
 
     # user-selected aircraft, kept to this hull's deckable list
     valid = [r for r in hull["deck_aircraft"]
@@ -270,7 +275,6 @@ def configure_deck(m, country, csg_group, brc_deg, hull_key, layout_key,
     jets = [r for r in valid if r not in helos and r not in e2s]
 
     zi = 0   # cycles jet types across zones, keeping each row homogeneous
-    i = 0
     for zone in layout["fill_zones"]:
         zone_spots = hull["spots"].get(zone, [])
         if not zone_spots:
@@ -290,14 +294,28 @@ def configure_deck(m, country, csg_group, brc_deg, hull_key, layout_key,
             continue
         actype = resolve(zone_ref)
         for spot in zone_spots:
-            i += 1
-            _place_linked(m, country, f"DECK {hull_key} {i} {actype.id}", actype,
-                          ship_unit, brc_deg, spot["x"], spot["y"], spot["hdg"])
-            placed += 1
+            spots.append(Spot(actype, spot["x"], spot["y"], spot["hdg"]))
 
     if want_equipment:
-        for j, eq in enumerate(hull["equipment"]):
-            _place_linked(m, country, f"DECKEQ {hull_key} {j+1}", resolve(eq["ref"]),
-                          ship_unit, brc_deg, eq["x"], eq["y"], eq["hdg"])
-            placed += 1
-    return placed
+        for eq in hull["equipment"]:
+            spots.append(Spot(resolve(eq["ref"]), eq["x"], eq["y"], eq["hdg"], True))
+    return spots
+
+
+def configure_deck(m, country, csg_group, brc_deg, hull_key, layout_key,
+                   aircraft_keys, want_equipment, rng, warnings, wing=None):
+    spots = plan_deck(hull_key, layout_key, aircraft_keys, want_equipment, warnings, wing)
+    gear = 0
+    for index, spot in enumerate(spots, 1):
+        if spot.equipment:
+            gear += 1
+            name = f"DECKEQ {hull_key} {gear}"
+        else:
+            name = f"DECK {hull_key} {index} {spot.type_id}"
+        args = (m, country, name, spot.kind, csg_group.units[0], brc_deg,
+                spot.x, spot.y, spot.heading)
+        if isinstance(spot.kind, str):
+            _place_linked_raw(*args, category=spot.category, livery=spot.livery)
+        else:
+            _place_linked(*args)
+    return len(spots)
