@@ -36,10 +36,13 @@ class MissionBriefing:
                     f"{len(_cqb.RIDES)} — {_rd.get('name', '')}. You start in "
                     f"the procedure, not on the deck. "
                     f"REQUIRES {_cqb.REQUIRES_MODULE}.")
-            elif r.terrain_base and r.start == 'air':
+            elif r.start == 'air' and not carrier_home:
                 flight_line = f">> YOUR FLIGHT: {ac}, airborne. Home field is {where}."
+            elif r.start == "runway":
+                flight_line = f">> YOUR FLIGHT: {ac} at {where}, runway start."
             else:
-                flight_line = (f">> YOUR FLIGHT: {ac} at {where}, {r.start} start. "
+                start = "warm" if carrier_home and r.start == "air" else r.start
+                flight_line = (f">> YOUR FLIGHT: {ac} at {where}, {start} start. "
                                f"It's parked and ready — click Fly, or find it in the "
                                f"Mission Editor.")
             if getattr(comms, "channels", None):
@@ -89,19 +92,16 @@ class MissionBriefing:
                       "Use the F10 Map Drawings menu to show or hide chart information.",
                       f"Home plate: {where}"]
         else:
-            lines += [
-                "This is a STARTER, not a scripted mission: the theater is dressed, air",
-                "defenses are up, and tanker/AWACS are on station - but there are NO",
-                "objectives, tasking or waypoints (no A/A, A/G, SEAD packages). Take off",
-                "and free-fly, or open it in the Mission Editor and build your mission on top.",
-                "",
-                f"Home plate: {where}",
-            ]
+            # The mission-specific brief and actual support roster below are
+            # authoritative. A generic free-flight disclaimer contradicted both.
+            lines.append(f"Home plate: {where}")
         qnh_hpa = getattr(self, "_qnh_hpa", None)
         if qnh_hpa:
             from .. import pressure
-            lines.append(f"Altimeter (QNH): {pressure.format_qnh(qnh_hpa)} "
-                         + ("" if r.terrain_base and r.start == "air" else "- set it before you taxi."))
+            qnh = f"Altimeter (QNH): {pressure.format_qnh(qnh_hpa)}"
+            if r.start in ("cold", "warm") and not r.cq_ride:
+                qnh += " - set it before you taxi."
+            lines.append(qnh)
         lines += [
             f"Static objects placed: {stats['statics']}",
             f"Air defense groups: {len(stats['sam_sites'])}",

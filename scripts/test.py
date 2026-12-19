@@ -42,7 +42,7 @@ TARGETS = {
     'library': 'library_contracts library_discovery library_editable_packs library_promises library_shelf catalog_performance catalog_truth exercise_edits',
     'maps': 'terrain_bases every_map_builds map_bounds afghanistan_export air_corridors corridors_germany corridors_syria nttr iraq_carrier',
     'mcp': 'mcp mcp_analytics mcp_diagnostics mcp_discovery mcp_path mission_kit_wiring',
-    'packs': 'pack_delivery pack_format pack_prompt pack_publication pack_storage_errors exercise_edits',
+    'packs': 'pack_delivery pack_format pack_prompt pack_publication pack_replication pack_storage_errors exercise_edits',
     'parking': 'parking_directions parking_headings player_parking alignment_ramps ramp_heavies static_liveries lineup',
     'refueling': 'aar aar_academy aar_hud aar_wizard',
     'release': 'packaging preflight_parallel test_runner release_identity docs_fresh',
@@ -50,7 +50,7 @@ TARGETS = {
     'templates': 'templates library_promises terrain_bases',
     'training': 'bcourse checkride courses first_flight formation pattern squadron_cap',
     'ui': 'a11y branding_and_beta builder_ux flightline ga refactor_browser startup_browser time_to_first_action',
-    'white-knights': 'wk wk_coach proud_phantom_lineup',
+    'white-knights': 'wk wk_coach proud_phantom_lineup repair_phantom',
 }
 
 

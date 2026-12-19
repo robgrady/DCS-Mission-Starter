@@ -622,6 +622,14 @@ def admin_packs(request: Request):
     return _packs_page()
 
 
+def _published(response):
+    from .pack_replication import role, wake_replica
+    if role() == "owner":
+        from starlette.background import BackgroundTask
+        response.background = BackgroundTask(wake_replica)
+    return response
+
+
 @router.post("/admin/packs")
 def admin_pack_add(request: Request, pack_id: str = Form(""), label: str = Form(""),
                    file: UploadFile = File(None)):
@@ -651,7 +659,7 @@ def admin_pack_add(request: Request, pack_id: str = Form(""), label: str = Form(
     # not authorship: the labels are filenames and the premise is a
     # placeholder. Landing the author on the edit screen is the difference
     # between "it installed" and "it is published".
-    return _redirect(f"/admin/packs/{man['id']}/edit")
+    return _published(_redirect(f"/admin/packs/{man['id']}/edit"))
 
 
 def _pack_storage_message(error: OSError) -> str:
@@ -851,7 +859,7 @@ async def admin_pack_edit_save(request: Request, pid: str):
         response = _pack_edit_page(pid, _pack_storage_message(e), draft=patch)
         response.status_code = 503
         return response
-    return _packs_page("Saved. It is live in the Library now.")
+    return _published(_packs_page("Saved. It is live in the Library now."))
 
 
 @router.post("/admin/packs/{pid}/delete")
@@ -860,7 +868,7 @@ def admin_pack_delete(request: Request, pid: str):
         return _redirect("/admin/packs")
     from missiongen import packs as _packs
     _packs.delete(pid)
-    return _packs_page("Pack removed.")
+    return _published(_packs_page("Pack removed."))
 
 
 @router.get("/admin/credits", response_class=HTMLResponse)

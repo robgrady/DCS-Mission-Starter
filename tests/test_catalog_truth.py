@@ -137,7 +137,8 @@ def test_published_proud_phantom_manifest_and_printed_guides_agree():
         pytest.skip('Published archive checks need local release packs.')
     with zipfile.ZipFile(path) as archive:
         man = json.loads(archive.read('pack.json'))
-        assert man['version'] == '3.0.14'
+        from scripts.build_pack import CONTENT_VERSION
+        assert man['version'] == CONTENT_VERSION['wk_proud_phantom']
         assert len(man['syllabus']) == 11
         assert man['library']['premise'] == tracks.get('wk_proud_phantom')['premise']
         assert 'Eleven rides: the tanker drag' in archive.read(man['docs']['readme']).decode()

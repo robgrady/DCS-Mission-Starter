@@ -1309,6 +1309,8 @@ def _b_stepstart(map_key: str) -> list:
         "CH 4 (GOOD BYE) and initiates a check-in.",
         "",
         "== THE TACTICAL SPLIT (Standards III.1.a) ==",
+        "Lead practice in DCS. Fly your side of the split. Your AI wingman "
+        "flies formation and will not independently fly the opposite turn.",
         f"Two-ship: at {ts['alt_ft']:,} feet MSL and {ts['ias_kt']} KIAS, BOTH "
         f"aircraft split {ts['split_deg']}° away from runway heading, roll out "
         f"and terminate afterburner. After {ts['hold_s'][0]} to "

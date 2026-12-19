@@ -868,3 +868,27 @@ def test_a_tanker_with_a_built_in_system_gets_no_pylon_store(tmp_path):
     txt = zipfile.ZipFile(out).read("mission").decode("utf-8", "replace")
     assert "HB_A6E_D704" not in txt, \
         "a KC-135 is carrying an A-6 buddy pod"
+
+
+def test_probe_pack_keeps_carrier_tanker_for_extra_ride(monkeypatch, tmp_path):
+    """The lane's default tanker must not overwrite the organic lesson."""
+    import io
+    from dcs import lua
+    from scripts import build_pack
+    subset = [ride for ride in tracks.rides("aar_probe")
+              if ride[1] in ("aar_probe_1_anchor", "aar_boat")]
+    monkeypatch.setattr(tracks, "rides", lambda track_id: subset)
+    path = build_pack.build("aar_probe", tmp_path, tanker="kc135mprs")
+    with zipfile.ZipFile(path) as pack:
+        assert "S-3B Viking" in pack.read("READ_ME_FIRST.md").decode()
+        rows = json.loads(pack.read("pack.json"))["syllabus"]
+        actual = {}
+        for row in rows:
+            with zipfile.ZipFile(io.BytesIO(pack.read(row["files"]["mission"]))) as z:
+                m = lua.loads(z.read("mission").decode())["mission"]
+            actual[row["id"]] = {
+                u["type"] for country in m["coalition"]["blue"]["country"].values()
+                for g in country.get("plane", {}).get("group", {}).values()
+                for u in g["units"].values()}
+    assert actual == {"aar_probe_1_anchor": {"FA-18C_hornet", "KC135MPRS"},
+                      "aar_boat": {"FA-18C_hornet", "S-3B Tanker"}}

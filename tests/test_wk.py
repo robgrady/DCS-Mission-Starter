@@ -247,11 +247,8 @@ def test_a_frag_claim_is_labelled_as_the_proxy_it_is(key):
     assert "approximation" in c or "proxy, not a frag model" in c, key
 
 
-# The two rides flown alone. The tactical overhead is NOT one of them: the
-# break interval it teaches is measured against another airplane, so ride 2
-# gets a counterpart like every other flying ride. It was in this list while
-# no ride had a counterpart at all, which made the list look right.
-SOLO_RIDES = ("wk_1_stepstart", "wk_3_cqt")
+# Only the quick turn on the ramp is solo.
+SOLO_RIDES = ("wk_3_cqt",)
 
 
 @pytest.mark.parametrize("key", [k for k in ALL_RIDES if k not in SOLO_RIDES])
@@ -975,7 +972,8 @@ def test_the_two_ship_predicate_still_reads_the_squadron_geometry():
     from missiongen import wk_route
     assert wk_route.counterpart_legs("wk_4_lineabreast", "germany")
     assert wk_route.counterpart_legs("pp_8_bnai", "sinai")
-    assert not wk_route.counterpart_legs("wk_1_stepstart", "germany")
+    assert wk_route.counterpart_legs("wk_1_stepstart", "germany")
+    assert not wk_route.counterpart_legs("wk_3_cqt", "germany")
 
 
 @pytest.mark.parametrize("key", [k for k, v in wk.RIDES.items()

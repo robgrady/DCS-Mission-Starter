@@ -105,26 +105,31 @@ def point_catalog(root, pid, revision):
 
 def publish(root, pid, files):
     root.mkdir(parents=True, exist_ok=True)
-    revisions = root / '.revisions' / pid
-    revisions.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix='.stage-', dir=root))
-    revision = revisions / uuid.uuid4().hex
     try:
         for rel, blob in files.items():
             path = stage / rel; path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(blob)
             with path.open('rb') as handle:
                 os.fsync(handle.fileno())
-        for directory in sorted((p for p in stage.rglob('*') if p.is_dir()), reverse=True):
-            sync_directory(directory)
-        sync_directory(stage)
-        os.replace(stage, revision)
-        sync_directory(revisions)
-        # Persist the newly created per-pack directory before publishing a
-        # pointer into it; syncing only its own entries leaves its parent link
-        # vulnerable to a crash on the first publication.
-        sync_directory(revisions.parent)
-        point_catalog(root, pid, revision)
+        return commit_stage(root, pid, stage)
     finally:
         shutil.rmtree(stage, ignore_errors=True)
+
+
+def commit_stage(root, pid, stage):
+    """Publish a complete, file-synced directory on the same volume."""
+    revisions = root / '.revisions' / pid
+    revisions.mkdir(parents=True, exist_ok=True)
+    revision = revisions / uuid.uuid4().hex
+    for directory in sorted((p for p in stage.rglob('*') if p.is_dir()), reverse=True):
+        sync_directory(directory)
+    sync_directory(stage)
+    os.replace(stage, revision)
+    sync_directory(revisions)
+    # Persist the newly created per-pack directory before publishing a
+    # pointer into it; syncing only its own entries leaves its parent link
+    # vulnerable to a crash on the first publication.
+    sync_directory(revisions.parent)
+    point_catalog(root, pid, revision)
     return revision

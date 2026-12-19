@@ -1,10 +1,11 @@
 {
-  "version": "2.7.0",
+  "version": "2.8.0",
   "documentation_required": true,
-  "reason": "Describe historical deck presets, custom aircraft selections, preview controls and simulation limits.",
+  "reason": "Describe corrected exercises, AI limits and hosted replication.",
   "sections_reviewed": [
-    "The carrier strike group"
+    "Template packs",
+    "Uploading an authored mission pack"
   ],
-  "source_sha256": "2543e59236295d5d46bf40aada4455a08f897e6fe845092a0d434b633b596451",
-  "previous_source_sha256": "b4e3c9a2f1768e063ac5feffde1541db95e3e761cc6167e5082e8cd58c25ece3"
+  "source_sha256": "9c235c4c3241a7d8457ead09d4065809df67a20eb8fbb5cbeeda9907d1da6f0d",
+  "previous_source_sha256": "2543e59236295d5d46bf40aada4455a08f897e6fe845092a0d434b633b596451"
 }

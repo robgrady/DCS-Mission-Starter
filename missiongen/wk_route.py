@@ -370,12 +370,14 @@ def brief_lines(ride_key: str, map_key: str, rows: list) -> list:
 def counterpart_legs(ride_key: str, map_key: str) -> list:
     """His leg table: the player's, displaced by the briefed geometry.
 
-    Returns [] where the ride has no counterpart — the quick turn is a ramp,
-    and ride 1 is a departure you fly alone.
+    Only the quick turn on the ramp is solo. The tactical split needs two jets.
     """
     r = wk.RIDES.get(ride_key) or {}
-    if ride_key in ("wk_1_stepstart", "wk_3_cqt"):
+    if ride_key == "wk_3_cqt":  # solo ramp drill
         return []
+    if ride_key == "wk_1_stepstart":
+        # Two aircraft in the same group share the departure route.
+        return legs_for(ride_key, map_key)
     legs = legs_for(ride_key, map_key)
     if not legs:
         return []

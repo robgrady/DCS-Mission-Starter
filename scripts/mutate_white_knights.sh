@@ -300,15 +300,15 @@ mut missiongen/builder.py '                    _n_ship = max(2 if _wk_two_ship e
 run "promise a wingman and ship one airplane (the defect Rob flew into)" "wingman_the_card_promises"
 
 # The obvious mutation here — swapping the computed answer for the hand list
-# ("wk_1_stepstart", "wk_3_cqt") — is a NO-OP, because that list happens to be
+# ("wk_3_cqt",) — is a NO-OP, because that list happens to be
 # exactly right today. A hand list only bites when it DRIFTS, so this is a
 # drifted one: it forgets the overhead, which does have a counterpart.
 mut missiongen/wk.py '    return bool(wk_route.counterpart_legs(ride_key, map_key or "germany"))' \
                      '    return ride_key not in ("wk_1_stepstart", "wk_2_overhead", "wk_3_cqt")'
 run "keep a hand-kept list of who has a wingman" "promise_and_the_aeroplane"
 
-mut missiongen/wk_route.py '    if ride_key in ("wk_1_stepstart", "wk_3_cqt"):\n        return []' \
-                           '    if ride_key in ("wk_1_stepstart", "wk_3_cqt"):\n        return _low_level(map_key)'
+mut missiongen/wk_route.py '    if ride_key == "wk_3_cqt":  # solo ramp drill\n        return []' \
+                           '    if ride_key == "wk_3_cqt":  # solo ramp drill\n        return _low_level(map_key)'
 run "give the quick turn a wingman it cannot have" "solo_rides_have_no_wingman"
 
 # (the line-abreast offset mutation retired in v1.85.0: the counterpart

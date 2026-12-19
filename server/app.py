@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from fastapi.staticfiles import StaticFiles
 from starlette.routing import Mount
-from . import artifact_service
+from . import artifact_service, pack_replication
 from . import ROOT as _root
 from missiongen import __version__
 from . import site_routes, catalog_routes, document_routes, comm_routes
@@ -18,7 +18,7 @@ async def lifespan(app):
     # including sequential TestClient lifespans, and mount that same instance.
     transport = mcp_server.create_http_app()
     app.state.mcp_mount.app = transport
-    async with mcp_server.mcp.session_manager.run():
+    async with mcp_server.mcp.session_manager.run(), pack_replication.lifespan():
         yield
 
 app = FastAPI(title="DCS Sortie Starter", version=__version__, lifespan=lifespan)
@@ -27,6 +27,7 @@ for module in (site_routes, catalog_routes, document_routes, comm_routes,
                health_routes, mission_routes, library_routes, contact_routes, first_flight,
                mission_kit, readiness):
     app.include_router(module.router)
+app.include_router(pack_replication.router)
 app.include_router(admin_router)
 app.include_router(account_routes.router)
 from . import mission_page_routes

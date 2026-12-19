@@ -91,6 +91,18 @@ def Doc(path, footer, locator="SORTIE STARTER / GUIDE"):
     return _auth.make_doc(path, identity=ident, locator=locator, footer_left=footer)
 
 
+def _track_scope(track_id, era, aircraft):
+    if track_id != "aar_probe":
+        return ""
+    from .templates import effective_recipe
+    extra = effective_recipe("aar_boat", era)
+    tk = extra["tanker_type"]
+    return (f"Ride 10 is a separate carrier organic exercise on Persian Gulf. "
+            f"Use the {aar.TANKERS[tk]['label']} at "
+            f"{aar.track_ias_kt(tk, _type_id(aircraft))} KIAS and "
+            f"{aar.track_alt_ft(tk, extra['map']):,} ft. Follow that mission’s own card.")
+
+
 def build(track_id, track, version, out_dir=None, aircraft=None, tanker=None,
           era=None):
     """Render the guide for ONE combination. `aircraft`/`tanker`/`era` default
@@ -135,12 +147,12 @@ def build(track_id, track, version, out_dir=None, aircraft=None, tanker=None,
         "clean plug, a controlled disconnect. And a reset is never a failed "
         "run: backing out deliberately is the procedure, not a surrender.", S_P))
     A(Paragraph(
-        f"<b>What you need:</b> the {aircraft_label(ac)}, and nothing else. "
-        f"Every ride in THIS copy of the syllabus is flown in it, behind a "
+        f"<b>What you need:</b> the {aircraft_label(ac)}. "
+        f"The main exercises use a "
         f"{esc(aar.TANKERS[tanker]['label'])} at "
         f"<b>{aar.track_ias_kt(tanker, _type_id(ac))} KIAS, "
         f"{aar.track_alt_ft(tanker, mp):,} ft</b>, on free Caucasus in the "
-        f"{esc(_era_label(era))} era. No mods, no scripts, no external tools.",
+        f"{esc(_era_label(era))} era. {esc(_track_scope(track_id, era, ac))}",
         S_P))
     A(Paragraph(
         "That combination was your choice at download, and this document was "
@@ -249,8 +261,8 @@ def build(track_id, track, version, out_dir=None, aircraft=None, tanker=None,
 
     # ---- the shipped cards, verbatim --------------------------------------
     A(Paragraph("Kneeboard card — the procedure", S_H1))
-    A(Paragraph("This is the card that ships on your kneeboard in every ride "
-                "of this track. It is reproduced here so you can print it.",
+    A(Paragraph("This printable card covers the main exercises. Use the "
+                "mission kneeboard for any change of tanker.",
                 S_SMALL))
     A(Spacer(1, 3))
     A(Preformatted("\n".join(aar.brief_lines(tanker, receiver_id=_type_id(ac),
@@ -367,6 +379,7 @@ def markdown(track_id, track, version, out_dir=None, aircraft=None,
          track["premise"], "", " ".join(track["blurb"]), "",
          f"Track: **{aar.track_ias_kt(tanker, _type_id(ac))} KIAS at "
          f"{aar.track_alt_ft(tanker, mp):,} ft**.", "",
+         _track_scope(track_id, era, ac), "",
          "## The syllabus", "",
          "| # | Ride | Graded | What it adds |", "|---:|---|---|---|"]
     for n, (key, v) in zip(order, cards):

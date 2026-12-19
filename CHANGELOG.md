@@ -1,5 +1,11 @@
 # Changelog — DCS Sortie Starter
 
+## [2.8.0] — Mission corrections and automatic public pack replication
+
+- Repair seven Proud Phantom campaign sorties and their flight notes. Restore the S-3B in the Hornet organic tanking exercise and a second Phantom in the checkout departure.
+- Remove misleading starter paragraphs in 67 published exercises. Use start-specific wording for new missions.
+- Check public pack contents on replica startup and at regular intervals. Verify staged files before switching each revision. Retain previous revisions and retry failures. Only explicit publisher deletions unpublish a replica.
+
 ## [2.7.0] — Historical air wings and live deck preview
 
 - Choose among 19 dated parked-aircraft presets across eight ships. Each includes a deployment reference, selected squadrons and modeling notes.

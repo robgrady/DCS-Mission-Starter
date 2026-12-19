@@ -622,6 +622,14 @@ Blue Diamonds) and **E-2 Hawkeye** AEW orbit covering the force.
 
 ## Template packs
 
+**Using an older download?** Download the updated mission and its briefing
+together from the Library. The 18-sortie **Proud Phantom campaign** has
+revised flight notes in rides 1, 2, 8, 12, 13, 14 and 18. This campaign is
+separate from the 11-ride White Knights Proud Phantom training syllabus.
+In **Squadron Checkout 1**, fly the lead side of the departure split.
+Your AI wingman follows formation commands and does not fly the opposing
+turn independently. The Hornet organic tanking lesson uses the S-3B Viking.
+
 - **Crew Ops: Jester IZLID Strike (F-14B(U), pilot seat)** — you fly;
   Jester operates the back seat. Run designation from the F10 CREW menu:
   start the IZLID, confirm its effect, then cease. Progress is player-paced.
@@ -684,6 +692,13 @@ Site operators can open **Admin → Mission packs** and upload a `.sspack`, a
 ZIP of missions, or one `.miz` (maximum 256 MB). A successful upload opens the
 review page; check its title, prerequisites, flying order and descriptions,
 then choose **Save and publish**. Keep a local copy of the original pack.
+
+**Hosted pack replication is automatic.** Publish once. The second machine
+checks for changes when it starts and every 90 seconds while running. An
+upload, edit or removal also requests a wake-up. Downloads continue to use
+the publishing machine. If a transfer fails, the replica keeps its last
+verified copy and retries. A removal requires an explicit deletion on the
+publisher. Private missions and account data stay outside this process.
 
 **Server storage is full/unavailable** means the server could not save the
 pack; it does not establish that the archive is invalid. Ask the site operator

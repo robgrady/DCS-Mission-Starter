@@ -29,7 +29,8 @@ def health(response: Response):
         response.status_code = 503
     from missiongen.dressing import livery_pack_verified
     from missiongen.terrain_bases import catalog
-    return {"ok": not errors, "version": __version__,
+    from .pack_replication import status
+    return {"pack_replication": status(), "ok": not errors, "version": __version__,
             # Machine-local inventory. /api/options is replayed to the catalog owner.
             "terrain_bases": {key: base["id"] for key, base in catalog().items()},
             "data_pack_errors": errors, "service_data_gaps": gaps,

@@ -40,6 +40,10 @@ def save(recipe, path):
     builder = StarterBuilder(recipe)
     mission = builder.build()
     mission.save(str(path))
+    # Match the download pipeline. Raw PyDCS ZIP entries use the wall clock,
+    # which can tick between saves even when every member is byte-identical.
+    from missiongen.artifacts import _normalize_zip_times
+    _normalize_zip_times(path)
     with zipfile.ZipFile(path) as archive:
         native = lua.loads(archive.read('mission').decode())['mission']
     return builder, mission, native

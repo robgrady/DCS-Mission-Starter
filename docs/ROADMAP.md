@@ -28,6 +28,9 @@ somebody finishes the first one.
 
 ## Where the product is today
 
+**v2.8.0** corrects nine published exercises, removes contradictory starter
+text and replicates verified public packs to the second production volume.
+
 **v2.7.0** adds deployment-based deck presets, editable aircraft lists and
 a web preview driven by the same parking plan as the mission download.
 

@@ -40,6 +40,7 @@ primary_region = 'dfw'
   SORTIE_HOSTED_TEMPLATES = '1'
   # All public catalog reads/uploads use this volume owner; other stores stay local.
   PACKS_OWNER_MACHINE = '2869d64a914208'
+  PACKS_REPLICA_MACHINE = '784546dc427948'
   # Contact messages (v1.64.0). Without this the inbox resets on every cold
   # start and people's messages are silently lost — the one store in this
   # product a user cannot regenerate by pressing the button again.
