@@ -828,6 +828,16 @@ function localAppPath(path){
   return target.origin===location.origin?target.pathname+target.search+target.hash:'';
  }catch{return '';}
 }
+function campaignMapOptions(pack){
+ if(!pack.map_overlays || !pack.revision || !OPT.terrain_bases?.nevada || !OPT.terrain_bases?.sinai)return '';
+ return '<div class="dblock"><label for="campaign-map">Map for downloads</label>'+
+  '<select id="campaign-map" aria-describedby="campaign-map-note">'+
+  '<option value="">Historical map (original)</option>'+
+  '<option value="chart">Dark_S3ntry · F10 airspace</option>'+
+  '<option value="nav">Dark_S3ntry · Blue navigation points</option>'+
+  '<option value="both">Dark_S3ntry · Airspace + navigation</option></select>'+
+  '<p class="dnote" id="campaign-map-note">Applies to individual missions and the collection ZIP. Modern overlays add reference information only. Follow the original route and historical boundaries.</p></div>';
+}
 function packFile(pack, path){
  const href=packHref(pack.id,path);
  return pack.revision?href+'?revision='+encodeURIComponent(pack.revision):href;
@@ -1036,7 +1046,7 @@ function collectionMissions(t){
     '<div class="evt">'+esc(event.label)+(facts.length?'<p class="history-facts">'+facts.join(' · ')+'</p>':'')+
     '<small>'+esc(event.premise||'')+'</small></div>'+
     '<div class="evlinks"><button type="button" data-save-event="'+index+'" aria-label="Save mission '+esc(event.label)+'">Save</button>'+
-    '<a href="'+esc(packFile(pack,event.miz))+'" aria-label="Download mission '+esc(event.label)+'" download>Mission</a>'+
+    '<a data-map-download href="'+esc(packFile(pack,event.miz))+'" aria-label="Download mission '+esc(event.label)+'" download>Mission</a>'+
     (event.brief_pdf?'<a href="'+esc(packFile(pack,event.brief_pdf))+'" aria-label="Download briefing '+esc(event.label)+'" download>Briefing</a>':'')+
     builderLink(event)+'</div>'+exerciseSettingsPanel(event)+'</div>';
  }).join('')+
@@ -1067,7 +1077,7 @@ function openDetail(k, pref){
  const req=libReq(t),eras=[...new Set(c.variants.map(v=>v.era))];
  const choices=!t.pack?'<div class="dblock"><h4>Era</h4><div class="pillrow" id="dEras">'+eras.map(e=>'<button class="pbtn '+(e===libState.era?'on':'')+'" data-era="'+e+'" aria-pressed="'+(e===libState.era)+'" onclick="pickEra(\''+e+'\')">'+esc(OPT.eras[e]?.label||e)+'</button>').join('')+'</div></div><div id="dMaps">'+detailMapRow(t)+'</div>'+acChoiceBlock(t):'';
  const crew=t.aircraft_locked?'<div class="dblock"><h4>Crew difficulty</h4><div class="pillrow">'+['qualified','trainee'].map(v=>'<button class="pbtn '+(v===libState.crew?'on':'')+'" onclick="pickCrew(\''+v+'\')">'+(v==='qualified'?'Qualified — your calls':'Trainee — crew hints')+'</button>').join('')+'</div></div>':'';
- const actions=t.pack?packRequires(t.pack)+'<div class="dcta"><a class="prime" href="'+esc(packFile(t.pack,'all.zip'))+'" download><svg class="icon"><use href="#i-download"/></svg> Download collection · '+c.count+' missions</a>'+(t.pack.guide_pdf?'<a class="ghost" href="'+packFile(t.pack,t.pack.guide_pdf)+'" download>In-flight guide</a>':'')+(t.pack.readme_pdf?'<a class="ghost" href="'+packFile(t.pack,t.pack.readme_pdf)+'" download>Read me first</a>':'')+'</div>':
+ const actions=t.pack?packRequires(t.pack)+campaignMapOptions(t.pack)+'<div class="dcta"><a class="prime" data-map-download href="'+esc(packFile(t.pack,'all.zip'))+'" download><svg class="icon"><use href="#i-download"/></svg> Download collection · '+c.count+' missions</a>'+(t.pack.guide_pdf?'<a class="ghost" href="'+packFile(t.pack,t.pack.guide_pdf)+'" download>In-flight guide</a>':'')+(t.pack.readme_pdf?'<a class="ghost" href="'+packFile(t.pack,t.pack.readme_pdf)+'" download>Read me first</a>':'')+'</div>':
   '<div id="library_readiness" class="readiness"></div><div class="dcta"><button class="prime" id="dgen" onclick="generateFromLib(\''+k+'\')"><svg class="icon"><use href="#i-download"/></svg> Generate &amp; Download</button><button class="ghost" onclick="openInBuilder(\''+k+'\')">Customize in Builder</button></div><p id="libstatus" role="status" aria-live="polite"></p><div id="libkit" class="revlist" style="display:none;margin-top:12px"></div>';
  const events=t.pack?collectionMissions(t):
   '<div class="dblock"><h4>What\'s set up for you</h4><ul class="incl">'+inclLines(t).map(x=>'<li><span class="k">✓</span>'+x+'</li>').join('')+'</ul></div><p class="dnote">Selections fill the Builder. Customize any setting before you fly.</p>';
@@ -1077,6 +1087,15 @@ function openDetail(k, pref){
   (c.requirements.extras.length?'<div class="ownrow needs">Requires '+esc(c.requirements.extras.map(k=>k==='Supercarrier'?'DCS: Supercarrier':k).join(', '))+'</div>':'')+
   '<div id="dHistorical">'+historicalBlock(t,libState.era)+'</div>'+choices+crew+actions+
   '<div class="dcta"><button type="button" id="save_library">Save to My missions</button></div>'+events;
+ const mapChoice=card.querySelector('#campaign-map');
+ if(mapChoice)mapChoice.onchange=()=>{
+  for(const link of card.querySelectorAll('[data-map-download]')){
+   const target=new URL(link.href);
+   if(mapChoice.value)target.searchParams.set('overlay',mapChoice.value);
+   else target.searchParams.delete('overlay');
+   link.href=target.pathname+target.search;
+  }
+ };
  document.getElementById('save_library').onclick=()=>{
    if(t.pack)return globalThis.SortieAccount.saveSelection({kind:'pack',pack_id:t.pack.id});
    const draft=recipe();let selected;

@@ -622,6 +622,18 @@ Blue Diamonds) and **E-2 Hawkeye** AEW orbit covering the force.
 
 ## Template packs
 
+**Choose a Proud Phantom map.** Open the 18-mission Proud Phantom campaign
+in the Library. Under **Map for downloads**, keep **Historical map (original)**
+or add Dark_S3ntry F10 airspace, Blue navigation points or both. Choose
+**Mission** for one sortie or **Download collection** for the full ZIP.
+The first full download can take a few seconds.
+
+These modern references are optional. Fly the briefed route and respect the
+historical boundaries. The Sinai airspace includes openAIP (openaip.net,
+CC BY-NC 4.0). Saving a sortie keeps the original. Choose the overlay again
+when you reopen it. The selector appears when the reviewed campaign edition
+and both Nevada and Sinai templates are installed.
+
 **Using an older download?** Download the updated mission and its briefing
 together from the Library. The 18-sortie **Proud Phantom campaign** has
 revised flight notes in rides 1, 2, 8, 12, 13, 14 and 18. This campaign is

@@ -1,5 +1,9 @@
 # Changelog — DCS Sortie Starter
 
+## [2.9.0] — Optional maps for Proud Phantom
+
+- Add Dark_S3ntry F10 airspace, Blue navigation points or both to an individual download or the 18-mission campaign. Preserve the original historical map by default.
+
 ## [2.8.0] — Mission corrections and automatic public pack replication
 
 - Repair seven Proud Phantom campaign sorties and their flight notes. Restore the S-3B in the Hornet organic tanking exercise and a second Phantom in the checkout departure.

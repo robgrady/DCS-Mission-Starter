@@ -14,7 +14,8 @@ from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, ConfigDict
 from starlette.background import BackgroundTask
 
-from missiongen import __version__
+from missiongen import __version__, campaign_maps
+from missiongen.recipe import RecipeError
 from missiongen.exercise_edits import ExerciseEditError, MAX_ARCHIVE_BYTES, WeatherChoice, edit_weather
 from missiongen import tracks as _tracks_mod
 from missiongen import courses as _courses_mod
@@ -106,6 +107,7 @@ def _pack_templates() -> dict:
                      **{f"{key}_url": _public_pack_url(pid, docs[key], revision)
                         for key in ("guide", "readme") if docs.get(key)},
                      "events": _pack_events(man),
+                     **({"map_overlays": True} if campaign_maps.supported(man) else {}),
                      "revision": revision,
                      "download_url": _public_pack_url(pid, "all.zip", revision),
                      "sequence": man.get("sequence") is True or (man.get("sequence") is None and bool(track)),
@@ -313,10 +315,25 @@ def api_exercise_settings(pack: str, sortie: str, settings: ExerciseSettings,
 
 
 @router.get("/api/pack/{pack}/{fname:path}")
-def api_pack_file(pack: str, fname: str, inline: bool = False, revision: str | None = None):
+def api_pack_file(pack: str, fname: str, inline: bool = False, revision: str | None = None,
+                  overlay: campaign_maps.Overlay | None = None):
     """Serve a file from an installed pack. all.zip bundles the whole pack."""
     from missiongen import packs as _packs
     try:
+        if overlay:
+            if pack != "pp_campaign" or not revision:
+                raise HTTPException(422, "Open the current Proud Phantom campaign in the Library.")
+            manifest = _packs.get_file(pack, "pack.json", revision=revision)
+            if not manifest:
+                raise HTTPException(404, "Campaign unavailable.")
+            try:
+                data = campaign_maps.download(manifest, fname, overlay)
+            except RecipeError as error:
+                raise HTTPException(422, str(error)) from error
+            stem = "pp_campaign_complete" if fname == "all.zip" else Path(fname).stem
+            filename = f"{stem}_s3ntry_{overlay}{Path(fname).suffix}"
+            return Response(data, media_type="application/zip",
+                            headers={"Content-Disposition": f'attachment; filename="{filename}"'})
         if fname == "all.zip":
             return _pack_all_zip(pack, revision=revision)
         f = _packs.get_file(pack, fname, revision=revision)

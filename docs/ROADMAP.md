@@ -28,6 +28,8 @@ somebody finishes the first one.
 
 ## Where the product is today
 
+**v2.9.0** adds optional Dark_S3ntry references to Proud Phantom campaign downloads.
+
 **v2.8.0** corrects nine published exercises, removes contradictory starter
 text and replicates verified public packs to the second production volume.
 

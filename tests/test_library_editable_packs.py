@@ -72,3 +72,43 @@ def test_invalid_editor_seed_does_not_publish_over_existing_pack(public_catalog)
     with pytest.raises(PackError, match="invalid Builder recipe"):
         packs.install(pack_bytes(b"replacement", {"weather": "banana"}), "collection.sspack")
     assert public_catalog.get("/api/pack/test_group_collection/missions/arrival.miz").content == b"existing mission"
+
+
+def test_campaign_maps_are_opt_in_and_revision_bound(public_catalog, monkeypatch):
+    from missiongen import campaign_maps as maps, packfmt
+    import hashlib
+
+    root = packs.DATA_DIR / "pp_campaign"
+    root.mkdir(parents=True)
+    files = {f"{n}.miz": f"exercise {n}".encode() for n in range(18)}
+    files["guide.pdf"] = b"guide"
+    for key, data in files.items():
+        (root / key).write_bytes(data)
+    listed = packfmt.file_list(files)
+    digest = packfmt.digest_of(listed)
+    manifest = json.dumps(dict(id="pp_campaign", syllabus=[{}]*18,
+                               files=listed, digest=digest)).encode()
+    (root / "pack.json").write_bytes(manifest)
+    pin = "?revision=" + hashlib.sha256(manifest).hexdigest()
+    url = "/api/pack/pp_campaign/"
+    client = public_catalog
+    assert client.get(url+"0.miz"+pin).content == files["0.miz"]
+    assert client.get(url+"0.miz"+pin+"&overlay=chart").status_code == 422
+    monkeypatch.setattr(maps, "PROUD_PHANTOM", digest)
+    monkeypatch.setattr(maps.bases, "_read", lambda base: b"verified")
+    monkeypatch.setattr(maps, "_render", lambda blob, mode: blob + mode.encode())
+    assert client.get(url+"0.miz?overlay=chart").status_code == 422
+    assert client.get(url+"0.miz?revision=old&overlay=chart").status_code == 409
+    assert client.get(url+"0.miz"+pin+"&overlay=training").status_code == 422
+    assert client.get(url+"guide.pdf"+pin+"&overlay=nav").status_code == 422
+    assert client.get(url+"0.miz"+pin+"&overlay=nav").content == b"exercise 0nav"
+    result = client.get(url+"all.zip"+pin+"&overlay=both")
+    with ZipFile(io.BytesIO(result.content)) as z:
+        updated = json.loads(z.read("pp_campaign/pack.json"))
+        contents = {key: z.read("pp_campaign/"+key) for key in files}
+        packfmt.verify(updated, contents)
+        assert contents["guide.pdf"] == b"guide"
+        assert contents["0.miz"] == b"exercise 0both"
+    assert client.get(url+"0.miz"+pin).content == files["0.miz"]
+    (root / "0.miz").write_bytes(b"changed")
+    assert client.get(url+"0.miz"+pin+"&overlay=nav").status_code == 422
