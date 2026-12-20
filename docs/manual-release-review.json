@@ -1,10 +1,10 @@
 {
-  "version": "2.9.3",
+  "version": "2.9.4",
   "documentation_required": true,
-  "reason": "Explain Egyptian chart colors and the paired Cairo West checkpoint numbers in pack 1.1.3.",
+  "reason": "Explain leg leaders, FROM-TO lookup and neutral chart colors in Proud Phantom 1.1.4.",
   "sections_reviewed": [
     "Template packs"
   ],
-  "source_sha256": "c8ff69e6bbb46cb777697246a2934b29f3f3a6459732c532d30c3a3a283211e6",
-  "previous_source_sha256": "5b55337301e6f2ed78cd0c2ecb1cc90ab02512407322f3fb4d8d3785e21ea626"
+  "source_sha256": "6067672e04e666dc035bda8dfcc470eb6569561da6514f9cfff3899807fc2eb9",
+  "previous_source_sha256": "c8ff69e6bbb46cb777697246a2934b29f3f3a6459732c532d30c3a3a283211e6"
 }

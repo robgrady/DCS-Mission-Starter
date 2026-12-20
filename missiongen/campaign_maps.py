@@ -18,12 +18,13 @@ PROUD_PHANTOM = "sha256:c596c35d471737c3642c1895957d88af502d3c93b1e8cbf576625645
 PROUD_PHANTOM_CREDITED = "sha256:641ef6a238e0f1ecfe52e036c7d328001bde1b56ec60efea79ada7880e70d54a"
 PROUD_PHANTOM_NEVADA = "sha256:18d2ee8075560d58deb56afb13a30266985a4a54f0d8a64a15b710f2a73ace68"
 PROUD_PHANTOM_SINAI = "sha256:04ef4775440b8c0e2a633bc5832ce64f7ec90b8efb3c9d327df7cd54fa78478f"
+PROUD_PHANTOM_ALIGNED = "sha256:719c8522de0018349569ed6ab2727ef18998e11f25c1e3c9d060464f322e75f7"
 _cache = TemporaryDirectory(prefix="campaign-maps-")
 _lock = Lock()
 
 
 def supported(man):
-    return (man.get("id") == "pp_campaign" and man.get("digest") in (PROUD_PHANTOM, PROUD_PHANTOM_CREDITED, PROUD_PHANTOM_NEVADA, PROUD_PHANTOM_SINAI)
+    return (man.get("id") == "pp_campaign" and man.get("digest") in (PROUD_PHANTOM, PROUD_PHANTOM_CREDITED, PROUD_PHANTOM_NEVADA, PROUD_PHANTOM_SINAI, PROUD_PHANTOM_ALIGNED)
             and not man.get("signature") and len(man.get("syllabus", [])) == 18)
 
 

@@ -1,5 +1,9 @@
 # Changelog — DCS Sortie Starter
 
+## [2.9.4] — Proud Phantom route charts
+
+- Support optional Dark_S3ntry layers for pack 1.1.4. All 18 briefing and kneeboard charts use white paper, neutral relief and doghouses linked to their own legs. Short or crowded legs appear in a FROM-TO table.
+
 ## [2.9.3] — Proud Phantom Sinai charts
 
 - Enable optional Dark_S3ntry references for pack 1.1.3. The fourteen Sinai briefs and kneeboards now share the Nevada chart conventions with Egyptian terrain colors and Cairo West insets.

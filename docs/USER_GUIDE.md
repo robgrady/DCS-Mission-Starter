@@ -635,15 +635,18 @@ when you reopen it. The selector appears when the reviewed campaign edition
 and both Nevada and Sinai templates are installed.
 
 **Using an older download?** Download the updated mission and its briefing
-together from the Library. The 18-sortie **Proud Phantom campaign** edition 1.1.3 includes
+together from the Library. The 18-sortie **Proud Phantom campaign** edition 1.1.4 includes
 five matching crew sheets for every sortie. The optional map changes the F10
 view or Blue navigation points. Your flight plan and kneeboard stay the same.
 Open sheet 4 for the route. Follow the blue-violet track. Red ticks mark
-one-minute intervals on longer legs. Each airfield inset spans five nautical miles.
-Nevada (01–04) uses yellow-green and ochre elevation tints around Nellis.
-On Sinai (05–18), sand and ochre show desert relief, green marks cultivated
-areas and blue shows water. Paired numbers on the Cairo West inset mark the
-same position on departure and return.
+one-minute intervals on longer legs. A short line connects each doghouse to
+its leg. The roof points toward the numbered destination. Read down for true
+course, leg time, destination altitude and estimated groundspeed. For short
+or crowded legs, look up the checkpoint pair in the FROM-TO table.
+Nevada and Sinai use white paper and neutral terrain shading. Green shows
+vegetation and blue shows water. Each airfield inset spans five nautical miles.
+Paired numbers mark the same position on departure and return.
+
 The collection includes a separate walkthrough in the campaign guide. It is
 separate from the 11-ride White Knights Proud Phantom training syllabus.
 In **Squadron Checkout 1**, fly the lead side of the departure split.
