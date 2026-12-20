@@ -1,5 +1,9 @@
 # Changelog — DCS Sortie Starter
 
+## [2.9.3] — Proud Phantom Sinai charts
+
+- Enable optional Dark_S3ntry references for pack 1.1.3. The fourteen Sinai briefs and kneeboards now share the Nevada chart conventions with Egyptian terrain colors and Cairo West insets.
+
 ## [2.9.2] — Proud Phantom Nevada charts
 
 - Support the 1.1.2 campaign with revised Nevada charts, timed route marks and Nellis insets in the briefs and kneeboards. Retain optional Dark_S3ntry overlays.

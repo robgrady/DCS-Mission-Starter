@@ -28,7 +28,7 @@ somebody finishes the first one.
 
 ## Where the product is today
 
-**v2.9.2** supports optional Dark_S3ntry references for all 18 Proud Phantom 1.1.2 sorties.
+**v2.9.3** supports optional Dark_S3ntry references for all 18 Proud Phantom 1.1.3 sorties.
 
 **v2.8.0** corrects nine published exercises, removes contradictory starter
 text and replicates verified public packs to the second production volume.
@@ -257,7 +257,7 @@ of them; an item that hangs off none is a candidate for *Later* or for no.
   disclosures shipped in v1.108.3 ([correction ledger](historical-content-1.108.3.md)).
   Research the remaining exact geometry, operational validity, capture/opening
   dates and unit rosters; a successful build is not historical proof. *Bet 1.*
-- **Formation departures (AI runway line-up).** DCS 2.9.24 added the
+- **Formation departures (AI runway line-up).** DCS 2.9.34 added the
   advanced waypoint action, 2.9.30 the group option; pydcs has neither and
   does not need to. The feature is built end to end — a *Formation
   departures* knob beside Pattern traffic, two-ship sections that carry
