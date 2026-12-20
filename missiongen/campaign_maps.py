@@ -14,13 +14,14 @@ from .recipe import Recipe, RecipeError
 
 Overlay = Literal["chart", "nav", "both"]
 # Only parse missions whose bytes were reviewed against both templates.
-PROUD_PHANTOM = "sha256:ff1fb5bccc53c9e81826c7b1109eff049eaa4141ecb46da00145b3a9f1440f5a"
+PROUD_PHANTOM = "sha256:c596c35d471737c3642c1895957d88af502d3c93b1e8cbf576625645b3c3c2e3"
+PROUD_PHANTOM_CREDITED = "sha256:641ef6a238e0f1ecfe52e036c7d328001bde1b56ec60efea79ada7880e70d54a"
 _cache = TemporaryDirectory(prefix="campaign-maps-")
 _lock = Lock()
 
 
 def supported(man):
-    return (man.get("id") == "pp_campaign" and man.get("digest") == PROUD_PHANTOM
+    return (man.get("id") == "pp_campaign" and man.get("digest") in (PROUD_PHANTOM, PROUD_PHANTOM_CREDITED)
             and not man.get("signature") and len(man.get("syllabus", [])) == 18)
 
 
@@ -48,9 +49,9 @@ def _render(blob, mode):
 
 
 def download(manifest: Path, name: str, mode: Overlay):
-    """Bound the cache to one reviewed edition, three modes and 18 missions."""
+    """Bound the cache to reviewed editions, three modes and 18 missions."""
     man = json.loads(manifest.read_bytes())
-    if not supported(man) or packfmt.digest_of(man["files"]) != PROUD_PHANTOM:
+    if not supported(man) or packfmt.digest_of(man["files"]) != man["digest"]:
         raise RecipeError("Map overlays are unavailable for this campaign edition.")
     hashes = {entry["path"]: entry["sha256"] for entry in man["files"]}
     missions = {path for path in hashes if path.endswith(".miz")}
@@ -77,7 +78,16 @@ def download(manifest: Path, name: str, mode: Overlay):
 
     if not whole:
         return copy(name)
-    out = BytesIO()
+    # The 18-sortie archive exceeds 50 MB. Keep the ZIP off the worker heap.
+    with TemporaryDirectory(dir=_cache.name) as staging:
+        path = Path(staging) / "collection.zip"
+        _write_collection(path, man, mode, copy)
+        saved = Path(_cache.name) / (sha256(manifest.read_bytes()).hexdigest() + mode + ".zip")
+        path.replace(saved)
+        return saved
+
+
+def _write_collection(out, man, mode, copy):
     with ZipFile(out, "w", ZIP_DEFLATED) as archive:
         for entry in man["files"]:
             path = entry["path"]
@@ -87,4 +97,3 @@ def download(manifest: Path, name: str, mode: Overlay):
         man["digest"] = packfmt.digest_of(man["files"])
         man["x_map_overlay"] = mode
         archive.writestr("pp_campaign/pack.json", json.dumps(man, ensure_ascii=False))
-    return out.getvalue()

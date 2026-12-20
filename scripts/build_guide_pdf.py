@@ -72,6 +72,7 @@ def header_footer(canvas, doc):
                       "SELECT, DON'T SEARCH  ·  WE SET THE STAGE — YOU WRITE THE PLAY")
     canvas.drawRightString(W - 0.75 * inch, 0.45 * inch,
                            f"{_auth.NOT_AFFILIATED}  ·  page {doc.page}")
+    canvas.drawRightString(W - 0.75 * inch, 0.26 * inch, "Dash-One Media")
     canvas.restoreState()
 
 
@@ -103,6 +104,7 @@ def cover(canvas, doc):
                       "Developed by Authentic Media LLC  ·  robgrady.com  ·  Provided as-is")
     canvas.drawString(0.9 * inch, 1.2 * inch,
                       "No warranty or liability. " + _auth.NOT_AFFILIATED)
+    canvas.drawRightString(W - 0.75 * inch, 0.26 * inch, "Dash-One Media")
     canvas.restoreState()
 
 

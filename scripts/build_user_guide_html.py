@@ -168,6 +168,7 @@ def build():
     <h1>User Guide</h1>
     {"".join(body)}
     <p class="back-top"><a href="#top">Back to top</a></p>
+    <footer style="text-align:right">Dash-One Media</footer>
   </main>
 </div>
 </body>

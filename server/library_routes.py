@@ -332,6 +332,8 @@ def api_pack_file(pack: str, fname: str, inline: bool = False, revision: str | N
                 raise HTTPException(422, str(error)) from error
             stem = "pp_campaign_complete" if fname == "all.zip" else Path(fname).stem
             filename = f"{stem}_s3ntry_{overlay}{Path(fname).suffix}"
+            if fname == "all.zip":
+                return FileResponse(data, filename=filename, media_type="application/zip")
             return Response(data, media_type="application/zip",
                             headers={"Content-Disposition": f'attachment; filename="{filename}"'})
         if fname == "all.zip":

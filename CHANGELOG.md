@@ -1,5 +1,11 @@
 # Changelog — DCS Sortie Starter
 
+## [2.9.1] — Proud Phantom 1.1.1
+
+- Enable the optional Dark_S3ntry maps for all 18 updated sorties. Serve the full collection from disk to limit memory use. Keep the crew sheets and original routes intact.
+
+- Credit Dash-One Media on the campaign documents, kneeboards and User Guide.
+
 ## [2.9.0] — Optional maps for Proud Phantom
 
 - Add Dark_S3ntry F10 airspace, Blue navigation points or both to an individual download or the 18-mission campaign. Preserve the original historical map by default.

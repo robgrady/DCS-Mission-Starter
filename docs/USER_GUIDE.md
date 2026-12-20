@@ -635,8 +635,10 @@ when you reopen it. The selector appears when the reviewed campaign edition
 and both Nevada and Sinai templates are installed.
 
 **Using an older download?** Download the updated mission and its briefing
-together from the Library. The 18-sortie **Proud Phantom campaign** has
-revised flight notes in rides 1, 2, 8, 12, 13, 14 and 18. This campaign is
+together from the Library. The 18-sortie **Proud Phantom campaign** edition 1.1.1 includes
+five matching crew sheets for every sortie. The optional map changes the F10
+view or Blue navigation points. Your flight plan and kneeboard stay the same.
+The collection includes a separate walkthrough in the campaign guide. It is
 separate from the 11-ride White Knights Proud Phantom training syllabus.
 In **Squadron Checkout 1**, fly the lead side of the departure split.
 Your AI wingman follows formation commands and does not fly the opposing

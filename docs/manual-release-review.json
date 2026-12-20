@@ -1,10 +1,10 @@
 {
-  "version": "2.9.0",
+  "version": "2.9.1",
   "documentation_required": true,
-  "reason": "Explain optional maps, download scope and historical priority.",
+  "reason": "Explain the 1.1.1 crew sheets, optional maps and add Dash-One Media footer credit.",
   "sections_reviewed": [
     "Template packs"
   ],
-  "source_sha256": "66deb63646d318643606cc159ed823e9b20ae0fbac676904dbc102276c921b1d",
-  "previous_source_sha256": "9c235c4c3241a7d8457ead09d4065809df67a20eb8fbb5cbeeda9907d1da6f0d"
+  "source_sha256": "93410a92489ba6b298ae1acf7db473cf587ba4bb604ce9d864da3c5c4245ec47",
+  "previous_source_sha256": "66deb63646d318643606cc159ed823e9b20ae0fbac676904dbc102276c921b1d"
 }
