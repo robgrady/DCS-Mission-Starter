@@ -1,10 +1,10 @@
 {
-  "version": "2.9.1",
+  "version": "2.9.2",
   "documentation_required": true,
-  "reason": "Explain the 1.1.1 crew sheets, optional maps and add Dash-One Media footer credit.",
+  "reason": "Explain the new Nevada chart colors, leg timing and Nellis inset in pack 1.1.2.",
   "sections_reviewed": [
     "Template packs"
   ],
-  "source_sha256": "93410a92489ba6b298ae1acf7db473cf587ba4bb604ce9d864da3c5c4245ec47",
-  "previous_source_sha256": "66deb63646d318643606cc159ed823e9b20ae0fbac676904dbc102276c921b1d"
+  "source_sha256": "5b55337301e6f2ed78cd0c2ecb1cc90ab02512407322f3fb4d8d3785e21ea626",
+  "previous_source_sha256": "93410a92489ba6b298ae1acf7db473cf587ba4bb604ce9d864da3c5c4245ec47"
 }

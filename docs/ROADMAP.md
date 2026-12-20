@@ -28,7 +28,7 @@ somebody finishes the first one.
 
 ## Where the product is today
 
-**v2.9.1** supports optional Dark_S3ntry references for all 18 Proud Phantom 1.1.1 sorties.
+**v2.9.2** supports optional Dark_S3ntry references for all 18 Proud Phantom 1.1.2 sorties.
 
 **v2.8.0** corrects nine published exercises, removes contradictory starter
 text and replicates verified public packs to the second production volume.

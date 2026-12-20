@@ -16,12 +16,13 @@ Overlay = Literal["chart", "nav", "both"]
 # Only parse missions whose bytes were reviewed against both templates.
 PROUD_PHANTOM = "sha256:c596c35d471737c3642c1895957d88af502d3c93b1e8cbf576625645b3c3c2e3"
 PROUD_PHANTOM_CREDITED = "sha256:641ef6a238e0f1ecfe52e036c7d328001bde1b56ec60efea79ada7880e70d54a"
+PROUD_PHANTOM_NEVADA = "sha256:18d2ee8075560d58deb56afb13a30266985a4a54f0d8a64a15b710f2a73ace68"
 _cache = TemporaryDirectory(prefix="campaign-maps-")
 _lock = Lock()
 
 
 def supported(man):
-    return (man.get("id") == "pp_campaign" and man.get("digest") in (PROUD_PHANTOM, PROUD_PHANTOM_CREDITED)
+    return (man.get("id") == "pp_campaign" and man.get("digest") in (PROUD_PHANTOM, PROUD_PHANTOM_CREDITED, PROUD_PHANTOM_NEVADA)
             and not man.get("signature") and len(man.get("syllabus", [])) == 18)
 
 

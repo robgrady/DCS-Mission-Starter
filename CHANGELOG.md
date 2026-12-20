@@ -1,5 +1,9 @@
 # Changelog — DCS Sortie Starter
 
+## [2.9.2] — Proud Phantom Nevada charts
+
+- Support the 1.1.2 campaign with revised Nevada charts, timed route marks and Nellis insets in the briefs and kneeboards. Retain optional Dark_S3ntry overlays.
+
 ## [2.9.1] — Proud Phantom 1.1.1
 
 - Enable the optional Dark_S3ntry maps for all 18 updated sorties. Serve the full collection from disk to limit memory use. Keep the crew sheets and original routes intact.
