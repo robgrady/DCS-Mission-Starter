@@ -1,26 +1,46 @@
-# Nellis · Lancer and Ford 1.5.0
+# Nellis · Lancer and Ford 1.6.0
 
-**[Download the mission](./NTTR-Red-Flag-83-1-Lancer-Ford-1.5.0.miz)** · [Lancer in-flight guide, 9 pages](./Lancer-In-Flight-Guide.pdf) · [Lancer kneeboard, 7 pages](./Lancer-Kneeboards.pdf) · [Listen to Eagle on Ground and Tower](./previews/Eagle-Ground-and-Tower.mp3)
+**[Download the Nellis mission](./NTTR-Red-Flag-83-1-Lancer-Ford-1.6.0.miz)**
+
+| Flight | In-flight guide | Cockpit cards |
+| --- | --- | --- |
+| Ford · F-14B(U) | [12-page guide with clickable index](./Ford-In-Flight-Guide.pdf) | [9-page PDF](./Ford-Kneeboards.pdf) · [Individual pages](./kneeboards/Ford/) |
+| Lancer · F-4E | [9-page guide](./Lancer-In-Flight-Guide.pdf) | [7-page PDF](./Lancer-Kneeboards.pdf) |
 
 **Choose your flight on the Nevada Test and Training Range.** Lancer is the original F-4E solo exercise. Ford adds four optional F-14B(U) aircraft for multiplayer. Both flights start cold at Nellis, share the route to Belted Peak and return via PLAZA ONE. Each flight has its own recorded ATC calls and F10 menu.
 
 | Slot | Start | Loadout per aircraft |
 | --- | --- | --- |
 | Lancer lead and AI wingman | F01 and F03 | Four AGM-65Bs |
-| Ford 1-1 | F55 | Four GBU-12s and LANTIRN |
-| Ford 1-2 | F56 | Four GBU-12s and LANTIRN |
-| Ford 1-3 | F57 | Four GBU-12s and LANTIRN |
-| Ford 1-4 | F58 | Four GBU-12s and LANTIRN |
+| Ford 1-1 | F55 | 4 GBU-12s, LANTIRN, 2 AIM-9Ms and 1 AIM-7M |
+| Ford 1-2 | F56 | 4 GBU-12s, LANTIRN, 2 AIM-9Ms and 1 AIM-7M |
+| Ford 1-3 | F57 | 4 GBU-12s, LANTIRN, 2 AIM-9Ms and 1 AIM-7M |
+| Ford 1-4 | F58 | 4 GBU-12s, LANTIRN, 2 AIM-9Ms and 1 AIM-7M |
 
-Use **Download raw file** on GitHub to save the `.miz`. The aircraft, route, scripts, recordings and seven Lancer cockpit pages are packaged in the mission. No extra hooks are required.
+Use **Download raw file** on GitHub to save the `.miz`. The mission contains both sets of cockpit pages in separate aircraft folders, all 43 recordings and the ATC scripts. No extra hooks are required.
 
 ## Join Ford in multiplayer
+
+![Ford guide cover, delivery card, stores and radio sheet, and Belted Peak chart](./previews/Ford-Preview.png)
 
 Host the mission in DCS World. On the blue coalition slot screen choose **Ford 1-1** through **Ford 1-4**. Each is a separate Client aircraft in one flight. Ford crews need [Heatblur’s F-14B(U) Upgrade with the base Tomcat, or the Ultimate Edition](https://www.digitalcombatsimulator.com/en/news/2026-07-24/). Ford is a modern guest flight in a fictional 1983 exercise.
 
 **One Ford crew makes the calls for the whole flight.** Open **F10 → Other → Ford ATC → Radio settings and status**. The script tracks the aircraft shown as **Reference**. Any of the four slots can lead. Check the reference again on recovery. Keep the other crews on the same frequency and listen for **Ford One**.
 
 [Ford radio script](./Ford-radio.md) · [Listen to Ford from departure through parking](./previews/Ford-Departure-and-Recovery.mp3) · [Hear the hold and go-around calls](./previews/Ford-Holds-and-Go-Around.mp3)
+
+### Brief Ford before startup
+
+Open the [Ford guide](./Ford-In-Flight-Guide.pdf) at page 2 for frequencies and a clickable card index. Select a card heading to return to the index. Appendix A covers Jester and the simulator menus.
+
+| Cards | What to check |
+| --- | --- |
+| 01–02 | Find your Fox Row stand and start the route clock at Ford liftoff. Times are cumulative estimates. |
+| 03–05 | Agree on a single truck with Lancer. Review the pilot and RIO checks together. Each GBU-12 uses 1711. Confirm the pod code separately. Use one laser at a time. |
+| 06–07 | Review the PLAZA ONE recovery, radio presets and stores diagram. |
+| 08–09 | Trace the outbound and return legs on the southern and northern charts. Check the Container boundary before the first pass. |
+
+**If the aggressors get through**, call off the pass, safe the laser and regroup on channel 1, 305.000 MHz. Eagle provides cover when on station. Ford carries the Sidewinders and Sparrow for self-defense. The Container remains off limits.
 
 ### Ford radio card
 
@@ -44,8 +64,8 @@ Both Tomcat radios have these presets. **Tune first, then select the numbered re
 
 ### Shared range
 
-- **Sequence** — Space departures and recoveries with the other crews. Lancer triggers Eagle and the aggressors. The guide, cockpit pages and route clock are for Lancer.
-- **Targets** — Share the four trucks. Confirm code 1711 on the pod and coordinate one pass at a time. Texaco is a boom tanker and cannot refuel Ford.
+- **Sequence** — Space departures and recoveries with the other crews. Lancer triggers Eagle and the aggressors. Use your own liftoff for elapsed time. There is no fixed time on target.
+- **Targets** — Check which trucks remain before each pass. Texaco is a boom tanker and cannot refuel Ford.
 - **Boundary** — Stay outside the Groom Lake Container at all altitudes. Ford receives a group text warning within 3 NM. Entry by either flight fails the mission for everyone. Leave via North Exit and East Return before turning south.
 
 ## Fly Lancer in single-player
@@ -67,13 +87,13 @@ Eagle’s Tower call depends on AI movement. Eagle’s clearance applies only to
 
 ## Flight-test status
 
-In-simulator checks remain open for multiplayer and RIO joins, radio reception under engine noise, shared taxi and runway timing, and Ford’s return to the ramp. See the [verification notes](./DKS-review.md).
+In-simulator checks remain open for aircraft-specific page visibility, loaded stores and pod setup, multiplayer and RIO joins, radio reception under engine noise, shared taxi and runway timing, and Ford’s return to the ramp. See the [verification notes](./DKS-review.md).
 
 ## Reference files
 
 - [Ford calls and transcripts](../../scripts/simteam_atc/src/FordCalls.lua) · [Ford ATC profile](../../scripts/simteam_atc/src/NellisFord.lua)
 - [Kneeboard PNGs](./kneeboards/) and [all 43 OGG recordings](./audio/) for review or editing.
-- [Lancer radio listening cut](./previews/Lancer-Full-radio-sequence.mp3) and [individual previews](./previews/). The mission selects calls according to events, position and pilot requests.
+- [Eagle on Ground and Tower](./previews/Eagle-Ground-and-Tower.mp3) · [Lancer radio listening cut](./previews/Lancer-Full-radio-sequence.mp3) and [individual previews](./previews/). The mission selects calls according to events, position and pilot requests.
 - [DKS warning review](./DKS-review.md), [file checksums](./SHA256SUMS) and [SimTeam ATC source and tests](../../scripts/simteam_atc/).
 
 SimTeam ATC 1.5.0 · Dash-One Media · Chart data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). For flight simulation only.

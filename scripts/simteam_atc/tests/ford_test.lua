@@ -43,15 +43,19 @@ for i,u in ipairs(ford.units) do
   for n=4,7 do
     assert(p[n].CLSID=='{BRU-32 GBU-12}' and tostring(p[n].settings.laser_code)=='1711')
   end
+  for _,n in ipairs({1,10}) do
+    assert(p[n] and p[n].CLSID=='{LAU-138 wtip - AIM-9M}',u.name..' missing Sidewinder')
+  end
+  assert(p[2] and p[2].CLSID=='{SHOULDER AIM-7M}',u.name..' missing Sparrow')
   assert(p[9].CLSID=='{F14-LANTIRN-TP}')
   assert(#u.Radio[1].channels==20 and #u.Radio[2].channels==30)
   for _,r in pairs(u.Radio) do
-    for n,f in pairs({[1]=305,[2]=289.4,[3]=275.8,[4]=327,[6]=279.7,[8]=251.475,[11]=270.1}) do
+    for n,f in pairs({[1]=305,[2]=289.4,[3]=275.8,[4]=327,[6]=279.7,[8]=251.475,[11]=270.1,[20]=243}) do
       assert(r.channels[n]==f and (r.modulations or {})[n]==0)
     end
   end
 end
-print('PASS F55-F58, exported course, GBU-12s, code, pod and both radio banks')
+print('PASS F55-F58, exported course, two AIM-9Ms, one AIM-7M, GBU-12s, code, pod and both radio banks')
 local route=ford.route.points
 assert(#route==13 and route[1].type=='TakeOffParking' and route[1].action=='From Parking Area' and route[1].airdromeId==4)
 assert(ford.x==ford.units[1].x and ford.y==ford.units[1].y and route[1].x==ford.x and route[1].y==ford.y)

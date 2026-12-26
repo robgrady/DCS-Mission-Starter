@@ -1,10 +1,10 @@
 # SimTeam ATC 1.5.0
 
-The [Lancer and Ford 1.5.0 mission](../../missions/nttr-red-flag-83-1/) uses the SimTeam ATC 1.5.0 controller inside DCS. The exported mission already includes the departure and recovery controllers, radio recordings and seven cockpit pages. The source kit is for mission authors. No Saved Games hooks or extra scripts are needed to fly.
+The [Lancer and Ford 1.6.0 mission](../../missions/nttr-red-flag-83-1/) uses the SimTeam ATC 1.5.0 controller inside DCS. The exported mission already includes the departure and recovery controllers, radio recordings and seven Lancer and nine Ford cockpit pages. The source kit is for mission authors. No Saved Games hooks or extra scripts are needed to fly.
 
 ## Fly Ford
 
-**One to four Tomcats share one Ford ATC menu.** Any occupied F-14B(U) Client slot can lead the radio sequence. Start cold at Nellis F55–F58. Use the [Ford radio card](../../missions/nttr-red-flag-83-1/README.md#ford-radio-card) for the frequencies and F10 commands. The embedded timing cards are for Lancer.
+**One to four Tomcats share one Ford ATC menu.** Any occupied F-14B(U) Client slot can lead the radio sequence. Start cold at Nellis F55–F58. Use the [Ford radio card](../../missions/nttr-red-flag-83-1/README.md#ford-radio-card) for the frequencies and F10 commands. Use the [Ford in-flight guide](../../missions/nttr-red-flag-83-1/Ford-In-Flight-Guide.pdf) and start Ford’s clock at its own liftoff.
 
 1. Check the reference aircraft shown at spawn or under **F10 → Other → Ford ATC → Radio settings and status**. That aircraft’s engine event, position and movement drive departure. Have one crew make the requests for the flight. A late join does not transfer the lead.
 2. Listen to Alpha on 11, request FLEX on 2, then request start-up and taxi on 3. Coordinate spacing with Lancer. Ford’s taxi request does not launch Eagle. At Echo, hold short of 21R for three seconds before calling Tower on 4. Only a clearance addressed to **Ford One** applies to Ford.
@@ -93,6 +93,7 @@ python3 src/assemble.py --profile myfield.lua --no-scene --out myfield-atc.lua
 ```sh
 python3 src/assemble.py --recovery-profile src/NellisRecovery.lua --ford-profile src/NellisFord.lua --air-exercise src/NellisAir.lua
 cd tests
+python3 ford_pages.py
 luajit departure_test.lua
 luajit departure_test.lua ../src/SimTeamATC.lua -
 luajit departure_test.lua ../src/LancerGround.lua --bundle
