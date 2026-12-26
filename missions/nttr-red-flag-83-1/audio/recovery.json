@@ -1,0 +1,250 @@
+{
+  "cues": [
+    [
+      "Approach",
+      0.13,
+      16.609
+    ],
+    [
+      "Visual",
+      17.419,
+      11.31
+    ],
+    [
+      "Tower",
+      29.409,
+      9.919
+    ],
+    [
+      "Exit",
+      40.008,
+      6.034
+    ],
+    [
+      "Ground",
+      46.723,
+      8.761
+    ],
+    [
+      "Ramp",
+      56.163,
+      5.237
+    ]
+  ],
+  "clips": {
+    "Approach": {
+      "duration": 16.61,
+      "lines": [
+        "LANCER  |  Nellis Approach, Lancer One, two Phantoms at one five thousand, Plaza One with Alpha.",
+        "APPROACH  |  Lancer One, Nellis Approach, Nellis altimeter two niner niner two. Maintain one five thousand through the zero one eight radial, report field in sight.",
+        "LANCER  |  One five thousand through the zero one eight, we’ll call the field, Lancer One."
+      ],
+      "channel": 6,
+      "mhz": 279.7,
+      "file": "REC_Approach.ogg",
+      "turns": [
+        {
+          "line": "Approach0",
+          "take": 0,
+          "start": 0.0,
+          "seconds": 4.77,
+          "tempo": 1.093
+        },
+        {
+          "line": "Approach1",
+          "take": 1,
+          "start": 4.918,
+          "seconds": 7.81,
+          "tempo": 1.072
+        },
+        {
+          "line": "Approach2",
+          "take": 0,
+          "start": 12.842,
+          "seconds": 3.767,
+          "tempo": 1.093
+        }
+      ]
+    },
+    "Visual": {
+      "duration": 11.32,
+      "lines": [
+        "LANCER  |  Nellis Approach, Lancer One, field in sight.",
+        "APPROACH  |  Lancer One, cleared visual approach runway two one right, contact Nellis Tower three two seven point zero.",
+        "LANCER  |  Cleared visual two one right, over to Tower, Lancer One."
+      ],
+      "channel": 6,
+      "mhz": 279.7,
+      "file": "REC_Visual.ogg",
+      "turns": [
+        {
+          "line": "Visual0",
+          "take": 0,
+          "start": 0.0,
+          "seconds": 2.584,
+          "tempo": 1.117
+        },
+        {
+          "line": "Visual1",
+          "take": 0,
+          "start": 2.711,
+          "seconds": 5.613,
+          "tempo": 1.096
+        },
+        {
+          "line": "Visual2",
+          "take": 0,
+          "start": 8.434,
+          "seconds": 2.877,
+          "tempo": 1.117
+        }
+      ]
+    },
+    "Tower": {
+      "duration": 9.92,
+      "lines": [
+        "LANCER  |  Nellis Tower, Lancer One, final, gear down, full stop right.",
+        "TOWER  |  Lancer One, runway two one right, wind calm, cleared to land.",
+        "LANCER  |  Cleared to land two one right, Lancer One."
+      ],
+      "channel": 4,
+      "mhz": 327,
+      "file": "REC_Tower.ogg",
+      "turns": [
+        {
+          "line": "Tower0",
+          "take": 1,
+          "start": 0.0,
+          "seconds": 3.795,
+          "tempo": 1.045
+        },
+        {
+          "line": "Tower1",
+          "take": 0,
+          "start": 3.922,
+          "seconds": 3.607,
+          "tempo": 1.024
+        },
+        {
+          "line": "Tower2",
+          "take": 0,
+          "start": 7.622,
+          "seconds": 2.297,
+          "tempo": 1.045
+        }
+      ]
+    },
+    "GoAround": {
+      "duration": 4.41,
+      "lines": [
+        "TOWER  |  Lancer One, go around! Runway occupied.",
+        "LANCER  |  Lancer One, going around."
+      ],
+      "channel": 4,
+      "mhz": 327,
+      "file": "REC_GoAround.ogg",
+      "turns": [
+        {
+          "line": "GoAround0",
+          "take": 0,
+          "start": 0.0,
+          "seconds": 2.749,
+          "tempo": 1.109
+        },
+        {
+          "line": "GoAround1",
+          "take": 0,
+          "start": 2.886,
+          "seconds": 1.517,
+          "tempo": 1.13
+        }
+      ]
+    },
+    "Exit": {
+      "duration": 6.04,
+      "lines": [
+        "TOWER  |  Lancer One, turn right when able, contact Ground when off.",
+        "LANCER  |  Right when able, contact Ground, Lancer One."
+      ],
+      "channel": 4,
+      "mhz": 327,
+      "file": "REC_Exit.ogg",
+      "turns": [
+        {
+          "line": "Exit0",
+          "take": 0,
+          "start": 0.0,
+          "seconds": 3.228,
+          "tempo": 1.033
+        },
+        {
+          "line": "Exit1",
+          "take": 1,
+          "start": 3.349,
+          "seconds": 2.686,
+          "tempo": 1.054
+        }
+      ]
+    },
+    "Ground": {
+      "duration": 8.77,
+      "lines": [
+        "LANCER  |  Nellis Ground, Lancer One’s off the right, going to Fox Row.",
+        "GROUND  |  Lancer One, taxi to Fox Row via Foxtrot.",
+        "LANCER  |  Fox Row via Foxtrot, Lancer One."
+      ],
+      "channel": 3,
+      "mhz": 275.8,
+      "file": "REC_Ground.ogg",
+      "turns": [
+        {
+          "line": "Ground0",
+          "take": 0,
+          "start": 0.0,
+          "seconds": 3.372,
+          "tempo": 1.096
+        },
+        {
+          "line": "Ground1",
+          "take": 1,
+          "start": 3.496,
+          "seconds": 2.824,
+          "tempo": 1.075
+        },
+        {
+          "line": "Ground2",
+          "take": 0,
+          "start": 6.436,
+          "seconds": 2.325,
+          "tempo": 1.096
+        }
+      ]
+    },
+    "Ramp": {
+      "duration": 5.24,
+      "lines": [
+        "LANCER  |  Ground, Lancer One’s parked at Fox Row. Appreciate it.",
+        "GROUND  |  Lancer One, roger. Have a good one."
+      ],
+      "channel": 3,
+      "mhz": 275.8,
+      "file": "REC_Ramp.ogg",
+      "turns": [
+        {
+          "line": "Ramp0",
+          "take": 0,
+          "start": 0.0,
+          "seconds": 2.955,
+          "tempo": 1.15
+        },
+        {
+          "line": "Ramp1",
+          "take": 0,
+          "start": 3.091,
+          "seconds": 2.146,
+          "tempo": 1.129
+        }
+      ]
+    }
+  }
+}
