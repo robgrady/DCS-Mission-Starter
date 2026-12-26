@@ -1,0 +1,1000 @@
+{
+  "data": {
+    "CMDS": {
+      "CMDSBingoSettings": {
+        "ChaffNum": 10,
+        "FlaresNum": 10,
+        "Other1Num": 0,
+        "Other2Num": 0
+      },
+      "CMDSAutoPrograms": {
+        "SAM": {
+          "Program": 5,
+          "Threshold": 3
+        },
+        "AAA": {
+          "Program": 2,
+          "Threshold": 2
+        },
+        "Aircraft": {
+          "Program": 4,
+          "Threshold": 3
+        },
+        "Naval": {
+          "Program": 5,
+          "Threshold": 3
+        },
+        "Unknown": {
+          "Program": 4,
+          "Threshold": 3
+        }
+      },
+      "CMDSAutoOverrides": [],
+      "CMDSProgramSettings": {
+        "PROG_1": {
+          "Priority": 2,
+          "Chaff": {
+            "BurstQuantity": 2,
+            "BurstInterval": 0.2,
+            "SalvoQuantity": 8,
+            "SalvoInterval": 1
+          },
+          "Flare": {
+            "BurstQuantity": 2,
+            "BurstInterval": 0.5,
+            "SalvoQuantity": 8,
+            "SalvoInterval": 1
+          },
+          "Other1": {
+            "BurstQuantity": 0,
+            "BurstInterval": 0,
+            "SalvoQuantity": 0,
+            "SalvoInterval": 0
+          },
+          "Other2": {
+            "BurstQuantity": 0,
+            "BurstInterval": 0,
+            "SalvoQuantity": 0,
+            "SalvoInterval": 0
+          }
+        },
+        "PROG_2": {
+          "Priority": 0,
+          "Chaff": {
+            "BurstQuantity": 3,
+            "BurstInterval": 0.25,
+            "SalvoQuantity": 3,
+            "SalvoInterval": 2
+          },
+          "Flare": {
+            "BurstQuantity": 1,
+            "BurstInterval": 1,
+            "SalvoQuantity": 1,
+            "SalvoInterval": 1
+          },
+          "Other1": {
+            "BurstQuantity": 0,
+            "BurstInterval": 0,
+            "SalvoQuantity": 0,
+            "SalvoInterval": 0
+          },
+          "Other2": {
+            "BurstQuantity": 0,
+            "BurstInterval": 0,
+            "SalvoQuantity": 0,
+            "SalvoInterval": 0
+          }
+        },
+        "PROG_3": {
+          "Priority": 0,
+          "Chaff": {
+            "BurstQuantity": 1,
+            "BurstInterval": 1,
+            "SalvoQuantity": 1,
+            "SalvoInterval": 1
+          },
+          "Flare": {
+            "BurstQuantity": 2,
+            "BurstInterval": 0.5,
+            "SalvoQuantity": 4,
+            "SalvoInterval": 3
+          },
+          "Other1": {
+            "BurstQuantity": 0,
+            "BurstInterval": 0,
+            "SalvoQuantity": 0,
+            "SalvoInterval": 0
+          },
+          "Other2": {
+            "BurstQuantity": 0,
+            "BurstInterval": 0,
+            "SalvoQuantity": 0,
+            "SalvoInterval": 0
+          }
+        },
+        "PROG_4": {
+          "Priority": 0,
+          "Chaff": {
+            "BurstQuantity": 2,
+            "BurstInterval": 0.25,
+            "SalvoQuantity": 4,
+            "SalvoInterval": 3
+          },
+          "Flare": {
+            "BurstQuantity": 1,
+            "BurstInterval": 1,
+            "SalvoQuantity": 4,
+            "SalvoInterval": 3
+          },
+          "Other1": {
+            "BurstQuantity": 0,
+            "BurstInterval": 0,
+            "SalvoQuantity": 0,
+            "SalvoInterval": 0
+          },
+          "Other2": {
+            "BurstQuantity": 0,
+            "BurstInterval": 0,
+            "SalvoQuantity": 0,
+            "SalvoInterval": 0
+          }
+        },
+        "PROG_5": {
+          "Priority": 1,
+          "Chaff": {
+            "BurstQuantity": 4,
+            "BurstInterval": 0.2,
+            "SalvoQuantity": 4,
+            "SalvoInterval": 2
+          },
+          "Flare": {
+            "BurstQuantity": 1,
+            "BurstInterval": 1,
+            "SalvoQuantity": 2,
+            "SalvoInterval": 2
+          },
+          "Other1": {
+            "BurstQuantity": 0,
+            "BurstInterval": 0,
+            "SalvoQuantity": 0,
+            "SalvoInterval": 0
+          },
+          "Other2": {
+            "BurstQuantity": 0,
+            "BurstInterval": 0,
+            "SalvoQuantity": 0,
+            "SalvoInterval": 0
+          }
+        },
+        "PROG_6": {
+          "Priority": 1,
+          "Chaff": {
+            "BurstQuantity": 1,
+            "BurstInterval": 1,
+            "SalvoQuantity": 2,
+            "SalvoInterval": 2
+          },
+          "Flare": {
+            "BurstQuantity": 2,
+            "BurstInterval": 0.5,
+            "SalvoQuantity": 6,
+            "SalvoInterval": 2
+          },
+          "Other1": {
+            "BurstQuantity": 0,
+            "BurstInterval": 0,
+            "SalvoQuantity": 0,
+            "SalvoInterval": 0
+          },
+          "Other2": {
+            "BurstQuantity": 0,
+            "BurstInterval": 0,
+            "SalvoQuantity": 0,
+            "SalvoInterval": 0
+          }
+        },
+        "PROG_7": {
+          "Priority": 0,
+          "Chaff": {
+            "BurstQuantity": 1,
+            "BurstInterval": 1,
+            "SalvoQuantity": 1,
+            "SalvoInterval": 1
+          },
+          "Flare": {
+            "BurstQuantity": 1,
+            "BurstInterval": 1,
+            "SalvoQuantity": 1,
+            "SalvoInterval": 1
+          },
+          "Other1": {
+            "BurstQuantity": 0,
+            "BurstInterval": 0,
+            "SalvoQuantity": 0,
+            "SalvoInterval": 0
+          },
+          "Other2": {
+            "BurstQuantity": 0,
+            "BurstInterval": 0,
+            "SalvoQuantity": 0,
+            "SalvoInterval": 0
+          }
+        },
+        "PROG_8": {
+          "Priority": 0,
+          "Chaff": {
+            "BurstQuantity": 1,
+            "BurstInterval": 1,
+            "SalvoQuantity": 1,
+            "SalvoInterval": 1
+          },
+          "Flare": {
+            "BurstQuantity": 1,
+            "BurstInterval": 1,
+            "SalvoQuantity": 1,
+            "SalvoInterval": 1
+          },
+          "Other1": {
+            "BurstQuantity": 0,
+            "BurstInterval": 0,
+            "SalvoQuantity": 0,
+            "SalvoInterval": 0
+          },
+          "Other2": {
+            "BurstQuantity": 0,
+            "BurstInterval": 0,
+            "SalvoQuantity": 0,
+            "SalvoInterval": 0
+          }
+        }
+      }
+    },
+    "JDAM": {
+      "stations": [
+        {
+          "targets": [
+            {
+              "name": "S17",
+              "elev": 1099,
+              "attack_heading": 94,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 462,
+              "active": true,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641,
+              "lat": 35.75863,
+              "lon": 38.550597,
+              "x": 77404.640281233,
+              "y": 242174.17825543284
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            }
+          ]
+        },
+        {
+          "targets": [
+            {
+              "name": "S20",
+              "elev": 1099,
+              "attack_heading": 94,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 462,
+              "active": true,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641,
+              "lat": 35.758652,
+              "lon": 38.551244,
+              "x": 77406.81242221454,
+              "y": 242232.67974471205
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            }
+          ]
+        },
+        {
+          "targets": [
+            {
+              "name": "S24",
+              "elev": 1099,
+              "attack_heading": 94,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 462,
+              "active": true,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641,
+              "lat": 35.758627,
+              "lon": 38.552137,
+              "x": 77403.67050665524,
+              "y": 242313.39635323887
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            }
+          ]
+        },
+        {
+          "targets": [
+            {
+              "name": "S05",
+              "elev": 1099,
+              "attack_heading": 94,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 462,
+              "active": true,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641,
+              "lat": 35.75817,
+              "lon": 38.555922,
+              "x": 77351.42766118329,
+              "y": 242655.33964332688
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            },
+            {
+              "name": "",
+              "elev": 0,
+              "attack_heading": 0,
+              "has_impact_heading": false,
+              "impact_heading": 0,
+              "has_impact_angle": false,
+              "impact_angle": 65,
+              "drop_alt": 20000,
+              "drop_spd": 450,
+              "active": false,
+              "lar_rmin_nmi": 1.5712031862492397,
+              "lar_rmax_nmi": 7.250980621174471,
+              "lar_half_angle_deg": 44.98373439541641
+            }
+          ]
+        }
+      ]
+    },
+    "NAV": [
+      {
+        "name": "",
+        "waypoints": [],
+        "lines": [],
+        "additional_points": [],
+        "route_as_line": false
+      },
+      {
+        "name": "ROUTE 1",
+        "waypoints": [
+          {
+            "name": "PUSH",
+            "x": 65199.94878734462,
+            "y": -29763.27324375196,
+            "lat": 35.6,
+            "lon": 35.55,
+            "elev": 0,
+            "spd": 0,
+            "tot": "03:03:02"
+          },
+          {
+            "name": "FNCI",
+            "x": 75769.27245825762,
+            "y": -13985.30104844569,
+            "lat": 35.7,
+            "lon": 35.72,
+            "elev": 0,
+            "spd": 0,
+            "tot": "03:11:25"
+          },
+          {
+            "name": "FDRY",
+            "x": 86335.58523739455,
+            "y": 2658.1130729900906,
+            "lat": 35.8,
+            "lon": 35.9,
+            "elev": 579,
+            "spd": 0,
+            "tot": "03:12:54"
+          },
+          {
+            "name": "CP1",
+            "x": 89481.37551037269,
+            "y": 93161.77190558301,
+            "lat": 35.85,
+            "lon": 36.9,
+            "elev": 991,
+            "spd": 0,
+            "tot": "03:19:41"
+          },
+          {
+            "name": "CP2",
+            "x": 85088.24877262767,
+            "y": 151815.1720169487,
+            "lat": 35.82,
+            "lon": 37.55,
+            "elev": 1062,
+            "spd": 0,
+            "tot": "03:24:06"
+          },
+          {
+            "name": "IP",
+            "x": 80014.86827093782,
+            "y": 205979.4103232373,
+            "lat": 35.78,
+            "lon": 38.15,
+            "elev": 1088,
+            "spd": 0,
+            "tot": "03:28:13"
+          },
+          {
+            "name": "TGT",
+            "x": 76964.63628747826,
+            "y": 243605.22838542002,
+            "lat": 35.754721,
+            "lon": 38.566448,
+            "elev": 1099,
+            "spd": 0,
+            "tot": "03:30:52"
+          },
+          {
+            "name": "EGR",
+            "x": 102090.648373276,
+            "y": 219695.2476419207,
+            "lat": 35.98,
+            "lon": 38.3,
+            "elev": 1089,
+            "spd": 0,
+            "tot": "03:33:31"
+          },
+          {
+            "name": "CP3",
+            "x": 99442.46935168235,
+            "y": 156538.78848460419,
+            "lat": 35.95,
+            "lon": 37.6,
+            "elev": 979,
+            "spd": 0,
+            "tot": "03:38:08"
+          },
+          {
+            "name": "CP4",
+            "x": 95028.16719958233,
+            "y": 93280.96369147094,
+            "lat": 35.9,
+            "lon": 36.9,
+            "elev": 977,
+            "spd": 0,
+            "tot": "03:42:44"
+          },
+          {
+            "name": "FWET",
+            "x": 86335.58523739455,
+            "y": 2658.1130729900906,
+            "lat": 35.8,
+            "lon": 35.9,
+            "elev": 579,
+            "spd": 0,
+            "tot": "03:49:22"
+          },
+          {
+            "name": "FNCO",
+            "x": 70908.87844616733,
+            "y": -34097.32495562814,
+            "lat": 35.65,
+            "lon": 35.5,
+            "elev": 0,
+            "spd": 0,
+            "tot": "03:52:21"
+          },
+          {
+            "name": "MRSH",
+            "x": 55271.325141894165,
+            "y": -61915.68611087295,
+            "lat": 35.5,
+            "lon": 35.2,
+            "elev": 0,
+            "spd": 0,
+            "tot": "03:55:47"
+          }
+        ],
+        "lines": [],
+        "additional_points": [],
+        "route_as_line": true
+      },
+      {
+        "name": "",
+        "waypoints": [],
+        "lines": [],
+        "additional_points": [],
+        "route_as_line": false
+      },
+      {
+        "name": "",
+        "waypoints": [],
+        "lines": [],
+        "additional_points": [],
+        "route_as_line": false
+      },
+      {
+        "name": "",
+        "waypoints": [],
+        "lines": [],
+        "additional_points": [],
+        "route_as_line": false
+      },
+      {
+        "name": "",
+        "waypoints": [],
+        "lines": [],
+        "additional_points": [],
+        "route_as_line": false
+      },
+      {
+        "name": "",
+        "waypoints": [],
+        "lines": [],
+        "additional_points": [],
+        "route_as_line": false
+      },
+      {
+        "name": "",
+        "waypoints": [],
+        "lines": [],
+        "additional_points": [],
+        "route_as_line": false
+      },
+      {
+        "name": "",
+        "waypoints": [],
+        "lines": [],
+        "additional_points": [],
+        "route_as_line": false
+      },
+      {
+        "name": "",
+        "waypoints": [],
+        "lines": [],
+        "additional_points": [],
+        "route_as_line": false
+      },
+      {
+        "name": "",
+        "waypoints": [],
+        "lines": [],
+        "additional_points": [],
+        "route_as_line": false
+      },
+      {
+        "name": "",
+        "waypoints": [],
+        "lines": [],
+        "additional_points": [],
+        "route_as_line": false
+      }
+    ],
+    "TIS": {
+      "use_mission_callsign": true,
+      "add_wingmen_to_list": true,
+      "own_callsign": "UZI12 ",
+      "send_to_callsigns": [
+        "UZI11 ",
+        "UZI13 "
+      ]
+    },
+    "cartridge_name": "UZI102",
+    "name": "UZI102",
+    "type": "F-14BU"
+  },
+  "name": "UZI102",
+  "type": "F-14BU"
+}

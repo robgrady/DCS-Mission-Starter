@@ -1,0 +1,34 @@
+SYRIA CARRIER STRIKE     /     UZI 1     /     0.2.1
+23 SEP 05     /     FICTIONAL CO-OP EXERCISE     /     LOCAL UTC+3
+
+Open Uzi-Flight-Brief.pdf and select a section on page 1.
+For the radio preview, play Uzi-Launch-and-Check-in.mp3.
+The mission includes the audio, eight cockpit cards and three cartridges.
+No extra scripts, skins or audio installation are required.
+
+BEFORE JOINING
+Use matching DCS World builds with Syria, Supercarrier and the Heatblur
+F-14B(U). Choose a blue slot by name. The painted number can differ.
+
+Uzi 1-1    101    ITAR         UZI101    East ramp
+Uzi 1-2    102    OWL          UZI102    West row
+Uzi 1-3    103    GRAYBEARD    UZI103    Northwest shelters
+
+Select your cartridge. Check the 13 fixes and compare the four assigned
+stands with card 05. Report mismatches to lead.
+
+FLY THE CLOCK
+05:40       All three crews join before unpause. Start cold on Roosevelt.
+06:00       First launch. Follow the deck crew. Start elapsed time.
+06:10       Fixed PUSH. The clock runs during check-ins.
+06:30:52    Planned target time
+06:55:47    Planned marshal. Locate the moving ship on 71X.
+
+RADIOS
+Start on Tower 01 and flight 09. Monitor Guard. Check card 02 for handoffs.
+Make each call live. Lead alone selects the matching report once in
+F10 > Other > Uzi 1. Use Flight status for the clock, Say again for the
+last scripted reply and Captions for the group. The carrier handles
+Tower, Marshal and Paddles.
+
+Chart-sources.md     /     Dash-One Media     /     Simulation only

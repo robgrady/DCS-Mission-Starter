@@ -1,0 +1,670 @@
+{
+  "100": {
+    "id": "100",
+    "trigger": "05:56 local, launch announcement",
+    "speaker": "Air Boss",
+    "net": "Button 1",
+    "mhz": [
+      305.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Ninety-nine Rough Rider, Boss. Launch on time. Good hunting.",
+    "asset": "S100.ogg",
+    "duration": 4.541,
+    "samples": 200230,
+    "sha256": "c77d2bec9172a025c2b42e1b3b8bb984648ee23c1877bfc4613ff6b52d7cbdb6"
+  },
+  "103": {
+    "id": "103",
+    "trigger": "From 05:41:30 when the plane guard is on station",
+    "speaker": "Plane guard",
+    "net": "Button 1",
+    "mhz": [
+      305.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Tower, six-one-five, plane guard on station.",
+    "asset": "S103.ogg",
+    "duration": 3.172,
+    "samples": 139862,
+    "sha256": "155c283017fd303ffd84d6461785c4fe04b30ee9518281edf361f4f0d45076ea"
+  },
+  "105_101": {
+    "id": "105_101",
+    "trigger": "Depart 101 selected with that jet airborne",
+    "speaker": "Departure",
+    "net": "Button 2",
+    "mhz": [
+      264.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "One-zero-one, Departure, radar contact.",
+    "asset": "S105_101.ogg",
+    "duration": 3.068,
+    "samples": 135286,
+    "sha256": "69e5f4e7e87ee5348010c17889a831a9d067d56c367e59478d5a9d2e7171a863"
+  },
+  "105_102": {
+    "id": "105_102",
+    "trigger": "Depart 102 selected with that jet airborne",
+    "speaker": "Departure",
+    "net": "Button 2",
+    "mhz": [
+      264.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "One-zero-two, Departure, radar contact.",
+    "asset": "S105_102.ogg",
+    "duration": 3.08,
+    "samples": 135814,
+    "sha256": "0a9c54ade806f6aeb6b77d8851c9a6ef6ad089ab7b60c681c8febf6ba6ed77c8"
+  },
+  "105_103": {
+    "id": "105_103",
+    "trigger": "Depart 103 selected with that jet airborne",
+    "speaker": "Departure",
+    "net": "Button 2",
+    "mhz": [
+      264.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "One-zero-three, Departure, radar contact.",
+    "asset": "S105_103.ogg",
+    "duration": 3.068,
+    "samples": 135286,
+    "sha256": "3f56f138514725714fce45eb81552afea1467d8d2454de41dda4d8d8ecab24a9"
+  },
+  "110": {
+    "id": "110",
+    "trigger": "Flight joined selected with a reference jet airborne",
+    "speaker": "Departure",
+    "net": "Button 2",
+    "mhz": [
+      264.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "One-zero-one, Departure, switch Strike, button three.",
+    "asset": "S110.ogg",
+    "duration": 3.771,
+    "samples": 166262,
+    "sha256": "ee910c81b7abd69a4f3223d6c5d0a12a508efc9f3a483325ac525d6e3fbd1e19"
+  },
+  "111": {
+    "id": "111",
+    "trigger": "Colt joins Arco in flight after 05:58:20",
+    "speaker": "Colt 1-1",
+    "net": "254.0",
+    "mhz": [
+      254.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Arco, Colt one-one, flight of two, port observation.",
+    "asset": "S111.ogg",
+    "duration": 3.487,
+    "samples": 153766,
+    "sha256": "18150665e52276fbe20691e44222ca7ccfd615d67bf03de334f6fecbc3c99d16"
+  },
+  "112": {
+    "id": "112",
+    "trigger": "After 111 ends + 0.55 s, if Arco remains present",
+    "speaker": "Arco",
+    "net": "254.0",
+    "mhz": [
+      254.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Colt one-one, Arco, cleared in.",
+    "asset": "S112.ogg",
+    "duration": 2.661,
+    "samples": 117334,
+    "sha256": "bc96b3f6f2e218b2c8fe465c7fc22af908a207d9d150af3556a23b7e3da6bcd3"
+  },
+  "202": {
+    "id": "202",
+    "trigger": "Strike outbound selected",
+    "speaker": "Strike",
+    "net": "Button 3",
+    "mhz": [
+      271.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Uzi one-one, Strike, radar contact. Switch Red Crown, button four.",
+    "asset": "S202.ogg",
+    "duration": 4.657,
+    "samples": 205334,
+    "sha256": "947b1609082a2d2717cea338d494308f23d146302244e87d4e888450f5e3ec4e"
+  },
+  "204": {
+    "id": "204",
+    "trigger": "Red Crown outbound selected",
+    "speaker": "Red Crown",
+    "net": "Button 4",
+    "mhz": [
+      268.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Uzi one-one, Red Crown, sweet and sweet. Switch Overlord, button five.",
+    "asset": "S204.ogg",
+    "duration": 4.908,
+    "samples": 216422,
+    "sha256": "39316cd598a1a41a587b0dde227d2ba1b927b84629bf3ed1515e7450f78d703c"
+  },
+  "206": {
+    "id": "206",
+    "trigger": "Overlord check-in selected",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Uzi one-one, Overlord, radar contact. Mother’s steaming west. Picture clean.",
+    "asset": "S206.ogg",
+    "duration": 5.187,
+    "samples": 228742,
+    "sha256": "8fbe8d452437218de9be95a114667999adc4eb267ec5c472440be87d052db395"
+  },
+  "101": {
+    "id": "101",
+    "trigger": "06:08 local, launch warning",
+    "speaker": "Red Crown",
+    "net": "Buttons 3, 4 and 5",
+    "mhz": [
+      271.0,
+      268.0,
+      255.0
+    ],
+    "priority": "safety",
+    "delivery": "audio with optional caption",
+    "caption": "All stations, Red Crown. Greyhound, Greyhound, Greyhound. Launch in one minute, starboard side.",
+    "asset": "S101.ogg",
+    "duration": 6.085,
+    "samples": 268342,
+    "sha256": "230110a2bc4d0639ccad268311e6eb259c28dd3e0d32d1693bcfb4fe150142f9"
+  },
+  "102": {
+    "id": "102",
+    "trigger": "First cruiser launch after tasking",
+    "speaker": "Red Crown",
+    "net": "Buttons 3, 4 and 5",
+    "mhz": [
+      271.0,
+      268.0,
+      255.0
+    ],
+    "priority": "safety",
+    "delivery": "audio with optional caption",
+    "caption": "Red Crown, Greyhounds away.",
+    "asset": "S102.ogg",
+    "duration": 2.282,
+    "samples": 100614,
+    "sha256": "f186896733e009668136296be761d666c7e3478fb65a7955cba131e40cff4e3f"
+  },
+  "206A": {
+    "id": "206A",
+    "trigger": "06:09 local, countdown",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Uzi one-one, Overlord, push in one minute.",
+    "asset": "S206A.ogg",
+    "duration": 3.28,
+    "samples": 144614,
+    "sha256": "92de72c0c004f4bf23cdd4669438c225089073f15fbb2fc95d726c6d7ea5936d"
+  },
+  "208": {
+    "id": "208",
+    "trigger": "Five seconds after Push is selected at or after 06:10",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Uzi one-one, Overlord, lowdown empty.",
+    "asset": "S208.ogg",
+    "duration": 3.064,
+    "samples": 135110,
+    "sha256": "80e352b13bcba9ca8e2b19bfd0dc2730f55fd46c6bd59bd14a51b1eb599d19f6"
+  },
+  "212": {
+    "id": "212",
+    "trigger": "Feet dry selected at LEXINGTON",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Overlord.",
+    "asset": "S212.ogg",
+    "duration": 1.057,
+    "samples": 46582,
+    "sha256": "d80a53ab1926c3e668569f778baf93265ca04e08f675d757f929a75d6afa5c5c"
+  },
+  "212A": {
+    "id": "212A",
+    "trigger": "Two minutes after crossing east at WP 3 if Kartal is airborne before impact",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "normal",
+    "delivery": "text only",
+    "caption": "Uzi one-one, Overlord. Unknown group to your north. Stand by.",
+    "asset": null,
+    "duration": 4.0
+  },
+  "212B": {
+    "id": "212B",
+    "trigger": "75 s after 212A, before impact and without an abort",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "normal",
+    "delivery": "text only",
+    "caption": "Uzi one-one, Overlord. Group north is friendly. Turkish F-16s.",
+    "asset": null,
+    "duration": 4.0
+  },
+  "213": {
+    "id": "213",
+    "trigger": "Within 5 NM of WP 4 before impact",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "routine",
+    "delivery": "audio with optional caption",
+    "caption": "Overlord, picture clean.",
+    "asset": "S213.ogg",
+    "duration": 1.971,
+    "samples": 86886,
+    "sha256": "8106bcb3aa41a390972fb71b6264a1d2fbfb2454521e71cef54c5d7253d54f59"
+  },
+  "214": {
+    "id": "214",
+    "trigger": "Colt reaches its CAP station at altitude",
+    "speaker": "Colt 1-1",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Overlord, Colt one-one, on station.",
+    "asset": "S214.ogg",
+    "duration": 2.601,
+    "samples": 114694,
+    "sha256": "9395622d814b5a64b0344cda1e5fa02854acc3b3e62989c0b84530515a192f05"
+  },
+  "215": {
+    "id": "215",
+    "trigger": "After 214 ends + 0.55 s",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Colt one-one, Overlord.",
+    "asset": "S215.ogg",
+    "duration": 2.027,
+    "samples": 89350,
+    "sha256": "8d80074454265ee50e87c75aa538484480cb48d52ce94c8a9fe63c9b77af7195"
+  },
+  "216": {
+    "id": "216",
+    "trigger": "Within 5 NM of WP 5 before impact",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "routine",
+    "delivery": "audio with optional caption",
+    "caption": "Overlord, picture clean.",
+    "asset": "S213.ogg",
+    "duration": 1.971,
+    "samples": 86886,
+    "sha256": "8106bcb3aa41a390972fb71b6264a1d2fbfb2454521e71cef54c5d7253d54f59",
+    "sameAs": "213"
+  },
+  "302": {
+    "id": "302",
+    "trigger": "IP inbound selected",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Uzi one-one, Overlord, picture clean. Lowdown empty.",
+    "asset": "S302.ogg",
+    "duration": 3.966,
+    "samples": 174886,
+    "sha256": "8e3b65ea1ac6d120e5557f346e68d1ad4c1bea737fcad6a2093160a9355836f9"
+  },
+  "309": {
+    "id": "309",
+    "trigger": "Twenty seconds after the Miller time call or detected final release, while awaiting results",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Uzi one-one, Overlord, what luck?",
+    "asset": "S309.ogg",
+    "duration": 2.605,
+    "samples": 114870,
+    "sha256": "a385a570d013973922348050bf9526ec8cb0a5268c1e0fa58bb184335ae33832"
+  },
+  "311": {
+    "id": "311",
+    "trigger": "Lead reports YORKTOWN, BUNKER HILL or GOLIAD",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Overlord copies. Picture clean.",
+    "asset": "S311.ogg",
+    "duration": 2.41,
+    "samples": 106246,
+    "sha256": "7da73aef846d2667e63f84c6ba5f2a730c9d5cc298c28880aea57502dd8d3010"
+  },
+  "400": {
+    "id": "400",
+    "trigger": "90 s after the first recorded impact, Guard only",
+    "speaker": "Syrian controller",
+    "net": "Guard, 243.0",
+    "mhz": [
+      243.0
+    ],
+    "priority": "urgent",
+    "delivery": "audio only",
+    "caption": "Aircraft over Tabqa, you are in Syrian airspace, leave immediately.",
+    "asset": "S400.ogg",
+    "duration": 4.569,
+    "samples": 201462,
+    "sha256": "5a0f111a568887a607eb40b57bdc8811830a9bf7805f22f9ef0f820b704c64fa"
+  },
+  "402": {
+    "id": "402",
+    "trigger": "South flight reaches the ROCK contact gate northbound",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "urgent",
+    "delivery": "text only",
+    "caption": "Uzi one-one, Overlord. Pop-up group south of ROCK, tracking north. Declare via flight menu.",
+    "asset": null,
+    "duration": 4.0
+  },
+  "404": {
+    "id": "404",
+    "trigger": "Lead selects Declare group while the contact is active",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "urgent",
+    "delivery": "audio with optional caption",
+    "caption": "Uzi one-one, Overlord, pop-up group hostile, two contacts, Floggers.",
+    "asset": "S404.ogg",
+    "duration": 5.203,
+    "samples": 229446,
+    "sha256": "91659ab0585ec17eea8c03cb6fb4e647462eb5fd4a6fb7195578f60e06a349bd"
+  },
+  "405": {
+    "id": "405",
+    "trigger": "After 404 ends + 5 s if the exercise continues",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Colt one-one, Overlord, remain on station.",
+    "asset": "S405.ogg",
+    "duration": 3.108,
+    "samples": 137046,
+    "sha256": "e1bf8363ae725f9dd96834d3c0314acdc04180163dc9209f71c33f0ca651aeca"
+  },
+  "406": {
+    "id": "406",
+    "trigger": "After 405 ends + 0.55 s, if Colt remains present",
+    "speaker": "Colt 1-1",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "routine",
+    "delivery": "audio with optional caption",
+    "caption": "Colt one-one, on station. We’ll just watch, then.",
+    "asset": "S406.ogg",
+    "duration": 3.399,
+    "samples": 149894,
+    "sha256": "3474829916f1c5c2b8f3667fc602f98a1406a26786659dcde4564db95cf7529f"
+  },
+  "408": {
+    "id": "408",
+    "trigger": "Declared group reaches the inner contact gate",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "urgent",
+    "delivery": "text only",
+    "caption": "Uzi one-one, Overlord. Threat group south of ROCK, hostile.",
+    "asset": null,
+    "duration": 4.0
+  },
+  "411": {
+    "id": "411",
+    "trigger": "Both declared South aircraft are gone after contact",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Overlord, picture clean.",
+    "asset": "S213.ogg",
+    "duration": 1.971,
+    "samples": 86886,
+    "sha256": "8106bcb3aa41a390972fb71b6264a1d2fbfb2454521e71cef54c5d7253d54f59",
+    "sameAs": "213"
+  },
+  "411A": {
+    "id": "411A",
+    "trigger": "After 411 ends + 5 s, if Colt remains present",
+    "speaker": "Colt 1-1",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "routine",
+    "delivery": "audio with optional caption",
+    "caption": "Colt one-one. Nice of the Tomcats to leave us nothing.",
+    "asset": "S411A.ogg",
+    "duration": 3.966,
+    "samples": 174886,
+    "sha256": "6e27991323e73c4476f3f6681058cc7165bd30e53c6ec45a4bdccdb0b2c05e25"
+  },
+  "401": {
+    "id": "401",
+    "trigger": "Coast radar remains present 30 s after activation",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "urgent",
+    "delivery": "audio with optional caption",
+    "caption": "Uzi one-one, Overlord, heads up. S-A two active, Latakia.",
+    "asset": "S401.ogg",
+    "duration": 4.852,
+    "samples": 213958,
+    "sha256": "1499e3bc620a3fb9d60633f249646eaf6c19eee9c794a3598bd230ec9c5c1ed9"
+  },
+  "413A": {
+    "id": "413A",
+    "trigger": "First qualifying missile launch by Dodge after Coast activation",
+    "speaker": "Dodge 1-1",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Dodge one-one, Magnum.",
+    "asset": "S413A.ogg",
+    "duration": 1.975,
+    "samples": 87062,
+    "sha256": "6ee01aa86b1f42f3f56b661226bbc54030d6cbfd5b37c9d01db41d216c2e8ee5"
+  },
+  "412": {
+    "id": "412",
+    "trigger": "Uzi enters the monitored area with the Coast radar still present",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "urgent",
+    "delivery": "audio with optional caption",
+    "caption": "Uzi one-one, Overlord, trespass S-A two, Latakia.",
+    "asset": "S412.ogg",
+    "duration": 4.481,
+    "samples": 197590,
+    "sha256": "b909f54f582ddbcbac3a04f0934f9a12f8945e38322310baca270a1fc6c9132a"
+  },
+  "413B": {
+    "id": "413B",
+    "trigger": "Five seconds after the first Hill launch",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "urgent",
+    "delivery": "text only",
+    "caption": "Uzi one-one, Overlord, pop-up threat. SA-6 active north of your track.",
+    "asset": null,
+    "duration": 4.0
+  },
+  "413C": {
+    "id": "413C",
+    "trigger": "Hill switches off after firing",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Uzi one-one, Overlord, S-A six is off the air. Continue outbound, Rough Rider’s expecting you.",
+    "asset": "S413C.ogg",
+    "duration": 6.672,
+    "samples": 294214,
+    "sha256": "23258bc0b6c5b72237e1fdc03a99e358b60ffa2f8bc5055463d0cc2a127e190f"
+  },
+  "501": {
+    "id": "501",
+    "trigger": "Feet wet selected at PLYMOUTH",
+    "speaker": "Overlord",
+    "net": "Button 5",
+    "mhz": [
+      255.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Uzi one-one, Overlord, switch Red Crown, button four.",
+    "asset": "S501.ogg",
+    "duration": 3.922,
+    "samples": 172950,
+    "sha256": "a6d06c7e60c055ce1922e5bbddf40b0f6206d1fa72b43b852bc438c68934ac80"
+  },
+  "503": {
+    "id": "503",
+    "trigger": "Red Crown inbound selected",
+    "speaker": "Red Crown",
+    "net": "Button 4",
+    "mhz": [
+      268.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Uzi one-one, Red Crown, sweet and sweet. Switch Strike, button three.",
+    "asset": "S503.ogg",
+    "duration": 4.932,
+    "samples": 217478,
+    "sha256": "42e96730cb2cc4054f40eae345396b3af4541ea9a44776e65de74399bce6883b"
+  },
+  "505": {
+    "id": "505",
+    "trigger": "Strike inbound selected",
+    "speaker": "Strike",
+    "net": "Button 3",
+    "mhz": [
+      271.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Uzi one-one, Strike, radar contact. Switch Marshal, button sixteen.",
+    "asset": "S505.ogg",
+    "duration": 4.613,
+    "samples": 203398,
+    "sha256": "c1c332734d9c28be6bb3706ca49f85f95f7111fa839cf77bf95101b559c09fc5"
+  },
+  "512": {
+    "id": "512",
+    "trigger": "All three player jets aboard for at least six seconds",
+    "speaker": "Air Boss",
+    "net": "Button 1",
+    "mhz": [
+      305.0
+    ],
+    "priority": "normal",
+    "delivery": "audio with optional caption",
+    "caption": "Uzi, Boss. Nice work. Welcome home.",
+    "asset": "S512.ogg",
+    "duration": 3.679,
+    "samples": 162214,
+    "sha256": "7834a0e6eaaa1da4d553fc315d96099983aef187aa77bd5aa0c14879ca43e9dd"
+  }
+}
