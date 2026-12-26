@@ -1,6 +1,5 @@
--- SimTeam ATC 1.3.0 | DCS mission environment, Lua 5.1, no hooks.
--- One controller owns one departure field and group at a time. DCS silences
--- the whole field; F10 commands and advisory text are scoped to the group.
+-- SimTeam ATC 1.5.0 | DCS mission environment, Lua 5.1, no hooks.
+-- Each group has its own menu. Add SimTeamField for a shared airfield.
 -- Load before the field profile, then call SimTeamATC.start(profile).
 SimTeamATC = SimTeamATC or {}
 local active = {}
@@ -63,6 +62,8 @@ function SimTeamATC.start(c)
   local txName='SimTeamATC_'..tostring(id)
   local launched=T.getTime()
   local owner, events = {}, {}
+  local shared=SimTeamField and SimTeamField.forBase(c)
+  local controller=c.airbase..'/'..id
   local b,wasSilent,ownsRadio,ended,menu,item,s,trafficSeen
   local function note(text,ttl)
     A.outTextForGroup(id,c.menu..'  |  '..text,ttl or 10,false)
@@ -73,6 +74,7 @@ function SimTeamATC.start(c)
   -- Optional preceding flight. No dependency for profiles without this module.
   -- The aircraft controller is the sole owner of movement and departure state.
   local q=c.preceding
+  if shared and q then shared.preceding=q end
   local function value(k) return tonumber(trigger.misc.getUserFlag(tostring(k))) or 0 end
   local function enabled()
     return q and trigger.misc and trigger.misc.getUserFlag and value(q.ready)==1
@@ -84,6 +86,9 @@ function SimTeamATC.start(c)
     return 'Give way to '..q.name..'. Hold at parking. Stay on '..channel(calls.taxi)..' for your clearance.'
   end
   local function lead()
+    if c.clients then
+      return SimTeamField.client(c.clients,s and s.unitId,function(jet) return not jet:inAir() end)
+    end
     local u=Unit.getByName(c.unit)
     if u and u:isExist() and u:getLife()>0 then return u end
   end
@@ -117,7 +122,8 @@ function SimTeamATC.start(c)
   local function busy()
     -- A gap between departures is not a clearance for Lancer.
     if enabled() and value(q.request)==1 and value(q.state)<3 then return true end
-    return occupied(c.unit)
+    if shared and (shared.reserved(owner) or shared.traffic()) then return true end
+    return occupied(s.unitName)
   end
   local function trafficKey(k) return k=='precedingTaxi' or k=='precedingTower' end
   local function voiceLock(k,on)
@@ -126,6 +132,7 @@ function SimTeamATC.start(c)
   local function stopAudio()
     if s and s.playing then
       if A.stopRadioTransmission then pcall(A.stopRadioTransmission,txName) end
+      if shared then shared.stop(owner,calls[s.playing.key]) end
       voiceLock(s.playing.key,false)
       s.playing=nil
     end
@@ -136,6 +143,11 @@ function SimTeamATC.start(c)
   end
   local function restore()
     if ownsRadio then
+      if shared then
+        local last
+        last,wasSilent=shared.leave(owner)
+        if not last then ownsRadio=false return end
+      end
       local ok=pcall(function() b:setRadioSilentMode(wasSilent) end)
       if not ok then
         ok=pcall(function() field(c):setRadioSilentMode(wasSilent) end)
@@ -145,6 +157,13 @@ function SimTeamATC.start(c)
     end
   end
   local function reset()
+    if shared then
+      shared.release(owner)
+      if s and not s.airborne then
+        pcall(flag,3,0)
+        pcall(flag,4,0)
+      end
+    end
     restore()
     stopAudio()
     forgetMenu()
@@ -155,13 +174,14 @@ function SimTeamATC.start(c)
     ended=true
     reset()
     pcall(world.removeEventHandler,events)
-    if active[c.airbase]==owner then active[c.airbase]=nil end
+    if active[controller]==owner then active[controller]=nil end
   end
   owner.stop=close
   local function fail(e)
     close()
     if env and env.info then env.info('SimTeamATC: '..tostring(e)) end
-    pcall(note,'Custom departure unavailable. Use native ATC.',18)
+    pcall(note,shared and shared.other(owner) and 'Custom departure unavailable. Hold position. Other traffic controls this field.'
+      or 'Custom departure unavailable. Use native ATC.',18)
   end
   local function command(name,fn)
     local session=s
@@ -187,6 +207,7 @@ function SimTeamATC.start(c)
   end
   local function status()
     local msg=s.playing and 'Transmission in progress. '..channel(calls[s.playing.key]) or help()
+    if c.clients then msg='Reference '..s.unitName..'. '..msg end
     if c.instructions then msg=msg..'\n'..c.instructions end
     note(msg,16)
   end
@@ -195,14 +216,23 @@ function SimTeamATC.start(c)
   local function play(key,replay,now)
     local clip=calls[key]
     if not clip then note('Runway occupied. Hold short and request again when clear.') return end
+    if shared then
+      if not shared.transmit(owner,clip) then return false end
+      if key=='takeoff' and not replay then
+        assert(shared.reserve(owner,clip.duration+120),'Runway reservation changed')
+        s.expires=now+clip.duration+120
+      end
+    end
     s.playing={key=key,replay=replay,untilTime=now+clip.duration}
     A.radioTransmission(clip.file,c.tx,0,false,math.floor(clip.mhz*1000000+0.5),c.power or 100,txName)
     voiceLock(key,true)
     if c.captions and clip.text then note(clip.text,math.ceil(clip.duration)) end
+    return true
   end
   local function holdForTraffic(now,interrupt)
     stopAudio()
     s.last=nil
+    if shared then shared.release(owner) end
     if s.phase==5 then
       -- The pilot was still stationary when the strip became occupied.
       s.phase=4
@@ -210,7 +240,9 @@ function SimTeamATC.start(c)
       updateMenu()
       note('Takeoff clearance cancelled. Hold short.')
     end
-    play(interrupt and calls.interrupt and 'interrupt' or 'busy',false,now)
+    if not play(interrupt and calls.interrupt and 'interrupt' or 'busy',false,now) then
+      note('Tower busy. Hold short. Request again when clear.')
+    end
   end
   local function request(replay)
     local u=lead()
@@ -224,11 +256,27 @@ function SimTeamATC.start(c)
     end
     if not key then return end
     if key=='taxi' and not s.engine then note(help()) return end
+    if key=='takeoff' and replay and s.expires and T.getTime()+calls[key].duration>=s.expires then
+      note('Too late to repeat this clearance. Hold short and request a fresh clearance after expiry.')
+      return
+    end
+    if shared and not shared.canTransmit(owner,calls[key]) then
+      note('Frequency busy. Wait for a break and call again. '..channel(calls[key]))
+      return
+    end
+    if key=='taxi' and shared and not q and shared.traffic(2) then
+      note('Give way to '..shared.preceding.name..'. Hold at parking. Call Ground when clear.')
+      return
+    end
     if key=='taxi' and not replay and enabled() then
       if s.taxi then
         -- Never put a new flight in front of a player already moving.
         if value(q.request)==0 then A.setUserFlag(q.cancel,1) end
       else
+        if shared and shared.reserved(owner) and value(q.request)==0 then
+          note('Hold at parking. Traffic on the runway. Request taxi again when clear.')
+          return
+        end
         release()
         if value(q.state)<2 then
           s.queued=T.getTime()
@@ -257,15 +305,17 @@ function SimTeamATC.start(c)
     if item then M.removeItemForGroup(id,item) item=nil end
     local phase=s.phase
     local key=steps[phase]
+    local offered={}
+    s.offer=offered
     if key and (key~='takeoff' or s.stopped) then
       local clip=calls[key]
       item=command((clip.label or labels[phase])..'  '..channel(clip),function()
-        if s.phase==phase then request(false) end
+        if s.offer==offered and s.phase==phase then request(false) end
       end)
     end
   end
   local function arm(u)
-    s={phase=1,unitId=u:getID(),origin=u:getPoint(),missed={}}
+    s={phase=1,unitId=u:getID(),unitName=c.clients and u:getName() or c.unit,origin=u:getPoint(),missed={}}
     for i=0,5 do flag(i,0) end
     b=field(c)
     wasSilent=b.getRadioSilentMode and b:getRadioSilentMode() or false
@@ -274,13 +324,21 @@ function SimTeamATC.start(c)
     command('Say again',function()request(true)end)
     command('Radio settings and status',status)
     command('Return to native ATC',function()
+      if shared and shared.other(owner) then
+        note('Native ATC unavailable while another flight is using custom ATC. Stay with this controller.')
+        return
+      end
       if not s.taxi and lead() and not lead():inAir() then release() end
       close()
       note('Custom departure cancelled. Use native ATC.',14)
     end)
+    if shared then shared.join(owner,wasSilent,id) end
     ownsRadio=true
     b:setRadioSilentMode(true)
     if b.getRadioSilentMode then assert(b:getRadioSilentMode(),'Airbase ATC still active') end
+    if c.clients then
+      note(s.unitName..' is the reference aircraft. '..(c.welcome or '')..help(),18)
+    end
   end
   local function engine()
     if s.engine then return end
@@ -375,8 +433,7 @@ function SimTeamATC.start(c)
     end
     if playing or now<(s.pauseUntil or 0) then return end
     if s.queued and not s.heardGround and not s.taxi and state==1 then
-      s.heardGround=true
-      play('precedingTaxi',false,now)
+      s.heardGround=play('precedingTaxi',false,now)
       return
     end
     if not s.monitorAfter or state~=2 or s.phase~=4 or now<s.monitorAfter
@@ -386,8 +443,7 @@ function SimTeamATC.start(c)
     local g=q.towerGate
     if along>=g.from and along<=g.to and side>=g.left and side<g.right
       and not onStrip(first) and not occupied(q.units[1],q.units[2]) then
-      s.monitorAfter=nil
-      play('precedingTower',false,now)
+      if play('precedingTower',false,now) then s.monitorAfter=nil end
     end
   end
   local function serviceTraffic(now)
@@ -397,8 +453,7 @@ function SimTeamATC.start(c)
     if state >= (taxi and 2 or 3) then
       if taxi then
         if s.playing or now<(s.pauseUntil or 0) then return end
-        s.queued=nil
-        play('taxi',false,now)
+        if play('taxi',false,now) then s.queued=nil end
       else
         s.waitingDeparture=nil
         if s.stopped then note('Check the runway. Call Tower again when ready.') end
@@ -413,15 +468,19 @@ function SimTeamATC.start(c)
     elseif elapsed>=limit+10 then
       -- No acknowledgment from the flight controller. Do not infer a clear path.
       close()
-      note('Unable to verify traffic. Use native ATC. Check the taxiway and runway.',18)
+      note(shared and shared.other(owner) and 'Unable to verify traffic. Hold position. Native ATC unavailable.'
+        or 'Unable to verify traffic. Use native ATC. Check the taxiway and runway.',18)
     end
   end
   local function tick(now)
     local u=lead()
-    if s and (not u or u:getID()~=s.unitId) then reset() end
+    if s and (not u or u:getID()~=s.unitId) then
+      if s.airborne then close() return end
+      reset()
+    end
     if not u then return end
     if not s then
-      if u:inAir() then return end
+      if u:inAir() or (shared and shared.serving(id)) then return end
       arm(u)
     end
     local p=u:getPoint()
@@ -459,10 +518,25 @@ function SimTeamATC.start(c)
           s.stopped=false
           flag(4,0)
           if s.playing and (s.playing.key=='takeoff' or s.playing.key=='busy' or s.playing.key=='interrupt') then stopAudio() end
+          if shared then shared.release(owner) end
           s.last=nil
           updateMenu()
           note('Tower request reset. Stop at the hold line for three seconds.')
         end
+      end
+    end
+    if shared and s.phase==5 and now>=s.expires then
+      shared.release(owner)
+      if not onStrip(p) then
+        stopAudio()
+        s.last,s.phase=nil,4
+        if not atHold(u) then
+          s.since,s.stopped=nil,false
+          flag(4,0)
+        end
+        flag(3,0)
+        updateMenu()
+        note('Takeoff clearance expired. Stop at the hold line and request Tower again.',15)
       end
     end
     if s.phase==5 and s.last=='takeoff' then
@@ -485,8 +559,7 @@ function SimTeamATC.start(c)
       if now>launched+53 or s.taxi then
         trafficSeen=true
       elseif not s.playing and not s.queued then
-        trafficSeen=true
-        play('traffic',false,now)
+        trafficSeen=play('traffic',false,now)
       end
     end
   end
@@ -496,8 +569,8 @@ function SimTeamATC.start(c)
     if not ok then fail(e) end
     if not ended then return now+0.5 end
   end
-  if active[c.airbase] then active[c.airbase].stop() end
-  active[c.airbase]=owner
+  if active[controller] then active[controller].stop() end
+  active[controller]=owner
   local ok,e=pcall(function()
     world.addEventHandler(events)
     T.scheduleFunction(poll,nil,launched+1)

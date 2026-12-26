@@ -1,8 +1,22 @@
-# SimTeam ATC 1.3.0
+# SimTeam ATC 1.5.0
 
-The [Lancer and Ford 1.4.0 mission](../../missions/nttr-red-flag-83-1/) uses the SimTeam ATC 1.3.0 controller inside DCS. The exported mission already includes the departure and recovery controllers, radio recordings and seven cockpit pages. The source kit is for mission authors. No Saved Games hooks or extra scripts are needed to fly.
+The [Lancer and Ford 1.5.0 mission](../../missions/nttr-red-flag-83-1/) uses the SimTeam ATC 1.5.0 controller inside DCS. The exported mission already includes the departure and recovery controllers, radio recordings and seven cockpit pages. The source kit is for mission authors. No Saved Games hooks or extra scripts are needed to fly.
 
-Ford 1-1 through Ford 1-4 are additional F-14B(U) Client aircraft. Ford shares the Groom Lake restriction but has no Lancer ATC menu. See the [multiplayer flight notes](../../missions/nttr-red-flag-83-1/README.md#join-ford-in-multiplayer).
+## Fly Ford
+
+**One to four Tomcats share one Ford ATC menu.** Any occupied F-14B(U) Client slot can lead the radio sequence. Start cold at Nellis F55–F58. Use the [Ford radio card](../../missions/nttr-red-flag-83-1/README.md#ford-radio-card) for the frequencies and F10 commands. The embedded timing cards are for Lancer.
+
+1. Check the reference aircraft shown at spawn or under **F10 → Other → Ford ATC → Radio settings and status**. That aircraft’s engine event, position and movement drive departure. Have one crew make the requests for the flight. A late join does not transfer the lead.
+2. Listen to Alpha on 11, request FLEX on 2, then request start-up and taxi on 3. Coordinate spacing with Lancer. Ford’s taxi request does not launch Eagle. At Echo, hold short of 21R for three seconds before calling Tower on 4. Only a clearance addressed to **Ford One** applies to Ford.
+3. Follow the shared route. Entry into the Groom Lake Container by **any** Phantom or Tomcat fails the mission for everyone. Exit north, then east, before turning south.
+4. Check Alpha. The first occupied Ford aircraft inbound within 6 NM of NUGET or PLAZA becomes the recovery reference. Check **Radio settings and status** again. Call Approach on 6 for PLAZA ONE. Report visual near CRAPS, then final on 4, gear down and aligned at 3–10 NM. Monitor Tower through rollout. Contact Ground on 3 once clear on the right. Stop at a Ford stand for five seconds for signoff.
+
+## Shared runway and radio calls
+
+- **Tune before requesting.** The AM transmissions can be heard by other crews tuned to that frequency. Menus and progress belong to each group. If another flight has the frequency, wait for a break and request again. A mistuned request can advance. Retune and select **Say again** for the last valid exchange.
+- **Hold or go around immediately when directed.** During another transmission the text warning may precede the voice. If held, request again when clear. On a go-around, leave final before reporting a new final. A replay does not extend a clearance.
+- **Check the reference after a disconnect.** A replacement aircraft cannot inherit a clearance. Recheck the departure menu on the ramp or rejoin at an inbound gate for recovery.
+- **Native ATC affects the whole field.** The scripted controllers mute Nellis while in use. **Return to native ATC** ends the current phase only and is blocked while another flight still uses scripted ATC. Coordinate the switch with the other crew.
 
 ## Fly Lancer
 
@@ -21,26 +35,26 @@ Use the F-4E Phantom II on Nevada. This sortie has a cold Player lead and a High
 7. On return, check Alpha and open **F10 > Other > Lancer ATC** inbound within 6 NM of NUGET or PLAZA. Tune CH 6, 279.700 AM. Check in for PLAZA ONE. The recording assumes two Phantoms at 15,000 feet with Alpha. Follow card 04 through R-018. Only report the field in sight when visual near CRAPS.
 8. After the visual clearance, switch to CH 4, 327.000. Use the runway itself to align with 21R. WP 12 identifies the field. At 3–10 NM, confirm the gear is down before selecting **3 Report final - gear down**. This command is a pilot declaration. The simulation does not read the gear indication or report the wingman’s gear. Wait for landing clearance. For an occupied runway go around, leave final, then report on a new final.
 9. Stay on Tower through touchdown. Once the 21R rollout is established, the controller calls the right exit. Clear the hold line on the ramp side. Do not cross the parallel runway. Stay slow and tune Ground CH 3, 275.800. Select **4 Contact Ground**. Taxi via Foxtrot to Fox Row. Park lead at F01 with F03 reserved for Two. Remain stopped for five seconds with COMM powered and listen through the farewell. This is a scripted courtesy exchange.
-10. If 03 is active, visual is lost or the exercise cannot continue, use **Return to native ATC**. Native Nellis calls use Enfield 1-1. The voices use Lancer. This package does not direct the AI wingman on the ground.
+10. If 03 is active, visual is lost or the exercise cannot continue, coordinate a switch to **Return to native ATC** when available. Native Nellis calls use Enfield 1-1. The voices use Lancer. This package does not direct the AI wingman on the ground.
 
 Tune first. The script transmits AM audio without reading the aircraft receiver. A mistuned request can advance. Use **Say again** to replay the last valid exchange and **Radio settings and status** to recover the next step. Native fallback ends only the current phase. Missing a clearance records an incomplete check or gives a warning. Entry into the Groom Lake boundary still fails the mission.
 
 ## How Eagle joins the exercise
 
-Open **Triggers → RAMP + CAP** in DKS for the embedded **LancerGround.lua**. Its last section creates the F-15Cs and F-5Es during play. Eagle’s Ground and Tower exchanges use the same AM transmitter and channels as Lancer. Tune before the calls. **Say again** repeats only the current Lancer exchange.
+Open **Triggers → RAMP + CAP** in DKS for the embedded **LancerGround.lua**. Its last section creates the F-15Cs and F-5Es during play. Eagle’s Ground and Tower exchanges use the same AM transmitter and channels as Lancer. Tune before the calls. Neither group can replay Eagle’s exchange.
 
-* The first valid taxi request creates the hot F-15Cs. After both jets register at the expected stands, Eagle calls Ground. Lancer’s exchange waits for the end of that readback and for each jet to move at least 65 m or become airborne. Check visually before moving.
+* Lancer’s first valid taxi request creates the hot F-15Cs. After both jets register at the expected stands, Eagle calls Ground. Lancer’s exchange waits for the end of that readback and for each jet to move at least 65 m or become airborne. Check visually before moving.
 * After Lancer’s readback, allow six seconds to retune. The Tower exchange requires both F-15Cs on the ground, the lead approaching the 21R end on the ramp side, and a clear runway. On another AI route the call may be skipped. DCS chooses the taxi path and runway. The script does not force AI movement or detect receiver tuning.
 * The FLEX reminder and Eagle’s calls wait for each other. Eagle’s departure never advances Lancer’s checklist. The optional profile uses the pair’s mission names, a runway-relative approach area, and flag 4834. For other fields adapt these values or omit the preceding calls.
 * Tower checks both departures and runway occupancy. After a hold, call again. A blocked stand or failed launch cancels the fighter event and keeps range training available. The controller requests cleanup after 150 seconds waiting at parking or 300 seconds waiting for both departures at the hold. Native ATC bypasses this sequencing.
-* The same two jets climb via FLEX and East Gate to cover the range. The F-5s can wait up to 90 seconds after Lancer reaches the gate. If cover is unavailable or Lancer gets too close to the target before the intercept, continue range training. Entry into the Groom Lake Container by either Phantom still fails the mission. Limits on AI pursuit keep the training area separate from recovery. Already launched weapons may remain in flight.
+* The same two jets climb via FLEX and East Gate to cover the range. The F-5s can wait up to 90 seconds after Lancer reaches the gate. If cover is unavailable or Lancer gets too close to the target before the intercept, continue range training. The same Groom Lake boundary applies to both flights. Limits on AI pursuit keep the training area separate from recovery. Already launched weapons may remain in flight.
 * The F-5s use an existing Red coalition country (68) for DCS assignment. This is a simulation choice. Eagle uses the internal AI callsign Uzi 2. Four parked F-5s are separate from the airborne pair.
 
 ## Listen and compare
 
-Open **Lancer - Who is on the radio.html** for a 54-second comparison. Drew voices Eagle One, Hayden voices Lancer One, Shaun works Ground and Scott works Tower. Select any line. The flight’s internal DCS identifier is Uzi 2, and the authored voice callsign is Eagle One.
+[Ford departure and recovery](../../missions/nttr-red-flag-83-1/previews/Ford-Departure-and-Recovery.mp3) · [Ford holds and go-around](../../missions/nttr-red-flag-83-1/previews/Ford-Holds-and-Go-Around.mp3) · [Lancer sequence](../../missions/nttr-red-flag-83-1/previews/Lancer-Full-radio-sequence.mp3) · [Eagle on Ground and Tower](../../missions/nttr-red-flag-83-1/previews/Eagle-Ground-and-Tower.mp3)
 
-The previews shorten waits between transmissions. The hold, interruption, go-around and Guard calls have separate previews. All existing recordings including the prerecorded Alpha loop remain unchanged. The two new original ElevenLabs exchanges use the same radio processing as the prior release.
+Ford has 13 original ElevenLabs exchanges. Dale voices Ford One. The returning controllers are Chris on Clearance, Shaun on Ground, Scott on Tower and Eric on Approach. Hayden voices Lancer One and Drew voices Eagle One. The listening cuts shorten waits. The mission uses separate requests, aircraft positions and traffic checks to select calls. Alpha remains the same prerecorded loop.
 
 ### Voice references
 
@@ -50,27 +64,34 @@ The previews shorten waits between transmissions. The hold, interruption, go-aro
 
 These are performance references from later years. The mission contains original speech only.
 
-Open the companion Nellis radio log for time-stamped exchanges, synchronized audio, links and excerpts. Calls are original ElevenLabs performances informed by published transcripts. Later USAF and civilian examples illustrate phrase structure. Exact 1983 speech, taxiway names and the Fox Row signoff remain unverified. Short dry sidetone clicks distinguish Lancer from received calls, which have a softer burst of squelch. The ATIS loop and pre-power prompt have no switch effects.
+See [FordCalls.lua](./src/FordCalls.lua) for transcripts, frequencies, durations and filenames. Calls are original ElevenLabs performances informed by published transcripts. Later USAF and civilian examples illustrate phrase structure. Exact 1983 speech, taxiway names and the Fox Row signoff remain unverified. Short dry sidetone clicks distinguish pilot transmissions from received calls, which have a softer burst of squelch. The ATIS loop and pre-power prompt have no switch effects.
 
 ## Adapt the framework
 
 1. Copy src/Nellis.lua into another profile. Supply the editor unit name, numeric group ID, airbase name and fallback ID, one unused six-flag range and a transmitter position above terrain. DCS Vec3 uses x and z on the map and y for altitude. Units are metres. The runway reference is its center. Course is the runway axis in radians from +x toward +z. A hold is a circle or list of circles with x, z and radius. Survey the actual painted line in the simulator.
 2. Provide one mono OGG exchange per phase in delivery, startup, taxi and takeoff order. Each includes the request, controller and readback. Set each filename, AM frequency in MHz, preset label, duration rounded up in seconds and optional caption. Set captions=true for transcripts. A busy exchange and a traffic advisory are optional. Change the UHF presets in the aircraft, ATIS, mission text and flight cards together. Preset labels do not program a radio.
 3. Build with Python 3 using the commands below. The default includes the Nellis-specific ATIS, cockpit cue, statics, two Hueys and the FLEX movement flag. For another field omit the scene or provide your own via --scene. The optional traffic exchange has a Nellis timing window of 39–53 seconds. Remove it from unrelated profiles.
-4. Embed the generated Lua file using one MISSION START / DO SCRIPT FILE. Include the OGG files under l10n/DEFAULT in the mission. The audio folder holds the 30 active files, including an immediate Tower interruption when a conflict appears during an existing clearance. Check the exported ZIP even if the editor labels a dynamically referenced sound unused. For the supplied mission the separate LancerRoute.lua is embedded in the existing GROOM 01 trigger. Do not install a second copy. In Lancer 1.3.1, route slots 11 and 12 are intentionally empty. Keep guard calls 13 and 14 at their original indices. The seven `REC_*` clips handle recovery.
-5. Test only one controlling group per airfield. F10 menus are group-scoped. Radio transmissions are audible to tuned listeners. The departure engine restores the previous field-wide radio state after ten seconds airborne or 2 NM out. Recovery acquires it separately at the inbound gates and restores it at completion, cancellation, diversion, loss of lead or a detected fault. The script checks ground units inside the runway rectangle. It cannot predict arrivals, direct AI taxi or stop a pilot physically. Keep other departures deconflicted. This profile controls Lancer only. Ford pilots coordinate separately.
+4. Embed the generated script with one MISSION START / DO SCRIPT FILE action. Include the [43 active OGGs](../../missions/nttr-red-flag-83-1/audio/) under `l10n/DEFAULT` for the full Nellis example. These include 13 `Ford_*` exchanges and seven `REC_*` Lancer recovery clips. Check the exported ZIP even if the editor labels a dynamically referenced sound unused. Keep one copy of `LancerRoute.lua` in the existing GROOM 01 trigger. Leave route slots 11 and 12 empty and retain guard calls at 13 and 14.
+5. For a second group, use [NellisFord.lua](./src/NellisFord.lua) as the example. Match the field name and runway across both profiles. Assign unique group IDs, menu names, client unit names and flag ranges. Include every valid parking position for signoff. Set `--ford-calls` to supply another calls table. The default is `src/FordCalls.lua`.
+
+Run from `scripts/simteam_atc`. The first command rebuilds the complete Nellis controller. The second illustrates a standalone departure using your own field profile.
 
 ```sh
-python3 src/assemble.py --recovery-profile src/NellisRecovery.lua --air-exercise src/NellisAir.lua
+python3 src/assemble.py --recovery-profile src/NellisRecovery.lua --ford-profile src/NellisFord.lua --air-exercise src/NellisAir.lua
 python3 src/assemble.py --profile myfield.lua --no-scene --out myfield-atc.lua
 ```
 
-The custom arrival needs SimTeamRecovery.lua, a calls table such as RecoveryCalls.lua and an arrival profile. Use --recovery-profile and optionally --recovery-calls. Without --recovery-profile the assembler builds departure only. Define join gates, inbound direction, the radial and sight points, one active runway, final tolerances, the ramp side and parking radius for each exercise. The two Approach calls use a local airborne transmitter to simulate long-range coverage in terrain. Tower and Ground transmit from the airfield. The controller uses fixed phrases for this exercise.
+### Controller behavior
 
-## Test the default example
+- `--recovery-profile` adds Lancer’s arrival. Use `--recovery-calls` to supply another table. `--ford-profile` adds Ford departure and recovery along with [SimTeamField.lua](./src/SimTeamField.lua). Omitting both switches builds a departure-only controller.
+- Define join gates, inbound direction, radial and visual reporting points, one active runway, final tolerances, exit side and parking limits. The two Approach calls use an airborne relay near the flight to simulate long-range coverage. Tower and Ground transmit from the airfield.
+- The shared controller reserves 21R when a Tower clearance exchange begins. If the aircraft stays at the hold, its takeoff clearance expires 120 seconds after the exchange. Landing clearance expires after 300 seconds if the aircraft is still airborne. The script also checks for ground traffic on the runway and for departing Eagles. It cannot predict uncoordinated arrivals, direct AI taxi or stop an aircraft.
+- Each departing group releases control of field radio silence ten seconds after liftoff or 2 NM out. Recovery acquires it at the inbound gates. Nellis returns to its prior radio state only when the last active controller releases it.
+
+## Test the Nellis example
 
 ```sh
-python3 src/assemble.py --recovery-profile src/NellisRecovery.lua --air-exercise src/NellisAir.lua
+python3 src/assemble.py --recovery-profile src/NellisRecovery.lua --ford-profile src/NellisFord.lua --air-exercise src/NellisAir.lua
 cd tests
 luajit departure_test.lua
 luajit departure_test.lua ../src/SimTeamATC.lua -
@@ -78,11 +99,16 @@ luajit departure_test.lua ../src/LancerGround.lua --bundle
 luajit recovery_test.lua ../src/LancerGround.lua
 luajit air_test.lua ../src/LancerGround.lua
 # With the mission table extracted from the trusted .miz
+luajit ford_atc_test.lua ../src/LancerGround.lua /path/to/mission
 luajit radio_test.lua /path/to/mission ../src/LancerRoute.lua
 luajit ford_test.lua /path/to/mission
 ```
 
-| Flag | Meaning in the Nellis example |
+## Flag reference
+
+Ford uses **4840–4845** for departure and **4850–4857** for recovery. Each flag has the same meaning as the Lancer flag 30 numbers lower. The FLEX cue and Eagle sequence follow Lancer only.
+
+| Lancer departure flag | Meaning in the Nellis example |
 | --- | --- |
 | 4810 | First taxi movement, also arms the existing FLEX cue |
 | 4811 | Start exchange complete |
@@ -91,7 +117,7 @@ luajit ford_test.lua /path/to/mission
 | 4814 | Hold recognized |
 | 4815 | Airborne review, 1 complete or 2 missed or late |
 
-| Recovery flag | Meaning |
+| Lancer recovery flag | Meaning |
 | --- | --- |
 | 4820 | Active |
 | 4821 | Approach check-in complete |
@@ -110,8 +136,12 @@ luajit ford_test.lua /path/to/mission
 | 4833 | Air exercise module installed |
 | 4834 | Eagle transmitting. Defer the cockpit FLEX reminder until this clears. |
 
-Omit --air-exercise for the plain departure and recovery package. The preceding flight is specific to this mission. Review parking IDs, country assignments, trigger zones and player name before adapting it.
+Omit `--air-exercise` for the plain departure and recovery package. The preceding flight is specific to this mission. Review parking IDs, country assignments, trigger zones and player name before adapting it.
 
-The tests simulate mission APIs in LuaJIT. For acceptance in DCS, verify the cold ramp, power and receiver, ATIS loop, a mistuned replay, both engine starts, Two following on taxi, the painted Echo stop point, an occupied-runway retry, the tower handoff, the range calls, Approach on CH 6, visual report, 21R final and go-around, automatic exit, ground handoff, stop at F01, native fallback and all seven pages. Check radio levels under engine noise. Record the DCS build and observed results before calling it flight-tested.
+## Cockpit acceptance pending
+
+The tests simulate mission APIs in LuaJIT. Host the mission in multiplayer and try each Ford slot alone, then all four with a human RIO and late arrivals. Verify one menu per flight, a reference change after disconnect, a busy channel, competing runway requests, a go-around and parking at F55–F58. Check that a tuned pilot hears both callsigns and native Nellis remains muted until the last scripted group finishes.
+
+For acceptance in DCS, verify the cold ramp, power and receiver, ATIS loop, a mistuned replay, both engine starts, Two following on taxi, the painted Echo stop point, an occupied-runway retry, the tower handoff, the range calls, Approach on CH 6, visual report, 21R final and go-around, automatic exit, ground handoff, stop at F01, native fallback and all seven pages. Check radio levels under engine noise. Record the DCS build and observed results before calling it flight-tested.
 
 Dash-One Media • Simulation use only
