@@ -16,6 +16,9 @@ end
 local rt=P.route.points
 local function at(i)return rt[i+1].x,rt[i+1].y end
 local f=assert(io.open(arg[2] or "monitor.lua"));local code=f:read("*a");f:close()
+-- Every route clip in the shipped trigger must be exercised, including both guard calls.
+local declared, played = {}, {}
+for path in code:gmatch('l10n/DEFAULT/Lancer%d%d%.ogg') do declared[path]=true end
 local durations={}
 for n in code:match("local duration = {(.-)}"):gmatch("[%d.]+")do durations[#durations+1]=tonumber(n)end
 local inAir,cb,active,now,units,flags,sounds,extra,failedAudio,errors,texts
@@ -28,6 +31,7 @@ local function reset(nozone,fault,voiceEnd)
    if fault then failedAudio=failedAudio+1;error('mock unavailable audio') end
    assert(id==1)
    local num=tonumber(assert(s:match('^l10n/DEFAULT/Lancer(%d%d)%.ogg$')))
+   played[s]=true
    sounds[#sounds+1]={num=num,t=now}
  end},misc={getUserFlag=function(k) if tonumber(k)==4834 then return voiceEnd and now<voiceEnd and 1 or 0 end;assert(tonumber(k)==4810);return now>=55 and 1 or 0 end,getZone=function(name) if nozone then return nil end
  for _,z in ipairs(mission.triggers.zones)do if z.name==name then return {point={x=z.x,z=z.y},radius=z.radius} end end
@@ -95,3 +99,6 @@ assert(#sounds==0,'FLEX talked over Eagle')
 for i=1,22 do step() end
 assert(seq()=='1' and sounds[1].t>=66 and sounds[1].t<67)
 print('PASS FLEX waits for Eagle radio and plays once')
+for path in pairs(declared) do assert(played[path], 'Unused route clip: '..path) end
+for path in pairs(played) do assert(declared[path], 'Unexpected route clip: '..path) end
+print('PASS all route recordings exercised')

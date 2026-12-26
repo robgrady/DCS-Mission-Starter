@@ -1,6 +1,6 @@
-# Nellis · Lancer flight
+# Nellis · Lancer flight 1.3.1
 
-**[Download the mission](./NTTR-Red-Flag-83-1-Lancer-1.3.0.miz)** · [In-flight guide, 9 pages](./Lancer-In-Flight-Guide.pdf) · [Kneeboard, 7 pages](./Lancer-Kneeboards.pdf) · [Listen to Eagle on Ground and Tower](./previews/Eagle-Ground-and-Tower.mp3)
+**[Download the mission](./NTTR-Red-Flag-83-1-Lancer-1.3.1.miz)** · [In-flight guide, 9 pages](./Lancer-In-Flight-Guide.pdf) · [Kneeboard, 7 pages](./Lancer-Kneeboards.pdf) · [Listen to Eagle on Ground and Tower](./previews/Eagle-Ground-and-Tower.mp3)
 
 Lead two Moody F-4Es from a cold start at Nellis to a Maverick exercise at Belted Peak. Eagle departs ahead of you to cover the range. Stay clear of the Groom Lake Container and return via PLAZA ONE.
 
@@ -23,9 +23,13 @@ With ground power connected, select COMM CMD green, T/R+G ADF and turn up the vo
 
 Eagle’s Tower call depends on AI movement. Eagle’s clearance applies only to Eagle. See the [full flight instructions](../../scripts/simteam_atc/README.md#fly-lancer) for holds, missed approaches and taxi back.
 
+## What changed in 1.3.1
+
+Removed an empty editor trigger and two superseded recovery clips. All seven working triggers, both Groom Lake calls and the current recovery sequence remain in place. The flight guide, kneeboard and radio presets are unchanged.
+
 ## Reference files
 
-- [Kneeboard PNGs](./kneeboards/) and [all 32 OGGs with departure and recovery cue lists](./audio/) for review or editing.
+- [Kneeboard PNGs](./kneeboards/) and [all 30 OGGs with departure and recovery cue lists](./audio/) for review or editing.
 - [Full radio listening cut](./previews/Lancer-Full-radio-sequence.mp3) and [individual previews](./previews/). The mission selects calls according to events, position and pilot requests.
 - [DKS warning review](./DKS-review.md), [file checksums](./SHA256SUMS) and [SimTeam ATC source and tests](../../scripts/simteam_atc/).
 

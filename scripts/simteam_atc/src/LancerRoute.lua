@@ -57,7 +57,7 @@ local function check(x,z,old)
 end
 -- LANCER / group audio. Keep all sound assets on export.
 -- 01-02 departure, 03-04 fence in, 05-08 Range, 09-10 fence out,
--- 11-12 reserved for legacy, 13-14 guard. Recovery handled by SimTeam ATC.
+-- 11-12 unused, 13-14 guard. Recovery handled by SimTeam ATC.
 local tracks = {
   'l10n/DEFAULT/Lancer01.ogg',
   'l10n/DEFAULT/Lancer02.ogg',
@@ -69,12 +69,11 @@ local tracks = {
   'l10n/DEFAULT/Lancer08.ogg',
   'l10n/DEFAULT/Lancer09.ogg',
   'l10n/DEFAULT/Lancer10.ogg',
-  'l10n/DEFAULT/Lancer11.ogg',
-  'l10n/DEFAULT/Lancer12.ogg',
+  nil, nil, -- Retain the guard call IDs.
   'l10n/DEFAULT/Lancer13.ogg',
   'l10n/DEFAULT/Lancer14.ogg'
 }
-local duration = {3.46,2.87,2.58,1.46,3.52,4.55,2.97,4.15,3.41,1.71,4.48,2.69,2.67,2.70}
+local duration = {3.46,2.87,2.58,1.46,3.52,4.55,2.97,4.15,3.41,1.71,0,0,2.67,2.70}
 local stage, nextFree, pending, warnEnd = 0,0,{},0
 -- Flag 4810 is set on first taxi motion by LancerGround.lua
 -- Existing native messages cover the other phases and both guard calls.
@@ -84,8 +83,7 @@ local caption={
  [5]="LANCER LEAD  |  Range Control, Lancer One, east of Belted Peak, request the range.",
  [6]="RANGE CONTROL  |  Lancer One, Range Control, cleared onto Belted Peak. Keep your turns north of the Container.",
  [7]='LANCER ONE | Off Belted Peak, northbound.',
- [8]="RANGE CONTROL  |  Lancer, roger, proceed east. Hold your turn south until East Return.",
- [12]='LANCER | Full stop. Watch your spacing.'
+ [8]="RANGE CONTROL  |  Lancer, roger, proceed east. Hold your turn south until East Return."
 }
 local function play(id,n)
   trigger.action.outSoundForGroup(id,tracks[n])

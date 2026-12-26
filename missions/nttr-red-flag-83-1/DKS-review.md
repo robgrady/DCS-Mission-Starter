@@ -1,33 +1,35 @@
-# DKS review · Nellis Red Flag 83-1
+# Nellis Red Flag 83-1 · Lancer 1.3.1
 
-**Keep the audio.** DKS revision 351 reported zero problems, one warning and 32 notes. The exported mission retains all seven working triggers and all 32 recordings. This review left the DKS design and exported mission unchanged.
+**DKS revision 355 reported zero problems and zero warnings.** The 30 remaining notes label the sound files as unused. Keep all 30. Tests of the exported Lua recorded a playback call for every file.
 
-## What the editor flagged
+## Changes since revision 351
 
-| Finding | Evidence | Action |
-| --- | --- | --- |
-| “New trigger” drops on export | This editor entry has no event, conditions or actions. The other seven triggers have actions and match the exported names. | It is safe to delete just the empty placeholder in the editor. The export already omits it. |
-| 32 sounds listed as unused | Lua chooses the sound files at runtime. Local tests traced 30 distinct files into playback calls. All 32 files decoded. | Avoid bulk deletion. Keep the 30 active files. Two legacy files are identified below. |
+| Item | Result |
+| --- | --- |
+| Empty “New trigger” | Deleted in DKS. The previous export already omitted it. All seven working triggers retained their editor IDs. |
+| Lancer11.ogg and Lancer12.ogg | Removed from DKS, the exported mission and the standalone audio folder. The seven recovery recordings are unchanged. |
+| GROOM 01 route script | Removed the two paths, obsolete timing values and an unused caption. IDs 13 and 14 still control the warning and violation calls. |
+| Remaining files | All 46 other archive entries match 1.3.0 byte for byte, including the ATC controller, all seven kneeboard images and all 30 active recordings. |
 
-### Recordings traced in the exported scripts
+## Why the sound notes remain
+
+DKS does not recognize the Lua playback calls as uses of those files. The tests recorded the paths passed to the simulated DCS audio functions across the following scenarios.
 
 | Playback path | Count | Files |
 | --- | ---: | --- |
-| Radio, ATIS and departure | 10 | `NellisAlpha.ogg`, all seven `ATC_*` files, `EagleGround.ogg` and `EagleTower.ogg` |
-| Radio, recovery | 7 | All seven `REC_*` files, including the go-around |
+| ATIS and departure radio | 10 | `NellisAlpha.ogg`, seven `ATC_*` files, `EagleGround.ogg` and `EagleTower.ogg` |
+| Recovery radio | 7 | Seven `REC_*` files, including the go-around |
 | Group audio | 13 | `LancerRamp.ogg`, `Lancer01.ogg` through `Lancer10.ogg`, `Lancer13.ogg` and `Lancer14.ogg` |
-| Legacy recovery | 2 | `Lancer11.ogg` and `Lancer12.ogg` are superseded by the recovery controller. They remain in this copy to preserve the export. |
 
-Some calls are alternatives. A normal flight will not play every clip. The 17 radio files use `radioTransmission` and require the correct tuning. The 13 group files use `outSoundForGroup`.
+The 17 radio clips require correct tuning. The 13 group clips play for Lancer. Some calls depend on a hold, a go-around or a boundary violation. A routine flight will play only a subset.
 
-## Additional checks
+## Verification
 
-- DKS reported no missing trigger objects or loops. Both scripts parsed. DKS showed only one side of flags 4810, 4830, 4833 and 4834. The Lua tests observed both reads and writes for each.
-- The script checker asked for 11 runtime lookups to be reviewed. They cover group and unit names, zones and flag numbers. The export contains the player group, lead and named route zones. Eagle and Tiger are created at runtime. DKS also flagged `coalition.getCountryCoalition` as absent from its partial API list. The script checks for the [DCS function](https://wiki.hoggit.us/view/DCS_func_getCountryCoalition) before calling it.
-- The ATC bundle rebuilt from the [source kit](../../scripts/simteam_atc/) matched the embedded file byte for byte. The route script matched both the editable trigger and the runtime action. Every observed audio path resolved to an embedded file.
-- 123 local checks passed using the exported data and simulated DCS calls. They covered departure (42), air traffic and threats (34), recovery (32), radio (10), mission structure (3) and boundary checks (2).
-- The seven PNGs in [kneeboards](./kneeboards/) are extracted from the mission. The [printable kneeboard](./Lancer-Kneeboards.pdf) follows the same order.
+- DKS reported no missing trigger objects, loops, unscanned scripts or flight clashes.
+- The editable and compiled route actions match the [route source](../../scripts/simteam_atc/src/LancerRoute.lua). The controller rebuilt from the [source kit](../../scripts/simteam_atc/) matches the embedded file.
+- **124 local checks passed** across departure (42), air exercise (34), recovery (32), radio (11), mission structure (3) and boundaries (2). A new radio check fails when a numbered clip is declared but never exercised.
+- All 30 OGG files decoded. Every playback path resolved to an embedded file. The standalone audio and kneeboard images match their exported counterparts.
 
-## Still to check in DCS
+## Remaining cockpit checks
 
-Verify cockpit reception of Alpha, Eagle’s Ground exchange before Lancer, and Eagle’s Tower call as the AI reaches 21R. Confirm the hold-short and clearance sequence with actual AI traffic. On return, check Approach, Tower and Ground through parking. Local tests exercise call selection and timing logic. Headset playback, terrain reception and AI taxi paths need an in-simulator flight.
+In DCS, verify reception of Alpha, Eagle’s Ground call before Lancer, and Eagle’s Tower call as the AI approaches 21R. Check the hold-short sequence and the Approach, Tower and Ground handoffs through parking. The local checks simulate DCS calls. They cannot establish headset reception or actual AI taxi paths.
