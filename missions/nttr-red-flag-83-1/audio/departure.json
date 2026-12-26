@@ -1,87 +1,72 @@
 {
+  "version": "1.8.0",
+  "preview": "../previews/Lancer-Nellis-departure.mp3",
+  "sample_rate": 44100,
+  "notes": "Each cue gives the clip ID, preview start and length in seconds. Other calls depend on in-mission triggers. Priority describes the cue for listeners. Each duration rounds up to the next hundredth.",
   "cues": [
     [
       "LancerRamp",
       0.13,
-      4.448
+      4.904
     ],
     [
       "NellisAlpha",
-      5.258,
-      22.645
+      5.714,
+      21.889
     ],
     [
       "ATC_Delivery",
-      28.583,
-      17.625
+      28.282,
+      18.315
     ],
     [
       "ATC_Hueys",
-      46.887,
-      9.183
+      47.277,
+      9.55
     ],
     [
       "ATC_Start",
-      56.751,
-      9.927
+      57.507,
+      10.169
     ],
     [
       "EagleGround",
-      67.358,
-      12.354
+      68.357,
+      12.79
     ],
     [
       "ATC_Taxi",
-      80.392,
-      17.081
+      81.827,
+      18.062
     ],
     [
       "Lancer01",
-      98.153,
-      3.434
+      100.569,
+      3.551
     ],
     [
       "EagleTower",
-      102.267,
-      8.54
+      104.8,
+      8.782
     ],
     [
       "ATC_Tower",
-      111.487,
-      12.543
+      114.261,
+      12.87
     ],
     [
       "Lancer02",
-      124.71,
-      2.847
+      127.812,
+      2.956
     ]
   ],
   "clips": {
-    "LancerRamp": {
-      "duration": 4.45,
-      "lines": [
-        "LANCER  |  Once we’ve got power, grab Alpha on eleven. Then we’ll get Delivery on two."
-      ],
-      "turns": [
-        {
-          "line": "LancerRamp0",
-          "take": 0,
-          "start": 0.0,
-          "seconds": 4.448,
-          "tempo": 0.966
-        }
-      ]
-    },
-    "NellisAlpha": {
-      "duration": 22.65,
-      "lines": [
-        "ATIS  |  Nellis information Alpha. One six zero zero Zulu. Wind calm. Visibility one zero miles or greater. Few clouds at six thousand four hundred. Scattered above. Altimeter two niner niner two. Departing runway two one right. Clearance Delivery, two eight niner point four. Advise on initial contact you have Alpha."
-      ]
-    },
     "ATC_Delivery": {
-      "duration": 17.63,
-      "channel": 2,
-      "mhz": 289.4,
+      "file": "ATC_Delivery.ogg",
+      "duration": 18.32,
+      "samples": 807690,
+      "trigger": "Request clearance",
+      "priority": "routine",
       "lines": [
         "LANCER  |  Nellis Clearance, Lancer One, two Phantoms at Fox Row with Alpha, request Flex departure.",
         "DELIVERY  |  Lancer One, Nellis Clearance, Flex departure approved. Cross Flex at or below four thousand, contact Ground two seven five point eight.",
@@ -89,32 +74,167 @@
       ],
       "turns": [
         {
-          "line": "ATC_Delivery0",
-          "take": 0,
+          "line": "ATC_Delivery_01",
+          "speaker": "LANCER",
           "start": 0.0,
-          "seconds": 5.275,
-          "tempo": 1.012
+          "seconds": 5.42635
         },
         {
-          "line": "ATC_Delivery1",
-          "take": 0,
-          "start": 5.414,
-          "seconds": 7.375,
-          "tempo": 0.991
+          "line": "ATC_Delivery_02",
+          "speaker": "DELIVERY",
+          "start": 5.56535,
+          "seconds": 7.56948
         },
         {
-          "line": "ATC_Delivery2",
-          "take": 0,
-          "start": 12.894,
-          "seconds": 4.731,
-          "tempo": 1.012
+          "line": "ATC_Delivery_03",
+          "speaker": "LANCER",
+          "start": 13.23982,
+          "seconds": 5.07515
         }
-      ]
+      ],
+      "sha256": "515647c51aa9719de942fda0403499255d5a3c0e05c1a3a60f6f16f736e8a6dc",
+      "channel": 2,
+      "mhz": 289.4,
+      "delivery": "radio",
+      "information": "Alpha"
     },
-    "ATC_Start": {
-      "duration": 9.93,
+    "ATC_Delivery_Bravo": {
+      "file": "ATC_Delivery_Bravo.ogg",
+      "duration": 18.87,
+      "samples": 832154,
+      "trigger": "Request clearance",
+      "priority": "routine",
+      "lines": [
+        "LANCER  |  Nellis Clearance, Lancer One, two Phantoms at Fox Row with Bravo, request Flex departure.",
+        "DELIVERY  |  Lancer One, Nellis Clearance, Flex departure approved. Cross Flex at or below four thousand, contact Ground two seven five point eight.",
+        "LANCER  |  Flex at or below four thousand, Ground two seven five point eight, Lancer One."
+      ],
+      "turns": [
+        {
+          "line": "ATC_Delivery_Bravo_01",
+          "speaker": "LANCER",
+          "start": 0.0,
+          "seconds": 5.98109
+        },
+        {
+          "line": "ATC_Delivery_Bravo_02",
+          "speaker": "DELIVERY",
+          "start": 6.12009,
+          "seconds": 7.56948
+        },
+        {
+          "line": "ATC_Delivery_Bravo_03",
+          "speaker": "LANCER",
+          "start": 13.79456,
+          "seconds": 5.07515
+        }
+      ],
+      "sha256": "8fdcaad4124010d0d70fec44eea5b98470990628b333f42c2bcebc11a7ad54ff",
+      "channel": 2,
+      "mhz": 289.4,
+      "delivery": "radio",
+      "information": "Bravo"
+    },
+    "ATC_Hold": {
+      "file": "ATC_Hold.ogg",
+      "duration": 12.6,
+      "samples": 555436,
+      "trigger": "Traffic hold",
+      "priority": "safety",
+      "lines": [
+        "LANCER  |  Nellis Tower, Lancer One, flight of two holding short of two one right at Echo, ready for departure.",
+        "TOWER  |  Lancer One, Nellis Tower, runway occupied. Hold short of runway two one right.",
+        "LANCER  |  Holding short two one right, Lancer One."
+      ],
+      "turns": [
+        {
+          "line": "ATC_Hold_01",
+          "speaker": "LANCER",
+          "start": 0.0,
+          "seconds": 5.32259
+        },
+        {
+          "line": "ATC_Hold_02",
+          "speaker": "TOWER",
+          "start": 5.44059,
+          "seconds": 4.86762
+        },
+        {
+          "line": "ATC_Hold_03",
+          "speaker": "LANCER",
+          "start": 10.4132,
+          "seconds": 2.18172
+        }
+      ],
+      "sha256": "cdd91d83a6e089b63501a5b3f1cfbd28044f3f98059c975deb8778f6b834715d",
+      "channel": 4,
+      "mhz": 327.0,
+      "delivery": "radio"
+    },
+    "ATC_Hueys": {
+      "file": "ATC_Hueys.ogg",
+      "duration": 9.55,
+      "samples": 421153,
+      "trigger": "Helicopters crossing ramp",
+      "priority": "routine",
+      "lines": [
+        "SPRINGFIELD  |  Ground, Springfield One, two Hueys crossing the ramp northeastbound.",
+        "GROUND  |  Springfield One, roger. Everybody on Fox Row, two Hueys passing overhead."
+      ],
+      "turns": [
+        {
+          "line": "ATC_Hueys_01",
+          "speaker": "SPRINGFIELD",
+          "start": 0.0,
+          "seconds": 4.31288
+        },
+        {
+          "line": "ATC_Hueys_02",
+          "speaker": "GROUND",
+          "start": 4.43889,
+          "seconds": 5.11107
+        }
+      ],
+      "sha256": "fbd21506455fc94b842bfe05e9bb508641c692e9bf0154536dc685a2d0acfc5a",
       "channel": 3,
       "mhz": 275.8,
+      "delivery": "radio"
+    },
+    "ATC_Interrupt": {
+      "file": "ATC_Interrupt.ogg",
+      "duration": 7.21,
+      "samples": 317844,
+      "trigger": "Departure interrupted",
+      "priority": "safety",
+      "lines": [
+        "TOWER  |  Lancer One, Nellis Tower, runway occupied. Hold short of runway two one right.",
+        "LANCER  |  Holding short two one right, Lancer One."
+      ],
+      "turns": [
+        {
+          "line": "ATC_Interrupt_01",
+          "speaker": "TOWER",
+          "start": 0.0,
+          "seconds": 4.86762
+        },
+        {
+          "line": "ATC_Interrupt_02",
+          "speaker": "LANCER",
+          "start": 5.02562,
+          "seconds": 2.18172
+        }
+      ],
+      "sha256": "276246869c0beb8d7722c1620c0786c66f680cb9900b3e96829effb1517a1603",
+      "channel": 4,
+      "mhz": 327.0,
+      "delivery": "radio"
+    },
+    "ATC_Start": {
+      "file": "ATC_Start.ogg",
+      "duration": 10.17,
+      "samples": 448473,
+      "trigger": "Request startup",
+      "priority": "routine",
       "lines": [
         "LANCER  |  Nellis Ground, Lancer One, two Phantoms at Fox Row, request start.",
         "GROUND  |  Lancer One, Nellis Ground, start approved. Let me know when you’re ready to taxi.",
@@ -122,32 +242,35 @@
       ],
       "turns": [
         {
-          "line": "ATC_Start0",
-          "take": 0,
+          "line": "ATC_Start_01",
+          "speaker": "LANCER",
           "start": 0.0,
-          "seconds": 3.773,
-          "tempo": 1.091
+          "seconds": 3.89383
         },
         {
-          "line": "ATC_Start1",
-          "take": 0,
-          "start": 3.882,
-          "seconds": 4.222,
-          "tempo": 1.07
+          "line": "ATC_Start_02",
+          "speaker": "GROUND",
+          "start": 4.00283,
+          "seconds": 4.31288
         },
         {
-          "line": "ATC_Start2",
-          "take": 1,
-          "start": 8.219,
-          "seconds": 1.708,
-          "tempo": 1.091
+          "line": "ATC_Start_03",
+          "speaker": "LANCER",
+          "start": 8.43073,
+          "seconds": 1.73873
         }
-      ]
-    },
-    "ATC_Taxi": {
-      "duration": 17.09,
+      ],
+      "sha256": "c33bb4622eeba8b05013cc4b3f29a6c57663862f98a1369ee8ebd812e2b5b0af",
       "channel": 3,
       "mhz": 275.8,
+      "delivery": "radio"
+    },
+    "ATC_Taxi": {
+      "file": "ATC_Taxi.ogg",
+      "duration": 18.07,
+      "samples": 796528,
+      "trigger": "Request taxi",
+      "priority": "routine",
       "lines": [
         "LANCER  |  Ground, Lancer One, two Phantoms at Fox Row with Alpha. Flex approved, ready to taxi.",
         "GROUND  |  Lancer One, runway two one right, taxi via Foxtrot, Echo. Hold short of runway two one right. Tower three two seven point zero when ready.",
@@ -155,32 +278,73 @@
       ],
       "turns": [
         {
-          "line": "ATC_Taxi0",
-          "take": 1,
+          "line": "ATC_Taxi_01",
+          "speaker": "LANCER",
           "start": 0.0,
-          "seconds": 4.889,
-          "tempo": 1.113
+          "seconds": 5.14698
         },
         {
-          "line": "ATC_Taxi1",
-          "take": 0,
-          "start": 5.037,
-          "seconds": 7.49,
-          "tempo": 1.092
+          "line": "ATC_Taxi_02",
+          "speaker": "GROUND",
+          "start": 5.29499,
+          "seconds": 8.05637
         },
         {
-          "line": "ATC_Taxi2",
-          "take": 1,
-          "start": 12.761,
-          "seconds": 4.32,
-          "tempo": 1.113
+          "line": "ATC_Taxi_03",
+          "speaker": "LANCER",
+          "start": 13.58535,
+          "seconds": 4.47651
         }
-      ]
+      ],
+      "sha256": "a4d68be5f09f30547375c22b402234dce07af446cf6591554cce7f04d77d4049",
+      "channel": 3,
+      "mhz": 275.8,
+      "delivery": "radio",
+      "information": "Alpha"
+    },
+    "ATC_Taxi_Bravo": {
+      "file": "ATC_Taxi_Bravo.ogg",
+      "duration": 18.35,
+      "samples": 809024,
+      "trigger": "Request taxi",
+      "priority": "routine",
+      "lines": [
+        "LANCER  |  Ground, Lancer One, two Phantoms at Fox Row with Bravo. Flex approved, ready to taxi.",
+        "GROUND  |  Lancer One, runway two one right, taxi via Foxtrot, Echo. Hold short of runway two one right. Tower three two seven point zero when ready.",
+        "LANCER  |  Foxtrot, Echo, hold short runway two one right, Tower when ready, Lancer One."
+      ],
+      "turns": [
+        {
+          "line": "ATC_Taxi_Bravo_01",
+          "speaker": "LANCER",
+          "start": 0.0,
+          "seconds": 5.43034
+        },
+        {
+          "line": "ATC_Taxi_Bravo_02",
+          "speaker": "GROUND",
+          "start": 5.57834,
+          "seconds": 8.05637
+        },
+        {
+          "line": "ATC_Taxi_Bravo_03",
+          "speaker": "LANCER",
+          "start": 13.86871,
+          "seconds": 4.47651
+        }
+      ],
+      "sha256": "928ae75ab66854fbb60bc82fcea9287376b363b6ff050f48b6a44731be16ee69",
+      "channel": 3,
+      "mhz": 275.8,
+      "delivery": "radio",
+      "information": "Bravo"
     },
     "ATC_Tower": {
-      "duration": 12.55,
-      "channel": 4,
-      "mhz": 327,
+      "file": "ATC_Tower.ogg",
+      "duration": 12.88,
+      "samples": 567581,
+      "trigger": "Request takeoff",
+      "priority": "routine",
       "lines": [
         "LANCER  |  Nellis Tower, Lancer One, flight of two holding short of two one right at Echo, ready for departure.",
         "TOWER  |  Lancer One, Nellis Tower, wind calm, runway two one right, cleared for takeoff.",
@@ -188,319 +352,35 @@
       ],
       "turns": [
         {
-          "line": "ATC_Tower0",
-          "take": 1,
+          "line": "ATC_Tower_01",
+          "speaker": "LANCER",
           "start": 0.0,
-          "seconds": 5.194,
-          "tempo": 1.099
+          "seconds": 5.32259
         },
         {
-          "line": "ATC_Tower1",
-          "take": 0,
-          "start": 5.315,
-          "seconds": 4.292,
-          "tempo": 1.078
+          "line": "ATC_Tower_02",
+          "speaker": "TOWER",
+          "start": 5.44358,
+          "seconds": 4.38472
         },
         {
-          "line": "ATC_Tower2",
-          "take": 0,
-          "start": 9.717,
-          "seconds": 2.826,
-          "tempo": 1.099
+          "line": "ATC_Tower_03",
+          "speaker": "LANCER",
+          "start": 9.9383,
+          "seconds": 2.93202
         }
-      ]
-    },
-    "ATC_Hold": {
-      "duration": 12.44,
+      ],
+      "sha256": "93a40f9490d831bb96ffcb6dd88e8ab7de17a9bb1c38989078a3fcf189eb6897",
       "channel": 4,
-      "mhz": 327,
-      "lines": [
-        "LANCER  |  Nellis Tower, Lancer One, flight of two holding short of two one right at Echo, ready for departure.",
-        "TOWER  |  Lancer One, Nellis Tower, runway occupied. Hold short of runway two one right.",
-        "LANCER  |  Holding short two one right, Lancer One."
-      ],
-      "turns": [
-        {
-          "line": "ATC_Tower0",
-          "take": 1,
-          "start": 0.0,
-          "seconds": 5.285,
-          "tempo": 1.089
-        },
-        {
-          "line": "ATC_Hold1",
-          "take": 0,
-          "start": 5.403,
-          "seconds": 4.821,
-          "tempo": 1.068
-        },
-        {
-          "line": "ATC_Hold2",
-          "take": 1,
-          "start": 10.329,
-          "seconds": 2.108,
-          "tempo": 1.089
-        }
-      ]
-    },
-    "ATC_Hueys": {
-      "duration": 9.19,
-      "channel": 3,
-      "mhz": 275.8,
-      "lines": [
-        "SPRINGFIELD  |  Ground, Springfield One, two Hueys crossing the ramp northeastbound.",
-        "GROUND  |  Springfield One, roger. Everybody on Fox Row, two Hueys passing overhead."
-      ],
-      "turns": [
-        {
-          "line": "ATC_Hueys0",
-          "take": 0,
-          "start": 0.0,
-          "seconds": 4.155,
-          "tempo": 0.957
-        },
-        {
-          "line": "ATC_Hueys1",
-          "take": 1,
-          "start": 4.281,
-          "seconds": 4.903,
-          "tempo": 0.957
-        }
-      ]
-    },
-    "ATC_Interrupt": {
-      "duration": 6.91,
-      "channel": 4,
-      "mhz": 327,
-      "lines": [
-        "TOWER  |  Lancer One, Nellis Tower, runway occupied. Hold short of runway two one right.",
-        "LANCER  |  Holding short two one right, Lancer One."
-      ],
-      "turns": [
-        {
-          "line": "ATC_Hold1",
-          "take": 0,
-          "start": 0.0,
-          "seconds": 4.677,
-          "tempo": 1.102
-        },
-        {
-          "line": "ATC_Hold2",
-          "take": 1,
-          "start": 4.835,
-          "seconds": 2.073,
-          "tempo": 1.123
-        }
-      ]
-    },
-    "Lancer01": {
-      "duration": 3.44,
-      "channel": null,
-      "mhz": null,
-      "lines": [
-        "LANCER LEAD  |  Lancer, Flex departure, cross Flex at or below four thousand."
-      ],
-      "turns": [
-        {
-          "line": "Lancer010",
-          "take": 1,
-          "start": 0.0,
-          "seconds": 3.434,
-          "tempo": 1.198
-        }
-      ]
-    },
-    "Lancer02": {
-      "duration": 2.85,
-      "channel": null,
-      "mhz": null,
-      "lines": [
-        "LANCER LEAD  |  Lancer, rejoin left, climbing to one three thousand."
-      ],
-      "turns": [
-        {
-          "line": "Lancer020",
-          "take": 0,
-          "start": 0.0,
-          "seconds": 2.847,
-          "tempo": 1.153
-        }
-      ]
-    },
-    "Lancer03": {
-      "duration": 2.56,
-      "channel": null,
-      "mhz": null,
-      "lines": [
-        "LANCER LEAD  |  Lancer, fence in, check fuel and switches."
-      ],
-      "turns": [
-        {
-          "line": "Lancer030",
-          "take": 1,
-          "start": 0.0,
-          "seconds": 2.552,
-          "tempo": 1.143
-        }
-      ]
-    },
-    "Lancer04": {
-      "duration": 1.44,
-      "channel": null,
-      "mhz": null,
-      "lines": [
-        "TWO  |  Two, fenced in."
-      ],
-      "turns": [
-        {
-          "line": "Lancer040",
-          "take": 0,
-          "start": 0.0,
-          "seconds": 1.435,
-          "tempo": 1.024
-        }
-      ]
-    },
-    "Lancer05": {
-      "duration": 3.5,
-      "channel": null,
-      "mhz": null,
-      "lines": [
-        "LANCER LEAD  |  Range Control, Lancer One, east of Belted Peak, request the range."
-      ],
-      "turns": [
-        {
-          "line": "Lancer050",
-          "take": 0,
-          "start": 0.0,
-          "seconds": 3.5,
-          "tempo": 1.198
-        }
-      ]
-    },
-    "Lancer06": {
-      "duration": 4.53,
-      "channel": null,
-      "mhz": null,
-      "lines": [
-        "RANGE CONTROL  |  Lancer One, Range Control, cleared onto Belted Peak. Keep your turns north of the Container."
-      ],
-      "turns": [
-        {
-          "line": "Lancer060",
-          "take": 0,
-          "start": 0.0,
-          "seconds": 4.523,
-          "tempo": 1.15
-        }
-      ]
-    },
-    "Lancer07": {
-      "duration": 2.95,
-      "channel": null,
-      "mhz": null,
-      "lines": [
-        "LANCER LEAD  |  Range Control, Lancer’s off Belted Peak, northbound."
-      ],
-      "turns": [
-        {
-          "line": "Lancer070",
-          "take": 0,
-          "start": 0.0,
-          "seconds": 2.944,
-          "tempo": 1.119
-        }
-      ]
-    },
-    "Lancer08": {
-      "duration": 4.13,
-      "channel": null,
-      "mhz": null,
-      "lines": [
-        "RANGE CONTROL  |  Lancer, roger, proceed east. Hold your turn south until East Return."
-      ],
-      "turns": [
-        {
-          "line": "Lancer080",
-          "take": 0,
-          "start": 0.0,
-          "seconds": 4.126,
-          "tempo": 1.112
-        }
-      ]
-    },
-    "Lancer09": {
-      "duration": 3.39,
-      "channel": null,
-      "mhz": null,
-      "lines": [
-        "LANCER LEAD  |  Lancer, fence out. Master arm safe. Check stores and fuel."
-      ],
-      "turns": [
-        {
-          "line": "Lancer090",
-          "take": 1,
-          "start": 0.0,
-          "seconds": 3.385,
-          "tempo": 1.027
-        }
-      ]
-    },
-    "Lancer10": {
-      "duration": 1.69,
-      "channel": null,
-      "mhz": null,
-      "lines": [
-        "TWO  |  Two, switches safe."
-      ],
-      "turns": [
-        {
-          "line": "Lancer100",
-          "take": 0,
-          "start": 0.0,
-          "seconds": 1.687,
-          "tempo": 0.981
-        }
-      ]
-    },
-    "Lancer13": {
-      "duration": 2.65,
-      "channel": null,
-      "mhz": null,
-      "lines": [
-        "RANGE CONTROL  |  Lancer, Range Control. Container! Turn away now!"
-      ],
-      "turns": [
-        {
-          "line": "Lancer130",
-          "take": 1,
-          "start": 0.0,
-          "seconds": 2.642,
-          "tempo": 1.245
-        }
-      ]
-    },
-    "Lancer14": {
-      "duration": 2.68,
-      "channel": null,
-      "mhz": null,
-      "lines": [
-        "RANGE CONTROL  |  Knock it off! Lancer, Container violation!"
-      ],
-      "turns": [
-        {
-          "line": "Lancer140",
-          "take": 1,
-          "start": 0.0,
-          "seconds": 2.674,
-          "tempo": 1.023
-        }
-      ]
+      "mhz": 327.0,
+      "delivery": "radio"
     },
     "EagleGround": {
-      "duration": 12.36,
-      "channel": 3,
-      "mhz": 275.8,
+      "file": "EagleGround.ogg",
+      "duration": 12.8,
+      "samples": 564060,
+      "trigger": "CAP taxi ahead of Lancer",
+      "priority": "routine",
       "lines": [
         "EAGLE  |  Nellis Ground, Eagle One, two Eagles on Fox Row with Alpha, ready to taxi.",
         "GROUND  |  Eagle One, runway two one right, taxi via Foxtrot, Echo. Hold short of runway two one right.",
@@ -508,32 +388,73 @@
       ],
       "turns": [
         {
-          "line": "EagleGround0",
-          "take": 0,
+          "line": "EagleGround_01",
+          "speaker": "EAGLE",
           "start": 0.0,
-          "seconds": 4.05,
-          "tempo": 1.124
+          "seconds": 4.16921
         },
         {
-          "line": "EagleGround1",
-          "take": 0,
-          "start": 4.16,
-          "seconds": 5.353,
-          "tempo": 1.124
+          "line": "EagleGround_02",
+          "speaker": "GROUND",
+          "start": 4.27921,
+          "seconds": 5.61791
         },
         {
-          "line": "EagleGround2",
-          "take": 1,
-          "start": 9.626,
-          "seconds": 2.727,
-          "tempo": 1.124
+          "line": "EagleGround_03",
+          "speaker": "EAGLE",
+          "start": 10.01011,
+          "seconds": 2.78036
         }
-      ]
+      ],
+      "sha256": "66625a909db56b9a8dd1504b464376f15b0cf3b0b8a669e2a51aa6c0c4a5ced8",
+      "channel": 3,
+      "mhz": 275.8,
+      "delivery": "radio",
+      "information": "Alpha"
+    },
+    "EagleGround_Bravo": {
+      "file": "EagleGround_Bravo.ogg",
+      "duration": 13.35,
+      "samples": 588524,
+      "trigger": "CAP taxi ahead of Lancer",
+      "priority": "routine",
+      "lines": [
+        "EAGLE  |  Nellis Ground, Eagle One, two Eagles on Fox Row with Bravo, ready to taxi.",
+        "GROUND  |  Eagle One, runway two one right, taxi via Foxtrot, Echo. Hold short of runway two one right.",
+        "EAGLE  |  Foxtrot, Echo, hold short two one right, Eagle One."
+      ],
+      "turns": [
+        {
+          "line": "EagleGround_Bravo_01",
+          "speaker": "EAGLE",
+          "start": 0.0,
+          "seconds": 4.72395
+        },
+        {
+          "line": "EagleGround_Bravo_02",
+          "speaker": "GROUND",
+          "start": 4.83395,
+          "seconds": 5.61791
+        },
+        {
+          "line": "EagleGround_Bravo_03",
+          "speaker": "EAGLE",
+          "start": 10.56485,
+          "seconds": 2.78036
+        }
+      ],
+      "sha256": "45338736c80f55bf6bf72fe51105de9c10c46b1452114c59145e2d931b03aff5",
+      "channel": 3,
+      "mhz": 275.8,
+      "delivery": "radio",
+      "information": "Bravo"
     },
     "EagleTower": {
-      "duration": 8.54,
-      "channel": 4,
-      "mhz": 327,
+      "file": "EagleTower.ogg",
+      "duration": 8.79,
+      "samples": 387271,
+      "trigger": "CAP takeoff ahead of Lancer",
+      "priority": "routine",
       "lines": [
         "EAGLE  |  Nellis Tower, Eagle One, flight of two, ready for departure.",
         "TOWER  |  Eagle One, wind calm, runway two one right, cleared for takeoff.",
@@ -541,27 +462,312 @@
       ],
       "turns": [
         {
-          "line": "EagleTower0",
-          "take": 1,
+          "line": "EagleTower_01",
+          "speaker": "EAGLE",
           "start": 0.0,
-          "seconds": 3.06,
-          "tempo": 1.158
+          "seconds": 3.15152
         },
         {
-          "line": "EagleTower1",
-          "take": 1,
-          "start": 3.193,
-          "seconds": 3.153,
-          "tempo": 1.158
+          "line": "EagleTower_02",
+          "speaker": "TOWER",
+          "start": 3.28451,
+          "seconds": 3.25129
         },
         {
-          "line": "EagleTower2",
-          "take": 0,
-          "start": 6.47,
-          "seconds": 2.07,
-          "tempo": 1.158
+          "line": "EagleTower_03",
+          "speaker": "EAGLE",
+          "start": 6.6598,
+          "seconds": 2.12186
         }
-      ]
+      ],
+      "sha256": "aee34844336446119e60bbaabbf00a255045562a2efefee28e5924bf27d69c40",
+      "channel": 4,
+      "mhz": 327.0,
+      "delivery": "radio"
+    },
+    "Lancer01": {
+      "file": "Lancer01.ogg",
+      "duration": 3.56,
+      "samples": 156582,
+      "trigger": "FLEX departure",
+      "priority": "routine",
+      "lines": [
+        "LANCER  |  Lancer, Flex departure, cross Flex at or below four thousand."
+      ],
+      "turns": [
+        {
+          "line": "Lancer01_01",
+          "speaker": "LANCER",
+          "start": 0.0,
+          "seconds": 3.55061
+        }
+      ],
+      "sha256": "2c7f468c151a1747acc4cb4e487ace644033bfe0e4c250f1b15b2aca9913cfbf",
+      "delivery": "group audio"
+    },
+    "Lancer02": {
+      "file": "Lancer02.ogg",
+      "duration": 2.96,
+      "samples": 130358,
+      "trigger": "Rejoin",
+      "priority": "routine",
+      "lines": [
+        "LANCER  |  Lancer, rejoin left, climbing to one three thousand."
+      ],
+      "turns": [
+        {
+          "line": "Lancer02_01",
+          "speaker": "LANCER",
+          "start": 0.0,
+          "seconds": 2.95596
+        }
+      ],
+      "sha256": "02134be3678b8f2f5dc124f0762a7cb19fc8bf21500acc0e302d1f207511a41d",
+      "delivery": "group audio"
+    },
+    "Lancer03": {
+      "file": "Lancer03.ogg",
+      "duration": 2.65,
+      "samples": 116806,
+      "trigger": "Fence in, lead",
+      "priority": "routine",
+      "lines": [
+        "LANCER  |  Lancer, fence in, check fuel and switches."
+      ],
+      "turns": [
+        {
+          "line": "Lancer03_01",
+          "speaker": "LANCER",
+          "start": 0.0,
+          "seconds": 2.64866
+        }
+      ],
+      "sha256": "ba7d7c73304902fc76e948551b0c091bc28a7aff90f9d987821aca6100e0e6d5",
+      "delivery": "group audio"
+    },
+    "Lancer04": {
+      "file": "Lancer04.ogg",
+      "duration": 1.51,
+      "samples": 66294,
+      "trigger": "Fence in, two",
+      "priority": "routine",
+      "lines": [
+        "TWO  |  Two, fenced in."
+      ],
+      "turns": [
+        {
+          "line": "Lancer04_01",
+          "speaker": "TWO",
+          "start": 0.0,
+          "seconds": 1.50327
+        }
+      ],
+      "sha256": "bb8a94db0a7fab35dc5d1edb28404d5d10efeffd5e5efb6a36188d7c0f53114b",
+      "delivery": "group audio"
+    },
+    "Lancer05": {
+      "file": "Lancer05.ogg",
+      "duration": 3.62,
+      "samples": 159398,
+      "trigger": "Belted Peak range request",
+      "priority": "routine",
+      "lines": [
+        "LANCER  |  Range Control, Lancer One, east of Belted Peak, request the range."
+      ],
+      "turns": [
+        {
+          "line": "Lancer05_01",
+          "speaker": "LANCER",
+          "start": 0.0,
+          "seconds": 3.61447
+        }
+      ],
+      "sha256": "536953687e45bd41619eca4b11f8cf1018776a60f7cc0d4dd9b06346e5f8eb65",
+      "delivery": "group audio"
+    },
+    "Lancer06": {
+      "file": "Lancer06.ogg",
+      "duration": 4.64,
+      "samples": 204278,
+      "trigger": "Range clearance",
+      "priority": "routine",
+      "lines": [
+        "RANGE CONTROL  |  Lancer One, Range Control, cleared onto Belted Peak. Keep your turns north of the Container."
+      ],
+      "turns": [
+        {
+          "line": "Lancer06_01",
+          "speaker": "RANGE CONTROL",
+          "start": 0.0,
+          "seconds": 4.63215
+        }
+      ],
+      "sha256": "fa67af6958d94c9cd0db429b4828eb44266cd236d1e934b654c838d746b77c78",
+      "delivery": "group audio"
+    },
+    "Lancer07": {
+      "file": "Lancer07.ogg",
+      "duration": 3.02,
+      "samples": 132822,
+      "trigger": "Off Belted Peak",
+      "priority": "routine",
+      "lines": [
+        "LANCER  |  Range Control, Lancer’s off Belted Peak, northbound."
+      ],
+      "turns": [
+        {
+          "line": "Lancer07_01",
+          "speaker": "LANCER",
+          "start": 0.0,
+          "seconds": 3.01184
+        }
+      ],
+      "sha256": "b0d8e64dd12d5b1367028e5e52c0883351f3541e3ce635f90ed61af17bda40c5",
+      "delivery": "group audio"
+    },
+    "Lancer08": {
+      "file": "Lancer08.ogg",
+      "duration": 4.19,
+      "samples": 184742,
+      "trigger": "East Return",
+      "priority": "routine",
+      "lines": [
+        "RANGE CONTROL  |  Lancer, roger, proceed east. Hold your turn south until East Return."
+      ],
+      "turns": [
+        {
+          "line": "Lancer08_01",
+          "speaker": "RANGE CONTROL",
+          "start": 0.0,
+          "seconds": 4.18916
+        }
+      ],
+      "sha256": "ba70c97ca2a6744ff05b45e1506bd4eec0f18f61aa2e8f70d3bd6e01c1be2c44",
+      "delivery": "group audio"
+    },
+    "Lancer09": {
+      "file": "Lancer09.ogg",
+      "duration": 3.8,
+      "samples": 167142,
+      "trigger": "Fence out, lead",
+      "priority": "routine",
+      "lines": [
+        "LANCER  |  Lancer, fence out. Master arm safe. Check stores and fuel."
+      ],
+      "turns": [
+        {
+          "line": "Lancer09_01",
+          "speaker": "LANCER",
+          "start": 0.0,
+          "seconds": 3.79007
+        }
+      ],
+      "sha256": "eae041e6ec152073b0a70d9aa782d55335bf4c372c61f07f623f42297136e123",
+      "delivery": "group audio"
+    },
+    "Lancer10": {
+      "file": "Lancer10.ogg",
+      "duration": 1.76,
+      "samples": 77558,
+      "trigger": "Fence out, two",
+      "priority": "routine",
+      "lines": [
+        "TWO  |  Two, switches safe."
+      ],
+      "turns": [
+        {
+          "line": "Lancer10_01",
+          "speaker": "TWO",
+          "start": 0.0,
+          "seconds": 1.75868
+        }
+      ],
+      "sha256": "cc1576fc5a8756681a65898ad7d16703d90df5a92b4699788ec57ca4071ef5e0",
+      "delivery": "group audio"
+    },
+    "Lancer13": {
+      "file": "Lancer13.ogg",
+      "duration": 2.74,
+      "samples": 120678,
+      "trigger": "Container warning",
+      "priority": "safety",
+      "lines": [
+        "RANGE CONTROL  |  Lancer, Range Control. Container! Turn away now!"
+      ],
+      "turns": [
+        {
+          "line": "Lancer13_01",
+          "speaker": "RANGE CONTROL",
+          "start": 0.0,
+          "seconds": 2.73646
+        }
+      ],
+      "sha256": "f97f5a46ba09600583d6b94d4e9718e7e0da4487328aa3bee95ce4f2f277d24f",
+      "delivery": "group audio"
+    },
+    "Lancer14": {
+      "file": "Lancer14.ogg",
+      "duration": 2.91,
+      "samples": 127894,
+      "trigger": "Container violation",
+      "priority": "safety",
+      "lines": [
+        "RANGE CONTROL  |  Knock it off! Lancer, Container violation!"
+      ],
+      "turns": [
+        {
+          "line": "Lancer14_01",
+          "speaker": "RANGE CONTROL",
+          "start": 0.0,
+          "seconds": 2.90009
+        }
+      ],
+      "sha256": "0938b44e4a9c50ee55ffe4d23492d5441224cfd7e197f5fa8507dfc2ffc00c96",
+      "delivery": "group audio"
+    },
+    "LancerRamp": {
+      "file": "LancerRamp.ogg",
+      "duration": 4.91,
+      "samples": 216246,
+      "trigger": "Lancer on ramp, T+9",
+      "priority": "routine",
+      "lines": [
+        "LANCER  |  Once we’ve got power, grab Alpha on eleven. Then we’ll get Delivery on two."
+      ],
+      "turns": [
+        {
+          "line": "LancerRamp_01",
+          "speaker": "LANCER",
+          "start": 0.0,
+          "seconds": 4.90354
+        }
+      ],
+      "sha256": "c2cb2fbb32b664d841efa168fa7a67df13edf775b3a0c61837550cb4897a4553",
+      "delivery": "group audio",
+      "information": "Alpha"
+    },
+    "NellisAlpha": {
+      "file": "NellisAlpha.ogg",
+      "duration": 21.89,
+      "samples": 965302,
+      "trigger": "Field broadcast at launch",
+      "priority": "information",
+      "lines": [
+        "ATIS  |  Nellis information Alpha. One six zero zero Zulu. Wind calm. Visibility one zero miles or greater. Few clouds at six thousand four hundred. Scattered above. Altimeter two niner niner two. Departing runway two one right. Clearance Delivery, two eight niner point four. Advise on initial contact you have Alpha."
+      ],
+      "turns": [
+        {
+          "line": "NellisAlpha_01",
+          "speaker": "ATIS",
+          "start": 0.0,
+          "seconds": 21.88893
+        }
+      ],
+      "sha256": "00db5486beb2240156f824a37eace88b9ac9dc475d039a0eba46816b34aec22d",
+      "channel": 11,
+      "mhz": 270.1,
+      "delivery": "continuous radio",
+      "information": "Alpha"
     }
   }
 }

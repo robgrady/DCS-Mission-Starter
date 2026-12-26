@@ -1,45 +1,29 @@
-# Nellis Red Flag 83-1 · Lancer and Ford 1.6.0
+# Nellis Red Flag 83-1 · DKS revision 464 · v1.8.0
 
-**DKS revision 398 reported zero problems, zero warnings and zero flight clashes.** One F-4E Player slot and its AI wingman remain in place. Ford adds four F-14B(U) Client slots. All seven triggers are present. The editor still lists 43 audio notes. Keep all 43 files.
+**Fly the [verified mission](./NTTR-Red-Flag-83-1-Lancer-Ford-1.8.0.miz).** It includes the saved aircraft headings, radio banks, Lancer and Ford cockpit pages and both ATIS reports.
 
-## Multiplayer checks
+## What the editor saved
 
-- The four cold starts are F55, F56, F57 and F58, parking IDs 113, 114, 112 and 111. Their centers are at least 66 m apart. DKS retained all four IDs and coordinates in the export.
-- The editor reports stand headings near 130–131 degrees. Its exported `heading` and `psi` fields follow the first route leg, about 358 degrees for heading. This package preserves the actual DKS export. Confirm the physical orientation on the ramp in DCS.
-- DKS accepted all eight occupied stations on the F-14B(U) without conflicts. The exported load on each client includes two AIM-9Ms at 1A and 8A and one AIM-7M at 1B (indices 1, 10 and 2). Each jet retains four GBU-12s on labeled stations 3–6 and the LANTIRN pod on 8B. Those correspond to mission pylon indices 4–7 and 9. All 16 bombs have code 1711. The pod setting needs a cockpit check.
-- The GROOM 01 trigger checks Ford independently, even when Lancer is absent. A text warning names the Ford aircraft. Flag 4808 still drives the shared mission failure. Ford and Lancer have separate menus and exchange sequences. They share the Nellis runway and radio frequencies.
-- Both aircraft types follow the same route. Stagger departures and recoveries. DKS’s nominal timings assume no human delay and do not provide runway separation.
-- Compared with 1.5.0, the only changes to the parsed mission table are the 12 additional missile stores. The Blue task describes the self-defense role. The seven triggers, routes, radios, controller and 43 recordings are unchanged.
-- Nine new cards are in `KNEEBOARD/F-14BU/IMAGES/`. The seven original Lancer images moved from the common folder to `KNEEBOARD/F-4E-45MC/IMAGES/` without any changes to their contents. At 144 dpi, guide pages 3–11 and the nine-page Ford PDF matched the exported Ford images pixel for pixel. The guide index, return links and five Heatblur reference links are present.
+The existing Nevada mission advanced from revision 399 to 464. Its aircraft, group assignments, start time, original weather, three zones and seven triggers remain in place. The update changes audio, kneeboards, the ATC controller, inline route timing, the Blue task and the ramp, fence-out and NUGET messages. The editor shows launch weather. The controller changes visibility and the repeating ATIS during flight.
 
-## Cleanup carried forward from 1.3.1
+The DKS checker returned **zero problems and zero warnings**. Trigger analysis found no missing objects, loops or unscanned scripts.
 
-Revision 355 removed the empty editor trigger and the obsolete Lancer11 and Lancer12 clips. Route indices 13 and 14 remain the Lancer boundary calls. The seven Lancer recovery clips are unchanged.
+**Keep the 51 audio files.** The editor labels them as unreferenced because the mission selects the sounds through Lua. Those notes are expected. The script uses 36 radio exchanges, two looping ATIS reports and 13 Lancer group cues. A normal flight plays only the applicable calls. See the [audio catalogue](./audio/), [Ford transcript](./Ford-radio.md) and [Lancer transcript](./Lancer-radio.md).
 
-## Why the sound notes remain
+## What Save .miz changed
 
-DKS does not recognize the Lua playback calls as uses of those files. The tests recorded the paths passed to the simulated DCS audio functions across the following scenarios.
+| Check | Revision 464 result |
+| --- | --- |
+| Controller, route cue timing and briefing | Saved changes present in the export. |
+| Embedded media | All 51 OGG recordings and 16 cockpit pages matched the release byte for byte. |
+| Aircraft headings | The exporter changed heading and psi on eight aircraft. |
+| Presets | The export omitted the Radio table on Lancer 1-1-2, the F-4E wingman. The saved editor record retained both banks. |
+| Repaired copy | DKS Export Repair 1.0.0 restored the saved values and checked 12 banks. The contents of all 80 archive entries matched the release byte for byte. ZIP metadata can differ. |
 
-| Playback path | Count | Files |
-| --- | ---: | --- |
-| ATIS and departure radio | 10 | `NellisAlpha.ogg`, seven `ATC_*` files, `EagleGround.ogg` and `EagleTower.ogg` |
-| Lancer recovery radio | 7 | Seven `REC_*` files, including the go-around |
-| Ford radio | 13 | Six departure and seven arrival exchanges, including traffic holds and the go-around. See the [cue sheet](./Ford-radio.md). |
-| Group audio | 13 | `LancerRamp.ogg`, `Lancer01.ogg` through `Lancer10.ogg`, `Lancer13.ogg` and `Lancer14.ogg` |
-
-The 30 radio clips require correct tuning. The 13 group clips play for Lancer. Some calls depend on a hold, a go-around or a boundary violation. A routine flight will play only a subset.
+When editing again, keep the original download and compare it with the same saved revision before flying. Check aircraft headings and presets, especially channel 11 at 270.100 AM and channel 6 at 279.700 AM. Any intervening DKS edit can invalidate that comparison.
 
 ## Verification
 
-- DKS reported no missing trigger objects, loops, unscanned scripts or flight clashes.
-- The editable and compiled route actions match the [route source](../../scripts/simteam_atc/src/LancerRoute.lua). The controller rebuilt from the [source kit](../../scripts/simteam_atc/) matches the embedded file.
-- **147 local checks passed** across departure (42), air exercise (34), recovery (32), radio (11), mission structure (3), Lancer boundaries (2), Ford clients (7) and Ford ATC (16). The [Ford checks](../../scripts/simteam_atc/tests/ford_test.lua) cover the four client definitions, payloads, radios, route and each slot’s join, warning, reset and violation sequence.
-- All 43 OGG files decoded. Every playback path resolved to an embedded file. The standalone audio and kneeboard images match their exported counterparts.
-- The [Ford ATC tests](../../scripts/simteam_atc/tests/ford_atc_test.lua) exercised each client alone, all four together, a late join, reference loss and rejoin, a split flight, concurrent requests, a stale menu action, departure expiry and competing finals. Both preset banks in all four aircraft matched the simulated transmissions.
-- Each Ford recording is mono 44.1 kHz Vorbis. Playback durations in the profile round up to the next hundredth of a second. No additional mission trigger is needed.
+The [local verifier](../../scripts/simteam_atc/tests/verify_nellis.py) passed 178 simulated checks, including 34 for the shared ATIS change, and compared the individual images and recordings with the archive. All 16 pages matched the corresponding flight guide and kneeboard PDF renders. See [SHA256SUMS](./SHA256SUMS) for the published files.
 
-## Remaining cockpit checks
-
-Host a DCS multiplayer session and verify all four client selections, simultaneous ramp starts, RIO joins and taxi clearance. Check the correct kneeboard set in each aircraft and both Tomcat seats. Confirm the missile and bomb indications, pod code, a simulated delivery and one Ford boundary warning. Verify the flight reference in Ford ATC status, then listen from an aircraft on the same frequency. Try a missed call and Say again. Test parking at F55–F58, one session with a human RIO and a second run on a dedicated server.
-
-In DCS, verify reception of Alpha, Eagle’s Ground call before Lancer, and Eagle’s Tower call as the AI approaches 21R. Check the hold-short sequence and the Approach, Tower and Ground handoffs through parking. The local checks simulate DCS calls. They cannot establish headset reception or actual AI taxi paths.
+Live DCS cockpit and dedicated-server tests are still open. Verify cold starts, the Player and four Client slots, WSO and RIO joins, reception with engines running, the haze transition, late entry, taxi and runway spacing, and the field-in-sight window under each report. Restart the mission to repeat the early-return Alpha check.

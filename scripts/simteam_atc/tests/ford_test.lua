@@ -23,6 +23,13 @@ for _,side in pairs(m.coalition) do
 end
 assert(ford and lancer and #ford.units==4 and #lancer.units==2)
 assert(lancer.units[2].skill=='High')
+for _,u in ipairs(lancer.units)do
+  assert(u.type=='F-4E-45MC')
+  local r=u.Radio[1]
+  for ch,mhz in pairs({[6]=279.7,[11]=270.1})do
+    assert(r.channels[ch]==mhz and ((r.modulations or {})[ch] or 0)==0)
+  end
+end
 assert(lancer.units[1].skill=='Player' and clients==4)
 assert(#m.trigrules==7 and m.theatre=='Nevada')
 print('PASS four Ford clients plus Lancer lead and AI wingman, unique identifiers')
@@ -34,10 +41,8 @@ for i,u in ipairs(ford.units) do
   assert(u.callsign[1]==6 and u.callsign[2]==1 and u.callsign[3]==i)
   assert(u.parking_id=='F'..(54+i) and tonumber(u.parking)==stands[i])
   assert(math.abs(u.x-locations[i][1])<0.01 and math.abs(u.y-locations[i][2])<0.01)
-  -- DKS exports the initial course for a cold start. Stand selection is checked separately.
-  local wp=ford.route.points[2]
-  local course=math.atan2(wp.y-ford.y,wp.x-ford.x)
-  assert(math.abs(u.heading-course)<0.001 and math.abs(u.psi+u.heading)<0.001)
+  local standHeading = ({130.5,130.1,130.1,130.1})[i]
+  assert(math.abs(math.deg(u.heading)-standHeading)<0.001 and math.abs(u.psi+u.heading)<0.00001)
   for j,v in ipairs(ford.units) do if j~=i then assert((u.x-v.x)^2+(u.y-v.y)^2>66^2) end end
   local p=u.payload.pylons
   for n=4,7 do
@@ -55,7 +60,7 @@ for i,u in ipairs(ford.units) do
     end
   end
 end
-print('PASS F55-F58, exported course, two AIM-9Ms, one AIM-7M, GBU-12s, code, pod and both radio banks')
+print('PASS F55-F58, saved stand headings, two AIM-9Ms, one AIM-7M, GBU-12s, code, pod and both radio banks')
 local route=ford.route.points
 assert(#route==13 and route[1].type=='TakeOffParking' and route[1].action=='From Parking Area' and route[1].airdromeId==4)
 assert(ford.x==ford.units[1].x and ford.y==ford.units[1].y and route[1].x==ford.x and route[1].y==ford.y)

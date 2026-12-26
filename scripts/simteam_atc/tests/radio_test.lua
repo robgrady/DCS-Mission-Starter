@@ -85,7 +85,7 @@ for _,fault in ipairs({false,true})do
  reset(false,fault);inAir=true;units={jet(1,X+5200,Z)};step()
  units={jet(1,X-5,Z)};step();local entry=now;assert(flags==1 and not active and #texts==2)
  for i=1,20 do step() end
- if fault then assert(failedAudio==2) else assert(seq()=='13,14' and sounds[2].t-entry+durations[14]<6)end
+ if fault then assert(failedAudio==2) else assert(seq()=='13,14' and sounds[2].t>=sounds[1].t+durations[13]+.149 and sounds[2].t-entry+durations[14]<mission.trigrules[2].actions[1].start_delay)end
  print('PASS rapid entry and failure deadline. Audio fault injected',fault)
 end
 reset();inAir=true;units={jet(1,X-10,Z)};step();assert(flags==1 and seq()=='14')

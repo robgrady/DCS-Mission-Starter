@@ -1,0 +1,614 @@
+{
+  "version": "1.8.0",
+  "preview": "../previews/Ford-Departure-and-Recovery.mp3",
+  "sample_rate": 44100,
+  "notes": "Each cue gives the clip ID, preview start and length in seconds. Other calls depend on in-mission triggers. Priority describes the cue for listeners. Each duration rounds up to the next hundredth.",
+  "cues": [
+    [
+      "Delivery",
+      0.13,
+      14.845
+    ],
+    [
+      "Startup",
+      15.655,
+      8.307
+    ],
+    [
+      "Taxi",
+      24.641,
+      14.798
+    ],
+    [
+      "Takeoff",
+      40.12,
+      10.471
+    ],
+    [
+      "Approach_Bravo",
+      51.27,
+      15.369
+    ],
+    [
+      "Visual",
+      67.319,
+      10.947
+    ],
+    [
+      "Tower",
+      78.946,
+      10.157
+    ],
+    [
+      "Exit",
+      89.782,
+      6.993
+    ],
+    [
+      "Ground",
+      97.455,
+      9.041
+    ],
+    [
+      "Ramp",
+      107.176,
+      5.169
+    ]
+  ],
+  "clips": {
+    "Approach": {
+      "file": "Ford_Approach.ogg",
+      "duration": 14.77,
+      "samples": 651181,
+      "trigger": "PLAZA ONE check-in",
+      "priority": "routine",
+      "lines": [
+        "FORD  |  Nellis Approach, Ford One, Plaza One with Alpha.",
+        "APPROACH  |  Ford One, Nellis Approach, altimeter two niner niner two. Maintain one five thousand through the zero one eight radial. Report field in sight.",
+        "FORD  |  One five thousand through the zero one eight, we’ll call the field, Ford One."
+      ],
+      "turns": [
+        {
+          "line": "Ford_Approach_01",
+          "speaker": "FORD",
+          "start": 0.0,
+          "seconds": 2.87615
+        },
+        {
+          "line": "Ford_Approach_02",
+          "speaker": "APPROACH",
+          "start": 2.99714,
+          "seconds": 7.40984
+        },
+        {
+          "line": "Ford_Approach_03",
+          "speaker": "FORD",
+          "start": 10.51698,
+          "seconds": 4.24902
+        }
+      ],
+      "sha256": "2668c63e578138cbde73aa7bc80ce9ea8234d8983e1af42586d06c1b981bbb3d",
+      "channel": 6,
+      "mhz": 279.7,
+      "delivery": "radio",
+      "information": "Alpha"
+    },
+    "Approach_Bravo": {
+      "file": "Ford_Approach_Bravo.ogg",
+      "duration": 15.37,
+      "samples": 677757,
+      "trigger": "PLAZA ONE check-in",
+      "priority": "routine",
+      "lines": [
+        "FORD  |  Nellis Approach, Ford One, Plaza One with Bravo.",
+        "APPROACH  |  Ford One, Nellis Approach, altimeter two niner niner two. Maintain one five thousand through the zero one eight radial. Report field in sight.",
+        "FORD  |  One five thousand through the zero one eight, we’ll call the field, Ford One."
+      ],
+      "turns": [
+        {
+          "line": "Ford_Approach_Bravo_01",
+          "speaker": "FORD",
+          "start": 0.0,
+          "seconds": 3.47878
+        },
+        {
+          "line": "Ford_Approach_Bravo_02",
+          "speaker": "APPROACH",
+          "start": 3.59977,
+          "seconds": 7.40984
+        },
+        {
+          "line": "Ford_Approach_Bravo_03",
+          "speaker": "FORD",
+          "start": 11.11961,
+          "seconds": 4.24902
+        }
+      ],
+      "sha256": "77e5392d343ff081ad60b34ce3f76542e814cc0ef80523bb289416e5fd08bb55",
+      "channel": 6,
+      "mhz": 279.7,
+      "delivery": "radio",
+      "information": "Bravo"
+    },
+    "Busy": {
+      "file": "Ford_Busy.ogg",
+      "duration": 9.79,
+      "samples": 431487,
+      "trigger": "Departure traffic hold",
+      "priority": "safety",
+      "lines": [
+        "FORD  |  Nellis Tower, Ford One, holding short two one right at Echo, ready for departure.",
+        "TOWER  |  Ford One, hold short of runway two one right, traffic.",
+        "FORD  |  Holding short two one right, Ford One."
+      ],
+      "turns": [
+        {
+          "line": "Ford_Busy_01",
+          "speaker": "FORD",
+          "start": 0.0,
+          "seconds": 4.26898
+        },
+        {
+          "line": "Ford_Busy_02",
+          "speaker": "TOWER",
+          "start": 4.39599,
+          "seconds": 3.0717
+        },
+        {
+          "line": "Ford_Busy_03",
+          "speaker": "FORD",
+          "start": 7.5427,
+          "seconds": 2.24159
+        }
+      ],
+      "sha256": "cb2de9ef4db3f774ae62350f4dd1768ff24397b952c4a0541427d3af91755aeb",
+      "channel": 4,
+      "mhz": 327.0,
+      "delivery": "radio"
+    },
+    "Delivery": {
+      "file": "Ford_Delivery.ogg",
+      "duration": 14.85,
+      "samples": 654654,
+      "trigger": "Request clearance",
+      "priority": "routine",
+      "lines": [
+        "FORD  |  Nellis Clearance, Ford One, Fox Row with Alpha. Request Flex departure.",
+        "DELIVERY  |  Ford One, Nellis Clearance, Flex approved. Cross Flex at or below four thousand, Ground two seven five point eight.",
+        "FORD  |  Flex at or below four thousand, Ground two seven five point eight, Ford One."
+      ],
+      "turns": [
+        {
+          "line": "Ford_Delivery_01",
+          "speaker": "FORD",
+          "start": 0.0,
+          "seconds": 4.1293
+        },
+        {
+          "line": "Ford_Delivery_02",
+          "speaker": "DELIVERY",
+          "start": 4.2473,
+          "seconds": 6.07687
+        },
+        {
+          "line": "Ford_Delivery_03",
+          "speaker": "FORD",
+          "start": 10.40417,
+          "seconds": 4.44059
+        }
+      ],
+      "sha256": "991cc2216590ac94d87906ccfa6b6d322b127fbcf9bb9782c63fc976e3433eb3",
+      "channel": 2,
+      "mhz": 289.4,
+      "delivery": "radio",
+      "information": "Alpha"
+    },
+    "Delivery_Bravo": {
+      "file": "Ford_Delivery_Bravo.ogg",
+      "duration": 15.49,
+      "samples": 682990,
+      "trigger": "Request clearance",
+      "priority": "routine",
+      "lines": [
+        "FORD  |  Nellis Clearance, Ford One, Fox Row with Bravo. Request Flex departure.",
+        "DELIVERY  |  Ford One, Nellis Clearance, Flex approved. Cross Flex at or below four thousand, Ground two seven five point eight.",
+        "FORD  |  Flex at or below four thousand, Ground two seven five point eight, Ford One."
+      ],
+      "turns": [
+        {
+          "line": "Ford_Delivery_Bravo_01",
+          "speaker": "FORD",
+          "start": 0.0,
+          "seconds": 4.77184
+        },
+        {
+          "line": "Ford_Delivery_Bravo_02",
+          "speaker": "DELIVERY",
+          "start": 4.88984,
+          "seconds": 6.07687
+        },
+        {
+          "line": "Ford_Delivery_Bravo_03",
+          "speaker": "FORD",
+          "start": 11.04671,
+          "seconds": 4.44059
+        }
+      ],
+      "sha256": "fee0e6cd8d9acf539afe93a26dfc81a72816e15edfc0c3a7bb432c52890191e3",
+      "channel": 2,
+      "mhz": 289.4,
+      "delivery": "radio",
+      "information": "Bravo"
+    },
+    "Exit": {
+      "file": "Ford_Exit.ogg",
+      "duration": 7.0,
+      "samples": 308382,
+      "trigger": "Clear of runway",
+      "priority": "routine",
+      "lines": [
+        "TOWER  |  Ford One, turn right when able. Ground two seven five point eight when clear.",
+        "FORD  |  Right when able, Ground point eight, Ford One."
+      ],
+      "turns": [
+        {
+          "line": "Ford_Exit_01",
+          "speaker": "TOWER",
+          "start": 0.0,
+          "seconds": 4.17719
+        },
+        {
+          "line": "Ford_Exit_02",
+          "speaker": "FORD",
+          "start": 4.3122,
+          "seconds": 2.68059
+        }
+      ],
+      "sha256": "8048bc1798453942c6b9dc155ef3bd396aa6767627fe9474df5277f027befc1b",
+      "channel": 4,
+      "mhz": 327.0,
+      "delivery": "radio"
+    },
+    "GoAround": {
+      "file": "Ford_GoAround.ogg",
+      "duration": 3.89,
+      "samples": 171143,
+      "trigger": "Go-around",
+      "priority": "safety",
+      "lines": [
+        "TOWER  |  Ford One, go around! Traffic.",
+        "FORD  |  Going around, Ford One."
+      ],
+      "turns": [
+        {
+          "line": "Ford_GoAround_01",
+          "speaker": "TOWER",
+          "start": 0.0,
+          "seconds": 2.13383
+        },
+        {
+          "line": "Ford_GoAround_02",
+          "speaker": "FORD",
+          "start": 2.24184,
+          "seconds": 1.63896
+        }
+      ],
+      "sha256": "0bf118632036681ae19941f2c07d1dc31dbb8fbb1d98012caa5a6db106641aef",
+      "channel": 4,
+      "mhz": 327.0,
+      "delivery": "radio"
+    },
+    "Ground": {
+      "file": "Ford_Ground.ogg",
+      "duration": 9.05,
+      "samples": 398713,
+      "trigger": "Taxi to ramp",
+      "priority": "routine",
+      "lines": [
+        "FORD  |  Nellis Ground, Ford One, clear of two one right, going to Fox Row.",
+        "GROUND  |  Ford One, taxi to Fox Row via Foxtrot.",
+        "FORD  |  Foxtrot to Fox Row, Ford One."
+      ],
+      "turns": [
+        {
+          "line": "Ford_Ground_01",
+          "speaker": "FORD",
+          "start": 0.0,
+          "seconds": 3.94571
+        },
+        {
+          "line": "Ford_Ground_02",
+          "speaker": "GROUND",
+          "start": 4.09571,
+          "seconds": 2.76839
+        },
+        {
+          "line": "Ford_Ground_03",
+          "speaker": "FORD",
+          "start": 6.98311,
+          "seconds": 2.058
+        }
+      ],
+      "sha256": "91f26d7cda3b0f7b7e3e234ace3a9eaa21a978220c729cfba1356bc599c0be00",
+      "channel": 3,
+      "mhz": 275.8,
+      "delivery": "radio"
+    },
+    "Interrupt": {
+      "file": "Ford_Interrupt.ogg",
+      "duration": 5.42,
+      "samples": 238991,
+      "trigger": "Departure interrupted",
+      "priority": "safety",
+      "lines": [
+        "TOWER  |  Ford One, hold short of runway two one right, traffic.",
+        "FORD  |  Holding short two one right, Ford One."
+      ],
+      "turns": [
+        {
+          "line": "Ford_Interrupt_01",
+          "speaker": "TOWER",
+          "start": 0.0,
+          "seconds": 3.0717
+        },
+        {
+          "line": "Ford_Interrupt_02",
+          "speaker": "FORD",
+          "start": 3.17771,
+          "seconds": 2.24159
+        }
+      ],
+      "sha256": "3ff5f2f10722b4bc2729767c8ac6350fe8c9890a5e572fd4ef5e859d801a934b",
+      "channel": 4,
+      "mhz": 327.0,
+      "delivery": "radio"
+    },
+    "Ramp": {
+      "file": "Ford_Ramp.ogg",
+      "duration": 5.17,
+      "samples": 227951,
+      "trigger": "Parking",
+      "priority": "routine",
+      "lines": [
+        "FORD  |  Ground, Ford One’s parked. Thanks for the help.",
+        "GROUND  |  Anytime, Ford One. Have a good one."
+      ],
+      "turns": [
+        {
+          "line": "Ford_Ramp_01",
+          "speaker": "FORD",
+          "start": 0.0,
+          "seconds": 2.67261
+        },
+        {
+          "line": "Ford_Ramp_02",
+          "speaker": "GROUND",
+          "start": 2.81961,
+          "seconds": 2.34934
+        }
+      ],
+      "sha256": "aae60cc0dec5027f60890cb9e4d7bd6e43138a2295cab9b16c241f6624b3f8c1",
+      "channel": 3,
+      "mhz": 275.8,
+      "delivery": "radio"
+    },
+    "Startup": {
+      "file": "Ford_Startup.ogg",
+      "duration": 8.31,
+      "samples": 366321,
+      "trigger": "Request startup",
+      "priority": "routine",
+      "lines": [
+        "FORD  |  Nellis Ground, Ford One, Fox Row, request start.",
+        "GROUND  |  Ford One, start approved. Give me a call for taxi.",
+        "FORD  |  Start approved, Ford One."
+      ],
+      "turns": [
+        {
+          "line": "Ford_Startup_01",
+          "speaker": "FORD",
+          "start": 0.0,
+          "seconds": 3.15152
+        },
+        {
+          "line": "Ford_Startup_02",
+          "speaker": "GROUND",
+          "start": 3.26052,
+          "seconds": 3.25129
+        },
+        {
+          "line": "Ford_Startup_03",
+          "speaker": "FORD",
+          "start": 6.59181,
+          "seconds": 1.71478
+        }
+      ],
+      "sha256": "b31c8467477d37da63aee96eafa7080bd56d8c1eeedd8cdb579593fe11377b26",
+      "channel": 3,
+      "mhz": 275.8,
+      "delivery": "radio"
+    },
+    "Takeoff": {
+      "file": "Ford_Takeoff.ogg",
+      "duration": 10.48,
+      "samples": 461761,
+      "trigger": "Request takeoff",
+      "priority": "routine",
+      "lines": [
+        "FORD  |  Nellis Tower, Ford One, holding short two one right at Echo, ready for departure.",
+        "TOWER  |  Ford One, wind calm, runway two one right, cleared for takeoff.",
+        "FORD  |  Two one right, cleared for takeoff, Ford One."
+      ],
+      "turns": [
+        {
+          "line": "Ford_Takeoff_01",
+          "speaker": "FORD",
+          "start": 0.0,
+          "seconds": 4.26898
+        },
+        {
+          "line": "Ford_Takeoff_02",
+          "speaker": "TOWER",
+          "start": 4.39499,
+          "seconds": 3.47478
+        },
+        {
+          "line": "Ford_Takeoff_03",
+          "speaker": "FORD",
+          "start": 7.96578,
+          "seconds": 2.50499
+        }
+      ],
+      "sha256": "ce3841a554cc9fe3d0e0a3bdc2a6b21bd570e837dd21ac788e24544c0be342e2",
+      "channel": 4,
+      "mhz": 327.0,
+      "delivery": "radio"
+    },
+    "Taxi": {
+      "file": "Ford_Taxi.ogg",
+      "duration": 14.8,
+      "samples": 652602,
+      "trigger": "Request taxi",
+      "priority": "routine",
+      "lines": [
+        "FORD  |  Ground, Ford One, ready to taxi, with Alpha.",
+        "GROUND  |  Ford One, runway two one right, taxi via Foxtrot, Echo. Hold short of runway two one right. Tower three two seven point zero when ready.",
+        "FORD  |  Foxtrot, Echo, hold short two one right, Tower when ready, Ford One."
+      ],
+      "turns": [
+        {
+          "line": "Ford_Taxi_01",
+          "speaker": "FORD",
+          "start": 0.0,
+          "seconds": 2.88812
+        },
+        {
+          "line": "Ford_Taxi_02",
+          "speaker": "GROUND",
+          "start": 3.04111,
+          "seconds": 7.68921
+        },
+        {
+          "line": "Ford_Taxi_03",
+          "speaker": "FORD",
+          "start": 10.94431,
+          "seconds": 3.85392
+        }
+      ],
+      "sha256": "b17dea303111efff04744893dded01887889b0525028e9277167f222f2d2d8ab",
+      "channel": 3,
+      "mhz": 275.8,
+      "delivery": "radio",
+      "information": "Alpha"
+    },
+    "Taxi_Bravo": {
+      "file": "Ford_Taxi_Bravo.ogg",
+      "duration": 15.47,
+      "samples": 681818,
+      "trigger": "Request taxi",
+      "priority": "routine",
+      "lines": [
+        "FORD  |  Ground, Ford One, ready to taxi, with Bravo.",
+        "GROUND  |  Ford One, runway two one right, taxi via Foxtrot, Echo. Hold short of runway two one right. Tower three two seven point zero when ready.",
+        "FORD  |  Foxtrot, Echo, hold short two one right, Tower when ready, Ford One."
+      ],
+      "turns": [
+        {
+          "line": "Ford_Taxi_Bravo_01",
+          "speaker": "FORD",
+          "start": 0.0,
+          "seconds": 3.55061
+        },
+        {
+          "line": "Ford_Taxi_Bravo_02",
+          "speaker": "GROUND",
+          "start": 3.70361,
+          "seconds": 7.68921
+        },
+        {
+          "line": "Ford_Taxi_Bravo_03",
+          "speaker": "FORD",
+          "start": 11.6068,
+          "seconds": 3.85392
+        }
+      ],
+      "sha256": "e34d637ad21566867d0ebe9b19dccd9d7d2c4a3b1ebad57e8c691dcbeece0ddf",
+      "channel": 3,
+      "mhz": 275.8,
+      "delivery": "radio",
+      "information": "Bravo"
+    },
+    "Tower": {
+      "file": "Ford_Tower.ogg",
+      "duration": 10.16,
+      "samples": 447905,
+      "trigger": "Request landing",
+      "priority": "routine",
+      "lines": [
+        "FORD  |  Nellis Tower, Ford One, final two one right, gear down, full stop.",
+        "TOWER  |  Ford One, wind calm, runway two one right, cleared to land.",
+        "FORD  |  Cleared to land two one right, Ford One."
+      ],
+      "turns": [
+        {
+          "line": "Ford_Tower_01",
+          "speaker": "FORD",
+          "start": 0.0,
+          "seconds": 4.04549
+        },
+        {
+          "line": "Ford_Tower_02",
+          "speaker": "TOWER",
+          "start": 4.19549,
+          "seconds": 3.46281
+        },
+        {
+          "line": "Ford_Tower_03",
+          "speaker": "FORD",
+          "start": 7.7793,
+          "seconds": 2.37728
+        }
+      ],
+      "sha256": "41e50e5a7006cb235f2336367e3c95a612f789a88f8ad7a5d73cd5e419742cda",
+      "channel": 4,
+      "mhz": 327.0,
+      "delivery": "radio"
+    },
+    "Visual": {
+      "file": "Ford_Visual.ogg",
+      "duration": 10.95,
+      "samples": 482750,
+      "trigger": "Report field in sight",
+      "priority": "routine",
+      "lines": [
+        "FORD  |  Approach, Ford One, field in sight.",
+        "APPROACH  |  Ford One, cleared visual approach runway two one right. Contact Nellis Tower, three two seven point zero.",
+        "FORD  |  Cleared visual two one right, over to Tower, Ford One."
+      ],
+      "turns": [
+        {
+          "line": "Ford_Visual_01",
+          "speaker": "FORD",
+          "start": 0.0,
+          "seconds": 2.17374
+        },
+        {
+          "line": "Ford_Visual_02",
+          "speaker": "APPROACH",
+          "start": 2.30673,
+          "seconds": 5.47025
+        },
+        {
+          "line": "Ford_Visual_03",
+          "speaker": "FORD",
+          "start": 7.88299,
+          "seconds": 3.06372
+        }
+      ],
+      "sha256": "cf8ee2b2be569c3bc2f0ed6d8877e0bbac324503f003a1b0b8ebef9b7b2fa882",
+      "channel": 6,
+      "mhz": 279.7,
+      "delivery": "radio"
+    }
+  }
+}

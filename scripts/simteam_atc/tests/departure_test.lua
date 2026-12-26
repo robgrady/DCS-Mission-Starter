@@ -150,7 +150,7 @@ local function trial(opts)
       local m={file=file,pos=pos,mode=mod,loop=loop,hz=hz,power=watts,name=name,t=S.now}
       record(loop and S.broadcasts or S.radio,m)
     end,
-    stopRadioTransmission=function(name)S.cancelled=name end
+    stopRadioTransmission=function(name)assert(name~="NELLIS_ALPHA");S.cancelled=name end
   }
   local function log(m)record(S.log,tostring(m)) end
   local E=setmetatable({
@@ -304,6 +304,15 @@ local function test(name,fn)
   if not ok then results[#results+1]=name end
 end
 if adapterFile=='--bundle' then
+  test('single ATIS independent loop after two hours, traffic, departure and disconnect',function()
+    local s=ready()
+    hold(s);request(s,'takeoff',4813);depart(s,true)
+    s:fire(18)
+    s:run(7200)
+    local a=s.broadcasts[1]
+    assert(#s.broadcasts==1 and a.loop and a.mode==0 and a.hz==270100000 and a.t==1)
+    assert(a.name=='NELLIS_ALPHA' and s.cancelled~='NELLIS_ALPHA')
+  end)
   test('Nellis ramp and Alpha are live in the exported bundle',function()
     local s=trial()
     assert(#s.parked==5 and #s.flyby==2)
@@ -673,16 +682,19 @@ if adapterFile=='--bundle' and trial().flags[4833]==1 then
     clearRamp(s)
     s:run(4);s:press('^3');s:press('say again')
     assert(s.flags[4830]==2 and #s.radio==n and unset(s,4812))
-    s:run(11)
+    s:run(math.max(2,s.cfg.calls.precedingTaxi.duration-1))
     checkRadio(s,'taxi',n)
     assert(s.radio[n+1].t-s.radio[n].t>=s.cfg.calls.precedingTaxi.duration+.75)
     assert(unset(s,4834) and unset(s,4812))
-    s:run(18);assert(s.flags[4812]==1)
+    s:run(s.cfg.calls.taxi.duration+1);assert(s.flags[4812]==1)
     assert(table.concat(s.captions,' '):find('Monitor Tower CH 4 / 327.000',1,true))
   end)
   test('two radios, one pass, Lancer request still needed after both F-15Cs depart',function()
     local s,n=lineup()
-    clearRamp(s);s:run(31)
+    clearRamp(s)
+    local deadline=s.now+s.cfg.calls.precedingTaxi.duration+s.cfg.calls.taxi.duration+4
+    while unset(s,4812) and s.now<deadline do s:run(.25) end
+    assert(s.flags[4812]==1 and s.now>=s.radio[n+1].t+s.cfg.calls.taxi.duration)
     checkRadio(s,'taxi',n)
     s:move(-397245,-17160,3);s:run(1)
     lineUpAtEcho(s);s:run(3)

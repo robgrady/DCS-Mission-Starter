@@ -1,6 +1,8 @@
-# Nellis · Lancer and Ford 1.6.0
+# Nellis · Lancer and Ford 1.8.0
 
-**[Download the Nellis mission](./NTTR-Red-Flag-83-1-Lancer-Ford-1.6.0.miz)**
+**[Download the Nellis mission](./NTTR-Red-Flag-83-1-Lancer-Ford-1.8.0.miz)** · Use this file to fly. A direct DKS export can change headings and omit wingman presets. [Read the export check](./DKS-review.md).
+
+[Hear Information Bravo and both recoveries](./previews/Nellis-Bravo-Preview.mp3) · [Offline radio player](./previews/Nellis-Radio.html) · [Lancer calls](./Lancer-radio.md) · [Ford calls](./Ford-radio.md)
 
 | Flight | In-flight guide | Cockpit cards |
 | --- | --- | --- |
@@ -17,7 +19,20 @@
 | Ford 1-3 | F57 | 4 GBU-12s, LANTIRN, 2 AIM-9Ms and 1 AIM-7M |
 | Ford 1-4 | F58 | 4 GBU-12s, LANTIRN, 2 AIM-9Ms and 1 AIM-7M |
 
-Use **Download raw file** on GitHub to save the `.miz`. The mission contains both sets of cockpit pages in separate aircraft folders, all 43 recordings and the ATC scripts. No extra hooks are required.
+Use **Download raw file** on GitHub to save the `.miz`. The mission contains both sets of cockpit pages in separate aircraft folders, all 51 recordings and the ATC scripts. No extra hooks are required.
+
+## Check ATIS before calling Approach
+
+**Tune CH 11 · 270.100 MHz AM on the way back to Nellis.** The station repeats the current report. Once you have the letter, switch to CH 6 · 279.700 MHz AM and select **1 Check in** in your flight’s F10 menu near NUGET or PLAZA inbound. Lancer and Ford each include the current letter in their initial Approach call.
+
+| Information | Expect | Report the field |
+| --- | --- | --- |
+| Alpha · 1600Z | Launch and early returns. Visibility 10 statute miles or more. | Only when visual, by 10 NM. |
+| Bravo · 1620Z | After a range visit. Eight statute miles in haze. | Only when visual, by 4.5 NM. |
+
+The first airborne aircraft from either flight to enter the range sets up the change for everyone. If it arrives before 1620Z, Bravo begins at 1620Z. A first visit at or after 1620Z starts a one-minute transition. The recording keeps the 1620Z observation time. Without a range visit, Alpha continues. The ATIS letter also follows late clearance and taxi requests.
+
+The mission requests terrain-wide haze. Wind stays calm, the altimeter stays at 29.92 inHg and 21R remains in use. Exact visibility at field elevation still needs a flight check.
 
 ## Join Ford in multiplayer
 
@@ -48,14 +63,14 @@ Both Tomcat radios have these presets. **Tune first, then select the numbered re
 
 | When | Preset · MHz AM | Ford action |
 | --- | --- | --- |
-| Power on | 11 · 270.100 | Listen to a full ATIS Alpha report. |
+| Power on | 11 · 270.100 | Monitor the current ATIS. Expect Alpha at mission start. |
 | Clearance | 2 · 289.400 | **1 Request departure** for FLEX. Cross FLEX at or below 4,000 ft MSL. |
 | Start | 3 · 275.800 | **2 Request start-up**. Wait for approval. If prompted, use **Confirm engines running** only after both engines are running. |
 | Taxi | 3 · 275.800 | **3 Request taxi**. Give Eagle and Lancer priority. After Ford’s readback, taxi via Foxtrot and Echo. Hold short of 21R. |
 | Takeoff | 4 · 327.000 | Stop at the Echo hold line for at least three seconds. Select **4 Ready for takeoff**. Wait for Ford’s own clearance and readback. If held, stay short and request again when clear. |
 | Range | 1 · 305.000 | Coordinate passes at Belted Peak. Overlord is on 8 · 251.475. |
-| Inbound | 6 · 279.700 | Recheck Alpha on 11. Tune Approach on 6. Ford ATC returns within 6 NM of NUGET or PLAZA inbound. Select **1 Check in** for PLAZA ONE. |
-| Visual | 6 · 279.700 | Maintain 15,000 ft MSL through LSV R-018. Near CRAPS, select **2 Report field in sight** only when visual. Wait for the Tower handoff. |
+| Inbound | 6 · 279.700 | Recheck ATIS on 11. Tune Approach on 6. Ford ATC returns within 6 NM of NUGET or PLAZA inbound. Select **1 Check in** for PLAZA ONE. |
+| Visual | 6 · 279.700 | Maintain 15,000 ft MSL through LSV R-018. Select **2 Report field in sight** only when visual, by 10 NM with Alpha or 4.5 NM with Bravo. Wait for the Tower handoff. |
 | Final | 4 · 327.000 | Aligned with 21R at 3–10 NM, verify gear down and select **3 Report final - gear down**. Wait for landing clearance. If waved off, leave final and report on a new final. |
 | Rollout | 4 · 327.000 | Stay on Tower for the exit call. Turn right when able and clear the hold line. Do not cross the parallel runway. |
 | Parking | 3 · 275.800 | At taxi speed and clear, select **4 Contact Ground**. Return via Foxtrot to F55–F58. Stop for five seconds and stay on Ground for signoff. |
@@ -76,12 +91,12 @@ With ground power connected, select COMM CMD green, T/R+G ADF and turn up the vo
 
 | When | Preset · MHz AM | What to do |
 | --- | --- | --- |
-| Before start | 11 · 270.100 | Listen to one full ATIS Alpha report. |
+| Before start | 11 · 270.100 | Monitor the current ATIS. Expect Alpha at mission start. |
 | Delivery | 2 · 289.400 | Request departure. Let the readback finish. |
 | Ground | 3 · 275.800 | Request start-up. Once running, request taxi **once**. Stay parked through Eagle’s exchange until Lancer gets its own clearance and finishes the readback. |
 | Tower | 4 · 327.000 | Switch after Lancer’s taxi readback. Follow Eagle via Foxtrot and Echo. Stop at the 21R hold line for at least three seconds. Wait for both Eagles to depart, then report ready and wait for Lancer’s own clearance. |
 | Airborne | 1 · 305.000 | Start the route clock at liftoff. Follow cards 02 and 03 through the range. |
-| Recovery | 6 · 279.700 | Recheck Alpha first. Check in near NUGET or PLAZA. Follow card 04 for the visual, Tower and Ground handoffs. |
+| Recovery | 6 · 279.700 | Recheck ATIS on 11 first. Check in near NUGET or PLAZA. Follow card 04 for the visual, Tower and Ground handoffs. |
 
 Eagle’s Tower call depends on AI movement. Eagle’s clearance applies only to Eagle. See the [full flight instructions](../../scripts/simteam_atc/README.md#fly-lancer) for holds, missed approaches and taxi back.
 
@@ -91,9 +106,9 @@ In-simulator checks remain open for aircraft-specific page visibility, loaded st
 
 ## Reference files
 
-- [Ford calls and transcripts](../../scripts/simteam_atc/src/FordCalls.lua) · [Ford ATC profile](../../scripts/simteam_atc/src/NellisFord.lua)
-- [Kneeboard PNGs](./kneeboards/) and [all 43 OGG recordings](./audio/) for review or editing.
+- [Flight transcripts and audio cue sheets](./audio/) · [Lancer](./Lancer-radio.md) · [Ford](./Ford-radio.md)
+- [Kneeboard PNGs](./kneeboards/) and [all 51 OGG recordings](./audio/) for review or editing.
 - [Eagle on Ground and Tower](./previews/Eagle-Ground-and-Tower.mp3) · [Lancer radio listening cut](./previews/Lancer-Full-radio-sequence.mp3) and [individual previews](./previews/). The mission selects calls according to events, position and pilot requests.
-- [DKS warning review](./DKS-review.md), [file checksums](./SHA256SUMS) and [SimTeam ATC source and tests](../../scripts/simteam_atc/).
+- [DKS export review](./DKS-review.md), [file checksums](./SHA256SUMS) and [SimTeam ATC source and tests](../../scripts/simteam_atc/).
 
-SimTeam ATC 1.5.0 · Dash-One Media · Chart data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). For flight simulation only.
+Nellis Red Flag 83-1 v1.8.0 · Dash-One Media · Chart data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). For flight simulation only.

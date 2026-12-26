@@ -1,4 +1,4 @@
--- luajit tests/ford_atc_test.lua LancerGround.lua [extracted/mission]
+-- luajit ford_atc_test.lua LancerGround.lua [extracted/mission] [durations.lua]
 -- Executes the mission Lua against simulated server APIs. No client, cockpit,
 -- RF propagation, AI pathfinding or multi-seat network behaviour is simulated.
 local bundle=assert(arg[1],'supply the combined Lancer and Ford ATC script')
@@ -34,9 +34,11 @@ local function checkPreset(channel,freq)
     end
   end
 end
-local function setup(lancer,...)
+local durations=arg[3] and dofile(arg[3]) or {}
+local function prepare(mode,lancer,...)
   local s={t=0,jobs={},events={},flags={},log={},menu={[F]={},[L]={}},quiet=false,
            units={},audio={},stops={},notes={},dep={},rec={},airframes={}}
+  s.broadcasts,s.history,s.weather,s.problems,s.messages={},{},{},{},{}
   local groups={[L]='Lancer 1-1',[F]='Ford 1'}
   local function log(msg) table.insert(s.log,tostring(msg)) end
   local function unit(n) return s.units[n] end
@@ -155,26 +157,66 @@ local function setup(lancer,...)
     return setmetatable({}, {__newindex=function(t,k,fn)
       if k~='start' then rawset(t,k,fn);return end
       rawset(t,k,function(c)
+        if mode.captions then c.captions=true end
         registry[c.groupId]=c.calls
         for _,clip in pairs(c.calls)do calls[clip.file]=clip end
         return fn(c)
       end)
     end})
   end
+  local function issue(cond,msg)
+    if not cond then table.insert(s.problems,msg) end
+  end
+  if mode.instantWeather then
+    world.weather={
+     setFogThickness=function(x) s.thickness=x end,
+     setFogVisibilityDistance=function(x) s.visibility=x end}
+  elseif not mode.noWeather then
+    world.weather={setFogAnimation=function(keys)
+      table.insert(s.weather,{t=s.t,keys=keys})
+      if mode.failWeather then error('intentional weather failure') end
+    end}
+  end
+  local function lookup(file)
+    for _,reg in ipairs({s.dep,s.rec}) do
+      for _,r in pairs(reg) do
+        for _,clip in pairs(r)do
+          if clip.file==file then return clip end
+        end
+      end
+    end
+    return calls[file]
+  end
   local actions={
     setUserFlag=function(k,v)s.flags[tonumber(k)]=v end,
-    outTextForGroup=function(id,text)assert(groups[id]);s.notes[id]=text end,
+    outTextForGroup=function(id,text)assert(groups[id]);s.notes[id]=text;table.insert(s.messages,{id=id,t=s.t,text=text}) end,
     outSoundForGroup=function(id)assert(groups[id])end,
     radioTransmission=function(file,pos,mod,loop,hz,power,name)
       assert(mod==0 and power>0 and pos.y>0)
-      if loop then assert(hz==270100000 and not s.atis);s.atis=file;return end
-      local clip=assert(calls[file],'unknown clip '..file)
+      if loop then
+        issue(hz==270100000 and mod==0 and power==100,'ATIS UHF configuration')
+        issue(s.atis==nil,'two live broadcasts on 270.100')
+        if mode.failBravo and file:find('Bravo') then error('intentional Bravo failure') end
+        s.atis=file
+        s.atisName=name
+        local station={action='start',file=file,t=s.t,name=name,pos=pos}
+        table.insert(s.broadcasts,station);table.insert(s.history,station)
+        return
+      end
+      local clip=lookup(file)
+      local length=durations[file] or (not arg[3] and clip and clip.duration)
+      assert(length,'unregistered clip '..file)
+      issue(hz~=270100000,'non-ATIS stepped on ATIS')
       for _,tx in ipairs(s.audio)do
         assert(tx.hz~=hz or tx.stop<=s.t,'overlapping '..tx.file..' and '..file)
       end
-      table.insert(s.audio,{file=file,name=name,hz=hz,stop=s.t+clip.duration})
+      table.insert(s.audio,{file=file,name=name,hz=hz,stop=s.t+length,start=s.t,pos=pos})
     end,
     stopRadioTransmission=function(name)
+      if name==s.atisName then
+        table.insert(s.history,{action='stop',name=name,t=s.t})
+        s.atis,s.atisName=nil,nil
+      elseif name and name:find('NELLIS_') then issue(false,'stop without matching transmitter '..name) end
       for _,tx in ipairs(s.audio)do if tx.name==name then tx.stop=math.min(tx.stop,s.t) end end
       table.insert(s.stops,name)
     end}
@@ -196,6 +238,8 @@ local function setup(lancer,...)
       if nation==2 then assert(not s.eagle);s.eagle=g end
       return g
     end}}, {__index=_G})
+  s.env=E
+  if mode.noStop then actions.stopRadioTransmission=nil end
   E._G=E
   setfenv(assert(loadfile(bundle)),E)()
   s:run(60) -- allow the helicopter exchange to finish
@@ -298,6 +342,14 @@ local function test(name,fn)
   print(ok and 'PASS' or 'FAIL',name,err or '')
   if not ok then failures=failures+1 end
 end
+
+-- Use the same server and flight mocks for both the framework and ATIS cases.
+if arg[3] then
+  assert(loadfile('atis_cases.lua'))(test,prepare,L,F,base,vec,final,exchange,recover,checkPreset,durations)
+  assert(failures==0,failures..' ATIS scenarios failed')
+  return
+end
+local function setup(...) return prepare({},...) end
 if ford then
   test('eight Tomcat radio banks, CH 2 Clearance and CH 11 ATIS',function()
     checkPreset(2,289.4);checkPreset(11,270.1)
