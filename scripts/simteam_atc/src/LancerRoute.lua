@@ -141,7 +141,36 @@ local function comms(g,now,lead,two,nearest)
     play(g:getID(),n)
   end
 end
+-- Ford shares the Container limit, never the Lancer radio sequence.
+local fordLast, fordWarned = {}, {}
+local function fordGuard(now)
+  local g=Group.getByName('Ford 1')
+  local seen,alerted={},{}
+  if g and g:isExist() then
+    for _,jet in pairs(g:getUnits() or {}) do
+      if jet:isExist() and jet:getLife()>0 then
+        local id,p=jet:getID(),jet:getPoint()
+        local old=fordLast[id]
+        local distance=check(p.x,p.z,old and now-old.time<=1 and old.point or nil)
+        seen[id]={time=now,point=p}
+        if distance<=0.01 then
+          trigger.action.setUserFlag(4808,1)
+          trigger.action.outTextForGroup(g:getID(),'MISSION FAILED - '..jet:getName()..' entered the Groom Lake Container.',10,true)
+          return true
+        end
+        if distance<=warn and not fordWarned[id] then
+          trigger.action.outTextForGroup(g:getID(),'RANGE CONTROL | '..jet:getName()..' within 3 NM of the Groom Lake Container. Turn away now. Entry fails the mission.',10)
+        end
+        alerted[id]=distance<=warn or (fordWarned[id] and distance<=reset)
+      end
+    end
+  end
+  fordLast,fordWarned=seen,alerted
+end
 local function watch(_, now)
+  local ok,failed=pcall(fordGuard,now)
+  if ok and failed then return nil end
+  if not ok and env and env.info then env.info('Ford guard: '..tostring(failed)) end
   local lead,two
   local g = Group.getByName(flight)
   local nearest, who, seen = math.huge, '', {}

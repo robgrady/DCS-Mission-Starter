@@ -1,6 +1,8 @@
 # SimTeam ATC 1.3.0
 
-The [Lancer 1.3.1 mission](../../missions/nttr-red-flag-83-1/) uses the SimTeam ATC 1.3.0 controller inside DCS. The exported mission already includes the departure and recovery controllers, radio recordings and seven cockpit pages. The source kit is for mission authors. No Saved Games hooks or extra scripts are needed to fly.
+The [Lancer and Ford 1.4.0 mission](../../missions/nttr-red-flag-83-1/) uses the SimTeam ATC 1.3.0 controller inside DCS. The exported mission already includes the departure and recovery controllers, radio recordings and seven cockpit pages. The source kit is for mission authors. No Saved Games hooks or extra scripts are needed to fly.
+
+Ford 1-1 through Ford 1-4 are additional F-14B(U) Client aircraft. Ford shares the Groom Lake restriction but has no Lancer ATC menu. See the [multiplayer flight notes](../../missions/nttr-red-flag-83-1/README.md#join-ford-in-multiplayer).
 
 ## Fly Lancer
 
@@ -56,7 +58,7 @@ Open the companion Nellis radio log for time-stamped exchanges, synchronized aud
 2. Provide one mono OGG exchange per phase in delivery, startup, taxi and takeoff order. Each includes the request, controller and readback. Set each filename, AM frequency in MHz, preset label, duration rounded up in seconds and optional caption. Set captions=true for transcripts. A busy exchange and a traffic advisory are optional. Change the UHF presets in the aircraft, ATIS, mission text and flight cards together. Preset labels do not program a radio.
 3. Build with Python 3 using the commands below. The default includes the Nellis-specific ATIS, cockpit cue, statics, two Hueys and the FLEX movement flag. For another field omit the scene or provide your own via --scene. The optional traffic exchange has a Nellis timing window of 39–53 seconds. Remove it from unrelated profiles.
 4. Embed the generated Lua file using one MISSION START / DO SCRIPT FILE. Include the OGG files under l10n/DEFAULT in the mission. The audio folder holds the 30 active files, including an immediate Tower interruption when a conflict appears during an existing clearance. Check the exported ZIP even if the editor labels a dynamically referenced sound unused. For the supplied mission the separate LancerRoute.lua is embedded in the existing GROOM 01 trigger. Do not install a second copy. In Lancer 1.3.1, route slots 11 and 12 are intentionally empty. Keep guard calls 13 and 14 at their original indices. The seven `REC_*` clips handle recovery.
-5. Test only one controlling group per airfield. F10 menus are group-scoped. Radio transmissions are audible to tuned listeners. The departure engine restores the previous field-wide radio state after ten seconds airborne or 2 NM out. Recovery acquires it separately at the inbound gates and restores it at completion, cancellation, diversion, loss of lead or a detected fault. The script checks ground units inside the runway rectangle. It cannot predict arrivals, direct AI taxi or stop a pilot physically. Keep other departures deconflicted. This profile is for the supplied single-player flight.
+5. Test only one controlling group per airfield. F10 menus are group-scoped. Radio transmissions are audible to tuned listeners. The departure engine restores the previous field-wide radio state after ten seconds airborne or 2 NM out. Recovery acquires it separately at the inbound gates and restores it at completion, cancellation, diversion, loss of lead or a detected fault. The script checks ground units inside the runway rectangle. It cannot predict arrivals, direct AI taxi or stop a pilot physically. Keep other departures deconflicted. This profile controls Lancer only. Ford pilots coordinate separately.
 
 ```sh
 python3 src/assemble.py --recovery-profile src/NellisRecovery.lua --air-exercise src/NellisAir.lua
@@ -77,6 +79,7 @@ luajit recovery_test.lua ../src/LancerGround.lua
 luajit air_test.lua ../src/LancerGround.lua
 # With the mission table extracted from the trusted .miz
 luajit radio_test.lua /path/to/mission ../src/LancerRoute.lua
+luajit ford_test.lua /path/to/mission
 ```
 
 | Flag | Meaning in the Nellis example |

@@ -25,7 +25,7 @@ local inAir,cb,active,now,units,flags,sounds,extra,failedAudio,errors,texts
 local function reset(nozone,fault,voiceEnd)
  inAir=false;now=0;flags=0;sounds={};units={};extra={};errors={};texts={};failedAudio=0
  local g={getUnits=function()return units end,getID=function()return P.groupId end}
- local E=setmetatable({env={mission=mission},Group={getByName=function(n) assert(n==P.name)return g end},timer={getTime=function()return now end,scheduleFunction=function(fn,a,t) if not active then cb=fn;active=true else extra[#extra+1]={func=fn,t=t}end; return 1 end},
+ local E=setmetatable({env={mission=mission},Group={getByName=function(n) if n=='Ford 1' then return nil end;assert(n==P.name)return g end},timer={getTime=function()return now end,scheduleFunction=function(fn,a,t) if not active then cb=fn;active=true else extra[#extra+1]={func=fn,t=t}end; return 1 end},
  trigger={action={outTextForGroup=function(id,msg,t)assert(id==1);texts[#texts+1]=msg end,setUserFlag=function(n,v)assert(n==4808 and v==1);flags=flags+1 end,
  outSoundForGroup=function(id,s)
    if fault then failedAudio=failedAudio+1;error('mock unavailable audio') end

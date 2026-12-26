@@ -1,15 +1,19 @@
-# Nellis Red Flag 83-1 · Lancer 1.3.1
+# Nellis Red Flag 83-1 · Lancer and Ford 1.4.0
 
-**DKS revision 355 reported zero problems and zero warnings.** The 30 remaining notes label the sound files as unused. Keep all 30. Tests of the exported Lua recorded a playback call for every file.
+**DKS revision 361 reported zero problems, zero warnings and zero flight clashes.** One F-4E Player slot and its AI wingman remain in place. Ford adds four F-14B(U) Client slots. All seven triggers are present. The editor still lists 30 audio notes. Keep all 30 files.
 
-## Changes since revision 351
+## Multiplayer checks
 
-| Item | Result |
-| --- | --- |
-| Empty “New trigger” | Deleted in DKS. The previous export already omitted it. All seven working triggers retained their editor IDs. |
-| Lancer11.ogg and Lancer12.ogg | Removed from DKS, the exported mission and the standalone audio folder. The seven recovery recordings are unchanged. |
-| GROOM 01 route script | Removed the two paths, obsolete timing values and an unused caption. IDs 13 and 14 still control the warning and violation calls. |
-| Remaining files | All 46 other archive entries match 1.3.0 byte for byte, including the ATC controller, all seven kneeboard images and all 30 active recordings. |
+- The four cold starts are F55, F56, F57 and F58, parking IDs 113, 114, 112 and 111. Their centers are at least 66 m apart. DKS retained all four IDs and coordinates in the export.
+- The editor reports stand headings near 130–131 degrees. Its exported `heading` and `psi` fields follow the first route leg, about 358 degrees for heading. This package preserves the actual DKS export. Confirm the physical orientation on the ramp in DCS.
+- DKS validated the four GBU-12s on labeled stations 3–6 and the LANTIRN pod on 8B. Those correspond to mission pylon indices 4–7 and 9. All 16 bombs have code 1711. The pod setting needs a cockpit check.
+- The GROOM 01 trigger checks Ford independently, even when Lancer is absent. A text warning names the Ford aircraft. Flag 4808 still drives the shared mission failure. The Lancer radio and controller remain separate.
+- Both aircraft types follow the same route. Stagger departures and recoveries. DKS’s nominal timings assume no human delay and do not provide runway separation.
+- The export changed the mission table and Blue briefing dictionary. All 45 supporting entries, including the ATC controller, audio and kneeboards, match the previous release.
+
+## Cleanup carried forward from 1.3.1
+
+Revision 355 removed the empty editor trigger and the obsolete Lancer11 and Lancer12 clips. Route indices 13 and 14 remain the Lancer boundary calls. The seven recovery clips are unchanged.
 
 ## Why the sound notes remain
 
@@ -27,9 +31,11 @@ The 17 radio clips require correct tuning. The 13 group clips play for Lancer. S
 
 - DKS reported no missing trigger objects, loops, unscanned scripts or flight clashes.
 - The editable and compiled route actions match the [route source](../../scripts/simteam_atc/src/LancerRoute.lua). The controller rebuilt from the [source kit](../../scripts/simteam_atc/) matches the embedded file.
-- **124 local checks passed** across departure (42), air exercise (34), recovery (32), radio (11), mission structure (3) and boundaries (2). A new radio check fails when a numbered clip is declared but never exercised.
+- **131 local checks passed** across departure (42), air exercise (34), recovery (32), radio (11), mission structure (3), Lancer boundaries (2) and Ford clients (7). The [Ford checks](../../scripts/simteam_atc/tests/ford_test.lua) cover the four client definitions, payloads, radios, route and each slot’s join, warning, reset and violation sequence.
 - All 30 OGG files decoded. Every playback path resolved to an embedded file. The standalone audio and kneeboard images match their exported counterparts.
 
 ## Remaining cockpit checks
+
+Host a DCS multiplayer session and verify all four client selections, simultaneous ramp starts, RIO joins and taxi clearance. Check the pod setting and one Ford boundary warning before flying the full sortie.
 
 In DCS, verify reception of Alpha, Eagle’s Ground call before Lancer, and Eagle’s Tower call as the AI approaches 21R. Check the hold-short sequence and the Approach, Tower and Ground handoffs through parking. The local checks simulate DCS calls. They cannot establish headset reception or actual AI taxi paths.
