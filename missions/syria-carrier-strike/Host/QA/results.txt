@@ -1,15 +1,6 @@
-Syria-Carrier-Strike-0.2.1.miz SHA-256 55c23acdc2a14fb7ce2b57e226b5c5fe066a050ba3c2e7a6fec536a34dca7b3a
-Controller SHA-256 99a594c04072d6b10cf99800bcb7a9573bc54b0564fbe6aa3dae3ae70b5c9b8d
-CHECK 35 mono 44.1 kHz Vorbis streams, 37 cue durations and five text-only cues
-CHECK Eight F-14BU cards and three cartridges with 13 points and four assignments each
-CHECK Matching standalone controller, 35 OGGs, three DTCs, eight cards and five briefing images
-Running archive.lua
-CHECK Exactly three blue F-14BU client units in Uzi 1, zero Player units
-CHECK Cold linked start, 13 route points and landing on CVN_71
-CHECK Crew numbers, deck headings, distinct native default cartridge references, both radio banks and four GBU-38s per jet
-CHECK Script unit names resolve uniquely in archive
-CHECK Mission startup trigger resolves Uzi.lua once and all 35 audio references resolve
-Running run.lua
+Syria Carrier Strike 0.4.0
+ced7d24abb6eada68c1a5b4c748fd906352b7507d0df1782e598355861f6693f
+Offline Lua harness. DCS cockpit and server tests pending.
 PASS cold spawn and empty server do not complete flight
 PASS late group, wing joins, reconnect and simultaneous duplicate ignored
 PASS departure check-ins, fixed PUSH gate, staggered warnings and inbound menus
@@ -34,7 +25,7 @@ PASS last person leaving suppresses any new playback and rejoin restores stage
 PASS result selection is once-only across concurrent group callbacks
 PASS direct HIT with expired weapon starts the timeline once
 PASS on-time launch, three-frequency warning, clock and cruiser task
-PASS held 212A/212B text remains visible without subtitles, routine audio remains scheduled
+PASS captions off still dispatches both new north calls and the routine checks
 PASS turning off captions leaves guard on the radio and replay disabled for guard
 PASS no friendly false alarm if Kartal remains on deck
 PASS abort between declaration and permission suppresses delayed ROE
@@ -50,3 +41,31 @@ PASS Colt lost before the reply remains silent
 PASS tanker dialogue delayed by client traffic and CAP reply start after actual tails
 PASS all expected radio calls reachable, correctly routed and without same-channel scheduling overlap
 TOTAL 39 passed, 0 failed
+Group playback 103@90.0 100@960.0 105_101@1201.0 105_102@1211.0 111@1251.0 112@1255.0 105_103@1271.0 110@1281.0 202@1291.0 204@1302.0 206@1313.0 101@1680.0 206A@1740.0 102@1750.0 208@1805.0 212@1941.0 212A@2061.0 212B@2136.0 214@2201.0 215@2204.2 213@2340.0 213@2605.0 302@2851.0 309@3058.0 311@3067.0 400@3142.0 402@3201.0 404@3210.0 405@3220.2 406@3223.9 408@3301.0 213@3351.0 411A@3358.0 401@3762.0 413A@3861.0 413B@4026.0 413C@4033.0 412@4053.0 501@4122.0 503@4132.0 505@4143.0 512@5246.0
+PASS three occupied slots from deck to recovery with no menu input and no overlapping requests
+PASS all 42 authored cue IDs logged exactly once
+PASS all 40 unique assets via 42 group playback calls, including world events, automatic declaration and shared-file replays
+PASS fresh restart, empty server, wing-only late join and reconnect without duplicate departure
+PASS simultaneous launches, skipped fixes, no release and automatic return without fabricated impact
+PASS confirmed ALAMO suppresses strike timeline, retains Red Crown and Strike recovery
+PASS replay is isolated and abort before declaration cancels pending reply and follow-ups
+PASS ALAMO at 06:02:30 suppresses delayed PUSH, cruiser and congratulation. Recovery earns 40.
+PASS delay on deck gives missed-window guidance. Late launch unlocks at the fix only.
+PASS late two-ship join after 06:10 skips opening and catches up beyond WP 01.
+PASS three unique stands plus safe recovery score 55. Duplicate HIT, KILL and DEAD cannot inflate it.
+PASS abort after observed effects cancels objective points and all remaining branches.
+PASS single occupied client can recover with no support or other clients.
+PASS touch-and-go resets the landing check. Only a fresh trap completes the flight.
+PASS unverified landing invalidated by disconnect. Rejoining on deck cannot finish the flight.
+PASS explicit aircraft loss with replacement does not award full recovery or objective points.
+PASS expired abort confirmation ignored. A fresh confirmation cancels the mission.
+PASS concurrent launch abort drops pending departure calls while active words finish.
+PASS ALAMO cancels a previously scheduled cruiser task. No late shot acknowledgement.
+PASS radio status follows simulated aircraft. Expired replay returns instructions only.
+PASS all 12 score increments, final result locked against post-recovery changes.
+PASS pre-existing damage, third-party attribution, non-releasing clients and late damage excluded.
+PASS never-launched crew neither counted as recovered nor required to land.
+PASS missing carrier leaves recovery open and provides divert guidance.
+PASS Current instructions keep WP 07 until release, then give WP 08.
+PASS Late join receives one reminder, pending abort deadline and explicit expiration.
+PASS Require a matching hit and loss without an attributed kill.

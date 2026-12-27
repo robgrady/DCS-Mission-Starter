@@ -1,4 +1,4 @@
-SYRIA CARRIER STRIKE     /     UZI 1     /     0.2.1
+SYRIA CARRIER STRIKE     /     UZI 1     /     0.4.0
 23 SEP 05     /     FICTIONAL CO-OP EXERCISE     /     LOCAL UTC+3
 
 Open Uzi-Flight-Brief.pdf and select a section on page 1.
@@ -18,17 +18,32 @@ Select your cartridge. Check the 13 fixes and compare the four assigned
 stands with card 05. Report mismatches to lead.
 
 FLY THE CLOCK
-05:40       All three crews join before unpause. Start cold on Roosevelt.
-06:00       First launch. Follow the deck crew. Start elapsed time.
-06:10       Fixed PUSH. The clock runs during check-ins.
+05:40       Join before unpause. Start cold on Roosevelt.
+06:00       Planned launch. Start elapsed time even if delayed.
+06:10       Planned PUSH. If late, join at WP 01 and continue together.
 06:30:52    Planned target time
 06:55:47    Planned marshal. Locate the moving ship on 71X.
 
 RADIOS
 Start on Tower 01 and flight 09. Monitor Guard. Check card 02 for handoffs.
-Make each call live. Lead alone selects the matching report once in
-F10 > Other > Uzi 1. Use Flight status for the clock, Say again for the
-last scripted reply and Captions for the group. The carrier handles
-Tower, Marshal and Paddles.
+Scripted calls play automatically for the flight as events occur.
+No reports required. Missed a cue? Open F10 > Other > Uzi 1 and select
+Current instructions. Say again repeats a recent call if still relevant.
+Check Radio settings to see whether Overlord is airborne.
+
+For an E-2 reply, wait until it is airborne. Tune 05 / 255.000 AM, open
+that radio’s communications menu and send a request to AWACS / Overlord.
+Tuning alone sends nothing. Use the tanker menu on 06 / 254.000 AM for
+Arco and carrier comms on 305.000 AM for Tower and Marshal.
+
+ABORT AND RECOVERY
+To abort for everyone, select ALAMO in the Uzi 1 menu and choose
+Confirm ALAMO within 20 seconds. If parked, stay on deck. If airborne,
+return together. After a bolter, make another circuit. After a trap,
+clear the landing area and stay in the aircraft for the team debrief.
+
+All launched jets must recover aboard to earn points. Recovery earns 40.
+Each verified objective adds 5, up to 60. An abort earns recovery credit
+only. A cold rejoin cannot replace a trap.
 
 Chart-sources.md     /     Dash-One Media     /     Simulation only

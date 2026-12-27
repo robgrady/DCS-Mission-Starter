@@ -61,6 +61,22 @@ function Sim:group(def,side)
    for i,unit in ipairs(def.units) do g.units[i]=asUnit(self,g,unit,i) end
    self.groups[g.name]=g
 end
+-- Passive event recorder for Studio. It does not inject commands or advance the clock.
+function Sim:record(kind,id,text)
+   table.insert(self.timeline,{t=self.t,kind=kind,id=tostring(id),text=tostring(text)})
+end
+function Sim:act(id,text) self:record('action',id,text) end
+function Sim:sample()
+   if not self.track then return end
+   for _,u in ipairs(self.uzi) do
+      if u:isExist() and u:getPlayerName() then
+         local p=u:getPoint()
+         local last=self.track[#self.track]
+         self.track[(last and last[1]==self.t) and #self.track or (#self.track+1)]={self.t,p.x,p.z,p.y}
+         return
+      end
+   end
+end
 function Sim:run(time)
    assert(time>=self.t,'non-monotonic model clock')
    local steps=0
@@ -72,6 +88,10 @@ function Sim:run(time)
       if not id then break end
       steps=steps+1; assert(steps<300000,'unbounded scheduling')
       self.t=job.t
+      if self.track and self.t>=self.nextSample then
+         self:sample()
+         self.nextSample=math.floor(self.t/10+1)*10
+      end
       local nextTime=job.fn(job.arg,self.t)
       if nextTime then assert(nextTime>job.t,'schedule must move forward'); job.t=nextTime
       else self.jobs[id]=nil end
@@ -86,23 +106,30 @@ function Sim:event(kind,u,opts)
    for _,handler in ipairs(self.events) do handler:onEvent(e) end
 end
 function Sim:join(i)
+   self:act('join','Uzi '..(100+i)..' joined on deck.')
    local u=self.uzi[i]
    u.exists=true;u.life=100;u.active=true;u.player='Player'..i
    u.p=self.boat:getPoint();u.p.y=20;u.air=false
+   self:sample()
    self:event('BIRTH',u);self:event('PLAYER_ENTER_UNIT',u)
    return u
 end
 function Sim:leave(i)
+   self:act('leave','Uzi '..(100+i)..' disconnected.')
    local u=self.uzi[i]
-   self:event('PLAYER_LEAVE_UNIT',u);u.exists=false;u.player=nil
+   self:event('PLAYER_LEAVE_UNIT',u);u.exists=false;u.player=nil;self:sample()
 end
 function Sim:takeoff(i)
+   self:act('launch','Uzi '..(100+i)..' airborne.')
    local u=self.uzi[i];u.air=true;u.p.y=210;u.v={x=0,y=20,z=-150}
+   self:sample()
    self:event('RUNWAY_TAKEOFF',u,{place=self.boat});self:event('TAKEOFF',u,{place=self.boat})
 end
 function Sim:trap(i,place)
+   self:act('land','Uzi '..(100+i)..' landed at '..(place and place:getName() or 'Roosevelt')..'.')
    local u=self.uzi[i];place=place or self.boat;u.p=place:getPoint();u.p.y=20
    u.air=false;u.v={x=0,y=0,z=-7.7}
+   self:sample()
    self:event('RUNWAY_TOUCH',u,{place=place});self:event('LAND',u,{place=place})
 end
 function Sim:move(g,p,alt,vx,vz)
@@ -112,6 +139,7 @@ function Sim:move(g,p,alt,vx,vz)
       u.p={x=p.x,y=alt or 7600,z=p.z or p.y};u.air=true
       u.v={x=vx or 0,y=0,z=vz or 195}
    end
+   self:sample()
 end
 function Sim:shot(u,kind,cat,pt)
    local w={kind=kind,p=pt or u:getPoint(),exists=true}
@@ -139,6 +167,7 @@ function Sim:find(pattern)
 end
 function Sim:press(pattern)
    local v=assert(self:find(pattern),'missing '..pattern..' menu: '..self:options())
+   self:act('F10',v.label)
    v.fn(v.arg);return function() v.fn(v.arg) end
 end
 function Sim:count(key)
@@ -151,8 +180,8 @@ end
 function Sim:said(key)
    for _,msg in ipairs(self.messages) do if msg.text:lower():find(key:lower()) then return msg.t end end
 end
-function Sim:new(mission,script,offset)
-   local s=setmetatable({t=offset or 0,groups={},units={},sounds={},messages={},flags={},jobs={},serial=0,events={},ctrl={},menu={},trace={},errors={},activations={}},self)
+function Sim:new(mission,script,offset,manual)
+   local s=setmetatable({timeline={},t=offset or 0,groups={},units={},sounds={},messages={},flags={},jobs={},serial=0,events={},ctrl={},menu={},trace={},errors={},activations={}},self)
    local e={};for k,v in pairs(E) do e['S_EVENT_'..k]=v end
    for color,side in pairs(mission.coalition)do
       for _,c in pairs(side.country) do
@@ -168,6 +197,7 @@ function Sim:new(mission,script,offset)
    local function getG(n) local g=s.groups[n];if g and g.exists then return g end end
    local function display(id,text,duration)
       assert(id==400,'unexpected message group')
+      s:record('message',id,text)
       table.insert(s.messages,{group=id,t=s.t,text=text,duration=duration})
    end
    local function append(path,label)
@@ -200,15 +230,22 @@ function Sim:new(mission,script,offset)
      g:activate();s.activations[g.name]=s.t
    end
    local function error_log(msg) table.insert(s.errors,msg) end
-   local function log(msg) table.insert(s.trace,{t=s.t,text=msg}) end
+   local function log(msg)
+      table.insert(s.trace,{t=s.t,text=msg})
+      local id=msg:match(' | cue ([%w_]+)$')
+      if id then s:record('cue',id,'') end
+   end
    local function exists(o) return o and o:isExist() end
    local function zone(name)
       for _,z in pairs(mission.triggers.zones) do
          if z.name==name then return {point={x=z.x,y=0,z=z.y},radius=z.radius} end
       end
    end
-   local function flag(k) return s.flags[tostring(k)] or 0 end
-   local function set(k,v) s.flags[tostring(k)]=v end
+   local function flag(k) if manual and tonumber(k)==7199 then return 1 end;return s.flags[tostring(k)] or 0 end
+   local function set(k,v)
+      if s.flags[tostring(k)]~=v then s:record('flag',k,v) end
+      s.flags[tostring(k)]=v
+   end
    local function roe() return {id={ROE=0,ALARM_STATE=9},val={ROE={WEAPON_FREE=0,OPEN_FIRE=2,RETURN_FIRE=3,WEAPON_HOLD=4},ALARM_STATE={AUTO=0,GREEN=1,RED=2}}} end
    local env=setmetatable({
      env={mission=mission,info=log,error=error_log,warning=log},

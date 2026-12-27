@@ -1,30 +1,23 @@
-# Syria Carrier Strike · Uzi 1 · v0.2.1
+# Syria Carrier Strike v0.4.0 · Uzi 1
 
-**[Download the playable mission](./Syria-Carrier-Strike-0.2.1.miz)** · **[Download the crew packet](./Uzi-Crew-0.2.1.zip)** · [Read the flight brief](./Crew/Uzi-Flight-Brief.pdf)
+[Open the flight brief](Crew/Uzi-Flight-Brief.pdf) · [Get the mission](Syria-Carrier-Strike-0.4.0.miz) · [Share the crew kit](Uzi-Crew-0.4.0.zip)
 
-Three Tomcats launch from USS Theodore Roosevelt, fly a coordinated exercise over Syria and return to the moving carrier. Allow about 85 minutes to planned marshal, plus recovery. The mission is fictional and set on 23 September 2005.
+Host the supplied .miz in DCS World. Pick a blue Uzi Tomcat before unpausing. Allow roughly 85 to 90 minutes for a cold start, launch, flight and recovery. The fictional exercise uses Syria, Supercarrier and the Heatblur F-14B(U). The mission carries all of its audio, eight cockpit cards and three cartridges. The separate crew kit contains the guide, kneeboards, launch preview and reference files. No Studio installation is needed to fly.
 
-![Uzi 1 crew briefing, flight data and return charts](./Crew/Uzi-Preview.png)
+![The flight packet and charts](Crew/Uzi-Preview.png)
 
-## Host a flight
+**First time flying this version?** Ignore the old check-in steps. The scripted calls follow your flight. The Uzi 1 menu under F10 → Other gives current instructions, a replay of a recent relevant call and the two-step ALAMO option. For live E-2 service, check that Overlord is airborne, select preset 05 on 255.000 AM and send an AWACS request using that radio.
 
-1. Use matching DCS World builds with Syria, Supercarrier and the Heatblur F-14B(U). Download the raw mission file from GitHub. It contains the controller, radio audio, cockpit pages and cartridges. No separate scripts, skins or audio install are needed.
-2. Send the [crew ZIP](./Uzi-Crew-0.2.1.zip) to the pilots and RIOs. Keep the host notes and full audio for after the sortie if you want to preserve the surprises.
-3. Host the mission in multiplayer. Pause until all three blue Client aircraft are occupied. Choose **Uzi 1-1 / 101**, **Uzi 1-2 / 102** and **Uzi 1-3 / 103** by slot, since the stock paint may show a different number. There is no single-player Player slot.
-4. Start cold together at 05:40 local. The first launch is planned for 06:00 and PUSH is fixed at 06:10. Lead makes the live calls and selects the corresponding response once under **F10 → Other → Uzi 1**. The menu is shared.
+[Read the crew notes](Crew/README.md) · [Host notes with spoilers](Host/README.md) · [DCS test card](Host/QA/MULTIPLAYER.md)
 
-## Brief the crew
+**Fly the supplied .miz.** The [DKS editor export](Host/DKS-export.md) has differences that can affect loading and flight. The original here retains the corrected callsigns, deck headings, radio presets and resource keys.
 
-[Flight guide](./Crew/README.md) · [14-page flight brief](./Crew/Uzi-Flight-Brief.pdf) · [Intelligence sheets](./Crew/Uzi-Intel-Brief.pdf) · [Eight cockpit cards](./Crew/Uzi-Kneeboards.pdf) · [Individual pages](./Crew/Pages/) · [Three cartridges](./Crew/DTC/) · [Listen to launch and check-in](./Crew/Uzi-Launch-and-Check-in.mp3)
+[Eight cockpit cards](Crew/Uzi-Kneeboards.pdf) · [Intelligence brief](Crew/Uzi-Intel-Brief.pdf) · [Cartridges](Crew/DTC/) · [Listen to launch and check-in](Crew/Uzi-Launch-and-Check-in.mp3)
 
-The F-14B(U) stands in for the F-14D. The exercise uses VF-31 radio numbers with available VF-103 paint. The [chart notes](./Crew/Chart-sources.md) document map sources and simulation conventions.
+## For the host · spoilers
 
-## Host material · spoilers
+[Full radio kit](Uzi-Radio-0.4.0.zip) · [Cue sheet and recordings](Host/Audio/README.md) · [Carrier sequence](Host/NAVY.md) · [Checksums](SHA256SUMS)
 
-- [Host guide](./Host/README.md) and [carrier notes](./Host/NAVY.md)
-- [Radio script and cue timings](./Host/Audio/README.md), [all 35 recordings](./Host/Audio/ogg/) and [offline player](./Host/Audio/Syria-Radio.html)
-- [DKS export differences](./Host/DKS-export.md), [test card and verification](./Host/QA/README.md) and [checksums](./SHA256SUMS)
+All 66 offline checks and ten Studio rehearsals passed. In-cockpit and multiplayer confirmation is pending.
 
-**Use the mission linked above for flying.** The DKS editor retains the planned headings and presets, but its exported copy changed some of those settings in this build. Local checks passed. Live DCS and dedicated-server acceptance are pending.
-
-Dash-One Media · SimTeam · For flight simulation only
+Dash-One Media · SimTeam · Fictional simulation exercise

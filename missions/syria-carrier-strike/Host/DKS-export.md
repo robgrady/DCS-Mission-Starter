@@ -1,23 +1,20 @@
-# Syria Carrier Strike · DKS revision 42 · v0.2.1
+# Syria Carrier Strike 0.4.0 · DKS handoff
 
-**Use the [verified GitHub mission](../Syria-Carrier-Strike-0.2.1.miz) to fly.** A fresh download from the editor changed aircraft headings and some radio presets during verification.
+**Use the [flight build](../Syria-Carrier-Strike-0.4.0.miz) in DCS.** Keep DKS for planning and editing. A fresh Save .miz from the current editor still needs reconciliation.
 
-## Editor review
+The existing private mission was updated in place from revision 42 to 116. DKS reported 51 groups, 67 units, one startup trigger and 14 zones. Its mission check returned zero findings. The trigger graph reported no missing objects, loops or unscanned scripts. One start trigger loads Uzi.lua, which schedules the transmissions and sets the score. The editor may list sound files as unused because it cannot infer the Lua file references. Keep them.
 
-The existing Syria design advanced from revision 2 to 42. It retained 51 groups, 67 units, one mission-start trigger and 14 zones. The 52 resources include 35 sounds, the flight director, three cartridges, eight cockpit cards and five briefing images.
+## Export readback
 
-DKS reported zero problems and zero warnings. The trigger graph had no missing objects, loops or unscanned scripts. The editor also displayed 37 informational notes.
-
-| Notes | What to check |
+| Check | Result |
 | --- | --- |
-| 35 sounds marked unused | Keep all 35. The Lua controller selects the recordings. The local harness exercised the recorded paths. |
-| One frequency shared by seven groups | The editor identified 251.000 AM. Listen for AI traffic and conflicts during a live flight. |
-| Plane Guard Follow task at waypoint zero | Verify the helicopter follows Roosevelt and stays clear of the deck. The mission also includes a parallel route. |
+| Package | 69 archive entries and 66 identical files. All 57 mission resources matched byte for byte, including the controller, 40 recordings, eight cockpit pages, five briefing pictures and three DTCs. |
+| Briefing and timing | The parsed dictionary, route, start time, flight director label and E-2 silence setting match. |
+| Score | All 13 choices match. DKS serialized the flag number as text and added an empty zone field. The conditions otherwise agree. |
+| Deck and radios | The exporter rewrote ten heading and psi pairs, some just by one full turn. It changed all three Uzi headings from 270° to about 73° and omitted four Hornet AI Radio tables. The two Tomcat preset banks per aircraft survived. |
+| Editor compatibility | South's two aircraft still use numeric callsigns in the editor. The flight build uses structured Enfield31 and Enfield32 callsigns, retaining board numbers 851 and 852. |
+| Sound lookup | DKS exported the five new OGG files without their additional mapResource entries. The flight build includes the five entries. |
 
-## Export comparison
+The author restored saved headings and preset tables, corrected the two callsigns and five resource keys, and normalized score field types and formatting on a copy. All 69 entries then matched. With the release ZIP settings, that copy also matched the [published checksum](../SHA256SUMS).
 
-The revision 42 download preserved every sound, page, cartridge, briefing entry and script. Only the mission table differed. DKS Export Repair 1.0.0 read the saved values from the same revision, checked 14 radio banks and restored ten aircraft headings with their corresponding psi values and four Radio tables on Colt and Dodge.
-
-After repair, the contents of all 64 ZIP entries matched the release byte for byte. The ZIP containers can have different timestamps and hashes. The release SHA-256 is `55c23acdc2a14fb7ce2b57e226b5c5fe066a050ba3c2e7a6fec536a34dca7b3a`.
-
-For future edits, save first and export before making another edit. Keep the original export, compare it with the corresponding saved revision and check the resulting copy before flying. Repeat the [simulator acceptance checks](./QA/README.md) after changes.
+For a subsequent edit, first save and export a fresh copy. Compare it against the edited design, preserve intentional changes, and recheck the fields above. The local heading/radio repair alone does not cover callsigns and audio lookup. The exact-build test suite deliberately rejects modified copies. Run the [pilot test card](QA/MULTIPLAYER.md) in DCS before declaring a flight-tested release.

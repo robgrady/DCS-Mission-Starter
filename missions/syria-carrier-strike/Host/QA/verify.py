@@ -1,137 +1,38 @@
-"""Read and exercise only the pinned Syria Carrier Strike 0.2.1 archive."""
-from hashlib import sha256
-from io import BytesIO
-import json
-import os
+"""Run against the exact release only. Python 3.9+ and LuaJIT. No DCS or network needed."""
+import hashlib, json, os, subprocess, tempfile, zipfile
 from pathlib import Path
-import re
-import shutil
-import struct
-import subprocess
-from tempfile import TemporaryDirectory
-from zipfile import ZipFile
-
-
-SUITE = Path(__file__).resolve().parent
-PACKAGE = SUITE.parents[1]
-ARCHIVE = PACKAGE / "Syria-Carrier-Strike-0.2.1.miz"
-EXPECTED = "55c23acdc2a14fb7ce2b57e226b5c5fe066a050ba3c2e7a6fec536a34dca7b3a"
-LOC = "l10n/DEFAULT/"
-CUE = re.compile(
-    r'\["(\w+)"\]=\{\["asset"\]="(S\w+\.ogg)",'
-    r'\["caption"\]="(?:\\.|[^"\\])*",\["duration"\]=([0-9.]+)'
-)
-
-
-def duration(raw):
-    """Read the last PCM granule of a single mono Ogg Vorbis stream."""
-    assert raw[28:35] == b"\x01vorbis" and struct.unpack_from("<BI", raw, 39) == (1, 44100)
-    pos = 0
-    while pos < len(raw):
-        assert raw[pos:pos + 4] == b"OggS"
-        sizes = pos + 27
-        end = sizes + raw[pos + 26]
-        next_page = end + sum(raw[sizes:end])
-        if raw[pos + 5] & 4:
-            samples, = struct.unpack_from("<q", raw, pos + 6)
-            assert next_page == len(raw) and samples > 0
-            return (samples * 1000 + 44099) // 44100 / 1000
-        pos = next_page
-    raise ValueError("Missing end of Ogg stream")
-
-
-def audio(z, script):
-    assets = sorted(n for n in z.namelist() if n.endswith(".ogg"))
-    assert len(assets) == 35 and all(n.startswith(LOC) for n in assets)
-    times = {Path(n).name: duration(z.read(n)) for n in assets}
-    first = script.decode("utf-8").splitlines()[0]
-    cues = CUE.findall(first)
-    assert len(cues) == len({key for key, _, _ in cues}) == 37
-    assert {name for _, name, _ in cues} == times.keys()
-    for key, name, seconds in cues:
-        assert times[name] == float(seconds), f"Wrong length for cue {key}"
-    assert {key for key, name, _ in cues if name == "S213.ogg"} == {"213", "216", "411"}
-    silent = re.findall(r'\["(\w+)"\]=\{\["asset"\]=nil', first)
-    assert sorted(silent) == ["212A", "212B", "402", "408", "413B"]
-    print("CHECK 35 mono 44.1 kHz Vorbis streams, 37 cue durations and five text-only cues")
-    return assets
-
-
-def crew_files(z):
-    cards = sorted(n for n in z.namelist() if n.startswith("KNEEBOARD/") and n.endswith(".png"))
-    assert len(cards) == 8
-    for i, path in enumerate(cards, 1):
-        assert path.startswith(f"KNEEBOARD/F-14BU/IMAGES/{i:02d}_")
-        image = z.read(path)
-        assert image.startswith(b"\x89PNG\r\n\x1a\n")
-        assert struct.unpack_from(">II", image, 16) == (1224, 1584)
-    for n, assigned in enumerate(((25, 26, 27, 28), (17, 20, 24, 5), (9, 10, 12, 14)), 1):
-        name = f"UZI{100 + n}"
-        cartridge = json.loads(z.read(f"DTC/{name}.dtc"))
-        data = cartridge["data"]
-        assert cartridge["name"] == data["name"] == data["cartridge_name"] == name
-        assert cartridge["type"] == data["type"] == "F-14BU"
-        assert len(data["NAV"][1]["waypoints"]) == 13
-        assert data["TIS"]["own_callsign"].strip() == f"UZI1{n}"
-        assert {v.strip() for v in data["TIS"]["send_to_callsigns"]} == (
-            {"UZI11", "UZI12", "UZI13"} - {f"UZI1{n}"}
-        )
-        targets = [st["targets"][0]["name"] for st in data["JDAM"]["stations"]]
-        assert targets == [f"S{i:02d}" for i in assigned]
-    print("CHECK Eight F-14BU cards and three cartridges with 13 points and four assignments each")
-
-
-def compare_files(z, assets):
-    host = PACKAGE / "Host"
-    crew = PACKAGE / "Crew"
-    pages = [n for n in z.namelist() if n.startswith("KNEEBOARD/") and n.endswith(".png")]
-    copies = [n for n in z.namelist() if n.startswith(LOC) and n.endswith(".png")]
-    cartridges = [n for n in z.namelist() if n.endswith(".dtc")]
-    assert len(copies) == 5 and len(cartridges) == 3
-    for directory, suffix, members in (
-        (crew / "Pages", "png", pages),
-        (crew / "DTC", "dtc", cartridges),
-        (host / "Audio" / "ogg", "ogg", assets),
-    ):
-        assert {p.name for p in directory.glob(f"*.{suffix}")} == {Path(n).name for n in members}
-        for n in members:
-            assert (directory / Path(n).name).read_bytes() == z.read(n), n
-    for n in copies:
-        assert (crew / "Pages" / Path(n).name).read_bytes() == z.read(n), n
-    assert (host / "Uzi.lua").read_bytes() == z.read(LOC + "Uzi.lua")
-    print("CHECK Matching standalone controller, 35 OGGs, three DTCs, eight cards and five briefing images")
-
-
-def verify(path):
-    if not __debug__:
-        raise SystemExit("Run Python with assertions enabled.")
-    raw = path.read_bytes()
-    if sha256(raw).hexdigest() != EXPECTED:
-        raise SystemExit("Wrong archive hash. Refusing to run embedded Lua.")
-    print(path.name, "SHA-256", EXPECTED)
-    with TemporaryDirectory() as tmp:
-        out = Path(tmp)
-        with ZipFile(BytesIO(raw)) as z:
-            assert z.testzip() is None
-            assert len(z.namelist()) == len(set(z.namelist()))
-            script = z.read(LOC + "Uzi.lua")
-            assert b"SCS 0.2.1 ready" in script
-            print("Controller SHA-256", sha256(script).hexdigest())
-            assets = audio(z, script)
-            crew_files(z)
-            compare_files(z, assets)
-            (out / "runmission.lua").write_bytes(z.read("mission"))
-            (out / "runlogic.lua").write_bytes(script)
-            (out / "resources.lua").write_bytes(z.read(LOC + "mapResource"))
-            (out / "audio.txt").write_bytes("\n".join(assets).encode("ascii"))
-        for f in ("archive.lua", "dcs_stub.lua", "run.lua"):
-            shutil.copyfile(SUITE / f, out / f)
-        env = dict(os.environ, LUA_PATH="./?.lua")
-        env.pop("LUA_INIT", None)
-        for case in ("archive.lua", "run.lua"):
-            print("Running", case, flush=True)
-            subprocess.run(["luajit", case], cwd=out, env=env, check=True, timeout=90)
-
-
-if __name__ == "__main__":
-    verify(ARCHIVE)
+root = Path(__file__).resolve().parent
+manifest = {'Syria-Carrier-Strike-0.4.0.miz': 'ced7d24abb6eada68c1a5b4c748fd906352b7507d0df1782e598355861f6693f', 'autoqa.lua': '8e36dbc80355da39860013e103dffbf3be1b288a7adc3e5c35dde99abd3b5830', 'dcs_stub.lua': '66bd481cd6d9c8d996d35cb55b053bb0a5484356461925a6a74512a312b8d9d8', 'run.lua': '674abfd43d046a39c3e59e438141e396839c25b8550879c66b0b9c3df0ddf748'}
+mission = root.parent.parent / 'Syria-Carrier-Strike-0.4.0.miz'
+def pinned(filename):
+    data = filename.read_bytes()
+    if hashlib.sha256(data).hexdigest() != manifest[filename.name]:
+        raise SystemExit(f'{filename.name} differs from the reviewed build. Stopped.')
+    return data
+def verify():
+    import io
+    with tempfile.TemporaryDirectory() as folder:
+        base = Path(folder)
+        with zipfile.ZipFile(io.BytesIO(pinned(mission))) as z:
+            if z.testzip() is not None:
+                raise SystemExit("Bad archive")
+            for name, out in (('mission','runmission.lua'),('l10n/DEFAULT/Uzi.lua','runlogic.lua'),('l10n/DEFAULT/mapResource','resources.lua')):
+                (base / out).write_bytes(z.read(name))
+            assets = sorted(n for n in z.namelist() if n.endswith('.ogg'))
+            (base / 'audio.txt').write_bytes(('\n'.join(assets)+'\n').encode('utf-8'))
+        for name in ('run.lua','autoqa.lua','dcs_stub.lua'):
+            (base / name).write_bytes(pinned(root / name))
+        count = 0
+        for name in ('run.lua','autoqa.lua'):
+            t = subprocess.run(['luajit',name],cwd=base,timeout=90,check=True,
+                stdout=subprocess.PIPE,env=dict(PATH=os.environ['PATH'],LUA_PATH='./?.lua'))
+            count += sum(x.startswith(b'PASS ') for x in t.stdout.splitlines())
+        if count != 66:
+            raise SystemExit(f'Only {count} checks completed')
+        for name in ('traces.json','tracks.json'):
+            data = json.loads((base/name).read_bytes())
+            if len(data)!=10 or data!=json.loads((root/name).read_bytes()):
+                raise SystemExit(f'Unexpected replay difference in {name}')
+        print(f'{count} checks passed. All ten event logs and flight tracks matched the archived runs.')
+if __name__=='__main__':
+    verify()

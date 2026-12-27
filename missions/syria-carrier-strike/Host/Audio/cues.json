@@ -13,7 +13,8 @@
     "asset": "S100.ogg",
     "duration": 4.541,
     "samples": 200230,
-    "sha256": "c77d2bec9172a025c2b42e1b3b8bb984648ee23c1877bfc4613ff6b52d7cbdb6"
+    "sha256": "c77d2bec9172a025c2b42e1b3b8bb984648ee23c1877bfc4613ff6b52d7cbdb6",
+    "audience": "Uzi 1"
   },
   "103": {
     "id": "103",
@@ -29,11 +30,12 @@
     "asset": "S103.ogg",
     "duration": 3.172,
     "samples": 139862,
-    "sha256": "155c283017fd303ffd84d6461785c4fe04b30ee9518281edf361f4f0d45076ea"
+    "sha256": "155c283017fd303ffd84d6461785c4fe04b30ee9518281edf361f4f0d45076ea",
+    "audience": "Uzi 1"
   },
   "105_101": {
     "id": "105_101",
-    "trigger": "Depart 101 selected with that jet airborne",
+    "trigger": "First departure of the corresponding occupied jet",
     "speaker": "Departure",
     "net": "Button 2",
     "mhz": [
@@ -45,11 +47,12 @@
     "asset": "S105_101.ogg",
     "duration": 3.068,
     "samples": 135286,
-    "sha256": "69e5f4e7e87ee5348010c17889a831a9d067d56c367e59478d5a9d2e7171a863"
+    "sha256": "69e5f4e7e87ee5348010c17889a831a9d067d56c367e59478d5a9d2e7171a863",
+    "audience": "Uzi 1"
   },
   "105_102": {
     "id": "105_102",
-    "trigger": "Depart 102 selected with that jet airborne",
+    "trigger": "First departure of the corresponding occupied jet",
     "speaker": "Departure",
     "net": "Button 2",
     "mhz": [
@@ -61,11 +64,12 @@
     "asset": "S105_102.ogg",
     "duration": 3.08,
     "samples": 135814,
-    "sha256": "0a9c54ade806f6aeb6b77d8851c9a6ef6ad089ab7b60c681c8febf6ba6ed77c8"
+    "sha256": "0a9c54ade806f6aeb6b77d8851c9a6ef6ad089ab7b60c681c8febf6ba6ed77c8",
+    "audience": "Uzi 1"
   },
   "105_103": {
     "id": "105_103",
-    "trigger": "Depart 103 selected with that jet airborne",
+    "trigger": "First departure of the corresponding occupied jet",
     "speaker": "Departure",
     "net": "Button 2",
     "mhz": [
@@ -77,11 +81,12 @@
     "asset": "S105_103.ogg",
     "duration": 3.068,
     "samples": 135286,
-    "sha256": "3f56f138514725714fce45eb81552afea1467d8d2454de41dda4d8d8ecab24a9"
+    "sha256": "3f56f138514725714fce45eb81552afea1467d8d2454de41dda4d8d8ecab24a9",
+    "audience": "Uzi 1"
   },
   "110": {
     "id": "110",
-    "trigger": "Flight joined selected with a reference jet airborne",
+    "trigger": "Outbound join and sequenced handoff, before abort or recovery",
     "speaker": "Departure",
     "net": "Button 2",
     "mhz": [
@@ -93,7 +98,8 @@
     "asset": "S110.ogg",
     "duration": 3.771,
     "samples": 166262,
-    "sha256": "ee910c81b7abd69a4f3223d6c5d0a12a508efc9f3a483325ac525d6e3fbd1e19"
+    "sha256": "ee910c81b7abd69a4f3223d6c5d0a12a508efc9f3a483325ac525d6e3fbd1e19",
+    "audience": "Uzi 1"
   },
   "111": {
     "id": "111",
@@ -109,7 +115,8 @@
     "asset": "S111.ogg",
     "duration": 3.487,
     "samples": 153766,
-    "sha256": "18150665e52276fbe20691e44222ca7ccfd615d67bf03de334f6fecbc3c99d16"
+    "sha256": "18150665e52276fbe20691e44222ca7ccfd615d67bf03de334f6fecbc3c99d16",
+    "audience": "Uzi 1"
   },
   "112": {
     "id": "112",
@@ -125,11 +132,12 @@
     "asset": "S112.ogg",
     "duration": 2.661,
     "samples": 117334,
-    "sha256": "bc96b3f6f2e218b2c8fe465c7fc22af908a207d9d150af3556a23b7e3da6bcd3"
+    "sha256": "bc96b3f6f2e218b2c8fe465c7fc22af908a207d9d150af3556a23b7e3da6bcd3",
+    "audience": "Uzi 1"
   },
   "202": {
     "id": "202",
-    "trigger": "Strike outbound selected",
+    "trigger": "Outbound join and sequenced handoff, before abort or recovery",
     "speaker": "Strike",
     "net": "Button 3",
     "mhz": [
@@ -141,11 +149,12 @@
     "asset": "S202.ogg",
     "duration": 4.657,
     "samples": 205334,
-    "sha256": "947b1609082a2d2717cea338d494308f23d146302244e87d4e888450f5e3ec4e"
+    "sha256": "947b1609082a2d2717cea338d494308f23d146302244e87d4e888450f5e3ec4e",
+    "audience": "Uzi 1"
   },
   "204": {
     "id": "204",
-    "trigger": "Red Crown outbound selected",
+    "trigger": "Outbound join and sequenced handoff, before abort or recovery",
     "speaker": "Red Crown",
     "net": "Button 4",
     "mhz": [
@@ -157,11 +166,12 @@
     "asset": "S204.ogg",
     "duration": 4.908,
     "samples": 216422,
-    "sha256": "39316cd598a1a41a587b0dde227d2ba1b927b84629bf3ed1515e7450f78d703c"
+    "sha256": "39316cd598a1a41a587b0dde227d2ba1b927b84629bf3ed1515e7450f78d703c",
+    "audience": "Uzi 1"
   },
   "206": {
     "id": "206",
-    "trigger": "Overlord check-in selected",
+    "trigger": "Outbound join and sequenced handoff, before abort or recovery",
     "speaker": "Overlord",
     "net": "Button 5",
     "mhz": [
@@ -173,7 +183,8 @@
     "asset": "S206.ogg",
     "duration": 5.187,
     "samples": 228742,
-    "sha256": "8fbe8d452437218de9be95a114667999adc4eb267ec5c472440be87d052db395"
+    "sha256": "8fbe8d452437218de9be95a114667999adc4eb267ec5c472440be87d052db395",
+    "audience": "Uzi 1"
   },
   "101": {
     "id": "101",
@@ -191,7 +202,8 @@
     "asset": "S101.ogg",
     "duration": 6.085,
     "samples": 268342,
-    "sha256": "230110a2bc4d0639ccad268311e6eb259c28dd3e0d32d1693bcfb4fe150142f9"
+    "sha256": "230110a2bc4d0639ccad268311e6eb259c28dd3e0d32d1693bcfb4fe150142f9",
+    "audience": "Uzi 1"
   },
   "102": {
     "id": "102",
@@ -209,11 +221,12 @@
     "asset": "S102.ogg",
     "duration": 2.282,
     "samples": 100614,
-    "sha256": "f186896733e009668136296be761d666c7e3478fb65a7955cba131e40cff4e3f"
+    "sha256": "f186896733e009668136296be761d666c7e3478fb65a7955cba131e40cff4e3f",
+    "audience": "Uzi 1"
   },
   "206A": {
     "id": "206A",
-    "trigger": "06:09 local, countdown",
+    "trigger": "One minute to planned push, if joined and ready in the window",
     "speaker": "Overlord",
     "net": "Button 5",
     "mhz": [
@@ -225,11 +238,12 @@
     "asset": "S206A.ogg",
     "duration": 3.28,
     "samples": 144614,
-    "sha256": "92de72c0c004f4bf23cdd4669438c225089073f15fbb2fc95d726c6d7ea5936d"
+    "sha256": "92de72c0c004f4bf23cdd4669438c225089073f15fbb2fc95d726c6d7ea5936d",
+    "audience": "Uzi 1"
   },
   "208": {
     "id": "208",
-    "trigger": "Five seconds after Push is selected at or after 06:10",
+    "trigger": "Outbound progress after the flight is cleared to push",
     "speaker": "Overlord",
     "net": "Button 5",
     "mhz": [
@@ -241,11 +255,12 @@
     "asset": "S208.ogg",
     "duration": 3.064,
     "samples": 135110,
-    "sha256": "80e352b13bcba9ca8e2b19bfd0dc2730f55fd46c6bd59bd14a51b1eb599d19f6"
+    "sha256": "80e352b13bcba9ca8e2b19bfd0dc2730f55fd46c6bd59bd14a51b1eb599d19f6",
+    "audience": "Uzi 1"
   },
   "212": {
     "id": "212",
-    "trigger": "Feet dry selected at LEXINGTON",
+    "trigger": "Approaching or passing LEXINGTON outbound",
     "speaker": "Overlord",
     "net": "Button 5",
     "mhz": [
@@ -257,7 +272,8 @@
     "asset": "S212.ogg",
     "duration": 1.057,
     "samples": 46582,
-    "sha256": "d80a53ab1926c3e668569f778baf93265ca04e08f675d757f929a75d6afa5c5c"
+    "sha256": "d80a53ab1926c3e668569f778baf93265ca04e08f675d757f929a75d6afa5c5c",
+    "audience": "Uzi 1"
   },
   "212A": {
     "id": "212A",
@@ -268,10 +284,13 @@
       255.0
     ],
     "priority": "normal",
-    "delivery": "text only",
+    "delivery": "audio with optional caption",
     "caption": "Uzi one-one, Overlord. Unknown group to your north. Stand by.",
-    "asset": null,
-    "duration": 4.0
+    "asset": "S212A.ogg",
+    "duration": 4.277,
+    "sha256": "460f535a92a284956f747217b6b8df1ca4c66fc4c11ded9553320cf4387e6b05",
+    "samples": 188614,
+    "audience": "Uzi 1"
   },
   "212B": {
     "id": "212B",
@@ -282,10 +301,13 @@
       255.0
     ],
     "priority": "normal",
-    "delivery": "text only",
+    "delivery": "audio with optional caption",
     "caption": "Uzi one-one, Overlord. Group north is friendly. Turkish F-16s.",
-    "asset": null,
-    "duration": 4.0
+    "asset": "S212B.ogg",
+    "duration": 5.044,
+    "sha256": "f6d82ed416512333ffac9d6937a485716b5206f9fe82a2cde19cfb36ea69fb9a",
+    "samples": 222406,
+    "audience": "Uzi 1"
   },
   "213": {
     "id": "213",
@@ -301,7 +323,8 @@
     "asset": "S213.ogg",
     "duration": 1.971,
     "samples": 86886,
-    "sha256": "8106bcb3aa41a390972fb71b6264a1d2fbfb2454521e71cef54c5d7253d54f59"
+    "sha256": "8106bcb3aa41a390972fb71b6264a1d2fbfb2454521e71cef54c5d7253d54f59",
+    "audience": "Uzi 1"
   },
   "214": {
     "id": "214",
@@ -317,7 +340,8 @@
     "asset": "S214.ogg",
     "duration": 2.601,
     "samples": 114694,
-    "sha256": "9395622d814b5a64b0344cda1e5fa02854acc3b3e62989c0b84530515a192f05"
+    "sha256": "9395622d814b5a64b0344cda1e5fa02854acc3b3e62989c0b84530515a192f05",
+    "audience": "Uzi 1"
   },
   "215": {
     "id": "215",
@@ -333,7 +357,8 @@
     "asset": "S215.ogg",
     "duration": 2.027,
     "samples": 89350,
-    "sha256": "8d80074454265ee50e87c75aa538484480cb48d52ce94c8a9fe63c9b77af7195"
+    "sha256": "8d80074454265ee50e87c75aa538484480cb48d52ce94c8a9fe63c9b77af7195",
+    "audience": "Uzi 1"
   },
   "216": {
     "id": "216",
@@ -350,11 +375,12 @@
     "duration": 1.971,
     "samples": 86886,
     "sha256": "8106bcb3aa41a390972fb71b6264a1d2fbfb2454521e71cef54c5d7253d54f59",
-    "sameAs": "213"
+    "sameAs": "213",
+    "audience": "Uzi 1"
   },
   "302": {
     "id": "302",
-    "trigger": "IP inbound selected",
+    "trigger": "Approaching or passing IP outbound",
     "speaker": "Overlord",
     "net": "Button 5",
     "mhz": [
@@ -366,11 +392,12 @@
     "asset": "S302.ogg",
     "duration": 3.966,
     "samples": 174886,
-    "sha256": "8e3b65ea1ac6d120e5557f346e68d1ad4c1bea737fcad6a2093160a9355836f9"
+    "sha256": "8e3b65ea1ac6d120e5557f346e68d1ad4c1bea737fcad6a2093160a9355836f9",
+    "audience": "Uzi 1"
   },
   "309": {
     "id": "309",
-    "trigger": "Twenty seconds after the Miller time call or detected final release, while awaiting results",
+    "trigger": "Wait more than 20 s after last release and 5 s after impact, or await timeout or return",
     "speaker": "Overlord",
     "net": "Button 5",
     "mhz": [
@@ -382,11 +409,12 @@
     "asset": "S309.ogg",
     "duration": 2.605,
     "samples": 114870,
-    "sha256": "a385a570d013973922348050bf9526ec8cb0a5268c1e0fa58bb184335ae33832"
+    "sha256": "a385a570d013973922348050bf9526ec8cb0a5268c1e0fa58bb184335ae33832",
+    "audience": "Uzi 1"
   },
   "311": {
     "id": "311",
-    "trigger": "Lead reports YORKTOWN, BUNKER HILL or GOLIAD",
+    "trigger": "Receipt of crew report, before abort or recovery",
     "speaker": "Overlord",
     "net": "Button 5",
     "mhz": [
@@ -398,11 +426,12 @@
     "asset": "S311.ogg",
     "duration": 2.41,
     "samples": 106246,
-    "sha256": "7da73aef846d2667e63f84c6ba5f2a730c9d5cc298c28880aea57502dd8d3010"
+    "sha256": "7da73aef846d2667e63f84c6ba5f2a730c9d5cc298c28880aea57502dd8d3010",
+    "audience": "Uzi 1"
   },
   "400": {
     "id": "400",
-    "trigger": "90 s after the first recorded impact, Guard only",
+    "trigger": "90 s after the first recorded impact, audio only",
     "speaker": "Syrian controller",
     "net": "Guard, 243.0",
     "mhz": [
@@ -414,7 +443,8 @@
     "asset": "S400.ogg",
     "duration": 4.569,
     "samples": 201462,
-    "sha256": "5a0f111a568887a607eb40b57bdc8811830a9bf7805f22f9ef0f820b704c64fa"
+    "sha256": "5a0f111a568887a607eb40b57bdc8811830a9bf7805f22f9ef0f820b704c64fa",
+    "audience": "Uzi 1"
   },
   "402": {
     "id": "402",
@@ -425,14 +455,17 @@
       255.0
     ],
     "priority": "urgent",
-    "delivery": "text only",
-    "caption": "Uzi one-one, Overlord. Pop-up group south of ROCK, tracking north. Declare via flight menu.",
-    "asset": null,
-    "duration": 4.0
+    "delivery": "audio with optional caption",
+    "caption": "Uzi one-one, Overlord. Pop-up group south of ROCK, tracking north. Stand by for identification.",
+    "asset": "S402.ogg",
+    "duration": 5.638,
+    "sha256": "ff802460e58b118d0d700bd4fc1b9468d887589af76b7081f52fbbf7f118370c",
+    "samples": 248630,
+    "audience": "Uzi 1"
   },
   "404": {
     "id": "404",
-    "trigger": "Lead selects Declare group while the contact is active",
+    "trigger": "After contact warning if the group remains active",
     "speaker": "Overlord",
     "net": "Button 5",
     "mhz": [
@@ -444,7 +477,8 @@
     "asset": "S404.ogg",
     "duration": 5.203,
     "samples": 229446,
-    "sha256": "91659ab0585ec17eea8c03cb6fb4e647462eb5fd4a6fb7195578f60e06a349bd"
+    "sha256": "91659ab0585ec17eea8c03cb6fb4e647462eb5fd4a6fb7195578f60e06a349bd",
+    "audience": "Uzi 1"
   },
   "405": {
     "id": "405",
@@ -460,7 +494,8 @@
     "asset": "S405.ogg",
     "duration": 3.108,
     "samples": 137046,
-    "sha256": "e1bf8363ae725f9dd96834d3c0314acdc04180163dc9209f71c33f0ca651aeca"
+    "sha256": "e1bf8363ae725f9dd96834d3c0314acdc04180163dc9209f71c33f0ca651aeca",
+    "audience": "Uzi 1"
   },
   "406": {
     "id": "406",
@@ -476,7 +511,8 @@
     "asset": "S406.ogg",
     "duration": 3.399,
     "samples": 149894,
-    "sha256": "3474829916f1c5c2b8f3667fc602f98a1406a26786659dcde4564db95cf7529f"
+    "sha256": "3474829916f1c5c2b8f3667fc602f98a1406a26786659dcde4564db95cf7529f",
+    "audience": "Uzi 1"
   },
   "408": {
     "id": "408",
@@ -487,10 +523,13 @@
       255.0
     ],
     "priority": "urgent",
-    "delivery": "text only",
+    "delivery": "audio with optional caption",
     "caption": "Uzi one-one, Overlord. Threat group south of ROCK, hostile.",
-    "asset": null,
-    "duration": 4.0
+    "asset": "S408.ogg",
+    "duration": 3.815,
+    "sha256": "63f95f4362c9c302a082a4b8a3fd2cd7a8ba2f6178f91444929051afa89bfec8",
+    "samples": 168198,
+    "audience": "Uzi 1"
   },
   "411": {
     "id": "411",
@@ -507,7 +546,8 @@
     "duration": 1.971,
     "samples": 86886,
     "sha256": "8106bcb3aa41a390972fb71b6264a1d2fbfb2454521e71cef54c5d7253d54f59",
-    "sameAs": "213"
+    "sameAs": "213",
+    "audience": "Uzi 1"
   },
   "411A": {
     "id": "411A",
@@ -523,7 +563,8 @@
     "asset": "S411A.ogg",
     "duration": 3.966,
     "samples": 174886,
-    "sha256": "6e27991323e73c4476f3f6681058cc7165bd30e53c6ec45a4bdccdb0b2c05e25"
+    "sha256": "6e27991323e73c4476f3f6681058cc7165bd30e53c6ec45a4bdccdb0b2c05e25",
+    "audience": "Uzi 1"
   },
   "401": {
     "id": "401",
@@ -539,7 +580,8 @@
     "asset": "S401.ogg",
     "duration": 4.852,
     "samples": 213958,
-    "sha256": "1499e3bc620a3fb9d60633f249646eaf6c19eee9c794a3598bd230ec9c5c1ed9"
+    "sha256": "1499e3bc620a3fb9d60633f249646eaf6c19eee9c794a3598bd230ec9c5c1ed9",
+    "audience": "Uzi 1"
   },
   "413A": {
     "id": "413A",
@@ -555,7 +597,8 @@
     "asset": "S413A.ogg",
     "duration": 1.975,
     "samples": 87062,
-    "sha256": "6ee01aa86b1f42f3f56b661226bbc54030d6cbfd5b37c9d01db41d216c2e8ee5"
+    "sha256": "6ee01aa86b1f42f3f56b661226bbc54030d6cbfd5b37c9d01db41d216c2e8ee5",
+    "audience": "Uzi 1"
   },
   "412": {
     "id": "412",
@@ -571,7 +614,8 @@
     "asset": "S412.ogg",
     "duration": 4.481,
     "samples": 197590,
-    "sha256": "b909f54f582ddbcbac3a04f0934f9a12f8945e38322310baca270a1fc6c9132a"
+    "sha256": "b909f54f582ddbcbac3a04f0934f9a12f8945e38322310baca270a1fc6c9132a",
+    "audience": "Uzi 1"
   },
   "413B": {
     "id": "413B",
@@ -582,10 +626,13 @@
       255.0
     ],
     "priority": "urgent",
-    "delivery": "text only",
+    "delivery": "audio with optional caption",
     "caption": "Uzi one-one, Overlord, pop-up threat. SA-6 active north of your track.",
-    "asset": null,
-    "duration": 4.0
+    "asset": "S413B.ogg",
+    "duration": 4.333,
+    "sha256": "f54fdc4abf867312a576007ac76863ba9ea665f1aa8de3dae875201bf5395dc0",
+    "samples": 191078,
+    "audience": "Uzi 1"
   },
   "413C": {
     "id": "413C",
@@ -601,11 +648,12 @@
     "asset": "S413C.ogg",
     "duration": 6.672,
     "samples": 294214,
-    "sha256": "23258bc0b6c5b72237e1fdc03a99e358b60ffa2f8bc5055463d0cc2a127e190f"
+    "sha256": "23258bc0b6c5b72237e1fdc03a99e358b60ffa2f8bc5055463d0cc2a127e190f",
+    "audience": "Uzi 1"
   },
   "501": {
     "id": "501",
-    "trigger": "Feet wet selected at PLYMOUTH",
+    "trigger": "Recovery handoff after actual return progress",
     "speaker": "Overlord",
     "net": "Button 5",
     "mhz": [
@@ -617,11 +665,12 @@
     "asset": "S501.ogg",
     "duration": 3.922,
     "samples": 172950,
-    "sha256": "a6d06c7e60c055ce1922e5bbddf40b0f6206d1fa72b43b852bc438c68934ac80"
+    "sha256": "a6d06c7e60c055ce1922e5bbddf40b0f6206d1fa72b43b852bc438c68934ac80",
+    "audience": "Uzi 1"
   },
   "503": {
     "id": "503",
-    "trigger": "Red Crown inbound selected",
+    "trigger": "Recovery handoff after actual return progress",
     "speaker": "Red Crown",
     "net": "Button 4",
     "mhz": [
@@ -633,11 +682,12 @@
     "asset": "S503.ogg",
     "duration": 4.932,
     "samples": 217478,
-    "sha256": "42e96730cb2cc4054f40eae345396b3af4541ea9a44776e65de74399bce6883b"
+    "sha256": "42e96730cb2cc4054f40eae345396b3af4541ea9a44776e65de74399bce6883b",
+    "audience": "Uzi 1"
   },
   "505": {
     "id": "505",
-    "trigger": "Strike inbound selected",
+    "trigger": "Recovery handoff after actual return progress",
     "speaker": "Strike",
     "net": "Button 3",
     "mhz": [
@@ -649,11 +699,12 @@
     "asset": "S505.ogg",
     "duration": 4.613,
     "samples": 203398,
-    "sha256": "c1c332734d9c28be6bb3706ca49f85f95f7111fa839cf77bf95101b559c09fc5"
+    "sha256": "c1c332734d9c28be6bb3706ca49f85f95f7111fa839cf77bf95101b559c09fc5",
+    "audience": "Uzi 1"
   },
   "512": {
     "id": "512",
-    "trigger": "All three player jets aboard for at least six seconds",
+    "trigger": "Verified team recovery, non-aborted flight",
     "speaker": "Air Boss",
     "net": "Button 1",
     "mhz": [
@@ -665,6 +716,7 @@
     "asset": "S512.ogg",
     "duration": 3.679,
     "samples": 162214,
-    "sha256": "7834a0e6eaaa1da4d553fc315d96099983aef187aa77bd5aa0c14879ca43e9dd"
+    "sha256": "7834a0e6eaaa1da4d553fc315d96099983aef187aa77bd5aa0c14879ca43e9dd",
+    "audience": "Uzi 1"
   }
 }

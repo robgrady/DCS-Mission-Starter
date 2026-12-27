@@ -1,6 +1,6 @@
 # Chart sources · Uzi 1
 
-The maps, stand diagrams and flight plans in **Syria Carrier Strike 0.2.1** depict a fictional 2005 exercise. Modern geographic data provide the backdrop. Use the sheets for simulation only.
+The maps, stand diagrams and flight plans in **Syria Carrier Strike 0.4.0** depict a fictional 2005 exercise. Modern geographic data provide the backdrop. Use the sheets for simulation only.
 
 | Element | Source and interpretation |
 | --- | --- |

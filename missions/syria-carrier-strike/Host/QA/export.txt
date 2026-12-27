@@ -1,0 +1,4 @@
+Chrome export. Changed members ['l10n/DEFAULT/S402.ogg']
+Native goals, flight settings, eight cockpit cards, three DTCs and all other audio unchanged.
+Offline export test. Editing one reused clip updates exactly the three linked captions and durations: ['213', '216', '411']
+No generated test take or test revision is included in the release.

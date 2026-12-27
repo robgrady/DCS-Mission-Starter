@@ -17,7 +17,7 @@ local function eq(a,b,why) if a~=b then error((why or 'value')..' expected '..to
 local function called(s,key,count) eq(s:count(key),count or 1,'cue '..key) end
 local function flag(s,id,n) eq(s.env.trigger.misc.getUserFlag(id),n or 1,'flag '..id) end
 local function new()
-  local s=Sim:new(M,'runlogic.lua');worlds[#worlds+1]=s;return s
+  local s=Sim:new(M,'runlogic.lua',0,true);worlds[#worlds+1]=s;return s
 end
 local function flight()
    local s=new()
@@ -75,7 +75,7 @@ test('late group, wing joins, reconnect and simultaneous duplicate ignored',func
    s:press('Flight status');s:advance(1);assert(s:said('Red Crown'))
 end)
 test('departure check-ins, fixed PUSH gate, staggered warnings and inbound menus',function()
-   local s=flight();s:run(1200)
+   local s=flight();fly(s,1);s:run(1200)
    for _,name in ipairs({'Depart 101','Depart 102','Depart 103','Flight joined','Strike .*outbound','Red Crown .*outbound','Overlord .*check'}) do
       s:press(name);s:advance(6)
    end
@@ -192,12 +192,12 @@ test('first Hill shot gates late warning and a single shutdown, no re-arm',funct
    s:move('Uzi 1',hill,7400,0,-160);s:advance(12)
    local g=s.groups.Hill
    eq(g.c.on,true);flag(s,7106);flag(s,7107,0)
-   assert(not s:said('pop%-up threat'))
+   called(s,'413B',0)
    local at=s.t
    s:shot(s.units['Hill-2'],'SA6',1);eq(g.c.opts[0],4);flag(s,7107)
    s:advance(2);s:shot(s.units['Hill-2'],'SA6',1)
-   s:advance(2);assert(not s:said('pop%-up threat'))
-   s:advance(3);local warning=assert(s:said('pop%-up threat'))
+   s:advance(2);called(s,'413B',0)
+   s:advance(3);called(s,'413B');local _,warning=s:count('413B')
    assert(warning-at>=5 and warning-at<=7);eq(g.c.on,true)
    s:advance(6);eq(g.c.on,false);flag(s,7108)
    s:advance(8);called(s,'413C')
@@ -217,17 +217,17 @@ test('contact requires airborne northbound group, declaration and crew response'
    local loc={x=rock.x-50*1852,z=rock.z}
    s:move('South',loc,4420,-100,0);s:advance(7);assert(not s:find('Declare group'))
    s:move('South',loc,4420,100,0);s:advance(6);assert(s:find('Declare group'))
-   assert(s:said('pop%-up group'));flag(s,7103,0)
+   called(s,'402');flag(s,7103,0)
    s:press('Declare group');s:advance(3)
    called(s,'404');assert(s.groups.South.c.opts[0]~=2)
    s:advance(15);eq(s.groups.South.c.opts[0],2);called(s,'405');called(s,'406')
    s:move('South',{x=rock.x-35*1852,z=rock.z},4300,100,0);s:advance(5)
-   assert(s:said('Threat group'))
+   called(s,'408')
    s.units['South-1']:destroy();s:advance(8);called(s,'411A',0)
    s.units['South-2']:destroy();s:advance(15);called(s,'411A')
 end)
 test('destroyed stand counts once across kill and dead events',function()
-   local s=flight();local u=s.units['Stand 25']
+   local s=flight();bomb(s);local u=s.units['Stand 25']
    s:event('KILL',s.uzi[1],{target=u});s:event('DEAD',u);s:advance(5)
    flag(s,7112,1)
    local n=0;for _,row in ipairs(s.trace) do if row.explosion then n=n+1 end end;eq(n,1)
@@ -235,9 +235,14 @@ end)
 test('first declaration completes before AI receives permission',function()
    local s=flight();bomb(s);s:advance(130)
    s:move('South',{x=rock.x-50*1852,z=rock.z},4450,140,20)
-   s:advance(1);s:press('Declare group');s:advance(5)
+   s:advance(1);s:press('Declare group')
+  local _,heard=s:count('402')
+  assert(heard)
+  s:run(heard+sheet['402'].duration+.54)
+  called(s,'404',0);assert(s.groups.South.c.opts[0]~=2)
+  s:advance(1.1)
    local count,start=s:count('404');eq(count,1)
-   assert(s.groups.South.c.opts[0]~=2 or s.t-start>=4.35,'permission before 404 playback finished')
+   assert(s.groups.South.c.opts[0]~=2 or s.t-start>=sheet['404'].duration,'permission before 404 playback finished')
 end)
 test('aborted flights do not trigger strike timeline again after restart',function()
    local s=flight();bomb(s);s:press('ALAMO .*abort');s:press('Confirm ALAMO')
@@ -279,7 +284,7 @@ test('direct HIT with expired weapon starts the timeline once',function()
 end)
 test('on-time launch, three-frequency warning, clock and cruiser task',function()
   local s=flight()
-  s:run(1739);eq(#s.groups.Cruiser.c.tasks,0);called(s,'102',0)
+  fly(s,1);s:run(1739);eq(#s.groups.Cruiser.c.tasks,0);called(s,'102',0)
   s:run(1740);called(s,'206A')
   eq(s.groups.Cruiser.c.tasks[1].id,'FireAtPoint')
   s:shot(s.units.Cruiser,'BGM-109B',1);s:advance(3)
@@ -292,13 +297,17 @@ test('on-time launch, three-frequency warning, clock and cruiser task',function(
   end
   s:run(1800);assert(s:said('06:10   /   PUSH'))
 end)
-test('held 212A/212B text remains visible without subtitles, routine audio remains scheduled',function()
+test('captions off still dispatches both new north calls and the routine checks',function()
   local s=flight();s:press('Captions off')
   s:move('Kartal 1',fix(4),3500)
   fly(s,3);s:advance(118);assert(not s:said('Unknown group'))
-  s:advance(7);local t=s:said('Unknown group');assert(t,'held 212A text')
-  s:advance(65);assert(not s:said('Turkish'))
-  s:advance(10);assert(math.abs(s:said('Turkish')-t-75)<=1,'false alarm exceeds one tick of 75s')
+  s:advance(7);called(s,'212A');local _,t=s:count('212A')
+  s:advance(65);called(s,'212B',0)
+  s:advance(10);called(s,'212B');local _,t2=s:count('212B')
+  assert(math.abs(t2-t-75)<=1,'false alarm exceeds one tick of 75s')
+  for _,m in ipairs(s.messages) do
+    for _,id in ipairs({'212A','212B'}) do assert(not m.text:find(sheet[id].caption,1,true)) end
+  end
   fly(s,4);s:advance(8);fly(s,5);s:advance(8);called(s,'213',2)
   assert(not s:said('picture clean'));assert(s:find('Captions on'))
 end)
@@ -309,7 +318,7 @@ test('turning off captions leaves guard on the radio and replay disabled for gua
 end)
 test('no friendly false alarm if Kartal remains on deck',function()
   local s=flight();fly(s,3);s:advance(220)
-  assert(not s:said('Unknown group'));assert(not s:said('Turkish'))
+  called(s,'212A',0);called(s,'212B',0)
 end)
 test('abort between declaration and permission suppresses delayed ROE',function()
   local s=flight();bomb(s);s:advance(130)
@@ -481,7 +490,7 @@ test('all expected radio calls reachable, correctly routed and without same-chan
   for k in pairs(cues) do if not seen[k] then missing[#missing+1]=k end end
   assert(#missing==0,'missing cues '..table.concat(missing,', '))
   local function count(t) local n=0;for _ in pairs(t)do n=n+1 end;return n end
-  eq(count(assets),35);eq(count(seen),42)
+  eq(count(assets),40);eq(count(seen),42)
 end)
 print(string.format('TOTAL %d passed, %d failed',pass,fail))
 if fail>0 or pass~=39 then os.exit(1) end

@@ -1,6 +1,6 @@
-# Carrier integration · host notes · v0.2.1
+# Carrier integration · host notes · v0.4.0
 
-For the fictional Syria exercise. These notes include events that crews discover in flight. See the [host test card](./QA/README.md) for verification steps.
+For the fictional Syria exercise. These notes include events that crews discover in flight. See the [host test card](./QA/MULTIPLAYER.md) for verification steps.
 
 ## Clock and assignments
 
@@ -10,7 +10,7 @@ The mission starts at 05:40 local. Roosevelt steams at 15 kt on 270° grid. The 
 | --- | --- | --- |
 | 05:40 | Roosevelt | CVN_71 on 305 MHz AM. TACAN 71X TR, ICLS 1, Link 4 on 336 MHz, ACLS activated. No automatic landing is assumed. |
 | 05:40 | Plane Guard | SH-60B side 615 airborne, following the ship to starboard. A parallel route backs up the Follow task. |
-| 05:45 | Overlord 1 | Hawkeye catapult start. Native AWACS and EPLRS, radio silence selected so the authored calls own 255 MHz. Check the effect on the player's native radio menu. |
+| 05:45 | Overlord 1 | Hawkeye scheduled for launch. Native AWACS and EPLRS enabled. Request a picture on 255.000 AM after launch. |
 | 05:49 | Arco 1 | S-3B tanker catapult start. Racetrack north of the group at 10,000 ft and 280 kt TAS. TACAN 54Y ARC, 254 MHz. |
 | 05:55 | Colt 1 | Two Hornets, up to 10 minutes assigned to the tanker task, then FL300 on a 45-minute CAP orbit. Engagement is restricted to a local 12 NM game zone. |
 | 06:00 | Uzi 1 | Three cold clients. Catapults 1, 2, 1 are the planned order. Follow the simulator deck director if assigned differently. |
@@ -27,13 +27,13 @@ The clock values for AI deck starts are activation times. Deck traffic, tanking 
 
 ## Evidence and test card
 
-DKS read-only lookups accepted all occupied Hornet stations on Colt and Dodge with no reported conflicts. Computed full-fuel gross weights were 45,902 and 45,662 lb respectively. The DKS terrain lookup returned zero elevation at 56 samples along the moving tracks and two anchorages. That result cannot establish DCS water depth. The Python assembly check passed 102 assertions including a minimum 13.5 m center separation for parked aircraft. This is an object placement check. Folded wings, rotors and actual taxi clearance require the simulator.
+Earlier DKS read-only lookups accepted all occupied Hornet stations on Colt and Dodge with no reported conflicts. Computed full-fuel gross weights were 45,902 and 45,662 lb respectively. The DKS terrain lookup returned zero elevation at 56 samples along the moving tracks and two anchorages. That result cannot establish DCS water depth. The earlier Python assembly check passed 102 assertions including a minimum 13.5 m center separation for parked aircraft. This is an object placement check. Folded wings, rotors and actual taxi clearance require the simulator.
 
 | Test | Pass condition |
 | --- | --- |
 | Three cold joins | Join once with the server paused and again in reverse order after unpausing. All three get unobstructed taxi paths. Confirm all pilots and any human RIOs can hear the same transmissions. |
 | Deck sequence | Observe both support aircraft, both Colt jets and both Dodge jets launching. No hangar hold or launch conflict blocks Uzi. Check the starboard helo for drift. |
-| Support | Receive 71X and 54Y separately. Check ARCO tanker contact, Colt orbit timing and Overlord voice timing. Confirm no unwanted native E-2 calls. |
+| Support | Receive 71X and 54Y separately. Check ARCO tanker contact, Colt orbit timing and Overlord voice timing. Check for a native answer and note any overlap with the scripted voice. |
 | Recovery | Fly a normal recovery and a bolter. Confirm the ship remains underway and the landing lane and exit stay clear through all three recoveries. |
 | Host instrumentation | Record takeoff times, controller events and actual radio reception in a server run. Use the first flight and the recording to qualify the remaining voice lines. |
 
