@@ -2,8 +2,8 @@
 fastapi==0.139.0
 mcp==2.3.0
 uvicorn[standard]==0.46.0
-python-multipart==0.0.20
-pillow==12.2.0
+python-multipart==0.0.37
+pillow==13.0.0
 
 # pydcs is VENDORED in vendor/dcs (server/app.py adds it to sys.path) because
 # PyPI 0.15.0 lacks F-4E-45MC and current units. No pip install needed.

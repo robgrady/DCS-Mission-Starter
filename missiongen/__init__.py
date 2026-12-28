@@ -1,4 +1,4 @@
-__version__ = "2.9.4"
+__version__ = "2.9.5"
 
 # Preflight: vendored pydcs imports pyproj at import time (terrain projections).
 # Fail with instructions instead of a bare ModuleNotFoundError deep in pydcs.
