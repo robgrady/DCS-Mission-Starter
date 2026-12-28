@@ -1,0 +1,18 @@
+Syria-Carrier-Strike-0.6.1-Duo.miz SHA-256 63e4c269e188415ca7deaa5e4c253242fc01a88bcc458cefdab780d224d2a48e
+Letter pages, exercise markings, spoiler exclusions, 9 indexed links, 13 return links and 7B verified
+8 × 1224 by 1584 cockpit images match rendered brief pp 7–14 and separate kneeboard PDF
+13 planned fixes and times align with DKS. Maximum rounding delta 0.514 m. 12 stand entries within 0.056 m of DKS parking catalog. All radio presets present.
+Mission readback matched 13 route points, altitudes, clock, flight identity, DTC names, both radio banks, aircraft folder and images.
+PASS 0.6.1 crew release, local links, variants, handoffs, flight and radio data, cartridge names, scoring, setup and archive images. In-sim testing pending.
+Syria-Carrier-Strike-0.6.1-Solo.miz SHA-256 f9b4e2ce1c52e9e00ed88518f9ba09242fbc323fb146a49be60daacf397e5132
+Letter pages, exercise markings, spoiler exclusions, 9 indexed links, 13 return links and 7B verified
+8 × 1224 by 1584 cockpit images match rendered brief pp 7–14 and separate kneeboard PDF
+13 planned fixes and times align with DKS. Maximum rounding delta 0.514 m. 12 stand entries within 0.056 m of DKS parking catalog. All radio presets present.
+Mission readback matched 13 route points, altitudes, clock, flight identity, DTC names, both radio banks, aircraft folder and images.
+PASS 0.6.1 crew release, local links, variants, handoffs, flight and radio data, cartridge names, scoring, setup and archive images. In-sim testing pending.
+Syria-Carrier-Strike-0.6.1.miz SHA-256 1afe8c7cedae7e4c0b0683a015399acbb45d079963918e6fe40e26a8dda8de1b
+Letter pages, exercise markings, spoiler exclusions, 9 indexed links, 13 return links and 7B verified
+8 × 1224 by 1584 cockpit images match rendered brief pp 7–14 and separate kneeboard PDF
+13 planned fixes and times align with DKS. Maximum rounding delta 0.514 m. 12 stand entries within 0.056 m of DKS parking catalog. All radio presets present.
+Mission readback matched 13 route points, altitudes, clock, flight identity, DTC names, both radio banks, aircraft folder and images.
+PASS 0.6.1 crew release, local links, variants, handoffs, flight and radio data, cartridge names, scoring, setup and archive images. In-sim testing pending.

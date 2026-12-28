@@ -1,0 +1,3 @@
+PASS delayed approach 8 s moves the transfer to 1269 s. No change until progress.
+PASS delayed approach 33 s moves the transfer to 1294 s. No change until progress.
+PASS an abort cancels the pending transfer and keeps the recovery.

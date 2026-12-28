@@ -1,23 +1,29 @@
-# Syria Carrier Strike v0.4.0 · Uzi 1
+# Syria Carrier Strike v0.6.1 · Uzi 1
 
-[Open the flight brief](Crew/Uzi-Flight-Brief.pdf) · [Get the mission](Syria-Carrier-Strike-0.4.0.miz) · [Share the crew kit](Uzi-Crew-0.4.0.zip)
+**Flying alone?** [Download Solo](https://github.com/robgrady/DCS-Mission-Starter/releases/download/syria-carrier-strike-v0.6.1/Syria-Carrier-Strike-0.6.1-Solo.miz) and [open the flight guide](Crew/Uzi-Flight-Brief.pdf). The two wingmen fly under AI control.
 
-Host the supplied .miz in DCS World. Pick a blue Uzi Tomcat before unpausing. Allow roughly 85 to 90 minutes for a cold start, launch, flight and recovery. The fictional exercise uses Syria, Supercarrier and the Heatblur F-14B(U). The mission carries all of its audio, eight cockpit cards and three cartridges. The separate crew kit contains the guide, kneeboards, launch preview and reference files. No Studio installation is needed to fly.
+Launch cold from USS Theodore Roosevelt and recover aboard the moving ship. Allow about 90 minutes. This fictional 23 September 2005 scenario requires DCS Syria, Supercarrier and Heatblur F-14B(U).
 
-![The flight packet and charts](Crew/Uzi-Preview.png)
+| Pilots | Mission file | Crew |
+| --- | --- | --- |
+| 1 | [Solo](Syria-Carrier-Strike-0.6.1-Solo.miz) | 101 plus two AI wingmen |
+| 2 | [Duo](Syria-Carrier-Strike-0.6.1-Duo.miz) | 101 and 102 plus one AI wingman |
+| 3 | [Co-op](Syria-Carrier-Strike-0.6.1.miz) | 101, 102 and 103 |
 
-**First time flying this version?** Ignore the old check-in steps. The scripted calls follow your flight. The Uzi 1 menu under F10 → Other gives current instructions, a replay of a recent relevant call and the two-step ALAMO option. For live E-2 service, check that Overlord is airborne, select preset 05 on 255.000 AM and send an AWACS request using that radio.
+Count pilot seats. A human RIO shares a jet. Select all participating seats before unpausing. Each mission includes the 74 radio recordings, eight cockpit cards and three cartridges. No separate audio installation is needed.
 
-[Read the crew notes](Crew/README.md) · [Host notes with spoilers](Host/README.md) · [DCS test card](Host/QA/MULTIPLAYER.md)
+[All downloads](https://github.com/robgrady/DCS-Mission-Starter/releases/tag/syria-carrier-strike-v0.6.1) · [Crew packet](Uzi-Crew-0.6.1.zip) · [Setup](Crew/README.md) · [Kneeboards](Crew/Uzi-Kneeboards.pdf) · [Intelligence brief](Crew/Uzi-Intel-Brief.pdf)
 
-**Fly the supplied .miz.** The [DKS editor export](Host/DKS-export.md) has differences that can affect loading and flight. The original here retains the corrected callsigns, deck headings, radio presets and resource keys.
+![Brief, chart and cockpit cards](Crew/Uzi-Preview.png)
 
-[Eight cockpit cards](Crew/Uzi-Kneeboards.pdf) · [Intelligence brief](Crew/Uzi-Intel-Brief.pdf) · [Cartridges](Crew/DTC/) · [Listen to launch and check-in](Crew/Uzi-Launch-and-Check-in.mp3)
+## First flight
 
-## For the host · spoilers
+Keep automatic audio for the first run. Open **F10 → Other → Uzi 1 → Current instructions** to check your next step. **Say again** repeats a recent relevant call. Allow the aircraft to reach the next handoff point before expecting a new controller.
 
-[Full radio kit](Uzi-Radio-0.4.0.zip) · [Cue sheet and recordings](Host/Audio/README.md) · [Carrier sequence](Host/NAVY.md) · [Checksums](SHA256SUMS)
+## Host review · spoilers
 
-All 66 offline checks and ten Studio rehearsals passed. In-cockpit and multiplayer confirmation is pending.
+[Flight test card](Host/Uzi-Flight-Test-0.6.1.pdf) · [Radio walkthrough](Host/Uzi-Radio-Test-0.6.1.html) · [Recordings and transcripts](Host/Audio/README.md) · [Radio kit](Uzi-Radio-0.6.1.zip) · [Offline verification](Host/QA/README.md) · [Checksums](SHA256SUMS)
 
-Dash-One Media · SimTeam · Fictional simulation exercise
+Download the HTML walkthrough and open it locally. Test the optional tuned mode on a second flight. The first human cockpit and hosted multiplayer checks for this build are still pending.
+
+Dash-One Media · SimTeam · Fictional exercise for simulation only

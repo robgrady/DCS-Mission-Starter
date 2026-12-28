@@ -1,0 +1,28 @@
+Syria Carrier Strike 0.6.1 · independent simulated multiplayer checks
+
+Syria-Carrier-Strike-0.6.1-Solo.miz f9b4e2ce1c52e9e00ed88518f9ba09242fbc323fb146a49be60daacf397e5132
+Syria-Carrier-Strike-0.6.1-Duo.miz 63e4c269e188415ca7deaa5e4c253242fc01a88bcc458cefdab780d224d2a48e
+Syria-Carrier-Strike-0.6.1.miz 1afe8c7cedae7e4c0b0683a015399acbb45d079963918e6fe40e26a8dda8de1b
+
+PASS	occupancy transition	leave	1	400B=1	501=0
+PASS	occupancy transition	leave	2	400B=1	501=0
+PASS	occupancy transition	leave	3	400B=1	501=0
+PASS	occupancy transition	deck	1	400B=1	501=0
+PASS	occupancy transition	deck	2	400B=1	501=0
+PASS	occupancy transition	deck	3	400B=1	501=0
+PASS	occupancy transition	relaunch	1	400B=1	501=0
+PASS	occupancy transition	relaunch	2	400B=1	501=0
+PASS	occupancy transition	relaunch	3	400B=1	501=0
+PASS	ALAMO suppression	88
+PASS	ALAMO suppression	91
+PASS	ALAMO suppression	97
+PASS	ALAMO suppression	101
+PASS	ALAMO suppression	106
+PASS	ALAMO suppression	111
+PASS	ALAMO suppression	151
+PASS	empty flight and late rejoin	95
+PASS	empty flight and late rejoin	101
+PASS	empty flight and late rejoin	107
+PASS	empty flight and late rejoin	125
+
+Timing offsets are seconds after observed impact. Automatic delivery to Uzi 1 with the Lua test double and all three pilot seats occupied before the test. Slot numbers 1–3 are 101–103. Departure, cold rejoin and relaunch tests hold two other jets over Tabqa and expect one 400B and no 501. The abort and full disconnect tests expect no additional 400-series dispatch after the event. No DCS host, client or dedicated-server build or independent human seat was tested.

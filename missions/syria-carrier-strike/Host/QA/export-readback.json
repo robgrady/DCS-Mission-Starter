@@ -1,0 +1,69 @@
+{
+  "exports": {
+    "Coop": {
+      "source": "1afe8c7cedae7e4c0b0683a015399acbb45d079963918e6fe40e26a8dda8de1b",
+      "slots": [
+        "Client",
+        "Client",
+        "Client"
+      ],
+      "clean": {
+        "sha256": "1afe8c7cedae7e4c0b0683a015399acbb45d079963918e6fe40e26a8dda8de1b",
+        "changed": []
+      },
+      "edited": {
+        "sha256": "75920e9100b59329acb56782c39db5af04c792ffede446f4a48327efbf853af9",
+        "changed": [
+          "l10n/DEFAULT/S209.ogg",
+          "l10n/DEFAULT/Uzi.lua"
+        ]
+      }
+    },
+    "Solo": {
+      "source": "f9b4e2ce1c52e9e00ed88518f9ba09242fbc323fb146a49be60daacf397e5132",
+      "slots": [
+        "Player",
+        "AI",
+        "AI"
+      ],
+      "clean": {
+        "sha256": "f9b4e2ce1c52e9e00ed88518f9ba09242fbc323fb146a49be60daacf397e5132",
+        "changed": []
+      },
+      "edited": {
+        "sha256": "4e77276089d8dda8d14958c328333297f694f3653995dae4f03dee43d16ec563",
+        "changed": [
+          "l10n/DEFAULT/S209.ogg",
+          "l10n/DEFAULT/Uzi.lua"
+        ]
+      }
+    },
+    "Duo": {
+      "source": "63e4c269e188415ca7deaa5e4c253242fc01a88bcc458cefdab780d224d2a48e",
+      "slots": [
+        "Client",
+        "Client",
+        "AI"
+      ],
+      "clean": {
+        "sha256": "63e4c269e188415ca7deaa5e4c253242fc01a88bcc458cefdab780d224d2a48e",
+        "changed": []
+      },
+      "edited": {
+        "sha256": "7445b4e2ff625c8809518093632e81f42955f1677500ab3319f6081c824f9f4d",
+        "changed": [
+          "l10n/DEFAULT/S209.ogg",
+          "l10n/DEFAULT/Uzi.lua"
+        ]
+      }
+    }
+  },
+  "trace": "4d6255134adaae9bc81f94970ed81cc67449fc485ad35334a0e819f8175ea41d",
+  "cases": 19,
+  "dispatches": 744,
+  "linked": [
+    "213",
+    "216",
+    "411"
+  ]
+}

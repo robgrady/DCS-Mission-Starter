@@ -1,4 +1,0 @@
-Letter pages, exercise markings, spoiler exclusions, 9 indexed links, 13 return links and 7B verified
-8 × 1224 by 1584 cockpit images match rendered brief pp 7–14 and separate kneeboard PDF
-13 planned fixes and times align with DKS. Maximum rounding delta 0.514 m. 12 stand entries within 0.056 m of DKS parking catalog. All radio presets present.
-Mission readback matched 13 route points, altitudes, clock, flight identity, DTC names, both radio banks, aircraft folder and images.

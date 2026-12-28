@@ -1,0 +1,101 @@
+{
+  "normal": {
+    "label": "Full flight · Mixed",
+    "variant": "Coop",
+    "note": "Three crews. A Guard warning and open microphone precede a fighter challenge. All objectives and verified traps."
+  },
+  "solo": {
+    "label": "Solo · Coffee on Uzi",
+    "variant": "Solo",
+    "note": "101 plus two AI seats. Four simulated credits. Mixed return."
+  },
+  "duo": {
+    "label": "Duo · Eight confirmed",
+    "variant": "Duo",
+    "note": "101 and 102 plus an AI seat. Eight credits and a coastal return."
+  },
+  "tuned": {
+    "label": "Tuned radio · Check in",
+    "variant": "Solo",
+    "tuned": true,
+    "note": "Wrong preset first, then all six confirmations. AM dispatch only. Reception is simulated."
+  },
+  "unknown": {
+    "label": "Unconfirmed · Air only",
+    "variant": "Solo",
+    "note": "No terminal observation. Cover continues. No Guard claim."
+  },
+  "dry": {
+    "label": "Dry pass · Coast only",
+    "variant": "Solo",
+    "note": "No release. Turn west and listen for Colt. Coast can still react."
+  },
+  "zero": {
+    "label": "Impact · No confirmed damage",
+    "variant": "Coop",
+    "note": "Impact observed, no credited objects. GOLIAD and safe return."
+  },
+  "delayed": {
+    "label": "Late launch · Held on deck",
+    "variant": "Coop",
+    "note": "Condensed test. Join at WP 01 after PUSH."
+  },
+  "late": {
+    "label": "Late join · Two pilots",
+    "variant": "Coop",
+    "note": "Condensed test. Empty server past PUSH, two clients join."
+  },
+  "abort": {
+    "label": "ALAMO · Early return",
+    "variant": "Coop",
+    "note": "Condensed test. Confirmed abort before the planned PUSH."
+  },
+  "miss": {
+    "label": "Dry pass · Three clients",
+    "variant": "Coop",
+    "note": "Condensed test. Skipped fixes and a dry return."
+  },
+  "partial": {
+    "label": "Partial · Three objects",
+    "variant": "Coop",
+    "note": "Condensed test. Duplicate alerts do not add points."
+  },
+  "unsupported": {
+    "label": "Solo client · Lost support",
+    "variant": "Coop",
+    "note": "Condensed test. Optional support removed. One active client."
+  },
+  "bolter": {
+    "label": "Bolter · Another circuit",
+    "variant": "Coop",
+    "note": "Condensed test. Recovery waits for a fresh trap."
+  },
+  "reconnect": {
+    "label": "Reconnect · Cold rejoin",
+    "variant": "Coop",
+    "note": "Condensed test. Cold rejoin requires a new launch and recovery."
+  },
+  "loss": {
+    "label": "Loss · Survivors aboard",
+    "variant": "Coop",
+    "note": "Condensed test. Replacing an aircraft does not erase a loss."
+  },
+  "guard_hold": {
+    "label": "Guard · Final warning",
+    "variant": "Solo",
+    "full": true,
+    "note": "The aircraft lingers near WP 07 after the observed impact. The controller calls again."
+  },
+  "guard_turn": {
+    "label": "Guard · Turn back",
+    "variant": "Solo",
+    "full": true,
+    "note": "After starting west, the aircraft reverses toward WP 07. A new warning follows."
+  },
+  "guard_falcon": {
+    "label": "Guard · Falcon Two",
+    "variant": "Solo",
+    "full": true,
+    "note": "Two verified Uzi kills before the fighter challenge. The controller calls the missing wingman."
+  }
+}

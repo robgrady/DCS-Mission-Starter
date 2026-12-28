@@ -1,0 +1,20 @@
+PASS real elapsed dispatch seconds [
+  0,
+  10.08880000001192,
+  15.171699999988078,
+  22.26410000002384,
+  59.3325,
+  68.41080000001192,
+  78.70269999998808,
+  83.28040000003577,
+  159.65940000003576,
+  167.73780000001193
+]
+PASS Guard preview all clips reached ended [
+  '400',  '400A', '400B',
+  '400C', '402',  '404',
+  '405',  '406',  '408',
+  '400F', '400D', '400E',
+  '400G', '400H'
+]
+PASS all edit paths, Arabic, direct link, pause, close, mobile, rehearsal jump

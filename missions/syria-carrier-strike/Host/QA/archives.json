@@ -1,0 +1,17 @@
+{
+  "Solo": {
+    "file": "Syria-Carrier-Strike-0.6.1-Solo.miz",
+    "sha256": "f9b4e2ce1c52e9e00ed88518f9ba09242fbc323fb146a49be60daacf397e5132",
+    "parent": "703da57be85bc4e290a4d542792326edeb7a2f61666ae7c43e0301755aa6ad0f"
+  },
+  "Duo": {
+    "file": "Syria-Carrier-Strike-0.6.1-Duo.miz",
+    "sha256": "63e4c269e188415ca7deaa5e4c253242fc01a88bcc458cefdab780d224d2a48e",
+    "parent": "9091e66508889acbcbf8935067130452d14082886a757b1b45eeeecee9c6797c"
+  },
+  "Coop": {
+    "file": "Syria-Carrier-Strike-0.6.1.miz",
+    "sha256": "1afe8c7cedae7e4c0b0683a015399acbb45d079963918e6fe40e26a8dda8de1b",
+    "parent": "c040ccf8fdc2c1e6eb81f8996c68d596f0cb64c2b3a66af8b1be2090eadbee83"
+  }
+}

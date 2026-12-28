@@ -1,0 +1,113 @@
+{
+  "Guard": [
+    [
+      "400",
+      0.0,
+      "Aircraft over Tabqa, you are in Syrian airspace, leave immediately."
+    ],
+    [
+      "400A",
+      10.0,
+      "Military aircraft, military aircraft. Do you read me? Acknowledge."
+    ],
+    [
+      "400B",
+      15.0,
+      "وينن هلّق؟"
+    ],
+    [
+      "400C",
+      22.0,
+      "Uzi, Overlord. We copied Guard. Stay with me."
+    ],
+    [
+      "402",
+      59.0,
+      "Uzi one-one, Overlord. Pop-up group south of ROCK, tracking north. Stand by for identification."
+    ],
+    [
+      "404",
+      68.0,
+      "Uzi one-one, Overlord, pop-up group hostile, two contacts, Floggers."
+    ],
+    [
+      "405",
+      78.203,
+      "Colt one-one, Overlord, remain on station."
+    ],
+    [
+      "406",
+      82.711,
+      "Colt one-one, on station. We’ll just watch, then."
+    ],
+    [
+      "408",
+      159.0,
+      "Uzi one-one, Overlord. Threat group south of ROCK, hostile."
+    ],
+    [
+      "400F",
+      167.0,
+      "American aircraft, this is Syrian Air Force. Turn west immediately."
+    ]
+  ],
+  "Outbound": [
+    [
+      "110",
+      0.0,
+      "One-zero-one, Departure, switch Strike, button three."
+    ],
+    [
+      "202",
+      19.0,
+      "Uzi one-one, Strike, radar contact."
+    ],
+    [
+      "202H",
+      38.0,
+      "Uzi one-one, Strike, switch Red Crown, button four."
+    ],
+    [
+      "204",
+      57.0,
+      "Uzi one-one, Red Crown, sweet and sweet."
+    ],
+    [
+      "204H",
+      90.0,
+      "Uzi one-one, Red Crown, switch Overlord, button five."
+    ],
+    [
+      "206",
+      109.0,
+      "Uzi one-one, Overlord, radar contact. Mother’s steaming west. Picture clean."
+    ]
+  ],
+  "Recovery": [
+    [
+      "501",
+      0.0,
+      "Uzi one-one, Overlord, switch Red Crown, button four."
+    ],
+    [
+      "503",
+      19.0,
+      "Uzi one-one, Red Crown, sweet and sweet."
+    ],
+    [
+      "503H",
+      111.0,
+      "Uzi one-one, Red Crown, switch Strike, button three."
+    ],
+    [
+      "505",
+      130.0,
+      "Uzi one-one, Strike, radar contact."
+    ],
+    [
+      "505H",
+      203.0,
+      "Uzi one-one, Strike, switch Marshal, button sixteen."
+    ]
+  ]
+}

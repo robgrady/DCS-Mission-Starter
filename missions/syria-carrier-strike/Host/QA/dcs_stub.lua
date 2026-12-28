@@ -260,6 +260,8 @@ function Sim:new(mission,script,offset,manual)
      trigger={smokeColor={Black=2},misc={getUserFlag=flag,getZone=zone},action={setUserFlag=set,activateGroup=activate,radioTransmission=transmit,outTextForGroup=display,smoke=function(p,c) assert(p.x and p.y and p.z and c==2) end,explosion=function(p,power) table.insert(s.trace,{t=s.t,explosion=p,power=power}) end}},
      land={getHeight=function() return 335 end},
    },{__index=_G})
+   -- Reproducible host draw. A case can select the other two outcomes before launch.
+   env.math=setmetatable({random=function(a,b)assert(a==1 and b==3);return s.draw or 1 end},{__index=math})
    env._G=env;s.env=env
    setfenv(assert(loadfile(script)),env)()
    return s

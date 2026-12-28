@@ -1,35 +1,19 @@
-# Host notes · Syria Carrier Strike 0.4.0
+# Syria Carrier Strike 0.6.1 · Host notes
 
-**Contains surprises and test outcomes.** Send the crew the .miz and Uzi-Crew-0.4.0.zip. Keep the host materials out of the preflight briefing.
+**Select the file for your number of pilots.** Use Solo for one, Duo for two or the file without a suffix for three. A human RIO shares the pilot’s jet. The chosen mission includes the radio audio, cockpit cards and cartridges. Read [crew setup](../Crew/START-HERE.txt) and the flight brief before launching.
 
-## Fly a first pass
+## Listen before flying
 
-Host the unchanged mission. Have one player launch first and the others join at WP 01. Listen for the correct aircraft numbers and one departure handoff. Overlord's recorded calls should be audible to Uzi independently of tuning. Check the E-2's status in Radio settings and send a separate AWACS request on 05. The mission enables Overlord's own communications on 255.000 AM. The DCS engine determines the live reply.
+The MP3s in [Audio](Audio/README.md) follow a simulated three-jet flight. Each track starts at its first call. Silence represents time in the aircraft. Real intervals depend on flight progress and events.
 
-Try the second pass with a delayed departure or use ALAMO. Compare the [test card](QA/MULTIPLAYER.md) with the debrief and save the DCS log. Check voice balance, deck operation, radio menus in both seats, AI behavior and actual native scores in both player-hosted and dedicated sessions. These tests still need pilots.
+- **Outbound · 1:54** — Strike and Red Crown acknowledge the flight, retain control, then pass Uzi to the next agency.
+- **Guard · 2:51** — Keep Overlord on 05 and monitor Guard. At 0:15 listen for an open microphone and the Arabic aside. Overlord answers at 0:22. There is no Guard check-in. This recording follows one outcome.
+- **Recovery · 3:27** — Red Crown and Strike hold Uzi until the next handoff. The track ends with the switch to Marshal. Use native Marshal in the cockpit.
 
-## What changed
+## Test the handoffs
 
-- The verified 0.3.0 mission supplies the three aircraft, radios, callsigns, air wing, route and cartridges. The local build retained these fields. The earlier 0.2.1 editor export was excluded. If editing in DKS, compare a fresh export to this build before using it. Check deck headings, both radios, goals, script, sounds, DTC and cockpit cards.
-- Proud Phantom's playback queue uses measured clip lengths, short gaps, expiring replies and priority. The Fulda and Sentry Sabre reviews informed the crew workflow. Let flight events advance the story, make current instructions easy to retrieve and reserve the explicit decision for a flight-wide abort.
-- The deck cues expire. The planned 06:10 push requires airborne progress. A late crew gets rejoin guidance instead of stale countdowns. Inbound and outbound progress follow the first occupied airborne slot in Uzi order. Keep the flight together. The question after release waits for impact evidence or an appropriate fallback. The automatic report reflects the observation at that time. A later confirmed outcome can still change final credit.
-- Select ALAMO then Confirm ALAMO within 20 seconds. The flight stays on deck or recovers. Current speech may finish. Pending outbound calls, follow-ups and new strike actions stop. The controller withdraws its own active tasking where possible. It cannot recall weapons already in flight. Inbound guidance remains available.
-- All launched aircraft must recover. A landing event and six continuous seconds of crewed deck presence near Roosevelt qualify each aircraft. An unused slot is exempt. A bolter, a cold rejoin or a lost launched jet cannot substitute for a trap.
-- The score is zero until the team is aboard. Allow 40 recovery points plus five per unique credited stand, up to 100. A confirmed abort caps the team at 40. The controller checks a recent release by the attributed Uzi aircraft. Without a kill attribution, it requires a matching Uzi bomb hit and the same object's death within 20 seconds. It rejects known third-party kills and duplicate events. A reported code word alone cannot assign points.
-- Flag 7110 records abort, 7112 records observed objects, 7220 records participating flight recovery and 7221 holds the final score. Thirteen mutually exclusive native score levels cover 40 through 100. Flag 7109 still denotes all three recovered.
+Use the [offline radio walkthrough](Uzi-Radio-Test-0.6.1.html) or [flight-test PDF](Uzi-Flight-Test-0.6.1.pdf) for spoilers and trigger details. Try automatic delivery first. In a second sortie choose tuned radio before launch. For the scripted transfers, budget at least 15 seconds after the switch call for the change and check-in. This is a pacing choice for the exercise. Check the first Departure prompt separately, as it gives less time.
 
-## Listen and rehearse
+The QA folder records simulated inputs, browser playback and archive checks. Cockpit testing is still open. Compare a solo pilot with Jester to a pilot and human RIO. Note any missed first words, duplicated clicks at the Arabic aside, off-channel calls or interrupted check-ins. Log the preset, seat, flight position and time for each report.
 
-[Hear the five new Overlord calls](Audio/Overlord-040.mp3) · [Cue list](Audio/cues.json) · [Radio guide and player](Audio/README.md)
-
-The separate Preflight Studio author project was used for rehearsal. If you have that project, follow these steps. Choose **Full flight · Three crews**, then **Director → Scene**. The five added Overlord calls are marked **New**. Choose **From here** for context. The full rehearsal uses the planned timeline. The other cases compress selected segments and simulate events to isolate each branch. Studio plays traces from the exported controller. It cannot reproduce DCS radio propagation, AI decisions or deck physics.
-
-## Evidence
-
-- [66 offline checks](QA/results.txt) and [ten rehearsals](QA/Studio-validation.json). The full rehearsal dispatched 42 cues with 40 different recordings. The shared clip serves 213, 216 and 411. Conditional calls vary with the flight.
-- [Chrome run](QA/Chrome.txt) · [Edited mission readback](QA/export.txt) · [Crew and mission readback](QA/documents.txt).
-- With Python 3.9+ and LuaJIT on PATH, run `python3 Host/QA/verify.py` from the release folder. It verifies the expected mission and test file hashes before running the two local suites in a temporary directory. It compares the event logs and tracks to all ten saved runs. It refuses a changed mission. No simulator installation is needed for these offline checks.
-
-[Deck sequence](NAVY.md) · [DKS export notes](DKS-export.md)
-
-Dash-One Media · Flight-test build
+[Detailed card](Flight-Test.md) · [Independent listening trial](Independent-listening-test.md) · [Simulated checks](QA/README.md)

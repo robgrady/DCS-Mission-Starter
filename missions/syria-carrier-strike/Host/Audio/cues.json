@@ -8,7 +8,7 @@
       305.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Ninety-nine Rough Rider, Boss. Launch on time. Good hunting.",
     "asset": "S100.ogg",
     "duration": 4.541,
@@ -25,7 +25,7 @@
       305.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Tower, six-one-five, plane guard on station.",
     "asset": "S103.ogg",
     "duration": 3.172,
@@ -42,7 +42,7 @@
       264.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "One-zero-one, Departure, radar contact.",
     "asset": "S105_101.ogg",
     "duration": 3.068,
@@ -59,7 +59,7 @@
       264.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "One-zero-two, Departure, radar contact.",
     "asset": "S105_102.ogg",
     "duration": 3.08,
@@ -76,7 +76,7 @@
       264.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "One-zero-three, Departure, radar contact.",
     "asset": "S105_103.ogg",
     "duration": 3.068,
@@ -93,7 +93,7 @@
       264.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "One-zero-one, Departure, switch Strike, button three.",
     "asset": "S110.ogg",
     "duration": 3.771,
@@ -110,7 +110,7 @@
       254.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Arco, Colt one-one, flight of two, port observation.",
     "asset": "S111.ogg",
     "duration": 3.487,
@@ -120,14 +120,14 @@
   },
   "112": {
     "id": "112",
-    "trigger": "After 111 ends + 0.55 s, if Arco remains present",
+    "trigger": "After 111 ends + 1.4 s, if Arco remains present",
     "speaker": "Arco",
     "net": "254.0",
     "mhz": [
       254.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Colt one-one, Arco, cleared in.",
     "asset": "S112.ogg",
     "duration": 2.661,
@@ -137,37 +137,37 @@
   },
   "202": {
     "id": "202",
-    "trigger": "Outbound join and sequenced handoff, before abort or recovery",
     "speaker": "Strike",
-    "net": "Button 3",
+    "caption": "Uzi one-one, Strike, radar contact.",
+    "asset": "S202.ogg",
+    "duration": 2.629,
+    "sha256": "be482dcb9ef0ef4b8e65d143aa1a9b7f319e8ba48c7365ac7dc5bb8c2384249d",
+    "samples": 115926,
+    "priority": "normal",
     "mhz": [
       271.0
     ],
-    "priority": "normal",
-    "delivery": "audio with optional caption",
-    "caption": "Uzi one-one, Strike, radar contact. Switch Red Crown, button four.",
-    "asset": "S202.ogg",
-    "duration": 4.657,
-    "samples": 205334,
-    "sha256": "947b1609082a2d2717cea338d494308f23d146302244e87d4e888450f5e3ec4e",
-    "audience": "Uzi 1"
+    "net": "Button 3",
+    "delivery": "Automatic group or tuned AM",
+    "audience": "Uzi 1",
+    "trigger": "Controller check-in after the previous transfer and, in tuned mode, crew confirmation."
   },
   "204": {
     "id": "204",
-    "trigger": "Outbound join and sequenced handoff, before abort or recovery",
     "speaker": "Red Crown",
-    "net": "Button 4",
+    "caption": "Uzi one-one, Red Crown, sweet and sweet.",
+    "asset": "S204.ogg",
+    "duration": 2.913,
+    "sha256": "d8e70fec02fa10cba3bf7ee4a73a1ce3a2a768e05190d844c7397b13b72c0493",
+    "samples": 128422,
+    "priority": "normal",
     "mhz": [
       268.0
     ],
-    "priority": "normal",
-    "delivery": "audio with optional caption",
-    "caption": "Uzi one-one, Red Crown, sweet and sweet. Switch Overlord, button five.",
-    "asset": "S204.ogg",
-    "duration": 4.908,
-    "samples": 216422,
-    "sha256": "39316cd598a1a41a587b0dde227d2ba1b927b84629bf3ed1515e7450f78d703c",
-    "audience": "Uzi 1"
+    "net": "Button 4",
+    "delivery": "Automatic group or tuned AM",
+    "audience": "Uzi 1",
+    "trigger": "Controller check-in after the previous transfer and, in tuned mode, crew confirmation."
   },
   "206": {
     "id": "206",
@@ -178,7 +178,7 @@
       255.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Uzi one-one, Overlord, radar contact. Mother’s steaming west. Picture clean.",
     "asset": "S206.ogg",
     "duration": 5.187,
@@ -197,7 +197,7 @@
       255.0
     ],
     "priority": "safety",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "All stations, Red Crown. Greyhound, Greyhound, Greyhound. Launch in one minute, starboard side.",
     "asset": "S101.ogg",
     "duration": 6.085,
@@ -216,7 +216,7 @@
       255.0
     ],
     "priority": "safety",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Red Crown, Greyhounds away.",
     "asset": "S102.ogg",
     "duration": 2.282,
@@ -233,7 +233,7 @@
       255.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Uzi one-one, Overlord, push in one minute.",
     "asset": "S206A.ogg",
     "duration": 3.28,
@@ -250,7 +250,7 @@
       255.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Uzi one-one, Overlord, lowdown empty.",
     "asset": "S208.ogg",
     "duration": 3.064,
@@ -267,7 +267,7 @@
       255.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Overlord.",
     "asset": "S212.ogg",
     "duration": 1.057,
@@ -284,7 +284,7 @@
       255.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Uzi one-one, Overlord. Unknown group to your north. Stand by.",
     "asset": "S212A.ogg",
     "duration": 4.277,
@@ -301,7 +301,7 @@
       255.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Uzi one-one, Overlord. Group north is friendly. Turkish F-16s.",
     "asset": "S212B.ogg",
     "duration": 5.044,
@@ -318,7 +318,7 @@
       255.0
     ],
     "priority": "routine",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Overlord, picture clean.",
     "asset": "S213.ogg",
     "duration": 1.971,
@@ -335,7 +335,7 @@
       255.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Overlord, Colt one-one, on station.",
     "asset": "S214.ogg",
     "duration": 2.601,
@@ -345,14 +345,14 @@
   },
   "215": {
     "id": "215",
-    "trigger": "After 214 ends + 0.55 s",
+    "trigger": "After 214 ends + 1.4 s",
     "speaker": "Overlord",
     "net": "Button 5",
     "mhz": [
       255.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Colt one-one, Overlord.",
     "asset": "S215.ogg",
     "duration": 2.027,
@@ -369,7 +369,7 @@
       255.0
     ],
     "priority": "routine",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Overlord, picture clean.",
     "asset": "S213.ogg",
     "duration": 1.971,
@@ -387,7 +387,7 @@
       255.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Uzi one-one, Overlord, picture clean. Lowdown empty.",
     "asset": "S302.ogg",
     "duration": 3.966,
@@ -404,7 +404,7 @@
       255.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Uzi one-one, Overlord, what luck?",
     "asset": "S309.ogg",
     "duration": 2.605,
@@ -421,7 +421,7 @@
       255.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Overlord copies. Picture clean.",
     "asset": "S311.ogg",
     "duration": 2.41,
@@ -438,12 +438,12 @@
       243.0
     ],
     "priority": "urgent",
-    "delivery": "audio only",
+    "delivery": "Automatic group or tuned AM • audio only",
     "caption": "Aircraft over Tabqa, you are in Syrian airspace, leave immediately.",
     "asset": "S400.ogg",
-    "duration": 4.569,
-    "samples": 201462,
-    "sha256": "5a0f111a568887a607eb40b57bdc8811830a9bf7805f22f9ef0f820b704c64fa",
+    "duration": 3.467,
+    "samples": 152886,
+    "sha256": "898ca0ef4e03849a274930bf9fdddfa93f187a2530bbcba57064f40f9c70ee3e",
     "audience": "Uzi 1"
   },
   "402": {
@@ -455,7 +455,7 @@
       255.0
     ],
     "priority": "urgent",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Uzi one-one, Overlord. Pop-up group south of ROCK, tracking north. Stand by for identification.",
     "asset": "S402.ogg",
     "duration": 5.638,
@@ -472,7 +472,7 @@
       255.0
     ],
     "priority": "urgent",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Uzi one-one, Overlord, pop-up group hostile, two contacts, Floggers.",
     "asset": "S404.ogg",
     "duration": 5.203,
@@ -489,7 +489,7 @@
       255.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Colt one-one, Overlord, remain on station.",
     "asset": "S405.ogg",
     "duration": 3.108,
@@ -499,14 +499,14 @@
   },
   "406": {
     "id": "406",
-    "trigger": "After 405 ends + 0.55 s, if Colt remains present",
+    "trigger": "After 405 ends + 1.4 s, if Colt remains present",
     "speaker": "Colt 1-1",
     "net": "Button 5",
     "mhz": [
       255.0
     ],
     "priority": "routine",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Colt one-one, on station. We’ll just watch, then.",
     "asset": "S406.ogg",
     "duration": 3.399,
@@ -523,7 +523,7 @@
       255.0
     ],
     "priority": "urgent",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Uzi one-one, Overlord. Threat group south of ROCK, hostile.",
     "asset": "S408.ogg",
     "duration": 3.815,
@@ -540,7 +540,7 @@
       255.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Overlord, picture clean.",
     "asset": "S213.ogg",
     "duration": 1.971,
@@ -558,7 +558,7 @@
       255.0
     ],
     "priority": "routine",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Colt one-one. Nice of the Tomcats to leave us nothing.",
     "asset": "S411A.ogg",
     "duration": 3.966,
@@ -575,7 +575,7 @@
       255.0
     ],
     "priority": "urgent",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Uzi one-one, Overlord, heads up. S-A two active, Latakia.",
     "asset": "S401.ogg",
     "duration": 4.852,
@@ -592,7 +592,7 @@
       255.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Dodge one-one, Magnum.",
     "asset": "S413A.ogg",
     "duration": 1.975,
@@ -609,7 +609,7 @@
       255.0
     ],
     "priority": "urgent",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Uzi one-one, Overlord, trespass S-A two, Latakia.",
     "asset": "S412.ogg",
     "duration": 4.481,
@@ -626,7 +626,7 @@
       255.0
     ],
     "priority": "urgent",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Uzi one-one, Overlord, pop-up threat. SA-6 active north of your track.",
     "asset": "S413B.ogg",
     "duration": 4.333,
@@ -643,7 +643,7 @@
       255.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Uzi one-one, Overlord, S-A six is off the air. Continue outbound, Rough Rider’s expecting you.",
     "asset": "S413C.ogg",
     "duration": 6.672,
@@ -660,7 +660,7 @@
       255.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Uzi one-one, Overlord, switch Red Crown, button four.",
     "asset": "S501.ogg",
     "duration": 3.922,
@@ -670,53 +670,632 @@
   },
   "503": {
     "id": "503",
-    "trigger": "Recovery handoff after actual return progress",
     "speaker": "Red Crown",
-    "net": "Button 4",
+    "caption": "Uzi one-one, Red Crown, sweet and sweet.",
+    "asset": "S503.ogg",
+    "duration": 3.12,
+    "sha256": "dae3f791318fcfb12d8120a55517bf1949d6a58bc159b68afe2df3a230dbb4c6",
+    "samples": 137574,
+    "priority": "normal",
     "mhz": [
       268.0
     ],
-    "priority": "normal",
-    "delivery": "audio with optional caption",
-    "caption": "Uzi one-one, Red Crown, sweet and sweet. Switch Strike, button three.",
-    "asset": "S503.ogg",
-    "duration": 4.932,
-    "samples": 217478,
-    "sha256": "42e96730cb2cc4054f40eae345396b3af4541ea9a44776e65de74399bce6883b",
-    "audience": "Uzi 1"
+    "net": "Button 4",
+    "delivery": "Automatic group or tuned AM",
+    "audience": "Uzi 1",
+    "trigger": "Controller check-in after the previous transfer and, in tuned mode, crew confirmation."
   },
   "505": {
     "id": "505",
-    "trigger": "Recovery handoff after actual return progress",
     "speaker": "Strike",
-    "net": "Button 3",
+    "caption": "Uzi one-one, Strike, radar contact.",
+    "asset": "S505.ogg",
+    "duration": 2.633,
+    "sha256": "43dd63036b45a4eb87310d7385f3c737310ccfce41295968e292b9ca7a0ca58f",
+    "samples": 116102,
+    "priority": "normal",
     "mhz": [
       271.0
     ],
-    "priority": "normal",
-    "delivery": "audio with optional caption",
-    "caption": "Uzi one-one, Strike, radar contact. Switch Marshal, button sixteen.",
-    "asset": "S505.ogg",
-    "duration": 4.613,
-    "samples": 203398,
-    "sha256": "c1c332734d9c28be6bb3706ca49f85f95f7111fa839cf77bf95101b559c09fc5",
-    "audience": "Uzi 1"
+    "net": "Button 3",
+    "delivery": "Automatic group or tuned AM",
+    "audience": "Uzi 1",
+    "trigger": "Controller check-in after the previous transfer and, in tuned mode, crew confirmation."
   },
   "512": {
     "id": "512",
-    "trigger": "Verified team recovery, non-aborted flight",
+    "trigger": "Partial success welcome before results in automatic or tuned mode",
     "speaker": "Air Boss",
     "net": "Button 1",
     "mhz": [
       305.0
     ],
     "priority": "normal",
-    "delivery": "audio with optional caption",
+    "delivery": "Automatic group or tuned AM",
     "caption": "Uzi, Boss. Nice work. Welcome home.",
     "asset": "S512.ogg",
     "duration": 3.679,
     "samples": 162214,
     "sha256": "7834a0e6eaaa1da4d553fc315d96099983aef187aa77bd5aa0c14879ca43e9dd",
     "audience": "Uzi 1"
+  },
+  "091": {
+    "id": "091",
+    "speaker": "Air Boss",
+    "mhz": [
+      305
+    ],
+    "priority": "routine",
+    "caption": "Rough Rider, Boss. Keep the landing area clear. Hawkeye's up first.",
+    "trigger": "Occupied cold deck before Overlord launch",
+    "asset": "S091.ogg",
+    "duration": 4.465,
+    "samples": 196886,
+    "sha256": "3fc2f3eef89d68a076dd68411d72e9e8a36fc66e3d4a6849d85ed3a3a514d754",
+    "net": "Button 1",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "092": {
+    "id": "092",
+    "speaker": "Arco",
+    "mhz": [
+      305
+    ],
+    "priority": "routine",
+    "caption": "Rough Rider, Arco. Airborne. Switching departure.",
+    "trigger": "Arco actually airborne before Uzi launch",
+    "asset": "S092.ogg",
+    "duration": 3.611,
+    "samples": 159222,
+    "sha256": "1521105dfcd34f5bdfce41bad81cc94070baa6cf7e24ab45263866bd14a6220e",
+    "net": "Button 1",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "093": {
+    "id": "093",
+    "speaker": "Colt 1-1",
+    "mhz": [
+      305
+    ],
+    "priority": "routine",
+    "caption": "Tower, Colt one-one. Tell the Tomcats we saved them a spot at the tanker.",
+    "trigger": "Colt airborne during launch cycle",
+    "asset": "S093.ogg",
+    "duration": 4.397,
+    "samples": 193894,
+    "sha256": "5a4f1bd8795169a3ac5bc2cfdc10f0fc5e734cff0f8e696527a294933dc920e3",
+    "net": "Button 1",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "094": {
+    "id": "094",
+    "speaker": "Air Boss",
+    "mhz": [
+      305
+    ],
+    "priority": "routine",
+    "caption": "Colt, Boss. Leave them some gas this time.",
+    "trigger": "Colt deck banter reply",
+    "asset": "S094.ogg",
+    "duration": 3.324,
+    "samples": 146550,
+    "sha256": "78deb3208fb13b3a7b269a20d1a894d26022a8dd580a2c467a86a1448c338996",
+    "net": "Button 1",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "209": {
+    "id": "209",
+    "speaker": "Colt 1-1",
+    "mhz": [
+      255
+    ],
+    "priority": "routine",
+    "caption": "Overlord, Colt. Let Uzi know the coffee's on them when we get back.",
+    "trigger": "On-time hold, Colt up and monitoring",
+    "asset": "S209.ogg",
+    "duration": 4.461,
+    "samples": 196710,
+    "sha256": "50716400a2ee18dfdd1ea35e896b265e6561b857c817b9208279be1ade18c4d1",
+    "net": "Button 5",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "210": {
+    "id": "210",
+    "speaker": "Overlord",
+    "mhz": [
+      255
+    ],
+    "priority": "routine",
+    "caption": "Colt, Overlord. I'll put that in the log.",
+    "trigger": "Coffee exchange with Colt",
+    "asset": "S210.ogg",
+    "duration": 3.34,
+    "samples": 147254,
+    "sha256": "309117c0381ad4bce05baa946ecb054b8b17559be3ee095fd736c778fd909b36",
+    "net": "Button 5",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "320": {
+    "id": "320",
+    "speaker": "Overlord",
+    "mhz": [
+      255
+    ],
+    "priority": "normal",
+    "caption": "Uzi, Overlord. No effects confirmed. No second pass. Bring it west.",
+    "trigger": "Release without confirmed impact",
+    "asset": "S320.ogg",
+    "duration": 4.924,
+    "samples": 217126,
+    "sha256": "542a354cb05222985901a04b7ee3c7f1b94052f21e9fc192cd17cad7235c57b3",
+    "net": "Button 5",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "321": {
+    "id": "321",
+    "speaker": "Overlord",
+    "mhz": [
+      255
+    ],
+    "priority": "normal",
+    "caption": "Uzi, Overlord. Copy dry pass. Come west. We'll cover your exit.",
+    "trigger": "Dry exit after approach",
+    "asset": "S321.ogg",
+    "duration": 4.537,
+    "samples": 200054,
+    "sha256": "6a552a888329c7e32dc6e66a86a9b635efd8c9d81d429bca3488a68b971fd0e7",
+    "net": "Button 5",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "322": {
+    "id": "322",
+    "speaker": "Overlord",
+    "mhz": [
+      255
+    ],
+    "priority": "normal",
+    "caption": "Uzi, Overlord. No damage confirmed. Leave the assessment to us.",
+    "trigger": "Verified impact with zero confirmed objectives",
+    "asset": "S322.ogg",
+    "duration": 4.469,
+    "samples": 197062,
+    "sha256": "91b8f86318fac7142f618ccbb86ff1e3b89e7b6a699ee078d39002cb7128fa73",
+    "net": "Button 5",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "323": {
+    "id": "323",
+    "speaker": "Colt 1-1",
+    "mhz": [
+      255
+    ],
+    "priority": "normal",
+    "caption": "Uzi, Colt. We've got the watch. Get yourselves back to the boat.",
+    "trigger": "Alternate exit while Colt available",
+    "asset": "S323.ogg",
+    "duration": 4.242,
+    "samples": 187030,
+    "sha256": "ceec2872ed4babcf6c04b8eea01acd274151fe1c260806a853d5dbb43add714e",
+    "net": "Button 5",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "506": {
+    "id": "506",
+    "speaker": "Colt 1-1",
+    "mhz": [
+      305
+    ],
+    "priority": "routine",
+    "caption": "Rough Rider, Colt. Tell Uzi I take mine black.",
+    "trigger": "Recovery callback after the earlier coffee exchange",
+    "asset": "S506.ogg",
+    "duration": 3.715,
+    "samples": 163798,
+    "sha256": "3012b8ad68f6890b8f211f4b0d6b95083f9a4b48df308ad08a09389661892cb7",
+    "net": "Button 1",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "507": {
+    "id": "507",
+    "speaker": "Air Boss",
+    "mhz": [
+      305
+    ],
+    "priority": "routine",
+    "caption": "Colt, Boss. You can tell them yourself in the ready room.",
+    "trigger": "Reply to Colt at recovery",
+    "asset": "S507.ogg",
+    "duration": 3.675,
+    "samples": 162038,
+    "sha256": "55a05913380578b78ed9b19b244117667d4cb2f3fab01f77a42e73430e8b61a3",
+    "net": "Button 1",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "508": {
+    "id": "508",
+    "speaker": "Air Boss",
+    "mhz": [
+      305
+    ],
+    "priority": "normal",
+    "caption": "Uzi, Boss. Deck crew's looking for you. Welcome back to Rough Rider.",
+    "trigger": "Returning near ship before landing",
+    "asset": "S508.ogg",
+    "duration": 4.605,
+    "samples": 203046,
+    "sha256": "3d56ee0234048f81285c944b134de9ba992524d38d2fed7355aed5de27b73e70",
+    "net": "Button 1",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "601": {
+    "id": "601",
+    "speaker": "Air Boss",
+    "mhz": [
+      305
+    ],
+    "priority": "normal",
+    "caption": "One-zero-one, Boss. All four confirmed. Good work. See you downstairs.",
+    "trigger": "Solo all four after recovery",
+    "asset": "S601.ogg",
+    "duration": 4.609,
+    "samples": 203222,
+    "sha256": "332f47a5f00e2ff63ab15da6dabe9359ecffbc15fca13d4ee27a3f0b7616deaa",
+    "net": "Button 1",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "602": {
+    "id": "602",
+    "speaker": "Air Boss",
+    "mhz": [
+      305
+    ],
+    "priority": "normal",
+    "caption": "Uzi, Boss. All twelve confirmed. That's the whole list. Nice work.",
+    "trigger": "Full team score",
+    "asset": "S602.ogg",
+    "duration": 4.76,
+    "samples": 209910,
+    "sha256": "486ffee376a535d7e854ce1d8d552a2f3de6bb3e50962296d0dbdd9e692514d1",
+    "net": "Button 1",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "603": {
+    "id": "603",
+    "speaker": "Air Boss",
+    "mhz": [
+      305
+    ],
+    "priority": "normal",
+    "caption": "Uzi, Boss. Partial results confirmed. Bring the tapes to debrief.",
+    "trigger": "Partial confirmed results",
+    "asset": "S603.ogg",
+    "duration": 4.317,
+    "samples": 190374,
+    "sha256": "995431d1e506cd03698f5866ad4f8a5b0327751c1065eb1ba71f4e12b6ef6207",
+    "net": "Button 1",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "604": {
+    "id": "604",
+    "speaker": "Air Boss",
+    "mhz": [
+      305
+    ],
+    "priority": "normal",
+    "caption": "Uzi, Boss. We have the tapes. No damage confirmed. We'll go over it downstairs.",
+    "trigger": "Impact without credits",
+    "asset": "S604.ogg",
+    "duration": 5.59,
+    "samples": 246518,
+    "sha256": "e499c42443bd044f251dda5b0f61f2cecbd04ce7fed656d746f769982dd1a338",
+    "net": "Button 1",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "605": {
+    "id": "605",
+    "speaker": "Air Boss",
+    "mhz": [
+      305
+    ],
+    "priority": "normal",
+    "caption": "Uzi, Boss. Results still unconfirmed. Keep the tapes for debrief.",
+    "trigger": "Release without impact confirmation",
+    "asset": "S605.ogg",
+    "duration": 4.481,
+    "samples": 197590,
+    "sha256": "6f4e0f8dee712549ef068157ed581bc910a99536fe446ab8f9f32cb8f0911aa5",
+    "net": "Button 1",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "606": {
+    "id": "606",
+    "speaker": "Air Boss",
+    "mhz": [
+      305
+    ],
+    "priority": "normal",
+    "caption": "Uzi, Boss. Copy the dry pass. You're aboard. We'll sort it out downstairs.",
+    "trigger": "Dry return",
+    "asset": "S606.ogg",
+    "duration": 5.215,
+    "samples": 229974,
+    "sha256": "95900289a62e25e3a17cd0667d10619011ebff3b1014fe7a021bdc4791245730",
+    "net": "Button 1",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "607": {
+    "id": "607",
+    "speaker": "Air Boss",
+    "mhz": [
+      305
+    ],
+    "priority": "normal",
+    "caption": "Uzi, Boss. Copy Alamo. Glad you're back. Report to the ready room.",
+    "trigger": "Safe abort recovery",
+    "asset": "S607.ogg",
+    "duration": 4.82,
+    "samples": 212550,
+    "sha256": "4d981a3b3efac9b21603e2a9eeca76171c936a3cf971bff895e1353fa6d3bde4",
+    "net": "Button 1",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "608": {
+    "id": "608",
+    "speaker": "Air Boss",
+    "mhz": [
+      305
+    ],
+    "priority": "normal",
+    "caption": "Uzi, Boss. We're short an airplane. Account for your people and report in.",
+    "trigger": "All surviving crew returned after a loss",
+    "asset": "S608.ogg",
+    "duration": 4.984,
+    "samples": 219766,
+    "sha256": "661c890298b605ba2d2a2b4bc532770962eb963543f49239ea5cc1b0cbbe5692",
+    "net": "Button 1",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "609": {
+    "id": "609",
+    "speaker": "Air Boss",
+    "mhz": [
+      305
+    ],
+    "priority": "normal",
+    "caption": "Uzi, Boss. Eight confirmed. Both crews aboard. Good work today.",
+    "trigger": "Two crew result",
+    "asset": "S609.ogg",
+    "duration": 4.393,
+    "samples": 193718,
+    "sha256": "9d953eb67682c5fbc21c53c6e67a5ef210a460cbcb1bced1389a22f332866afc",
+    "net": "Button 1",
+    "audience": "Uzi 1",
+    "delivery": "Automatic group or tuned AM"
+  },
+  "400A": {
+    "id": "400A",
+    "speaker": "Syrian controller",
+    "caption": "Military aircraft, military aircraft. Do you read me? Acknowledge.",
+    "asset": "S400A.ogg",
+    "duration": 5.0,
+    "sha256": "6f2faa1fa702b35208969f748772cd2cc8dcd862698c07b4710377800b9dc83d",
+    "samples": 220470,
+    "priority": "normal",
+    "mhz": [
+      243
+    ],
+    "net": "Guard, 243.0",
+    "delivery": "Automatic group or tuned AM • audio only",
+    "audience": "Uzi 1",
+    "trigger": "After the first Guard warning, the controller asks for a reply. No crew action required."
+  },
+  "400B": {
+    "id": "400B",
+    "speaker": "Syrian controller",
+    "caption": "وينن هلّق؟",
+    "asset": "S400B.ogg",
+    "duration": 1.256,
+    "sha256": "a92d03b1a387215b3b348f8afb2a12e8df04115ed6089252509899ddc45433ae",
+    "samples": 55382,
+    "priority": "normal",
+    "mhz": [
+      243
+    ],
+    "net": "Guard, 243.0",
+    "delivery": "Automatic group or tuned AM • audio only",
+    "audience": "Uzi 1",
+    "trigger": "The mic stays open after the challenge. Monitor Guard and stay on 05.",
+    "translation": "Where are they now?"
+  },
+  "400C": {
+    "id": "400C",
+    "speaker": "Overlord",
+    "caption": "Uzi, Overlord. We copied Guard. Stay with me.",
+    "asset": "S400C.ogg",
+    "duration": 3.679,
+    "sha256": "a1f156f8c31f4aecb68bfafd3c3037755fe7785bbf78332a846ee75900883a4c",
+    "samples": 162214,
+    "priority": "normal",
+    "mhz": [
+      255
+    ],
+    "net": "Button 5",
+    "delivery": "Automatic group or tuned AM",
+    "audience": "Uzi 1",
+    "trigger": "Overlord replies on 05 at least five seconds after the aside if the E-2 remains airborne."
+  },
+  "400D": {
+    "id": "400D",
+    "speaker": "Syrian controller",
+    "caption": "American aircraft, this is your final warning. Leave Syrian airspace immediately.",
+    "asset": "S400D.ogg",
+    "duration": 4.577,
+    "sha256": "8f65c6744bd85a38b8f27af8bec10e46b25a4bc8ddf3300f3ffa86a8097c6089",
+    "samples": 201814,
+    "priority": "normal",
+    "mhz": [
+      243
+    ],
+    "net": "Guard, 243.0",
+    "delivery": "Automatic group or tuned AM • audio only",
+    "audience": "Uzi 1",
+    "trigger": "The flight remains near Tabqa after the warning."
+  },
+  "400E": {
+    "id": "400E",
+    "speaker": "Syrian controller",
+    "caption": "No, no, no. Aircraft returning to Tabqa, turn away. Turn away now.",
+    "asset": "S400E.ogg",
+    "duration": 3.755,
+    "sha256": "4fb137b37d4357f86dcd70839e27df6154fde5b49ac4140eacc69827bdf62910",
+    "samples": 165558,
+    "priority": "urgent",
+    "mhz": [
+      243
+    ],
+    "net": "Guard, 243.0",
+    "delivery": "Automatic group or tuned AM • audio only",
+    "audience": "Uzi 1",
+    "trigger": "After moving clear, the flight turns back toward Tabqa."
+  },
+  "400F": {
+    "id": "400F",
+    "speaker": "Syrian fighter",
+    "caption": "American aircraft, this is Syrian Air Force. Turn west immediately.",
+    "asset": "S400F.ogg",
+    "duration": 3.914,
+    "sha256": "5761ebb5ed0f9e49603647be03edc1402484976859741c421fc8bba3f9533a7d",
+    "samples": 172598,
+    "priority": "urgent",
+    "mhz": [
+      243
+    ],
+    "net": "Guard, 243.0",
+    "delivery": "Automatic group or tuned AM • audio only",
+    "audience": "Uzi 1",
+    "trigger": "A southern fighter reaches the closing gate during an active encounter."
+  },
+  "400G": {
+    "id": "400G",
+    "speaker": "Syrian controller",
+    "caption": "Falcon Two, respond. Falcon Two, do you read me?",
+    "asset": "S400G.ogg",
+    "duration": 3.555,
+    "sha256": "2bc665c2ab08c820dea50d75af9db53dc6d4f40a14795ddeb3234808373b45d0",
+    "samples": 156758,
+    "priority": "normal",
+    "mhz": [
+      243
+    ],
+    "net": "Guard, 243.0",
+    "delivery": "Automatic group or tuned AM • audio only",
+    "audience": "Uzi 1",
+    "trigger": "Both southern fighters are confirmed lost to Uzi before the fighter challenge."
+  },
+  "400H": {
+    "id": "400H",
+    "speaker": "Syrian senior controller",
+    "caption": "Aircraft proceeding west, continue your present heading. Do not return.",
+    "asset": "S400H.ogg",
+    "duration": 4.736,
+    "sha256": "5d3d3e27bc920808f838dbc57a7fd3b6aa756d8a2cc9d29066131e252661aa7d",
+    "samples": 208854,
+    "priority": "normal",
+    "mhz": [
+      243
+    ],
+    "net": "Guard, 243.0",
+    "delivery": "Automatic group or tuned AM • audio only",
+    "audience": "Uzi 1",
+    "trigger": "The flight continues west through the exit with no active intercept."
+  },
+  "202H": {
+    "id": "202H",
+    "speaker": "Strike",
+    "caption": "Uzi one-one, Strike, switch Red Crown, button four.",
+    "asset": "S202H.ogg",
+    "duration": 3.651,
+    "sha256": "2ef5aba26ef6e262e83a7059cf05c33d9adbff876772303349c3083a540be624",
+    "samples": 160982,
+    "priority": "normal",
+    "mhz": [
+      271.0
+    ],
+    "net": "Button 3",
+    "delivery": "Automatic group or tuned AM",
+    "audience": "Uzi 1",
+    "trigger": "Strike transfers Uzi inside eight miles of PUSH."
+  },
+  "204H": {
+    "id": "204H",
+    "speaker": "Red Crown",
+    "caption": "Uzi one-one, Red Crown, switch Overlord, button five.",
+    "asset": "S204H.ogg",
+    "duration": 3.763,
+    "sha256": "85b685f3c7a48369a34740e770c982f3ca4997ec77a7b86a41365aff301725f1",
+    "samples": 165910,
+    "priority": "normal",
+    "mhz": [
+      268.0
+    ],
+    "net": "Button 4",
+    "delivery": "Automatic group or tuned AM",
+    "audience": "Uzi 1",
+    "trigger": "Red Crown transfers Uzi on arrival at PUSH."
+  },
+  "503H": {
+    "id": "503H",
+    "speaker": "Red Crown",
+    "caption": "Uzi one-one, Red Crown, switch Strike, button three.",
+    "asset": "S503H.ogg",
+    "duration": 3.619,
+    "sha256": "28008fa8910967c80c7f279993bb52560a6fa52dd09e877add49058798c8f2df",
+    "samples": 159574,
+    "priority": "normal",
+    "mhz": [
+      268.0
+    ],
+    "net": "Button 4",
+    "delivery": "Automatic group or tuned AM",
+    "audience": "Uzi 1",
+    "trigger": "Red Crown transfers Uzi on the way to FENCE OUT."
+  },
+  "505H": {
+    "id": "505H",
+    "speaker": "Strike",
+    "caption": "Uzi one-one, Strike, switch Marshal, button sixteen.",
+    "asset": "S505H.ogg",
+    "duration": 3.567,
+    "sha256": "376ea74d532039b2f8381cac857333e9539b6fbdff7a52e03894b96d061a94a8",
+    "samples": 157286,
+    "priority": "normal",
+    "mhz": [
+      271.0
+    ],
+    "net": "Button 3",
+    "delivery": "Automatic group or tuned AM",
+    "audience": "Uzi 1",
+    "trigger": "Strike transfers Uzi near FENCE OUT for Marshal."
   }
 }
