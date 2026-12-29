@@ -1,5 +1,11 @@
 # Changelog — DCS Sortie Starter
 
+## [2.10.0] — Enhance an existing mission
+
+- Upload a .miz from Home or Builder, preview additions and download a separate copy.
+- Add parked aircraft at a selected airfield using surveyed headings, with estimates by explicit choice.
+- Add verified Dark_S3ntry map drawings and eligible ground statics independently. Preserve authored flights, scripts, triggers and resources.
+
 ## [2.9.5] — Upload and image processing security updates
 
 - Update python-multipart to 0.0.37 for form and file uploads.

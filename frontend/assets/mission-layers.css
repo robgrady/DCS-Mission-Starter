@@ -1,0 +1,33 @@
+.open-layers, #layer-retry {
+  color:var(--accent-small); background:none; font:inherit; font-size:14px;
+  font-weight:600; border:0; padding:10px 0; cursor:pointer;
+}
+.open-layers:hover, #layer-retry:hover { text-decoration:underline }
+#layers {
+  margin:auto; width:min(570px,94vw); max-height:92dvh; box-sizing:border-box;
+  background:var(--panel); color:var(--text); border:1px solid var(--line);
+  border-radius:16px; padding:clamp(15px,3vw,24px); font-size:15px;
+}
+#layers::backdrop { background:rgb(0 0 0 / .55) }
+#layers [hidden] { display:none }
+#layers p { margin:5px 0 0; font-size:14px; line-height:1.4; color:var(--dim) }
+#layers .layer-top { display:flex; align-items:center; justify-content:space-between }
+#layers h2 { margin:0; font-size:23px }
+#layer-close { background:var(--panel2); border:0; border-radius:50%; width:36px;height:36px;color:inherit;cursor:pointer }
+#layers .layer-file { border:1px dashed var(--accent-small); padding:12px; margin:16px 0; border-radius:var(--radius); color:var(--text); font-weight:600; font-size:14px }
+#layer-file { display:block; margin-top:6px; max-width:100%; font:inherit; font-weight:400 }
+#layer-file::file-selector-button { font:inherit; background:var(--panel2); color:var(--accent-small); padding:8px 12px; border:0; border-radius:var(--radius); margin-right:10px; cursor:pointer }
+#layers fieldset { border:0; padding:0; margin:0; min-width:0 }
+#layers legend { font-family:var(--font-mono); font-size:14px; color:var(--accent-small); font-weight:600 }
+#layers section { padding:12px; border:1px solid var(--line); border-radius:var(--radius); margin-top:10px }
+#layers .layer-choice { display:flex; align-items:center; gap:9px; font-size:16px; font-weight:600; color:inherit; margin:0; cursor:pointer }
+#layers input[type=checkbox] { width:18px; height:18px; margin:0; accent-color:var(--accent-small); flex:none }
+#layers .layer-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px }
+#layers .layer-grid label { min-width:0; font-size:13px }
+#layers select { margin-top:4px; min-height:39px; font:inherit; font-size:14px }
+#layer-controls .layer-choice { font-weight:400; font-size:14px; margin-top:8px }
+#layers #layer-status:not(:empty) { margin:12px 0; color:var(--text); font-weight:500 }
+#layers .layer-cta > *:not([hidden]) { display:block; width:100%; background:var(--accent-solid); color:var(--accent-text); border:none; border-radius:var(--radius); font:inherit; font-weight:600; text-align:center; padding:12px; cursor:pointer; text-decoration:none; margin-top:12px }
+#layers .layer-cta button:disabled { opacity:.55; cursor:default }
+@media(max-width:480px){ #layers .layer-grid { grid-template-columns:minmax(0,1fr) } }
+#layers label { font-family:var(--font-body) }

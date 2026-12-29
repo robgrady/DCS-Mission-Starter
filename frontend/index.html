@@ -793,6 +793,7 @@
 <link rel="stylesheet" href="/assets/library-experience.css?v={{APP_VERSION}}">
 <link rel="stylesheet" href="/assets/deck-preview.css?v={{APP_VERSION}}">
 <link rel="stylesheet" href="/assets/route-editor.css?v={{APP_VERSION}}">
+<link rel="stylesheet" href="/assets/mission-layers.css?v={{APP_VERSION}}">
 </head>
 <body data-mode="paper">
 <!-- Lucide icon sprite (ISC license, lucide.dev) — the site's icon
@@ -865,6 +866,7 @@
         <svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span><strong>Builder</strong><small>Set the theater, aircraft and route.</small></span><span class="route-arrow" aria-hidden="true">→</span>
       </a>
     </div>
+    <button type="button" class="open-layers" aria-haspopup="dialog">Upload a .miz to add parked aircraft or scenery →</button>
   </section>
   <footer style="text-align:center;color:var(--dim);font-size:11.5px;padding:26px 0 40px">
     <p>This is a beta. You can open any downloaded mission in the DCS Mission Editor to adjust it.</p>
@@ -1126,7 +1128,7 @@
   </div>
 </nav>
 <main>
-  <div class="step" id="sec_era"><h2><span class="n">1</span>Era<span class="hdrval" id="hv_era"></span><span class="chev">▾</span></h2><p class="screenhint">Hard-filters maps, aircraft, statics and air defenses to the period.</p><div class="cards" id="eras"></div></div>
+  <div class="step" id="sec_era"><h2><span class="n">1</span>Era<span class="hdrval" id="hv_era"></span><span class="chev">▾</span></h2><p class="screenhint">Hard-filters maps, aircraft, statics and air defenses to the period.</p><button type="button" class="open-layers" aria-haspopup="dialog">Upload a .miz to add parked aircraft or scenery →</button><div class="cards" id="eras"></div></div>
   <!-- Mission kind (v1.45.0). The Builder had NO way to say what the mission
        was — the old Scenario picker was orphaned in v1.19 and unreachable, so
        every Builder mission was open tasking whether you wanted that or not.
@@ -1573,6 +1575,41 @@
 <script src="/assets/terrain-bases.js"></script>
 <script src="/assets/deck-preview.js?v={{APP_VERSION}}"></script>
 <script src="/assets/app.js"></script>
+<dialog id="layers" aria-labelledby="layers-title">
+  <div class="layer-top"><h2 id="layers-title">Enhance a mission</h2><button type="button" id="layer-close" aria-label="Close mission upload">✕</button></div>
+  <p>Add layers to a copy of your .miz. The server processes your file in memory without saving it to the Library.</p>
+  <label class="layer-file">Upload a mission · .miz up to 32 MiB
+    <input type="file" id="layer-file" accept=".miz">
+  </label>
+  <button type="button" id="layer-retry" hidden>Retry upload</button>
+  <fieldset id="layer-options" hidden>
+    <legend id="layer-title"></legend>
+    <section>
+      <label class="layer-choice"><input id="layer-park" type="checkbox">Parked aircraft</label>
+      <p id="layer-park-note"></p>
+      <div id="layer-controls">
+        <div class="layer-grid">
+          <label>Airfield<select id="layer-field"></select></label>
+          <label>Country in mission<select id="layer-country"></select></label>
+          <label>Aircraft mix<select id="layer-era"><option value="wwii">WWII</option><option value="coldwar">Cold War</option><option value="modern">Modern</option><option value="gwot">GWOT</option></select></label>
+          <label>Ramp density<select id="layer-density"><option value="sparse">Sparse · up to 10</option><option value="normal" selected>Normal · up to 18</option><option value="busy">Busy · up to 28</option></select></label>
+        </div>
+        <p id="layer-survey"></p>
+        <label class="layer-choice"><input type="checkbox" id="layer-estimate">Allow estimated headings on unsurveyed stands</label>
+      </div>
+    </section>
+    <section>
+      <label class="layer-choice"><input id="layer-scenery" type="checkbox">Dark_S3ntry scenery</label>
+      <p id="layer-template"></p>
+    </section>
+  </fieldset>
+  <p id="layer-status" role="status" aria-live="polite"></p>
+  <div class="layer-cta">
+    <button type="button" id="layer-preview" hidden>Preview additions</button>
+    <a id="layer-save" hidden>Download enhanced .miz</a>
+  </div>
+</dialog>
+<script src="/assets/mission-layers.js?v={{APP_VERSION}}"></script>
 <script src="/assets/accounts.js"></script>
 
 </body>

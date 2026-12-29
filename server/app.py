@@ -10,7 +10,7 @@ from . import site_routes, catalog_routes, document_routes, comm_routes
 from . import health_routes, mission_routes, library_routes, contact_routes, first_flight
 from .admin import router as admin_router
 from . import mission_kit, mcp_server, readiness
-from . import account_routes
+from . import account_routes, layer_routes
 
 @asynccontextmanager
 async def lifespan(app):
@@ -30,6 +30,7 @@ for module in (site_routes, catalog_routes, document_routes, comm_routes,
 app.include_router(pack_replication.router)
 app.include_router(admin_router)
 app.include_router(account_routes.router)
+app.include_router(layer_routes.router)
 from . import mission_page_routes
 app.include_router(mission_page_routes.router)
 app.add_exception_handler(404, site_routes.not_found)

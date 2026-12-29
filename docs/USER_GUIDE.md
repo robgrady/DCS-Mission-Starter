@@ -3,6 +3,7 @@
 ## Start here
 
 - **Flying with a group?** [Pick a Proud Phantom sortie](#fly-a-proud-phantom-group-mission).
+- **Want to add scenery?** [Enhance an existing mission](#enhance-an-existing-mission).
 - **Already have a mission file?** [Install and fly a .miz](#install-a-miz-mission).
 - **New to DCS?** [Start the First Flight campaign](#install-the-first-flight-campaign).
 - **Ready to practice?** [Choose a drill in Fly Now](#practice-a-drill-in-fly-now).
@@ -708,6 +709,34 @@ require DCS verification. Waypoint ETAs are advisory estimates from distance
 and requested TAS, excluding wind/climb allowance; no automatic timing coach,
 package or arrival-time locks are added. Review terrain clearance and aircraft
 performance in DCS. Existing missions keep their previous routing by default.
+
+### Enhance an existing mission
+
+Choose **Upload a .miz** on Home or in the Builder’s Era step. You can
+add either layer or both. Your original file stays on your computer.
+The server processes the upload in memory and does not publish or save it.
+
+1. Choose a native DCS mission up to 32 MiB. Check the detected terrain and year.
+2. For **Parked aircraft**, confirm the airfield and country. An air start
+   may suggest the nearest field. Check ownership yourself. Choose the era
+   and density. The mix follows the coalition and era. The country controls
+   ownership and available liveries. Occupied stands and nearby units can
+   reduce the count. Only surveyed headings are used unless you allow estimates.
+3. For **Dark_S3ntry scenery**, check what the installed template offers.
+   Nevada, Sinai, Afghanistan and Persian Gulf add map drawings only.
+   Falklands also adds ground objects. Template aircraft, cargo, scripts,
+   services and flights are excluded. A missing or unverified template
+   disables this layer only.
+4. Select **Preview additions**. Check the counts and estimated headings,
+   then choose **Download enhanced .miz**. Changing settings discards the
+   preview. Each preview uses the original upload again.
+
+Open the copy in Mission Editor and check ramp clearance, scripted spawns
+and coalition assignments before flying. Existing mission scripts are
+preserved, so only fly missions from sources you trust. If no additions
+fit, try another field or layer. For an unsupported archive, save a new
+copy in Mission Editor. Limits are 2,048 entries, 96 MiB unpacked and
+8 MiB for the mission table.
 
 ### Uploading an authored mission pack
 

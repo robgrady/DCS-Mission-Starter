@@ -28,6 +28,8 @@ somebody finishes the first one.
 
 ## Where the product is today
 
+**v2.10.0** lets pilots add parked aircraft and Dark_S3ntry scenery independently to a copy of an existing mission.
+
 **v2.9.5** supports optional Dark_S3ntry references for all 18 Proud Phantom 1.1.4 sorties.
 
 **v2.8.0** corrects nine published exercises, removes contradictory starter
