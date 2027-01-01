@@ -1,5 +1,13 @@
 # Changelog — DCS Sortie Starter
 
+## [2.15.0] — DKS Mission Intelligence
+
+- Open Campaign review from the Library or the DKS panel. Search the 18-sortie Proud Phantom audit, open a local SimTeam report or identify an exact .miz by its file digest in the browser.
+- Inspect playable and supporting aircraft, planned clocks, parking, fuel loads, radio coverage, presets, kneeboard pages and triggers before a DKS handoff.
+- Verify the original campaign against its documentation, check continuity and compare DKS timings and routes with native files. The example is a dated audit of the single-player campaign.
+- Local SimTeam commands can import a new private mission, collect DKS checks and prepare package previews. Saving one package requires an explicit wing and sortie. The public service has no DKS account privileges.
+- DKS reported a terrain conflict on Red Flag at ALAMO/62 S PT. See Campaign review for this and the timing warnings. The published campaign files are unchanged.
+
 ## [2.14.0] — DKS Squadron Integration
 
 - Prepare the actual Builder, Fly Now or Library mission for DKS. See Client and AI counts, support, radios and timed routes. Open DKS Missions for guided private import.

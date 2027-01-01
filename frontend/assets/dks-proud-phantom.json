@@ -1,0 +1,2500 @@
+{
+  "format": "sortiestarter.dks-audit.v1",
+  "label": "Proud Phantom — the Campaign, Egypt 1980",
+  "version": "1.1.4",
+  "captured": "2027-01-01T10:22:44+00:00",
+  "source": "DKS MCP",
+  "sorties": [
+    {
+      "number": 1,
+      "title": "Red Flag",
+      "pack_id": "pp_campaign",
+      "pack_version": "1.1.4",
+      "context": "Composite work-up",
+      "date_precision": "authored",
+      "organization": "70th Tactical Fighter Squadron",
+      "sha256": "024104ef3b4d61fd5fdd368ab56337366833ed4e620961e70f87f2f0692f2717",
+      "date": "1980-06-02",
+      "start_time": "12:00:00",
+      "theatre": "Nevada",
+      "aircraft": "F-4E-45MC",
+      "flight": "LANCER 1",
+      "start": "HOT",
+      "field": "Nellis",
+      "lead_radio": "Enfield11",
+      "players": 1,
+      "ai": 1,
+      "guide_page": 3,
+      "findings": [],
+      "unverified": [],
+      "checks": [
+        "Manifest date matches 1980-06-02.",
+        "Manifest terrain matches nevada.",
+        "Single-player aircraft count matches 1.",
+        "Required modules cover F-4E-45MC.",
+        "Guide p. 1 AI wingmen matches 1.",
+        "Guide p. 1 theatre matches Nevada.",
+        "Guide p. 1 variant matches F-4E-45MC.",
+        "Guide p. 3 route header matches FLIGHT 01 / 1980-06-02 / NELLIS / HOT Red Flag.",
+        "Brief sheet 1 matches date, flight, size, field, start and local clock.",
+        "Loading brief agrees on title, date, clock, field, start and flight."
+      ],
+      "continuity": [
+        "Standalone start. No result carryover promised by the guide."
+      ],
+      "issues": [
+        "LANCER 1 · RECOVERY falls more than a day after start in DKS. Check landing speed and the brief before using that time.",
+        "route-below-terrain · LANCER 1 · ALAMO/62 S PT · WP 6 at 3,300 ft MSL, terrain 6,430 ft",
+        "vehicle-deviation · SA-3 Goa site - Mesquite Unit #1 · Roll 0.2° (3°) · Pitch 3.8° (3°). Limits in parentheses. Move to flatter ground. (SAM SA-3 S-125 \"Low Blow\" TR)",
+        "vehicle-deviation · SA-3 Goa site - Mesquite 6 · Roll 0.3° (2°) · Pitch 3.2° (2°). Limits in parentheses. Move to flatter ground. (SAM SA-2/3/5 P19 \"Flat Face\" SR)",
+        "Check trigger flags read without a detected setter · 8880, 8881, 8882, 8883, 8884, 8888, 8889, 8891. Verify initial values and external scripts."
+      ],
+      "native": [
+        "Timing · LANCER 1 · Missing native ETA at WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8 and more.",
+        "Timing · LANCER 1 · No timed recovery."
+      ],
+      "dks": {
+        "revision": 0,
+        "captured": "2027-01-01T10:22:13+00:00",
+        "groups": 1,
+        "pages": 5,
+        "triggers": 9,
+        "packages": 0,
+        "turns": 0,
+        "eligible": 1,
+        "routes": [
+          {
+            "name": "LANCER 1",
+            "points": [
+              {
+                "name": "START",
+                "native": "12:00:00",
+                "dks": "12:00:00",
+                "elapsed": "00:00:00",
+                "locked": true
+              },
+              {
+                "name": "RF RAMP",
+                "native": null,
+                "dks": "12:00:14",
+                "elapsed": "00:00:14",
+                "locked": false
+              },
+              {
+                "name": "RWY 21 ARM",
+                "native": null,
+                "dks": "12:00:32",
+                "elapsed": "00:00:32",
+                "locked": false
+              },
+              {
+                "name": "FLEX",
+                "native": null,
+                "dks": "12:01:21",
+                "elapsed": "00:01:21",
+                "locked": false
+              },
+              {
+                "name": "SHEEP",
+                "native": null,
+                "dks": "12:03:34",
+                "elapsed": "00:03:34",
+                "locked": false
+              },
+              {
+                "name": "T-BIRD LAKE",
+                "native": null,
+                "dks": "12:07:00",
+                "elapsed": "00:07:00",
+                "locked": false
+              },
+              {
+                "name": "ALAMO/62 S PT",
+                "native": null,
+                "dks": "12:08:23",
+                "elapsed": "00:08:23",
+                "locked": false
+              },
+              {
+                "name": "RANGE 63 TOWER",
+                "native": null,
+                "dks": "12:10:34",
+                "elapsed": "00:10:34",
+                "locked": false
+              },
+              {
+                "name": "TARGET",
+                "native": null,
+                "dks": "12:11:08",
+                "elapsed": "00:11:08",
+                "locked": false
+              },
+              {
+                "name": "HIWAY",
+                "native": null,
+                "dks": "12:12:50",
+                "elapsed": "00:12:50",
+                "locked": false
+              },
+              {
+                "name": "FLEX",
+                "native": null,
+                "dks": "12:16:07",
+                "elapsed": "00:16:07",
+                "locked": false
+              },
+              {
+                "name": "NELLIS",
+                "native": null,
+                "dks": "12:17:06",
+                "elapsed": "00:17:06",
+                "locked": false
+              },
+              {
+                "name": "RECOVERY",
+                "native": null,
+                "dks": "00:36:25 +2d",
+                "elapsed": "12:36:25 +1d",
+                "locked": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "title": "The Bandits Are Blue",
+      "pack_id": "pp_campaign",
+      "pack_version": "1.1.4",
+      "context": "Composite work-up",
+      "date_precision": "authored",
+      "organization": "70th Tactical Fighter Squadron",
+      "sha256": "8aaf24421bfc98912e1f27ce31bf82242810d5aed4f63ce983056c4a3e6224d4",
+      "date": "1980-06-06",
+      "start_time": "12:00:00",
+      "theatre": "Nevada",
+      "aircraft": "F-4E-45MC",
+      "flight": "LANCER 1",
+      "start": "AIR",
+      "field": "Nellis",
+      "lead_radio": "Enfield11",
+      "players": 1,
+      "ai": 1,
+      "guide_page": 4,
+      "findings": [],
+      "unverified": [],
+      "checks": [
+        "Manifest date matches 1980-06-06.",
+        "Manifest terrain matches nevada.",
+        "Single-player aircraft count matches 1.",
+        "Required modules cover F-4E-45MC.",
+        "Guide p. 1 AI wingmen matches 1.",
+        "Guide p. 1 theatre matches Nevada.",
+        "Guide p. 1 variant matches F-4E-45MC.",
+        "Guide p. 4 route header matches FLIGHT 02 / 1980-06-06 / NELLIS / AIR The Bandits Are Blue.",
+        "Brief sheet 1 matches date, flight, size, field, start and local clock.",
+        "Loading brief agrees on title, date, clock, field, start and flight."
+      ],
+      "continuity": [
+        "Standalone start. No result carryover promised by the guide.",
+        "01 → 02 changes start from HOT to AIR."
+      ],
+      "issues": [
+        "LANCER 1 · RECOVERY falls more than a day after start in DKS. Check landing speed and the brief before using that time.",
+        "vehicle-deviation · SA-2 Guideline site - Lincoln County 8 · Roll 2.7° (2°) · Pitch 1.3° (2°). Limits in parentheses. Move to flatter ground. (SAM SA-2/3/5 P19 \"Flat Face\" SR)",
+        "vehicle-deviation · SA-3 Goa site - Pahute Mesa 6 · Roll 0.9° (2°) · Pitch 4.3° (2°). Limits in parentheses. Move to flatter ground. (SAM SA-2/3/5 P19 \"Flat Face\" SR)"
+      ],
+      "native": [
+        "Timing · LANCER 1 · Missing native ETA at WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8 and more.",
+        "Timing · LANCER 1 · No timed recovery."
+      ],
+      "dks": {
+        "revision": 0,
+        "captured": "2027-01-01T10:22:17+00:00",
+        "groups": 1,
+        "pages": 5,
+        "triggers": 2,
+        "packages": 0,
+        "turns": 0,
+        "eligible": 1,
+        "routes": [
+          {
+            "name": "LANCER 1",
+            "points": [
+              {
+                "name": "START",
+                "native": "12:00:00",
+                "dks": "12:00:00",
+                "elapsed": "00:00:00",
+                "locked": true
+              },
+              {
+                "name": "RWY 21 ARM",
+                "native": null,
+                "dks": "12:01:42",
+                "elapsed": "00:01:42",
+                "locked": false
+              },
+              {
+                "name": "FLEX",
+                "native": null,
+                "dks": "12:02:29",
+                "elapsed": "00:02:29",
+                "locked": false
+              },
+              {
+                "name": "SHEEP",
+                "native": null,
+                "dks": "12:04:50",
+                "elapsed": "00:04:50",
+                "locked": false
+              },
+              {
+                "name": "ALAMO/61 N PT",
+                "native": null,
+                "dks": "12:10:11",
+                "elapsed": "00:10:11",
+                "locked": false
+              },
+              {
+                "name": "BELTED PEAK",
+                "native": null,
+                "dks": "12:15:48",
+                "elapsed": "00:15:48",
+                "locked": false
+              },
+              {
+                "name": "COYOTE PK",
+                "native": null,
+                "dks": "12:18:49",
+                "elapsed": "00:18:49",
+                "locked": false
+              },
+              {
+                "name": "MT IRISH",
+                "native": null,
+                "dks": "12:20:28",
+                "elapsed": "00:20:28",
+                "locked": false
+              },
+              {
+                "name": "LEE",
+                "native": null,
+                "dks": "12:31:56",
+                "elapsed": "00:31:56",
+                "locked": false
+              },
+              {
+                "name": "NELLIS",
+                "native": null,
+                "dks": "12:37:53",
+                "elapsed": "00:37:53",
+                "locked": false
+              },
+              {
+                "name": "RECOVERY",
+                "native": null,
+                "dks": "00:57:12 +2d",
+                "elapsed": "12:57:12 +1d",
+                "locked": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "title": "Coronet Rehearsal",
+      "pack_id": "pp_campaign",
+      "pack_version": "1.1.4",
+      "context": "Composite work-up",
+      "date_precision": "authored",
+      "organization": "70th Tactical Fighter Squadron",
+      "sha256": "efa08f44eb162d226167282f172e90aeb26314d9087feb089ab95eb5f9af695d",
+      "date": "1980-06-13",
+      "start_time": "18:00:00",
+      "theatre": "Nevada",
+      "aircraft": "F-4E-45MC",
+      "flight": "LANCER 1",
+      "start": "AIR",
+      "field": "Nellis",
+      "lead_radio": "Enfield11",
+      "players": 1,
+      "ai": 1,
+      "guide_page": 5,
+      "findings": [],
+      "unverified": [],
+      "checks": [
+        "Manifest date matches 1980-06-13.",
+        "Manifest terrain matches nevada.",
+        "Single-player aircraft count matches 1.",
+        "Required modules cover F-4E-45MC.",
+        "Guide p. 1 AI wingmen matches 1.",
+        "Guide p. 1 theatre matches Nevada.",
+        "Guide p. 1 variant matches F-4E-45MC.",
+        "Guide p. 5 route header matches FLIGHT 03 / 1980-06-13 / NELLIS / AIR Coronet Rehearsal.",
+        "Brief sheet 1 matches date, flight, size, field, start and local clock.",
+        "Loading brief agrees on title, date, clock, field, start and flight."
+      ],
+      "continuity": [
+        "Standalone start. No result carryover promised by the guide."
+      ],
+      "issues": [
+        "LANCER 1 · RECOVERY falls more than a day after start in DKS. Check landing speed and the brief before using that time.",
+        "vehicle-deviation · SA-2 Guideline site - Mesquite 8 · Roll 0.5° (2°) · Pitch 2.1° (2°). Limits in parentheses. Move to flatter ground. (SAM SA-2/3/5 P19 \"Flat Face\" SR)"
+      ],
+      "native": [
+        "Timing · LANCER 1 · Missing native ETA at WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8 and more.",
+        "Timing · LANCER 1 · No timed recovery.",
+        "Timing · Texaco · Missing native ETA at WP1, WP2, WP3."
+      ],
+      "dks": {
+        "revision": 0,
+        "captured": "2027-01-01T10:22:18+00:00",
+        "groups": 1,
+        "pages": 5,
+        "triggers": 0,
+        "packages": 0,
+        "turns": 0,
+        "eligible": 1,
+        "routes": [
+          {
+            "name": "LANCER 1",
+            "points": [
+              {
+                "name": "START",
+                "native": "18:00:00",
+                "dks": "18:00:00",
+                "elapsed": "00:00:00",
+                "locked": true
+              },
+              {
+                "name": "RWY 03 ARM",
+                "native": null,
+                "dks": "18:01:29",
+                "elapsed": "00:01:29",
+                "locked": false
+              },
+              {
+                "name": "APEX MINE",
+                "native": null,
+                "dks": "18:03:04",
+                "elapsed": "00:03:04",
+                "locked": false
+              },
+              {
+                "name": "PLAZA",
+                "native": null,
+                "dks": "18:06:17",
+                "elapsed": "00:06:17",
+                "locked": false
+              },
+              {
+                "name": "NUGET",
+                "native": null,
+                "dks": "18:09:56",
+                "elapsed": "00:09:56",
+                "locked": false
+              },
+              {
+                "name": "AR-641A ENTRY",
+                "native": null,
+                "dks": "18:13:32",
+                "elapsed": "00:13:32",
+                "locked": false
+              },
+              {
+                "name": "JOIN 1",
+                "native": null,
+                "dks": "18:16:09",
+                "elapsed": "00:16:09",
+                "locked": false
+              },
+              {
+                "name": "JOIN 2",
+                "native": null,
+                "dks": "18:18:46",
+                "elapsed": "00:18:46",
+                "locked": false
+              },
+              {
+                "name": "JOIN 3",
+                "native": null,
+                "dks": "18:24:55",
+                "elapsed": "00:24:55",
+                "locked": false
+              },
+              {
+                "name": "NUGET",
+                "native": null,
+                "dks": "18:28:11",
+                "elapsed": "00:28:11",
+                "locked": false
+              },
+              {
+                "name": "PLAZA",
+                "native": null,
+                "dks": "18:31:37",
+                "elapsed": "00:31:37",
+                "locked": false
+              },
+              {
+                "name": "CRAPS",
+                "native": null,
+                "dks": "18:33:49",
+                "elapsed": "00:33:49",
+                "locked": false
+              },
+              {
+                "name": "NELLIS",
+                "native": null,
+                "dks": "18:38:38",
+                "elapsed": "00:38:38",
+                "locked": false
+              },
+              {
+                "name": "RECOVERY",
+                "native": null,
+                "dks": "06:57:58 +2d",
+                "elapsed": "12:57:58 +1d",
+                "locked": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "title": "The Airplane That Isn't There",
+      "pack_id": "pp_campaign",
+      "pack_version": "1.1.4",
+      "context": "Composite work-up",
+      "date_precision": "authored",
+      "organization": "70th Tactical Fighter Squadron",
+      "sha256": "db7e1e1068a2252b38ffe5df6ea651a711d268f7a862ff4dac3efc85b2f86e72",
+      "date": "1980-06-20",
+      "start_time": "05:00:00",
+      "theatre": "Nevada",
+      "aircraft": "F-4E-45MC",
+      "flight": "LANCER 1",
+      "start": "AIR",
+      "field": "Nellis",
+      "lead_radio": "Enfield11",
+      "players": 1,
+      "ai": 0,
+      "guide_page": 6,
+      "findings": [],
+      "unverified": [],
+      "checks": [
+        "Manifest date matches 1980-06-20.",
+        "Manifest terrain matches nevada.",
+        "Single-player aircraft count matches 1.",
+        "Required modules cover F-4E-45MC.",
+        "Guide p. 1 AI wingmen matches 0.",
+        "Guide p. 1 theatre matches Nevada.",
+        "Guide p. 1 variant matches F-4E-45MC.",
+        "Guide p. 6 route header matches FLIGHT 04 / 1980-06-20 / NELLIS / AIR The Airplane That Isn't There.",
+        "Brief sheet 1 matches date, flight, size, field, start and local clock.",
+        "Loading brief agrees on title, date, clock, field, start and flight."
+      ],
+      "continuity": [
+        "Standalone start. No result carryover promised by the guide."
+      ],
+      "issues": [
+        "LANCER 1 · RECOVERY falls more than a day after start in DKS. Check landing speed and the brief before using that time.",
+        "vehicle-deviation · MIM-23 Hawk battery - Nellis Unit #1 · Roll 11.8° (2°) · Pitch 4.4° (2°). Limits in parentheses. Move to flatter ground. (SAM Hawk SR (AN/MPQ-50))",
+        "vehicle-deviation · MIM-23 Hawk battery - Nellis 2 · Roll 3.8° (2°) · Pitch 8.6° (2°). Limits in parentheses. Move to flatter ground. (SAM Hawk TR (AN/MPQ-46))",
+        "vehicle-deviation · MIM-23 Hawk battery - Nellis 3 · Roll 21.2° (2°) · Pitch 16.8° (2°). Limits in parentheses. Move to flatter ground. (SAM Hawk Platoon Command Post (PCP))",
+        "vehicle-deviation · MIM-23 Hawk battery - Nellis 4 · Roll 6.2° (2°) · Pitch 3.1° (2°). Limits in parentheses. Move to flatter ground. (SAM Hawk CWAR AN/MPQ-55)",
+        "vehicle-deviation · SA-2 Guideline site - Pahute Mesa Unit #1 · Roll 8.7° (3°) · Pitch 3.8° (3°). Limits in parentheses. Move to flatter ground. (SAM SA-2 S-75 \"Fan Song\" TR)",
+        "vehicle-deviation · SA-2 Guideline site - Pahute Mesa 8 · Roll 9.2° (2°) · Pitch 2.3° (2°). Limits in parentheses. Move to flatter ground. (SAM SA-2/3/5 P19 \"Flat Face\" SR)"
+      ],
+      "native": [
+        "Timing · LANCER 1 · Missing native ETA at WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8 and more.",
+        "Timing · LANCER 1 · No timed recovery."
+      ],
+      "dks": {
+        "revision": 0,
+        "captured": "2027-01-01T10:22:20+00:00",
+        "groups": 1,
+        "pages": 5,
+        "triggers": 2,
+        "packages": 0,
+        "turns": 0,
+        "eligible": 1,
+        "routes": [
+          {
+            "name": "LANCER 1",
+            "points": [
+              {
+                "name": "START",
+                "native": "05:00:00",
+                "dks": "05:00:00",
+                "elapsed": "00:00:00",
+                "locked": true
+              },
+              {
+                "name": "RWY 21 ARM",
+                "native": null,
+                "dks": "05:01:42",
+                "elapsed": "00:01:42",
+                "locked": false
+              },
+              {
+                "name": "FLEX",
+                "native": null,
+                "dks": "05:02:28",
+                "elapsed": "00:02:28",
+                "locked": false
+              },
+              {
+                "name": "ROCK",
+                "native": null,
+                "dks": "05:08:46",
+                "elapsed": "00:08:46",
+                "locked": false
+              },
+              {
+                "name": "BLACK MTN",
+                "native": null,
+                "dks": "05:16:12",
+                "elapsed": "00:16:12",
+                "locked": false
+              },
+              {
+                "name": "BLOCK ENTRY",
+                "native": null,
+                "dks": "05:18:46",
+                "elapsed": "00:18:46",
+                "locked": false
+              },
+              {
+                "name": "MERGE",
+                "native": null,
+                "dks": "05:20:18",
+                "elapsed": "00:20:18",
+                "locked": false
+              },
+              {
+                "name": "KIO",
+                "native": null,
+                "dks": "05:21:14",
+                "elapsed": "00:21:14",
+                "locked": false
+              },
+              {
+                "name": "CEDAR PK",
+                "native": null,
+                "dks": "05:22:44",
+                "elapsed": "00:22:44",
+                "locked": false
+              },
+              {
+                "name": "HIWAY",
+                "native": null,
+                "dks": "05:35:20",
+                "elapsed": "00:35:20",
+                "locked": false
+              },
+              {
+                "name": "NELLIS",
+                "native": null,
+                "dks": "05:39:50",
+                "elapsed": "00:39:50",
+                "locked": false
+              },
+              {
+                "name": "RECOVERY",
+                "native": null,
+                "dks": "17:59:09 +1d",
+                "elapsed": "12:59:09 +1d",
+                "locked": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "title": "Thirteen Hours In",
+      "pack_id": "pp_campaign",
+      "pack_version": "1.1.4",
+      "context": "Documented arrival milestone",
+      "date_precision": "day",
+      "organization": "70th Tactical Fighter Squadron",
+      "sha256": "f6bdf17fee73f946bdaa30fa2fedba4c9545c439f915e56f945a3836bdbd0356",
+      "date": "1980-07-10",
+      "start_time": "05:00:00",
+      "theatre": "SinaiMap",
+      "aircraft": "F-4E-45MC",
+      "flight": "LANCER 1",
+      "start": "AIR",
+      "field": "Cairo West",
+      "lead_radio": "Enfield11",
+      "players": 1,
+      "ai": 1,
+      "guide_page": 7,
+      "findings": [],
+      "unverified": [],
+      "checks": [
+        "Manifest date matches 1980-07-10.",
+        "Manifest terrain matches sinai.",
+        "Single-player aircraft count matches 1.",
+        "Required modules cover F-4E-45MC.",
+        "Guide p. 1 AI wingmen matches 1.",
+        "Guide p. 1 theatre matches SinaiMap.",
+        "Guide p. 1 variant matches F-4E-45MC.",
+        "Guide p. 7 route header matches FLIGHT 05 / 1980-07-10 / CAIRO WEST / AIR Thirteen Hours In.",
+        "Brief sheet 1 matches date, flight, size, field, start and local clock.",
+        "Loading brief agrees on title, date, clock, field, start and flight."
+      ],
+      "continuity": [
+        "Standalone start. No result carryover promised by the guide.",
+        "04 → 05 changes theatre from Nevada to SinaiMap.",
+        "04 → 05 changes field from Nellis to Cairo West."
+      ],
+      "issues": [
+        "LANCER 1 · RECOVERY falls more than a day after start in DKS. Check landing speed and the brief before using that time."
+      ],
+      "native": [
+        "Timing · LANCER 1 · Missing native ETA at WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8.",
+        "Timing · LANCER 1 · No timed recovery.",
+        "Timing · Texaco · Missing native ETA at WP1, WP2, WP3."
+      ],
+      "dks": {
+        "revision": 0,
+        "captured": "2027-01-01T10:22:21+00:00",
+        "groups": 1,
+        "pages": 5,
+        "triggers": 0,
+        "packages": 0,
+        "turns": 0,
+        "eligible": 1,
+        "routes": [
+          {
+            "name": "LANCER 1",
+            "points": [
+              {
+                "name": "START",
+                "native": "05:00:00",
+                "dks": "05:00:00",
+                "elapsed": "00:00:00",
+                "locked": true
+              },
+              {
+                "name": "AIR START",
+                "native": null,
+                "dks": "05:00:35",
+                "elapsed": "00:00:35",
+                "locked": false
+              },
+              {
+                "name": "ARCP (10TH JOIN)",
+                "native": null,
+                "dks": "05:07:19",
+                "elapsed": "00:07:19",
+                "locked": false
+              },
+              {
+                "name": "POST-AR",
+                "native": null,
+                "dks": "05:12:44",
+                "elapsed": "00:12:44",
+                "locked": false
+              },
+              {
+                "name": "COAST-IN",
+                "native": null,
+                "dks": "05:22:29",
+                "elapsed": "00:22:29",
+                "locked": false
+              },
+              {
+                "name": "DELTA DESCENT",
+                "native": null,
+                "dks": "05:28:52",
+                "elapsed": "00:28:52",
+                "locked": false
+              },
+              {
+                "name": "INITIAL",
+                "native": null,
+                "dks": "05:34:52",
+                "elapsed": "00:34:52",
+                "locked": false
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "05:37:15",
+                "elapsed": "00:37:15",
+                "locked": false
+              },
+              {
+                "name": "RECOVERY",
+                "native": null,
+                "dks": "14:34:57 +2d",
+                "elapsed": "09:34:57 +2d",
+                "locked": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "title": "Turn Four",
+      "pack_id": "pp_campaign",
+      "pack_version": "1.1.4",
+      "context": "Arrival-day adaptation",
+      "date_precision": "authored",
+      "organization": "70th Tactical Fighter Squadron",
+      "sha256": "13d6bf279585a6ba9cfc288a560cf05437ce28fa7c6ab0c34a0feb296a143000",
+      "date": "1980-07-10",
+      "start_time": "12:00:00",
+      "theatre": "SinaiMap",
+      "aircraft": "F-4E-45MC",
+      "flight": "LANCER 1",
+      "start": "COLD",
+      "field": "Cairo West",
+      "lead_radio": "Enfield11",
+      "players": 1,
+      "ai": 1,
+      "guide_page": 8,
+      "findings": [],
+      "unverified": [],
+      "checks": [
+        "Manifest date matches 1980-07-10.",
+        "Manifest terrain matches sinai.",
+        "Single-player aircraft count matches 1.",
+        "Required modules cover F-4E-45MC.",
+        "Guide p. 1 AI wingmen matches 1.",
+        "Guide p. 1 theatre matches SinaiMap.",
+        "Guide p. 1 variant matches F-4E-45MC.",
+        "Guide p. 8 route header matches FLIGHT 06 / 1980-07-10 / CAIRO WEST / COLD Turn Four.",
+        "Brief sheet 1 matches date, flight, size, field, start and local clock.",
+        "Loading brief agrees on title, date, clock, field, start and flight."
+      ],
+      "continuity": [
+        "Standalone start. No result carryover promised by the guide.",
+        "05 → 06 changes start from AIR to COLD."
+      ],
+      "issues": [
+        "LANCER 1 · RECOVERY falls more than a day after start in DKS. Check landing speed and the brief before using that time."
+      ],
+      "native": [
+        "Timing · LANCER 1 · Missing native ETA at WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8 and more.",
+        "Timing · LANCER 1 · No timed recovery."
+      ],
+      "dks": {
+        "revision": 0,
+        "captured": "2027-01-01T10:22:25+00:00",
+        "groups": 1,
+        "pages": 5,
+        "triggers": 0,
+        "packages": 0,
+        "turns": 0,
+        "eligible": 1,
+        "routes": [
+          {
+            "name": "LANCER 1",
+            "points": [
+              {
+                "name": "START",
+                "native": "12:00:00",
+                "dks": "12:00:00",
+                "elapsed": "00:00:00",
+                "locked": true
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "12:00:09",
+                "elapsed": "00:00:09",
+                "locked": false
+              },
+              {
+                "name": "PERIMETER",
+                "native": null,
+                "dks": "12:01:20",
+                "elapsed": "00:01:20",
+                "locked": false
+              },
+              {
+                "name": "DESERT ROAD",
+                "native": null,
+                "dks": "12:04:18",
+                "elapsed": "00:04:18",
+                "locked": false
+              },
+              {
+                "name": "WADI LAKES",
+                "native": null,
+                "dks": "12:06:21",
+                "elapsed": "00:06:21",
+                "locked": false
+              },
+              {
+                "name": "RANGE OVERFLIGHT",
+                "native": null,
+                "dks": "12:07:58",
+                "elapsed": "00:07:58",
+                "locked": false
+              },
+              {
+                "name": "DELTA EDGE",
+                "native": null,
+                "dks": "12:13:53",
+                "elapsed": "00:13:53",
+                "locked": false
+              },
+              {
+                "name": "INITIAL",
+                "native": null,
+                "dks": "12:17:42",
+                "elapsed": "00:17:42",
+                "locked": false
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "12:19:17",
+                "elapsed": "00:19:17",
+                "locked": false
+              },
+              {
+                "name": "RECOVERY",
+                "native": null,
+                "dks": "21:16:59 +2d",
+                "elapsed": "09:16:59 +2d",
+                "locked": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 7,
+      "title": "Featureless",
+      "pack_id": "pp_campaign",
+      "pack_version": "1.1.4",
+      "context": "Representative deployment date",
+      "date_precision": "authored",
+      "organization": "70th Tactical Fighter Squadron",
+      "sha256": "a0a8035e0642a30c8381b24db9897e63a0b249d69075cceafbdcddd759dedcb3",
+      "date": "1980-07-22",
+      "start_time": "12:00:00",
+      "theatre": "SinaiMap",
+      "aircraft": "F-4E-45MC",
+      "flight": "LANCER 1",
+      "start": "HOT",
+      "field": "Cairo West",
+      "lead_radio": "Enfield11",
+      "players": 1,
+      "ai": 1,
+      "guide_page": 9,
+      "findings": [],
+      "unverified": [],
+      "checks": [
+        "Manifest date matches 1980-07-22.",
+        "Manifest terrain matches sinai.",
+        "Single-player aircraft count matches 1.",
+        "Required modules cover F-4E-45MC.",
+        "Guide p. 1 AI wingmen matches 1.",
+        "Guide p. 1 theatre matches SinaiMap.",
+        "Guide p. 1 variant matches F-4E-45MC.",
+        "Guide p. 9 route header matches FLIGHT 07 / 1980-07-22 / CAIRO WEST / HOT Featureless.",
+        "Brief sheet 1 matches date, flight, size, field, start and local clock.",
+        "Loading brief agrees on title, date, clock, field, start and flight."
+      ],
+      "continuity": [
+        "Standalone start. No result carryover promised by the guide.",
+        "06 → 07 changes start from COLD to HOT."
+      ],
+      "issues": [
+        "LANCER 1 · RECOVERY falls more than a day after start in DKS. Check landing speed and the brief before using that time.",
+        "Check trigger flags read without a detected setter · 8880, 8881, 8882, 8883, 8884, 8888, 8889, 8891. Verify initial values and external scripts."
+      ],
+      "native": [
+        "Timing · LANCER 1 · Missing native ETA at WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8 and more.",
+        "Timing · LANCER 1 · No timed recovery."
+      ],
+      "dks": {
+        "revision": 0,
+        "captured": "2027-01-01T10:22:26+00:00",
+        "groups": 1,
+        "pages": 5,
+        "triggers": 9,
+        "packages": 0,
+        "turns": 0,
+        "eligible": 1,
+        "routes": [
+          {
+            "name": "LANCER 1",
+            "points": [
+              {
+                "name": "START",
+                "native": "12:00:00",
+                "dks": "12:00:00",
+                "elapsed": "00:00:00",
+                "locked": true
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "12:00:09",
+                "elapsed": "00:00:09",
+                "locked": false
+              },
+              {
+                "name": "LOW LEVEL ENTRY",
+                "native": null,
+                "dks": "12:02:23",
+                "elapsed": "00:02:23",
+                "locked": false
+              },
+              {
+                "name": "GATE 1",
+                "native": null,
+                "dks": "12:05:48",
+                "elapsed": "00:05:48",
+                "locked": false
+              },
+              {
+                "name": "GATE 2",
+                "native": null,
+                "dks": "12:09:56",
+                "elapsed": "00:09:56",
+                "locked": false
+              },
+              {
+                "name": "GATE 3",
+                "native": null,
+                "dks": "12:13:32",
+                "elapsed": "00:13:32",
+                "locked": false
+              },
+              {
+                "name": "GATE 4",
+                "native": null,
+                "dks": "12:18:47",
+                "elapsed": "00:18:47",
+                "locked": false
+              },
+              {
+                "name": "GATE 5",
+                "native": null,
+                "dks": "12:21:02",
+                "elapsed": "00:21:02",
+                "locked": false
+              },
+              {
+                "name": "GATE 6",
+                "native": null,
+                "dks": "12:23:47",
+                "elapsed": "00:23:47",
+                "locked": false
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "12:27:22",
+                "elapsed": "00:27:22",
+                "locked": false
+              },
+              {
+                "name": "RECOVERY",
+                "native": null,
+                "dks": "21:25:04 +2d",
+                "elapsed": "09:25:04 +2d",
+                "locked": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 8,
+      "title": "Range Day",
+      "pack_id": "pp_campaign",
+      "pack_version": "1.1.4",
+      "context": "Representative deployment date",
+      "date_precision": "authored",
+      "organization": "70th Tactical Fighter Squadron",
+      "sha256": "601daf66c2af374c3f8e1464aa58c073dff4ccbd8051477f4ccedca61ca32cbb",
+      "date": "1980-07-30",
+      "start_time": "05:00:00",
+      "theatre": "SinaiMap",
+      "aircraft": "F-4E-45MC",
+      "flight": "LANCER 1",
+      "start": "HOT",
+      "field": "Cairo West",
+      "lead_radio": "Enfield11",
+      "players": 1,
+      "ai": 1,
+      "guide_page": 10,
+      "findings": [],
+      "unverified": [],
+      "checks": [
+        "Manifest date matches 1980-07-30.",
+        "Manifest terrain matches sinai.",
+        "Single-player aircraft count matches 1.",
+        "Required modules cover F-4E-45MC.",
+        "Guide p. 1 AI wingmen matches 1.",
+        "Guide p. 1 theatre matches SinaiMap.",
+        "Guide p. 1 variant matches F-4E-45MC.",
+        "Guide p. 10 route header matches FLIGHT 08 / 1980-07-30 / CAIRO WEST / HOT Range Day.",
+        "Brief sheet 1 matches date, flight, size, field, start and local clock.",
+        "Loading brief agrees on title, date, clock, field, start and flight."
+      ],
+      "continuity": [
+        "Standalone start. No result carryover promised by the guide."
+      ],
+      "issues": [
+        "LANCER 1 · RECOVERY falls more than a day after start in DKS. Check landing speed and the brief before using that time."
+      ],
+      "native": [
+        "Timing · LANCER 1 · Missing native ETA at WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8 and more.",
+        "Timing · LANCER 1 · No timed recovery."
+      ],
+      "dks": {
+        "revision": 0,
+        "captured": "2027-01-01T10:22:27+00:00",
+        "groups": 1,
+        "pages": 5,
+        "triggers": 0,
+        "packages": 0,
+        "turns": 0,
+        "eligible": 1,
+        "routes": [
+          {
+            "name": "LANCER 1",
+            "points": [
+              {
+                "name": "START",
+                "native": "05:00:00",
+                "dks": "05:00:00",
+                "elapsed": "00:00:00",
+                "locked": true
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "05:00:09",
+                "elapsed": "00:00:09",
+                "locked": false
+              },
+              {
+                "name": "RANGE INBOUND",
+                "native": null,
+                "dks": "05:02:02",
+                "elapsed": "00:02:02",
+                "locked": false
+              },
+              {
+                "name": "IP",
+                "native": null,
+                "dks": "05:02:41",
+                "elapsed": "00:02:41",
+                "locked": false
+              },
+              {
+                "name": "BOMB CIRCLE A",
+                "native": null,
+                "dks": "05:04:58",
+                "elapsed": "00:04:58",
+                "locked": false
+              },
+              {
+                "name": "BOMB CIRCLE B",
+                "native": null,
+                "dks": "05:05:35",
+                "elapsed": "00:05:35",
+                "locked": false
+              },
+              {
+                "name": "STRAFE RUN-IN",
+                "native": null,
+                "dks": "05:06:29",
+                "elapsed": "00:06:29",
+                "locked": false
+              },
+              {
+                "name": "RANGE EXIT",
+                "native": null,
+                "dks": "05:09:05",
+                "elapsed": "00:09:05",
+                "locked": false
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "05:10:33",
+                "elapsed": "00:10:33",
+                "locked": false
+              },
+              {
+                "name": "RECOVERY",
+                "native": null,
+                "dks": "14:08:15 +2d",
+                "elapsed": "09:08:15 +2d",
+                "locked": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 9,
+      "title": "The Photo Op",
+      "pack_id": "pp_campaign",
+      "pack_version": "1.1.4",
+      "context": "Representative deployment date",
+      "date_precision": "authored",
+      "organization": "70th Tactical Fighter Squadron",
+      "sha256": "9379c2273c767dc05e376959b0d48fe548467624d467bfa2f97b02a54b4f05d5",
+      "date": "1980-08-07",
+      "start_time": "18:00:00",
+      "theatre": "SinaiMap",
+      "aircraft": "F-4E-45MC",
+      "flight": "LANCER 1",
+      "start": "HOT",
+      "field": "Cairo West",
+      "lead_radio": "Enfield11",
+      "players": 1,
+      "ai": 1,
+      "guide_page": 11,
+      "findings": [],
+      "unverified": [],
+      "checks": [
+        "Manifest date matches 1980-08-07.",
+        "Manifest terrain matches sinai.",
+        "Single-player aircraft count matches 1.",
+        "Required modules cover F-4E-45MC.",
+        "Guide p. 1 AI wingmen matches 1.",
+        "Guide p. 1 theatre matches SinaiMap.",
+        "Guide p. 1 variant matches F-4E-45MC.",
+        "Guide p. 11 route header matches FLIGHT 09 / 1980-08-07 / CAIRO WEST / HOT The Photo Op.",
+        "Brief sheet 1 matches date, flight, size, field, start and local clock.",
+        "Loading brief agrees on title, date, clock, field, start and flight."
+      ],
+      "continuity": [
+        "Standalone start. No result carryover promised by the guide.",
+        "Guide p. 11 allows skipping pass two. Confirm the daylight cutoff in DCS."
+      ],
+      "issues": [
+        "LANCER 1 · RECOVERY falls more than a day after start in DKS. Check landing speed and the brief before using that time."
+      ],
+      "native": [
+        "Timing · LANCER 1 · Missing native ETA at WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8 and more.",
+        "Timing · LANCER 1 · No timed recovery."
+      ],
+      "dks": {
+        "revision": 0,
+        "captured": "2027-01-01T10:22:29+00:00",
+        "groups": 1,
+        "pages": 5,
+        "triggers": 0,
+        "packages": 0,
+        "turns": 0,
+        "eligible": 1,
+        "routes": [
+          {
+            "name": "LANCER 1",
+            "points": [
+              {
+                "name": "START",
+                "native": "18:00:00",
+                "dks": "18:00:00",
+                "elapsed": "00:00:00",
+                "locked": true
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "18:00:09",
+                "elapsed": "00:00:09",
+                "locked": false
+              },
+              {
+                "name": "JOIN POINT",
+                "native": null,
+                "dks": "18:02:48",
+                "elapsed": "00:02:48",
+                "locked": false
+              },
+              {
+                "name": "GIZA LINE ENTRY",
+                "native": null,
+                "dks": "18:04:36",
+                "elapsed": "00:04:36",
+                "locked": false
+              },
+              {
+                "name": "PYRAMIDS PASS 1",
+                "native": null,
+                "dks": "18:06:29",
+                "elapsed": "00:06:29",
+                "locked": false
+              },
+              {
+                "name": "REPOSITION",
+                "native": null,
+                "dks": "18:08:00",
+                "elapsed": "00:08:00",
+                "locked": false
+              },
+              {
+                "name": "PYRAMIDS PASS 2",
+                "native": null,
+                "dks": "18:09:39",
+                "elapsed": "00:09:39",
+                "locked": false
+              },
+              {
+                "name": "NILE EDGE",
+                "native": null,
+                "dks": "18:11:39",
+                "elapsed": "00:11:39",
+                "locked": false
+              },
+              {
+                "name": "INITIAL",
+                "native": null,
+                "dks": "18:12:43",
+                "elapsed": "00:12:43",
+                "locked": false
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "18:14:42",
+                "elapsed": "00:14:42",
+                "locked": false
+              },
+              {
+                "name": "RECOVERY",
+                "native": null,
+                "dks": "03:12:25 +3d",
+                "elapsed": "09:12:25 +2d",
+                "locked": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 10,
+      "title": "Missing Man",
+      "pack_id": "pp_campaign",
+      "pack_version": "1.1.4",
+      "context": "Authored return-to-flight scene",
+      "date_precision": "authored",
+      "organization": "70th Tactical Fighter Squadron",
+      "sha256": "26ca25e442e1db5c9a054110536e52be7fbee55eb715b0b0ce6a99aeef349d2a",
+      "date": "1980-08-17",
+      "start_time": "12:00:00",
+      "theatre": "SinaiMap",
+      "aircraft": "F-4E-45MC",
+      "flight": "LANCER 1",
+      "start": "HOT",
+      "field": "Cairo West",
+      "lead_radio": "Enfield11",
+      "players": 1,
+      "ai": 1,
+      "guide_page": 12,
+      "findings": [],
+      "unverified": [],
+      "checks": [
+        "Manifest date matches 1980-08-17.",
+        "Manifest terrain matches sinai.",
+        "Single-player aircraft count matches 1.",
+        "Required modules cover F-4E-45MC.",
+        "Guide p. 1 AI wingmen matches 1.",
+        "Guide p. 1 theatre matches SinaiMap.",
+        "Guide p. 1 variant matches F-4E-45MC.",
+        "Guide p. 12 route header matches FLIGHT 10 / 1980-08-17 / CAIRO WEST / HOT Missing Man.",
+        "Brief sheet 1 matches date, flight, size, field, start and local clock.",
+        "Loading brief agrees on title, date, clock, field, start and flight."
+      ],
+      "continuity": [
+        "Standalone start. No result carryover promised by the guide."
+      ],
+      "issues": [
+        "LANCER 1 · RECOVERY falls more than a day after start in DKS. Check landing speed and the brief before using that time.",
+        "vehicle-deviation · SA-3 Goa site - Borg El Arab International Airport Unit #1 · Roll 4.7° (3°) · Pitch 5.9° (3°). Limits in parentheses. Move to flatter ground. (SAM SA-3 S-125 \"Low Blow\" TR)"
+      ],
+      "native": [
+        "Timing · LANCER 1 · Missing native ETA at WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8 and more.",
+        "Timing · LANCER 1 · No timed recovery."
+      ],
+      "dks": {
+        "revision": 0,
+        "captured": "2027-01-01T10:22:30+00:00",
+        "groups": 1,
+        "pages": 5,
+        "triggers": 0,
+        "packages": 0,
+        "turns": 0,
+        "eligible": 1,
+        "routes": [
+          {
+            "name": "LANCER 1",
+            "points": [
+              {
+                "name": "START",
+                "native": "12:00:00",
+                "dks": "12:00:00",
+                "elapsed": "00:00:00",
+                "locked": true
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "12:00:09",
+                "elapsed": "00:00:09",
+                "locked": false
+              },
+              {
+                "name": "DEPARTURE",
+                "native": null,
+                "dks": "12:01:54",
+                "elapsed": "00:01:54",
+                "locked": false
+              },
+              {
+                "name": "RANGE ENTRY",
+                "native": null,
+                "dks": "12:03:26",
+                "elapsed": "00:03:26",
+                "locked": false
+              },
+              {
+                "name": "WORK AREA",
+                "native": null,
+                "dks": "12:05:41",
+                "elapsed": "00:05:41",
+                "locked": false
+              },
+              {
+                "name": "RANGE EXIT",
+                "native": null,
+                "dks": "12:08:31",
+                "elapsed": "00:08:31",
+                "locked": false
+              },
+              {
+                "name": "RUN-IN FOR CAMP",
+                "native": null,
+                "dks": "12:09:32",
+                "elapsed": "00:09:32",
+                "locked": false
+              },
+              {
+                "name": "MISSING-MAN PULL",
+                "native": null,
+                "dks": "12:10:57",
+                "elapsed": "00:10:57",
+                "locked": false
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "12:11:21",
+                "elapsed": "00:11:21",
+                "locked": false
+              },
+              {
+                "name": "RECOVERY",
+                "native": null,
+                "dks": "21:09:03 +2d",
+                "elapsed": "09:09:03 +2d",
+                "locked": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 11,
+      "title": "Switchout",
+      "pack_id": "pp_campaign",
+      "pack_version": "1.1.4",
+      "context": "Representative deployment date",
+      "date_precision": "authored",
+      "organization": "70th Tactical Fighter Squadron",
+      "sha256": "c1d42cf5e0965816869b7da4a66adcf3fb91b9dcd94baad13c63f0f66f5a168f",
+      "date": "1980-08-25",
+      "start_time": "18:00:00",
+      "theatre": "SinaiMap",
+      "aircraft": "F-4E-45MC",
+      "flight": "LANCER 1",
+      "start": "HOT",
+      "field": "Cairo West",
+      "lead_radio": "Enfield11",
+      "players": 1,
+      "ai": 1,
+      "guide_page": 13,
+      "findings": [],
+      "unverified": [],
+      "checks": [
+        "Manifest date matches 1980-08-25.",
+        "Manifest terrain matches sinai.",
+        "Single-player aircraft count matches 1.",
+        "Required modules cover F-4E-45MC.",
+        "Guide p. 1 AI wingmen matches 1.",
+        "Guide p. 1 theatre matches SinaiMap.",
+        "Guide p. 1 variant matches F-4E-45MC.",
+        "Guide p. 13 route header matches FLIGHT 11 / 1980-08-25 / CAIRO WEST / HOT Switchout.",
+        "Brief sheet 1 matches date, flight, size, field, start and local clock.",
+        "Loading brief agrees on title, date, clock, field, start and flight."
+      ],
+      "continuity": [
+        "Standalone start. No result carryover promised by the guide."
+      ],
+      "issues": [
+        "LANCER 1 · RECOVERY falls more than a day after start in DKS. Check landing speed and the brief before using that time."
+      ],
+      "native": [
+        "Timing · LANCER 1 · Missing native ETA at WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8 and more.",
+        "Timing · LANCER 1 · No timed recovery."
+      ],
+      "dks": {
+        "revision": 0,
+        "captured": "2027-01-01T10:22:32+00:00",
+        "groups": 1,
+        "pages": 5,
+        "triggers": 0,
+        "packages": 0,
+        "turns": 0,
+        "eligible": 1,
+        "routes": [
+          {
+            "name": "LANCER 1",
+            "points": [
+              {
+                "name": "START",
+                "native": "18:00:00",
+                "dks": "18:00:00",
+                "elapsed": "00:00:00",
+                "locked": true
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "18:00:09",
+                "elapsed": "00:00:09",
+                "locked": false
+              },
+              {
+                "name": "LANDMARK 1",
+                "native": null,
+                "dks": "18:03:35",
+                "elapsed": "00:03:35",
+                "locked": false
+              },
+              {
+                "name": "LANDMARK 2",
+                "native": null,
+                "dks": "18:05:56",
+                "elapsed": "00:05:56",
+                "locked": false
+              },
+              {
+                "name": "RANGE ENTRY",
+                "native": null,
+                "dks": "18:07:52",
+                "elapsed": "00:07:52",
+                "locked": false
+              },
+              {
+                "name": "RANGE CIRCUIT",
+                "native": null,
+                "dks": "18:08:08",
+                "elapsed": "00:08:08",
+                "locked": false
+              },
+              {
+                "name": "HAZE TRAP",
+                "native": null,
+                "dks": "18:11:30",
+                "elapsed": "00:11:30",
+                "locked": false
+              },
+              {
+                "name": "INITIAL",
+                "native": null,
+                "dks": "18:15:46",
+                "elapsed": "00:15:46",
+                "locked": false
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "18:17:45",
+                "elapsed": "00:17:45",
+                "locked": false
+              },
+              {
+                "name": "RECOVERY",
+                "native": null,
+                "dks": "03:15:27 +3d",
+                "elapsed": "09:15:27 +2d",
+                "locked": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 12,
+      "title": "Tactical Turkey Shoot",
+      "pack_id": "pp_campaign",
+      "pack_version": "1.1.4",
+      "context": "Representative deployment date",
+      "date_precision": "authored",
+      "organization": "70th Tactical Fighter Squadron",
+      "sha256": "f04428a7d08baeca867844b5b7ec26174e54eb82975ef65f297b14bed60acff5",
+      "date": "1980-09-04",
+      "start_time": "05:00:00",
+      "theatre": "SinaiMap",
+      "aircraft": "F-4E-45MC",
+      "flight": "LANCER 1",
+      "start": "HOT",
+      "field": "Cairo West",
+      "lead_radio": "Enfield11",
+      "players": 1,
+      "ai": 1,
+      "guide_page": 14,
+      "findings": [],
+      "unverified": [],
+      "checks": [
+        "Manifest date matches 1980-09-04.",
+        "Manifest terrain matches sinai.",
+        "Single-player aircraft count matches 1.",
+        "Required modules cover F-4E-45MC.",
+        "Guide p. 1 AI wingmen matches 1.",
+        "Guide p. 1 theatre matches SinaiMap.",
+        "Guide p. 1 variant matches F-4E-45MC.",
+        "Guide p. 14 route header matches FLIGHT 12 / 1980-09-04 / CAIRO WEST / HOT Tactical Turkey Shoot.",
+        "Brief sheet 1 matches date, flight, size, field, start and local clock.",
+        "Loading brief agrees on title, date, clock, field, start and flight."
+      ],
+      "continuity": [
+        "Standalone start. No result carryover promised by the guide."
+      ],
+      "issues": [
+        "LANCER 1 · RECOVERY falls more than a day after start in DKS. Check landing speed and the brief before using that time."
+      ],
+      "native": [
+        "Timing · LANCER 1 · Missing native ETA at WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8 and more.",
+        "Timing · LANCER 1 · No timed recovery."
+      ],
+      "dks": {
+        "revision": 0,
+        "captured": "2027-01-01T10:22:34+00:00",
+        "groups": 1,
+        "pages": 5,
+        "triggers": 2,
+        "packages": 0,
+        "turns": 0,
+        "eligible": 1,
+        "routes": [
+          {
+            "name": "LANCER 1",
+            "points": [
+              {
+                "name": "START",
+                "native": "05:00:00",
+                "dks": "05:00:00",
+                "elapsed": "00:00:00",
+                "locked": true
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "05:00:09",
+                "elapsed": "00:00:09",
+                "locked": false
+              },
+              {
+                "name": "RANGE INBOUND",
+                "native": null,
+                "dks": "05:02:19",
+                "elapsed": "00:02:19",
+                "locked": false
+              },
+              {
+                "name": "IP",
+                "native": null,
+                "dks": "05:03:13",
+                "elapsed": "00:03:13",
+                "locked": false
+              },
+              {
+                "name": "BOMB CIRCLE A",
+                "native": null,
+                "dks": "05:05:30",
+                "elapsed": "00:05:30",
+                "locked": false
+              },
+              {
+                "name": "BOMB CIRCLE B",
+                "native": null,
+                "dks": "05:06:07",
+                "elapsed": "00:06:07",
+                "locked": false
+              },
+              {
+                "name": "STRAFE RUN-IN",
+                "native": null,
+                "dks": "05:07:01",
+                "elapsed": "00:07:01",
+                "locked": false
+              },
+              {
+                "name": "RANGE EXIT",
+                "native": null,
+                "dks": "05:09:46",
+                "elapsed": "00:09:46",
+                "locked": false
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "05:11:05",
+                "elapsed": "00:11:05",
+                "locked": false
+              },
+              {
+                "name": "RECOVERY",
+                "native": null,
+                "dks": "14:08:47 +2d",
+                "elapsed": "09:08:47 +2d",
+                "locked": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 13,
+      "title": "The Demonstration",
+      "pack_id": "pp_campaign",
+      "pack_version": "1.1.4",
+      "context": "Representative deployment date",
+      "date_precision": "authored",
+      "organization": "70th Tactical Fighter Squadron",
+      "sha256": "a56b0f3ffce2fb69a465d1ae8bb3b8666bc351798cbe574489663ee9420e5a42",
+      "date": "1980-09-12",
+      "start_time": "12:00:00",
+      "theatre": "SinaiMap",
+      "aircraft": "F-4E-45MC",
+      "flight": "LANCER 1",
+      "start": "HOT",
+      "field": "Cairo West",
+      "lead_radio": "Enfield11",
+      "players": 1,
+      "ai": 1,
+      "guide_page": 15,
+      "findings": [],
+      "unverified": [],
+      "checks": [
+        "Manifest date matches 1980-09-12.",
+        "Manifest terrain matches sinai.",
+        "Single-player aircraft count matches 1.",
+        "Required modules cover F-4E-45MC.",
+        "Guide p. 1 AI wingmen matches 1.",
+        "Guide p. 1 theatre matches SinaiMap.",
+        "Guide p. 1 variant matches F-4E-45MC.",
+        "Guide p. 15 route header matches FLIGHT 13 / 1980-09-12 / CAIRO WEST / HOT The Demonstration.",
+        "Brief sheet 1 matches date, flight, size, field, start and local clock.",
+        "Loading brief agrees on title, date, clock, field, start and flight."
+      ],
+      "continuity": [
+        "Standalone start. No result carryover promised by the guide."
+      ],
+      "issues": [
+        "LANCER 1 · RECOVERY falls more than a day after start in DKS. Check landing speed and the brief before using that time."
+      ],
+      "native": [
+        "Timing · LANCER 1 · Missing native ETA at WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8 and more.",
+        "Timing · LANCER 1 · No timed recovery."
+      ],
+      "dks": {
+        "revision": 0,
+        "captured": "2027-01-01T10:22:35+00:00",
+        "groups": 1,
+        "pages": 5,
+        "triggers": 0,
+        "packages": 0,
+        "turns": 0,
+        "eligible": 1,
+        "routes": [
+          {
+            "name": "LANCER 1",
+            "points": [
+              {
+                "name": "START",
+                "native": "12:00:00",
+                "dks": "12:00:00",
+                "elapsed": "00:00:00",
+                "locked": true
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "12:00:09",
+                "elapsed": "00:00:09",
+                "locked": false
+              },
+              {
+                "name": "RANGE INBOUND",
+                "native": null,
+                "dks": "12:02:08",
+                "elapsed": "00:02:08",
+                "locked": false
+              },
+              {
+                "name": "IP",
+                "native": null,
+                "dks": "12:02:56",
+                "elapsed": "00:02:56",
+                "locked": false
+              },
+              {
+                "name": "MAVERICK RUN 1",
+                "native": null,
+                "dks": "12:04:22",
+                "elapsed": "00:04:22",
+                "locked": false
+              },
+              {
+                "name": "RESET",
+                "native": null,
+                "dks": "12:04:28",
+                "elapsed": "00:04:28",
+                "locked": false
+              },
+              {
+                "name": "MAVERICK RUN 2",
+                "native": null,
+                "dks": "12:04:34",
+                "elapsed": "00:04:34",
+                "locked": false
+              },
+              {
+                "name": "RANGE EXIT",
+                "native": null,
+                "dks": "12:06:13",
+                "elapsed": "00:06:13",
+                "locked": false
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "12:10:11",
+                "elapsed": "00:10:11",
+                "locked": false
+              },
+              {
+                "name": "RECOVERY",
+                "native": null,
+                "dks": "21:07:54 +2d",
+                "elapsed": "09:07:54 +2d",
+                "locked": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 14,
+      "title": "Study Your Enemy",
+      "pack_id": "pp_campaign",
+      "pack_version": "1.1.4",
+      "context": "Representative deployment date",
+      "date_precision": "authored",
+      "organization": "70th Tactical Fighter Squadron",
+      "sha256": "59e2507b755211d150e9068b309de2b3df9df27af09b1429a41c2c8801d5ba2f",
+      "date": "1980-09-21",
+      "start_time": "12:00:00",
+      "theatre": "SinaiMap",
+      "aircraft": "F-4E-45MC",
+      "flight": "LANCER 1",
+      "start": "HOT",
+      "field": "Cairo West",
+      "lead_radio": "Enfield11",
+      "players": 1,
+      "ai": 1,
+      "guide_page": 16,
+      "findings": [],
+      "unverified": [],
+      "checks": [
+        "Manifest date matches 1980-09-21.",
+        "Manifest terrain matches sinai.",
+        "Single-player aircraft count matches 1.",
+        "Required modules cover F-4E-45MC.",
+        "Guide p. 1 AI wingmen matches 1.",
+        "Guide p. 1 theatre matches SinaiMap.",
+        "Guide p. 1 variant matches F-4E-45MC.",
+        "Guide p. 16 route header matches FLIGHT 14 / 1980-09-21 / CAIRO WEST / HOT Study Your Enemy.",
+        "Brief sheet 1 matches date, flight, size, field, start and local clock.",
+        "Loading brief agrees on title, date, clock, field, start and flight."
+      ],
+      "continuity": [
+        "Standalone start. No result carryover promised by the guide."
+      ],
+      "issues": [
+        "LANCER 1 · RECOVERY falls more than a day after start in DKS. Check landing speed and the brief before using that time."
+      ],
+      "native": [
+        "Timing · LANCER 1 · Missing native ETA at WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8 and more.",
+        "Timing · LANCER 1 · No timed recovery."
+      ],
+      "dks": {
+        "revision": 0,
+        "captured": "2027-01-01T10:22:37+00:00",
+        "groups": 1,
+        "pages": 5,
+        "triggers": 1,
+        "packages": 0,
+        "turns": 0,
+        "eligible": 1,
+        "routes": [
+          {
+            "name": "LANCER 1",
+            "points": [
+              {
+                "name": "START",
+                "native": "12:00:00",
+                "dks": "12:00:00",
+                "elapsed": "00:00:00",
+                "locked": true
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "12:00:09",
+                "elapsed": "00:00:09",
+                "locked": false
+              },
+              {
+                "name": "BLOCK ENTRY",
+                "native": null,
+                "dks": "12:02:38",
+                "elapsed": "00:02:38",
+                "locked": false
+              },
+              {
+                "name": "STATION 1 - ACCEL",
+                "native": null,
+                "dks": "12:04:22",
+                "elapsed": "00:04:22",
+                "locked": false
+              },
+              {
+                "name": "STATION 2 - TURN",
+                "native": null,
+                "dks": "12:05:14",
+                "elapsed": "00:05:14",
+                "locked": false
+              },
+              {
+                "name": "STATION 3 - ZOOM",
+                "native": null,
+                "dks": "12:05:24",
+                "elapsed": "00:05:24",
+                "locked": false
+              },
+              {
+                "name": "STATION 4 - VISUAL",
+                "native": null,
+                "dks": "12:05:42",
+                "elapsed": "00:05:42",
+                "locked": false
+              },
+              {
+                "name": "BLOCK EXIT",
+                "native": null,
+                "dks": "12:08:23",
+                "elapsed": "00:08:23",
+                "locked": false
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "12:09:26",
+                "elapsed": "00:09:26",
+                "locked": false
+              },
+              {
+                "name": "RECOVERY",
+                "native": null,
+                "dks": "21:07:09 +2d",
+                "elapsed": "09:07:09 +2d",
+                "locked": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 15,
+      "title": "The Redacted Pages",
+      "pack_id": "pp_campaign",
+      "pack_version": "1.1.4",
+      "context": "Late-deployment adaptation",
+      "date_precision": "authored",
+      "organization": "70th Tactical Fighter Squadron",
+      "sha256": "118a9797455e9e4e3e36451ea879ec6115f67aff7dd52afb81b65d4952f8d1cd",
+      "date": "1980-09-28",
+      "start_time": "12:00:00",
+      "theatre": "SinaiMap",
+      "aircraft": "F-4E-45MC",
+      "flight": "LANCER 1",
+      "start": "HOT",
+      "field": "Cairo West",
+      "lead_radio": "Enfield11",
+      "players": 1,
+      "ai": 1,
+      "guide_page": 17,
+      "findings": [],
+      "unverified": [],
+      "checks": [
+        "Manifest date matches 1980-09-28.",
+        "Manifest terrain matches sinai.",
+        "Single-player aircraft count matches 1.",
+        "Required modules cover F-4E-45MC.",
+        "Guide p. 1 AI wingmen matches 1.",
+        "Guide p. 1 theatre matches SinaiMap.",
+        "Guide p. 1 variant matches F-4E-45MC.",
+        "Guide p. 17 route header matches FLIGHT 15 / 1980-09-28 / CAIRO WEST / HOT The Redacted Pages.",
+        "Brief sheet 1 matches date, flight, size, field, start and local clock.",
+        "Loading brief agrees on title, date, clock, field, start and flight."
+      ],
+      "continuity": [
+        "Standalone start. No result carryover promised by the guide."
+      ],
+      "issues": [
+        "LANCER 1 · RECOVERY falls more than a day after start in DKS. Check landing speed and the brief before using that time.",
+        "vehicle-deviation · MIM-23 Hawk battery - Cairo West 3 · Roll 0.2° (2°) · Pitch 2° (2°). Limits in parentheses. Move to flatter ground. (SAM Hawk Platoon Command Post (PCP))",
+        "vehicle-deviation · MIM-23 Hawk battery - Cairo West 4 · Roll 0.5° (2°) · Pitch 3.1° (2°). Limits in parentheses. Move to flatter ground. (SAM Hawk CWAR AN/MPQ-55)"
+      ],
+      "native": [
+        "Timing · LANCER 1 · Missing native ETA at WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8 and more.",
+        "Timing · LANCER 1 · No timed recovery."
+      ],
+      "dks": {
+        "revision": 0,
+        "captured": "2027-01-01T10:22:38+00:00",
+        "groups": 1,
+        "pages": 5,
+        "triggers": 2,
+        "packages": 0,
+        "turns": 0,
+        "eligible": 1,
+        "routes": [
+          {
+            "name": "LANCER 1",
+            "points": [
+              {
+                "name": "START",
+                "native": "12:00:00",
+                "dks": "12:00:00",
+                "elapsed": "00:00:00",
+                "locked": true
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "12:00:09",
+                "elapsed": "00:00:09",
+                "locked": false
+              },
+              {
+                "name": "BLOCK ENTRY",
+                "native": null,
+                "dks": "12:02:19",
+                "elapsed": "00:02:19",
+                "locked": false
+              },
+              {
+                "name": "SETUP 1 - BUTTERFLY",
+                "native": null,
+                "dks": "12:04:09",
+                "elapsed": "00:04:09",
+                "locked": false
+              },
+              {
+                "name": "SETUP 2 - PERCH",
+                "native": null,
+                "dks": "12:04:53",
+                "elapsed": "00:04:53",
+                "locked": false
+              },
+              {
+                "name": "SETUP 3 - MERGE",
+                "native": null,
+                "dks": "12:05:12",
+                "elapsed": "00:05:12",
+                "locked": false
+              },
+              {
+                "name": "KIO POINT",
+                "native": null,
+                "dks": "12:05:30",
+                "elapsed": "00:05:30",
+                "locked": false
+              },
+              {
+                "name": "BLOCK EXIT",
+                "native": null,
+                "dks": "12:08:10",
+                "elapsed": "00:08:10",
+                "locked": false
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "12:09:04",
+                "elapsed": "00:09:04",
+                "locked": false
+              },
+              {
+                "name": "RECOVERY",
+                "native": null,
+                "dks": "21:06:47 +2d",
+                "elapsed": "09:06:47 +2d",
+                "locked": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 16,
+      "title": "Egress",
+      "pack_id": "pp_campaign",
+      "pack_version": "1.1.4",
+      "context": "Documented deployment closing date",
+      "date_precision": "day",
+      "organization": "70th Tactical Fighter Squadron",
+      "sha256": "0403e504bc1d6488168427b097a88cc6f582bb8210346a88e0e149d311b7e62c",
+      "date": "1980-10-03",
+      "start_time": "05:00:00",
+      "theatre": "SinaiMap",
+      "aircraft": "F-4E-45MC",
+      "flight": "LANCER 1",
+      "start": "HOT",
+      "field": "Cairo West",
+      "lead_radio": "Enfield11",
+      "players": 1,
+      "ai": 1,
+      "guide_page": 18,
+      "findings": [],
+      "unverified": [],
+      "checks": [
+        "Manifest date matches 1980-10-03.",
+        "Manifest terrain matches sinai.",
+        "Single-player aircraft count matches 1.",
+        "Required modules cover F-4E-45MC.",
+        "Guide p. 1 AI wingmen matches 1.",
+        "Guide p. 1 theatre matches SinaiMap.",
+        "Guide p. 1 variant matches F-4E-45MC.",
+        "Guide p. 18 route header matches FLIGHT 16 / 1980-10-03 / CAIRO WEST / HOT Egress.",
+        "Brief sheet 1 matches date, flight, size, field, start and local clock.",
+        "Loading brief agrees on title, date, clock, field, start and flight."
+      ],
+      "continuity": [
+        "Standalone start. No result carryover promised by the guide.",
+        "Guide p. 18 ends offshore at 07 or via 08 to 09. Ignore the trailing landing for this exercise."
+      ],
+      "issues": [
+        "LANCER 1 · RECOVERY falls more than a day after start in DKS. Check landing speed and the brief before using that time."
+      ],
+      "native": [
+        "Timing · LANCER 1 · Missing native ETA at WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8 and more.",
+        "Timing · LANCER 1 · No timed recovery.",
+        "Timing · Texaco · Missing native ETA at WP1, WP2, WP3."
+      ],
+      "dks": {
+        "revision": 0,
+        "captured": "2027-01-01T10:22:40+00:00",
+        "groups": 1,
+        "pages": 5,
+        "triggers": 0,
+        "packages": 0,
+        "turns": 0,
+        "eligible": 1,
+        "routes": [
+          {
+            "name": "LANCER 1",
+            "points": [
+              {
+                "name": "START",
+                "native": "05:00:00",
+                "dks": "05:00:00",
+                "elapsed": "00:00:00",
+                "locked": true
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "05:00:09",
+                "elapsed": "00:00:09",
+                "locked": false
+              },
+              {
+                "name": "DEPARTURE",
+                "native": null,
+                "dks": "05:02:02",
+                "elapsed": "00:02:02",
+                "locked": false
+              },
+              {
+                "name": "COAST-OUT",
+                "native": null,
+                "dks": "05:13:28",
+                "elapsed": "00:13:28",
+                "locked": false
+              },
+              {
+                "name": "ARCP",
+                "native": null,
+                "dks": "05:18:34",
+                "elapsed": "00:18:34",
+                "locked": false
+              },
+              {
+                "name": "DECISION POINT",
+                "native": null,
+                "dks": "05:27:49",
+                "elapsed": "00:27:49",
+                "locked": false
+              },
+              {
+                "name": "DIVERT BRANCH",
+                "native": null,
+                "dks": "05:35:53",
+                "elapsed": "00:35:53",
+                "locked": false
+              },
+              {
+                "name": "CELL BRANCH",
+                "native": null,
+                "dks": "05:39:50",
+                "elapsed": "00:39:50",
+                "locked": false
+              },
+              {
+                "name": "MISSION END",
+                "native": null,
+                "dks": "05:44:51",
+                "elapsed": "00:44:51",
+                "locked": false
+              },
+              {
+                "name": "RECOVERY",
+                "native": null,
+                "dks": "02:36:17 +643d",
+                "elapsed": "21:36:17 +642d",
+                "locked": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 17,
+      "title": "War Load",
+      "pack_id": "pp_campaign",
+      "pack_version": "1.1.4",
+      "context": "Fictional alternate history",
+      "date_precision": "authored",
+      "organization": "70th Tactical Fighter Squadron",
+      "sha256": "de67a6c881e9b621670e21e0477451dccefcf78e3bc51bb39caad30debca1f90",
+      "date": "1980-10-04",
+      "start_time": "05:00:00",
+      "theatre": "SinaiMap",
+      "aircraft": "F-4E-45MC",
+      "flight": "LANCER 1",
+      "start": "HOT",
+      "field": "Cairo West",
+      "lead_radio": "Enfield11",
+      "players": 1,
+      "ai": 1,
+      "guide_page": 19,
+      "findings": [],
+      "unverified": [],
+      "checks": [
+        "Manifest date matches 1980-10-04.",
+        "Manifest terrain matches sinai.",
+        "Single-player aircraft count matches 1.",
+        "Required modules cover F-4E-45MC.",
+        "Guide p. 1 AI wingmen matches 1.",
+        "Guide p. 1 theatre matches SinaiMap.",
+        "Guide p. 1 variant matches F-4E-45MC.",
+        "Guide p. 19 route header matches FLIGHT 17 / 1980-10-04 / CAIRO WEST / HOT War Load.",
+        "Brief sheet 1 matches date, flight, size, field, start and local clock.",
+        "Loading brief agrees on title, date, clock, field, start and flight."
+      ],
+      "continuity": [
+        "Standalone start. No result carryover promised by the guide.",
+        "16 → 17 resets the story. Sortie 16 closes the deployment. Sorties 17 and 18 are fictional alternate history."
+      ],
+      "issues": [
+        "LANCER 1 · RECOVERY falls more than a day after start in DKS. Check landing speed and the brief before using that time.",
+        "vehicle-deviation · SA-3 Goa site - Gebel El Basur Air Base 6 · Roll 0.4° (2°) · Pitch 2.7° (2°). Limits in parentheses. Move to flatter ground. (SAM SA-2/3/5 P19 \"Flat Face\" SR)"
+      ],
+      "native": [
+        "Timing · LANCER 1 · Missing native ETA at WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8 and more.",
+        "Timing · LANCER 1 · No timed recovery."
+      ],
+      "dks": {
+        "revision": 0,
+        "captured": "2027-01-01T10:22:42+00:00",
+        "groups": 1,
+        "pages": 5,
+        "triggers": 1,
+        "packages": 0,
+        "turns": 0,
+        "eligible": 1,
+        "routes": [
+          {
+            "name": "LANCER 1",
+            "points": [
+              {
+                "name": "START",
+                "native": "05:00:00",
+                "dks": "05:00:00",
+                "elapsed": "00:00:00",
+                "locked": true
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "05:00:09",
+                "elapsed": "00:00:09",
+                "locked": false
+              },
+              {
+                "name": "CAP ENTRY",
+                "native": null,
+                "dks": "05:05:50",
+                "elapsed": "00:05:50",
+                "locked": false
+              },
+              {
+                "name": "CAP POINT A",
+                "native": null,
+                "dks": "05:09:58",
+                "elapsed": "00:09:58",
+                "locked": false
+              },
+              {
+                "name": "CAP POINT B",
+                "native": null,
+                "dks": "05:11:38",
+                "elapsed": "00:11:38",
+                "locked": false
+              },
+              {
+                "name": "INTERCEPT",
+                "native": null,
+                "dks": "05:15:02",
+                "elapsed": "00:15:02",
+                "locked": false
+              },
+              {
+                "name": "SHADOW LEG",
+                "native": null,
+                "dks": "05:16:47",
+                "elapsed": "00:16:47",
+                "locked": false
+              },
+              {
+                "name": "EGRESS",
+                "native": null,
+                "dks": "05:22:58",
+                "elapsed": "00:22:58",
+                "locked": false
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "05:31:56",
+                "elapsed": "00:31:56",
+                "locked": false
+              },
+              {
+                "name": "RECOVERY",
+                "native": null,
+                "dks": "14:29:38 +2d",
+                "elapsed": "09:29:38 +2d",
+                "locked": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 18,
+      "title": "The Reason We Came",
+      "pack_id": "pp_campaign",
+      "pack_version": "1.1.4",
+      "context": "Fictional alternate history",
+      "date_precision": "authored",
+      "organization": "70th Tactical Fighter Squadron",
+      "sha256": "99e8e6acc78ce44731cbc7a9e2538d755fc0ed8c4c0c0f5ecbfb4a5fd0bd20c7",
+      "date": "1980-10-05",
+      "start_time": "05:00:00",
+      "theatre": "SinaiMap",
+      "aircraft": "F-4E-45MC",
+      "flight": "LANCER 1",
+      "start": "HOT",
+      "field": "Cairo West",
+      "lead_radio": "Enfield11",
+      "players": 1,
+      "ai": 1,
+      "guide_page": 20,
+      "findings": [],
+      "unverified": [],
+      "checks": [
+        "Manifest date matches 1980-10-05.",
+        "Manifest terrain matches sinai.",
+        "Single-player aircraft count matches 1.",
+        "Required modules cover F-4E-45MC.",
+        "Guide p. 1 AI wingmen matches 1.",
+        "Guide p. 1 theatre matches SinaiMap.",
+        "Guide p. 1 variant matches F-4E-45MC.",
+        "Guide p. 20 route header matches FLIGHT 18 / 1980-10-05 / CAIRO WEST / HOT The Reason We Came.",
+        "Brief sheet 1 matches date, flight, size, field, start and local clock.",
+        "Loading brief agrees on title, date, clock, field, start and flight."
+      ],
+      "continuity": [
+        "Standalone start. No result carryover promised by the guide."
+      ],
+      "issues": [
+        "LANCER 1 · RECOVERY falls more than a day after start in DKS. Check landing speed and the brief before using that time."
+      ],
+      "native": [
+        "Timing · LANCER 1 · Missing native ETA at WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8 and more.",
+        "Timing · LANCER 1 · No timed recovery.",
+        "Timing · Texaco · Missing native ETA at WP1, WP2, WP3.",
+        "Timing · Texaco 2 · Missing native ETA at WP1, WP2, WP3."
+      ],
+      "dks": {
+        "revision": 0,
+        "captured": "2027-01-01T10:22:44+00:00",
+        "groups": 1,
+        "pages": 5,
+        "triggers": 1,
+        "packages": 0,
+        "turns": 0,
+        "eligible": 1,
+        "routes": [
+          {
+            "name": "LANCER 1",
+            "points": [
+              {
+                "name": "START",
+                "native": "05:00:00",
+                "dks": "05:00:00",
+                "elapsed": "00:00:00",
+                "locked": true
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "05:00:09",
+                "elapsed": "00:00:09",
+                "locked": false
+              },
+              {
+                "name": "ARCP OUTBOUND",
+                "native": null,
+                "dks": "05:07:27",
+                "elapsed": "00:07:27",
+                "locked": false
+              },
+              {
+                "name": "PUSH POINT",
+                "native": null,
+                "dks": "05:17:04",
+                "elapsed": "00:17:04",
+                "locked": false
+              },
+              {
+                "name": "LOW LEVEL ENTRY",
+                "native": null,
+                "dks": "05:26:01",
+                "elapsed": "00:26:01",
+                "locked": false
+              },
+              {
+                "name": "IP",
+                "native": null,
+                "dks": "05:33:32",
+                "elapsed": "00:33:32",
+                "locked": false
+              },
+              {
+                "name": "TARGET",
+                "native": null,
+                "dks": "05:35:41",
+                "elapsed": "00:35:41",
+                "locked": false
+              },
+              {
+                "name": "EGRESS",
+                "native": null,
+                "dks": "05:44:30",
+                "elapsed": "00:44:30",
+                "locked": false
+              },
+              {
+                "name": "ARCP INBOUND",
+                "native": null,
+                "dks": "06:01:42",
+                "elapsed": "01:01:42",
+                "locked": false
+              },
+              {
+                "name": "CAIRO WEST",
+                "native": null,
+                "dks": "06:19:36",
+                "elapsed": "01:19:36",
+                "locked": false
+              },
+              {
+                "name": "RECOVERY",
+                "native": null,
+                "dks": "15:17:19 +2d",
+                "elapsed": "10:17:19 +2d",
+                "locked": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -28,6 +28,7 @@ PILOT_TASKS = (
     "fix-common-problems",
 )
 APP_LINKS = {
+    "review-a-campaign": ("Open Campaign review", "/dks-inspector"),
     "practice-a-drill-in-fly-now": ("Open Fly Now", "/?v=quick"),
     "find-a-mission-in-the-library": ("Open Library", "/?v=library"),
     "install-the-first-flight-campaign": ("Open Train", "/?v=train"),

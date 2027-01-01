@@ -251,6 +251,8 @@
   .home-route { padding: 10px 13px; }
   .library-masthead { align-items: flex-start; flex-wrap: wrap; }
   .libshelves .library-sources { margin-left: 0; }
+  .libshelves { row-gap: 2px; margin-bottom: 10px; }
+  .libshelves a { padding-inline: 3px; font-size: 14px; }
   .library-spotlight, .group-top, .group-layout { grid-template-columns: minmax(0, 1fr); }
   .spotlight-archive img { max-height: 170px; }
   #libdetail .group-detail { padding: 14px; max-height: calc(100dvh - 16px); }

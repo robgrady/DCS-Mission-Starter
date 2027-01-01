@@ -11,6 +11,8 @@ from missiongen.miz_edit import Document, InvalidMission, archive
 from missiongen.resolver import load_json, resolve_terrain
 from missiongen.workspace import _MAPS, _label, _number, _rows
 
+from .dks_inspector import fuel_kg, inspect_mission
+
 _SUPPORT = {'Refueling': 'Tanker', 'AWACS': 'AWACS', 'AFAC': 'FAC', 'FAC': 'FAC'}
 _CLOCK = r'((?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\+1)?)'
 
@@ -196,6 +198,8 @@ def _checks(group, units):
                 presets[kind][i, radio] = values['channels']
     return {
         'slots': [(u.get('skill'), u.get('type')) for u in units],
+        'internal fuel': [fuel_kg(u) for u in units],
+        'parking': [(u.get('parking'), u.get('parking_id')) for u in units],
         'IDs': (group.get('groupId'), [u.get('unitId') for u in units]),
         **presets,
         'radio metadata': {(i, r, k): v for i, sets in enumerate(radios)
@@ -231,6 +235,7 @@ def _snapshot(raw):
                   flights=[], support=[], issues=[])
     fields = _fields(theatre)
     checks, count = {}, 0
+    inspected = []
     groups = list(_groups(mission))
     sides = {side for _, side, _, clients in groups if clients}
     for group, side, units, clients in groups:
@@ -245,12 +250,14 @@ def _snapshot(raw):
         if key in checks:
             row['issues'].append('Duplicate flight name. Match groups manually.')
         checks[key] = _checks(group, units)
+        inspected.append((group, units, row))
         report['issues'].extend(f"{row['name']}: {message}" for message in row['issues'])
     if not report['flights']:
         report['issues'].append('No playable Player or Client flights.')
     if len(sides) > 1:
         report['issues'].append('Plan each coalition separately in DKS.')
     report['needs_review'] = bool(report['issues'])
+    report['inspector'] = inspect_mission(mission, resources, inspected)
     compiled = dict(mission.get('trig', {}))
     # DKS writes an empty custom table on export even when no action exists.
     if compiled.get('custom') == {}:

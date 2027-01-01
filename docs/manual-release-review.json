@@ -1,17 +1,16 @@
 {
-  "version": "2.14.0",
+  "version": "2.15.0",
   "documentation_required": true,
-  "reason": "Explain DKS import and comparison, retaining the original with new kneeboard pages, recovery of empty inherited routes, retiming and group playback.",
+  "reason": "Explain the native readiness panel, the separate dated audit, matching a local file, reading estimated clocks and reviewing warnings.",
   "sections_reviewed": [
     "Start here",
     "Set up Squadron Operations",
-    "Coordinate a shared time on target",
-    "Compare flights on the mission map",
     "Importing a mission into Digital Kneeboard Simulator",
+    "Check squadron readiness",
     "Build one linked plan",
     "Check a returned file",
-    "Historical starters"
+    "Review a campaign"
   ],
-  "source_sha256": "65cb9948850637c0ac1fffadbe1787b6410f5bd978e0bb622e053934c09da262",
-  "previous_source_sha256": "306f4c409c332aad679fc5221b0043316a9e32a57be1529e204b39899cf6a134"
+  "source_sha256": "25861697831a50bb77e000260dfea6bc9f341b41754b78c6d54a9ec049b46453",
+  "previous_source_sha256": "65cb9948850637c0ac1fffadbe1787b6410f5bd978e0bb622e053934c09da262"
 }

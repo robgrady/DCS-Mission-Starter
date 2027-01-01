@@ -1,0 +1,87 @@
+/* Campaign review shares typography, controls and navigation with My missions. */
+.shelf-wrap { overflow-wrap: anywhere; }
+.report-tools { flex: 0 1 auto; }
+.report-tools button, #clear { font-size: 16px; font-weight: 600; }
+.shelf-heading #privacy { margin-top: 6px; font-size: 14px; text-align: right; }
+#error:empty, #loading:empty { display: none; }
+#error { border-inline-start: 4px solid var(--strike); background: var(--panel); padding: 10px 14px; }
+.overview, .sortie {
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
+}
+.overview { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 20px; gap: 18px; }
+.overview h2 { font-size: 30px; }
+#stamp { color: var(--dim); font-size: 15px; margin: 6px 0 0; }
+#totals { display: flex; flex-wrap: wrap; gap: 14px 22px; margin: 0; }
+#totals div { display: flex; flex-direction: column-reverse; }
+#totals dt { font-size: 14px; color: var(--dim); }
+#totals dd { margin: 0; font: 700 25px var(--font-mono); }
+.scope, #count { margin: 12px 0 18px; color: var(--dim); font-size: 15px; }
+.shelf-controls { grid-template-columns: minmax(0,2fr) minmax(0,1fr) minmax(0,1.25fr) auto; align-items: end; }
+.shelf-controls select, .shelf-controls input { min-width: 0; height: 46px; }
+#count { margin-bottom: 10px; }
+.sortie { margin-bottom: 9px; }
+summary { min-height: 44px; cursor: pointer; font-weight: 600; color: var(--accent-small); padding-block: 9px; }
+.sortie > summary {
+  display: grid; gap: 8px 16px; align-items: center;
+  grid-template-columns: 3ch minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 18px;
+  padding: 16px 20px; color: var(--text); border-radius: var(--radius);
+}
+.sortie > summary::-webkit-details-marker { display: none; }
+.sortie > summary::after {
+  content: ""; width: 8px; height: 8px; border-right: 2px solid; border-bottom: 2px solid;
+  transform: rotate(45deg); margin-top: -4px; color: var(--accent-small);
+}
+.sortie[open] > summary::after { transform: rotate(225deg); margin-top: 4px; }
+.sortie[open], .sortie:hover { border-color: var(--accent-small); }
+.index { color: var(--accent-small); font: 600 16px var(--font-mono); }
+.name { font-size: 18px; font-weight: 700; line-height: 1.25; }
+.sub { display: block; font-size: 14px; font-weight: 450; color: var(--dim); margin-top: 3px; }
+.state { font-size: 15px; text-align: right; }
+.review { color: var(--strike); }
+.evidence { margin-inline: 20px; padding: 16px 0 20px; border-top: 1px solid var(--line); }
+.evidence p { margin: 4px 0 12px; }
+.evidence ul { margin: 0 0 12px; padding-left: 20px; }
+.evidence li { margin-block: 5px; }
+.evidence h3 { font-size: 22px; }
+.notes { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr)); gap: 4px 26px; }
+.notes > div { min-width: 0; }
+.evidence details { border-top: 1px solid var(--line); }
+.evidence .hash { font: 400 13px/1.5 var(--font-mono); margin: 8px 0; color: var(--dim); }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 16px; }
+caption { text-align: left; font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+td, th { padding: 7px; text-align: right; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; font-size: 15px; }
+tbody th, thead th:first-child { text-align: left; width: 34%; }
+td { font: 500 14px/1.4 var(--font-mono); }
+thead th { background: var(--bg); }
+@media (max-width: 1050px) {
+  .shelf-heading #privacy { text-align: left; }
+}
+@media (max-width: 820px) {
+  .shelf-controls { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .sortie > summary { padding: 12px; grid-template-columns: 2.5ch minmax(0,1fr) 14px; gap: 4px 8px; }
+  .sortie > summary::after { grid-area: 1 / 3; }
+  .name { font-size: 17px; }
+  .place, .state { grid-column: 2; font-size: 14px; text-align: left; }
+  .place .sub, .state .sub { display: inline; }
+  .place .sub::before, .state .sub::before { content: " · "; }
+  .evidence { margin-inline: 12px; }
+}
+@media (max-width: 600px) {
+  .overview { padding: 15px; }
+  #totals { display: grid; grid-template-columns: repeat(2,1fr); width: 100%; }
+  .shelf-controls { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .scope { font-size: 14px; }
+  td, th { padding: 5px 2px; }
+  td { font-size: 12px; }
+  tbody th, thead th:first-child { width: 25%; }
+  th { font-size: 13px; }
+}
+@media (max-width: 390px) {
+  .actions > button { width: 100%; }
+  td { font-size: 11px; }
+}
+
+.match-file { display:flex; align-items:center; gap:10px 16px; flex-wrap:wrap; margin-top:16px; font-size:15px; }
+.match-file button { font-weight:600; }
+.match-file span { flex:1 1 260px; }

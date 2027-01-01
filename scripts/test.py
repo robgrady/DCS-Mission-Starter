@@ -48,9 +48,9 @@ TARGETS = {
     'release': 'packaging preflight_parallel test_runner release_identity docs_fresh',
     'routes': 'squadron_timing route_chart workspace chart_workspace routing authored_route authored_route_browser precision_recipe timing map_bounds',
     'templates': 'templates library_promises terrain_bases',
-    'squadron': 'dks_review dks_pages dks_ui group_playback squadron_operations squadron_flights squadron_timing squadron_editor readiness workspace',
+    'squadron': 'dks_inspector dks_campaign dks_import dks_operations dks_inspector_ui dks_readiness_ui dks_review dks_pages dks_ui group_playback squadron_operations squadron_flights squadron_timing squadron_editor readiness workspace',
     'training': 'bcourse checkride courses first_flight formation pattern squadron_cap',
-    'ui': 'dks_ui group_playback squadron_editor station_editor chart_workspace field_chart route_chart a11y branding_and_beta builder_ux flightline ga refactor_browser startup_browser time_to_first_action',
+    'ui': 'dks_inspector_ui dks_readiness_ui dks_ui group_playback squadron_editor station_editor chart_workspace field_chart route_chart a11y branding_and_beta builder_ux flightline ga refactor_browser startup_browser time_to_first_action',
     'white-knights': 'wk wk_coach proud_phantom_lineup repair_phantom',
 }
 

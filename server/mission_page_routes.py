@@ -1,4 +1,4 @@
-"""Personal mission shelf and read-only, unlisted shared views."""
+"""Private mission pages, including local audits and unlisted shared views."""
 import html
 from pathlib import Path
 import re
@@ -29,10 +29,14 @@ def shared_data(token, page=False):
     return data
 
 
-def render_page(title='My missions', status=200):
+def _tokens():
     source = FRONTEND.read_text()
     tokens = source.split('/* FLIGHTLINE:TOKENS:BEGIN', 1)[1].split('/* FLIGHTLINE:TOKENS:END */', 1)[0]
-    tokens = tokens.split('*/', 1)[1]
+    return tokens.split('*/', 1)[1]
+
+
+def render_page(title='My missions', status=200):
+    tokens = _tokens()
     text = PAGE.read_text().replace('{{FLIGHTLINE_TOKENS}}', tokens).replace('{{APP_VERSION}}', __version__).replace('{{PAGE_TITLE}}', html.escape(title, quote=True))
     return HTMLResponse(text, status_code=status)
 
@@ -115,3 +119,15 @@ def download_shared(token: str, format: Literal['miz', 'kit'] = 'miz'):
         raise HTTPException(404, 'This shared mission has no archived file. Open its saved setup or published download instead.')
     filename = 'mission.miz' if format == 'miz' else 'mission_kit.zip'
     return Response(data, media_type='application/zip', headers={'Content-Disposition': f'attachment; filename="{filename}"'})
+
+
+@router.get("/dks-inspector", response_class=HTMLResponse)
+def dks_inspector():
+    """Local report viewer. No credentials, visitor documents or MCP access on this route."""
+    styles = _tokens()
+    page = FRONTEND.with_name('dks-inspector.html').read_text()
+    return HTMLResponse(page.replace('{{FLIGHTLINE_TOKENS}}', styles)
+                        .replace('{{APP_VERSION}}', __version__),
+                        headers={'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer',
+                                 'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; "
+                                                            "connect-src 'self'; object-src 'none'; base-uri 'none'"})

@@ -5,6 +5,7 @@
 - **Flying with a group?** [Pick a Proud Phantom sortie](#fly-a-proud-phantom-group-mission).
 - **Flying different aircraft together?** [Set up Squadron Operations](#set-up-squadron-operations).
 - **Planning with a squadron in DKS?** [Prepare and compare a mission](#importing-a-mission-into-digital-kneeboard-simulator).
+- **Checking a campaign?** [Review its sorties and find your exact file](#review-a-campaign).
 - **Checking flight routes?** [Compare flights on the mission map](#compare-flights-on-the-mission-map).
 - **Changing weapons?** [Choose stores by station](#choose-stores-by-station).
 - **Planning a ramp?** [Choose individual parking stands](#plan-an-airfield).
@@ -1089,6 +1090,18 @@ the filename, map, flights and crew. Choose **Download .miz**.
 
 ![Prepare for DKS. The preview separates the AI tanker from the three playable flights. Compare each REJOIN time and the recovery below it.](img/guide-dks.png)
 
+### Check squadron readiness
+
+**Open Mission Inspector → Squadron readiness before you upload.** Compare
+each flight’s Player, Client and AI aircraft, parking, radio presets and
+timed points. Fuel shows the internal load saved in the file. Check fuel
+remaining and reserves in your flight plan. The inspector uses the selected
+files and never signs in to DKS.
+
+When an export changes a count, expand the flight to see which data needs
+review. A missing waypoint time can turn an authored arrival into an
+estimate. Check the brief before accepting that change.
+
 ### Build one linked plan
 
 1. Choose **Open DKS**. In [DKS Missions](https://www.digitalkneeboardsimulator.com/missions)
@@ -1169,6 +1182,33 @@ for comparison. These JSON sidecars are integration references, not a DKS import
 format. DKS can recalculate a flight plan; compare its results with the original
 mission before exporting a replacement cartridge. Preserve the original `.miz`
 when exact mission bytes matter.
+
+### Review a campaign
+
+**Open Library → Campaign review** to check an audited
+campaign. The example covers all 18 single-player Proud Phantom sorties.
+The three group missions and the separate narrated arrival are different
+files. Check the pack version and capture date first.
+
+![Campaign review. Filter by terrain or review status, then select a sortie to see its evidence.](img/guide-campaign.png)
+
+1. Choose **Find my .miz** to match a file up to 32 MiB. Renaming the file
+   preserves a match. A new export or added kneeboard page changes it.
+2. Filter **Review status** to see terrain, vehicle, trigger or document
+   findings. Open a sortie to compare its flight and brief. Unverified
+   evidence means the report lacks a comparable source.
+3. Choose **Compare route times**. The mission clock comes from the file.
+   DKS may estimate a missing time. Elapsed time starts at mission start.
+   A value such as **+2d** means two days later. Check the landing speed
+   and the planned recovery before briefing that estimate.
+4. Choose **Open report** for a SimTeam audit JSON up to 4 MiB. Your
+   report and file match stay in this browser tab. **Load Proud Phantom**
+   restores the bundled example.
+
+**Start with Red Flag.** DKS flags ALAMO/62 S PT below terrain. Check the
+route in the simulator before flying. Sortie 16 ends the deployment.
+Sorties 17 and 18 follow a fictional continuation. Each sortie starts
+independently. Reported campaign links do not transfer mission results.
 
 ## Parking, skins and historical fidelity
 

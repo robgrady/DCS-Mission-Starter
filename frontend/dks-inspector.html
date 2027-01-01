@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Campaign review · Sortie Starter</title>
+<style>{{FLIGHTLINE_TOKENS}}</style>
+<link rel="stylesheet" href="/assets/mission-shelf.css?v={{APP_VERSION}}">
+<link rel="stylesheet" href="/assets/dks-inspector.css?v={{APP_VERSION}}">
+<script src="/assets/dks-inspector.js?v={{APP_VERSION}}" defer></script>
+</head>
+<body data-mode="paper">
+<a class="skip" href="#main">Skip to campaign review</a>
+<header class="shelf-topbar">
+  <a class="brand" href="/">DCS <span>SORTIE STARTER</span> <small>v{{APP_VERSION}}</small></a>
+  <nav aria-label="Main navigation"><a href="/?v=quick">Fly now</a><a href="/?v=library">Library</a><a href="/?v=pipeline">Train</a><a href="/?v=builder">Builder</a><a href="/my-missions">My missions</a></nav>
+  <button id="shelf_theme" type="button">Dark mode</button>
+</header>
+<main id="main" class="shelf-wrap" tabindex="-1">
+  <div class="shelf-heading">
+    <div>
+      <p class="eyebrow">DKS MISSION INTELLIGENCE</p>
+      <h1>Campaign review</h1>
+      <p>Check each sortie against its brief, review timing and trace changes between missions. <a href="/guide#review-a-campaign">How to review a campaign</a></p>
+    </div>
+    <div class="report-tools">
+      <div class="actions">
+        <button id="open-report" class="primary" type="button" aria-describedby="privacy">Open report</button>
+        <input type="file" id="report-file" accept=".json,application/json" hidden aria-label="SimTeam audit report">
+        <button id="example" type="button">Load Proud Phantom</button>
+      </div>
+      <p id="privacy">SimTeam JSON · 4 MiB max. Your file stays in this tab.</p>
+    </div>
+  </div>
+  <p id="error" role="alert"></p>
+  <p id="loading" role="status">Opening the Proud Phantom example…</p>
+  <noscript>Enable JavaScript to read a report in this tab.</noscript>
+  <div id="audit" hidden>
+    <section class="overview" aria-labelledby="campaign">
+      <div>
+        <p id="source" class="eyebrow"></p>
+        <h2 id="campaign"></h2>
+        <p id="stamp"></p>
+      </div>
+      <dl id="totals"></dl>
+    </section>
+    <div class="match-file"><button id="match" type="button">Find my .miz</button>
+      <input id="local-miz" hidden type="file" accept=".miz" aria-label="Identify a mission file">
+      <span id="matched" role="status">Check an exact copy against this report. Your file stays in this tab.</span>
+    </div>
+    <p class="scope">This snapshot captures file and planning checks. Verify the current plan in DKS and fly the mission in DCS before release.</p>
+    <section class="shelf-controls" aria-label="Find a sortie">
+      <div><label for="search">Search sorties</label><input id="search" type="search" autocomplete="off" maxlength="128" placeholder="Name, aircraft, finding…"></div>
+      <div><label for="terrain">Terrain</label><select id="terrain"></select></div>
+      <div><label for="review">Review status</label><select id="review">
+        <option value="">All sorties</option>
+        <option value="flagged">Needs review</option>
+        <option value="documents">Document conflicts</option>
+        <option value="missing">Unverified evidence</option>
+        <option value="native">Mission file flags</option>
+        <option value="issues">DKS findings</option>
+        <option value="clearance">Route below terrain</option>
+        <option value="placement">Vehicle placement</option>
+        <option value="trigger">Trigger flags</option>
+        <option value="absent">No DKS snapshot</option>
+      </select></div>
+      <button id="clear" type="button">Clear filters</button>
+    </section>
+    <p id="count" role="status"></p>
+    <section id="sorties" aria-label="Sorties in campaign order"></section>
+  </div>
+</main>
+</body>
+</html>

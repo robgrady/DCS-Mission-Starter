@@ -6,13 +6,18 @@ also served at `/api/options` → `version`.*
 
 ---
 
-> **This package is v2.14.0.** Verify a deploy with `GET /api/health` — it
+> **This package is v2.15.0.** Verify a deploy with `GET /api/health` — it
 > returns the running `version`, plus `data_pack_errors` (the endpoint returns
 > 503 when non-empty) and `liveries_verified`.
 
 Increment the semantic application version for every delivered change batch,
 including refactors and documentation corrections on development branches.
 Never deploy changed code under an earlier release's version; see `AGENTS.md`.
+
+The campaign viewer at `/dks-inspector` loads a reviewed sample and reads
+user reports in the browser. Keep DKS credentials, live operations and raw
+MCP captures on the SimTeam operator's computer. No hosted sign-in to DKS
+is needed. See the DKS Mission Intelligence section of `docs/MCP.md`.
 
 ## 1. What this application is
 

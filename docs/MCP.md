@@ -1,6 +1,6 @@
 # Sortie Starter MCP
 
-Guide release **v2.14.0** · reviewed **2027-01-01**. Check the live server
+Guide release **v2.15.0** · reviewed **2027-01-01**. Check the live server
 version and canonical schema before authoring. Offline
 knowledge packs retain their own snapshot versions and cannot update themselves.
 
@@ -44,6 +44,70 @@ Transport: **Streamable HTTP**, stateless with JSON responses. Starting with
 an HTTP redirect. Hosts may normalize the saved URL by dropping its slash. Uses official Python MCP SDK 2.3.0. Both current
 protocol and legacy initialization clients are tested. Public abilities match
 the anonymous website; no account, API token or administrative tools.
+
+## DKS Mission Intelligence (2.15.0)
+
+The public handoff uses the bounded archive worker. On each side of
+`POST /api/dks-review`, check both `needs_review` and the independent
+`inspector.needs_review`. The latter covers flight-level findings, crew,
+internal fuel in kg, parking labels, radio presets and the number of timed
+points. Counts include AI support. Unknown aircraft limits stay unverified.
+
+### Run a private SimTeam review
+
+These commands run on the operator’s computer from this checkout with the
+project environment active. They never run inside a public web request.
+Use trusted packs. Install pypdf in the operator environment for the Proud
+Phantom guide and data cards. Other pack layouts flag unsupported evidence.
+A local document comparison checks consistency with what the author wrote.
+It cannot establish historical provenance.
+
+```sh
+export PYTHONPATH=.:vendor
+python -m scripts.dks_operations my.sspack local-review.json
+python -m scripts.dks_import 01.miz --name MyQA-01
+```
+
+The second command checks the selected file offline. Add `--apply` only to
+create a new private mission through the signed-in Codex connector named
+`dks` at https://www.digitalkneeboardsimulator.com/api/mcp. It requires
+mission editing. Names must be unique. Keep each source .miz and SHA-256.
+The importer checks the approved DKS storage host, uses the exact archive
+and verifies private ownership. If the response is interrupted, inspect
+DKS before retrying. No existing mission is replaced. The same 32 MiB limit
+applies as on the website.
+
+For mission checks, use mission read access. Design read access lets
+SimTeam request package previews. Name each private copy after the prefix
+and its syllabus number, for example `MyQA-01` and `MyQA-02`. A pack
+refresh needs a fresh directory and one unambiguous private copy per entry.
+
+```sh
+python -m scripts.dks_operations my.sspack review.json --refresh MyQA- --evidence checks --wing "My QA wing"
+python -m scripts.dks_operations my.sspack offline.json --evidence checks --previews checks
+```
+
+The first command reads DKS and stores the previews locally. Omit `--wing`
+for mission checks alone. The second command reuses local evidence. Inspect
+`review.json` at `/dks-inspector`. Keep raw captures private. They may
+contain wing and mission identifiers. Only the curated example ships.
+Even a matching snapshot is a point-in-time comparison of selected fields,
+not an identity guarantee for the full DKS archive or a simulator pass.
+
+### Save a reviewed package
+
+A DKS flight package is visible to the selected wing. Review the saved
+preview and obtain approval for sharing before using this command.
+Design editing is required. ATO and server writes are outside this workflow.
+
+```sh
+python -m scripts.dks_plans MyQA- checks --wing "My QA wing" --share-sortie 1 --side blue --confirm-wing "My QA wing"
+```
+
+This rechecks the draft, wing, side, flight selection and source revision.
+Changed previews, existing links and ambiguous missions stop the save.
+Check routes, crew, clocks, fuel, radios and the exported copy in DKS.
+Training draft access is separate. Course staff review and merge those drafts.
 
 ## DKS Squadron Integration (2.14.0)
 

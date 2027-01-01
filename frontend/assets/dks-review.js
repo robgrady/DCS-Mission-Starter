@@ -76,6 +76,75 @@ globalThis.DksHandoff = (() => {
         (match ? 'Gate · ' + difference : 'Flight missing from export') + '</p>' : '') +
       route(f, plan, match, basis) + '</article>';
   }
+  function aircraftCount(row) {
+    return [row.players && row.players + (row.players === 1 ? ' Player' : ' Players'),
+      row.clients && row.clients + (row.clients === 1 ? ' Client' : ' Clients'),
+      row.ai && row.ai + ' AI'].filter(Boolean).join(' · ');
+  }
+  function fileFacts(file, label) {
+    const info = file.inspector;
+    const action = info.findings.filter(i => i.level === 'review');
+    const notes = info.findings.filter(i => i.level !== 'review');
+    const finding = i => '<li><strong>' + html([i.area, i.flight, i.side].filter(Boolean).join(' · ')) +
+      '</strong> ' + html(i.message) + '</li>';
+    const signal = action.length ? action.length + ' to review' : 'No readiness flags';
+    const item = (count, noun) => count + ' ' + noun + (count === 1 ? '' : 's');
+    const facts = [info.date || 'Unknown date', item(info.triggers, 'editable trigger'), item(info.zones, 'zone'),
+      item(info.pages, 'kneeboard image')].join(' · ');
+    return '<div class="dks-readiness-file"><div class="dks-flex"><h4>' + label + '</h4>' +
+      '<strong class="' + (action.length ? 'dks-warning' : '') + '">' + signal +
+      (notes.length ? ' · ' + item(notes.length, 'note') : '') + '</strong></div>' +
+      '<p>' + html(facts) + '</p><p>' + html(aircraftCount(info) || 'No aircraft in scope') + '</p>' +
+      '<div class="dks-readiness-detail">' +
+      (action.length ? '<ul class="dks-issues">' + action.map(finding).join('') + '</ul>' : '') +
+      (notes.length ? '<ul class="dks-notes">' + notes.map(finding).join('') + '</ul>' : '') +
+      '<p class="dks-checksum">SHA-256 · ' + html(file.sha256) + '</p></div></div>';
+  }
+  function flightReadiness(plan, exported, comparing) {
+    const row = plan || exported;
+    const names = [row.name, row.side].join(' · ');
+    const label = !plan ? 'Export only · no unique match' : comparing && !exported ? 'Original only · no unique match' : '';
+    const both = plan && exported;
+    const value = (key, read) => {
+      const original = read(row);
+      const result = both && read(exported);
+      const changed = both && original !== result;
+      return '<tr><th scope="row">' + key + (changed ? '<small>Changed</small>' : '') +
+        '</th><td>' + html(original) + '</td>' +
+        (both ? '<td' + (changed ? ' class="dks-warning"' : '') + '>' + html(result) + '</td>' : '') + '</tr>';
+    };
+    return '<div class="dks-readiness-flight"><strong>' + html(names) + '</strong>' +
+      (label ? '<p class="dks-warning">' + label + '</p>' : '') +
+      '<table aria-label="Squadron readiness for ' + html(names) + '">' +
+      (both ? '<thead><tr><th scope="col">Check</th><th scope="col">Original</th><th scope="col">Export</th></tr></thead>' : '') +
+      '<tbody>' + value('Aircraft', r => r.aircraft) + value('Slots', aircraftCount) +
+      value('Timed points', r => r.timed + ' / ' + r.waypoints) +
+      value('Radio (MHz)', r => number(r.frequency) ? r.frequency.toFixed(3) : '—') +
+      value('Presets', r => r.presets) +
+      value('Fuel (kg)', r => r.fuel_kg.map(kg => number(kg) ? kg.toLocaleString('en-US') : '—').join(' / ') || '—') +
+      value('Parking', r => r.parking.join(' / ') || '—') + '</tbody></table></div>';
+  }
+  function inspect(dialog, report) {
+    const section = dialog.querySelector('[data-inspector]');
+    section.hidden = !report?.inspector;
+    const files = section.querySelector('[data-readiness]');
+    const flights = section.querySelector('.dks-readiness-flights');
+    files.replaceChildren();
+    flights.replaceChildren();
+    if (section.hidden) return;
+    const comparing = !!report.comparison?.inspector;
+    files.innerHTML = fileFacts(report, 'Original .miz') +
+      (comparing ? fileFacts(report.comparison, 'DKS export') : '');
+    // Pair only unique names on the same side. Keep ambiguous rows separate.
+    const original = report.inspector.flights;
+    const remaining = [...(report.comparison?.inspector?.flights || [])];
+    flights.innerHTML = original.map(row => {
+      const matches = f => row.name === f.name && row.side === f.side;
+      const unique = original.filter(matches).length === 1 && remaining.filter(matches).length === 1;
+      const exported = unique ? remaining.splice(remaining.findIndex(matches), 1)[0] : null;
+      return flightReadiness(row, exported, comparing);
+    }).join('') + remaining.map(row => flightReadiness(null, row, true)).join('');
+  }
   function render(panel, report, basis) {
     const other = report.comparison;
     const issues = [...new Set([...report.issues, ...(other?.issues || [])])];
@@ -158,8 +227,24 @@ globalThis.DksHandoff = (() => {
           </div>
           <p role="status"></p>
         </section>
+        <section data-inspector aria-label="Mission Inspector" hidden>
+          <div class="dks-flex">
+            <h3>Mission Inspector</h3>
+            <button type="button" data-readiness-toggle aria-expanded="false" aria-controls="dks-readiness">Squadron readiness</button>
+          </div>
+          <p class="dks-help">These checks use the selected .miz files. Review the live package in DKS separately.</p>
+          <div id="dks-readiness">
+            <div data-readiness></div>
+            <div class="dks-readiness-flights dks-readiness-detail"></div>
+            <p class="dks-help dks-readiness-detail">Aircraft counts include playable flights and their AI support. Timed points include start and landing. Presets span all aircraft radios. Fuel shows each aircraft’s starting internal load, without a range estimate. A dash means unavailable or inapplicable.</p>
+          </div>
+        </section>
         <section data-report aria-label="Flight check"></section>
         <p class="dks-help">Before sharing a package link, check the actual pilot kneeboards, assigned seats and radio presets. File comparison cannot verify a live DKS plan or DCS flight.</p>
+        <div class="dks-flex dks-audit">
+          <p id="dks-campaign-help">Open SimTeam MCP audit files in a separate tab.</p>
+          <a href="/dks-inspector" target="dks-campaign" rel="noopener noreferrer" aria-describedby="dks-campaign-help">Open campaign review ↗</a>
+        </div>
       </div>`;
     const find = q => dialog.querySelector(q);
     const pending = new AbortController();
@@ -171,6 +256,11 @@ globalThis.DksHandoff = (() => {
     const controls = find('[data-controls]');
     const panel = find('[data-report]');
     const pages = find('[data-pages]');
+    const readinessToggle = find('[data-readiness-toggle]');
+    readinessToggle.onclick = () => {
+      const expand = readinessToggle.getAttribute('aria-expanded') !== 'true';
+      readinessToggle.setAttribute('aria-expanded', String(expand));
+    };
     const copy = find('[data-copy-pages]');
     const pageStatus = pages.querySelector('p[role=status]');
     let report, sourceUrl, pageSource;
@@ -234,6 +324,7 @@ globalThis.DksHandoff = (() => {
       select.disabled = true;
       retry.hidden = true;
       panel.replaceChildren();
+      inspect(dialog, null);
       status.textContent = comparison ? 'Comparing files…' : 'Reading the mission…';
       status.className = '';
       try {
@@ -258,6 +349,7 @@ globalThis.DksHandoff = (() => {
         const result = await response.json();
         if (!dialog.open) return;
         report = result;
+        inspect(dialog, report);
         const roster = report.flights;
         find('[data-add]').textContent = roster.length && roster.every(f => f.side === roster[0].side)
           ? 'Add ' + roster.length + (roster.length === 1 ? ' flight' : ' flights') : 'Add flights';
@@ -275,6 +367,7 @@ globalThis.DksHandoff = (() => {
         // Never leave a prior successful comparison attached to a failed selection.
         if (report) {
           report.comparison = null;
+          inspect(dialog, report);
           refresh();
         }
         status.className = 'dks-warning';
