@@ -147,6 +147,22 @@
     .tblinks { grid-row:3; grid-column:1 / -1; justify-content:space-between; margin:0; gap:8px; }
     .tblinks a { font-size:11px; }
   }
+  .vtabs button { white-space:nowrap; }
+  @media(max-width:1240px) and (min-width:1001px), (max-width:540px) {
+    .vtabs .footnotes-suffix { display:none; }
+  }
+  @media(min-width:1001px) and (max-width:1140px) {
+    .topbar .vtabs button { font-size:12px; letter-spacing:.5px; }
+    .topbar .vtabs { gap:8px; }
+    .topbar .tblinks { gap:9px; }
+  }
+  @media(max-width:410px) {
+    .vtabs { gap:3px; }
+    .vtabs button { font-size:11px; letter-spacing:.4px; }
+  }
+  @media(max-width:350px) {
+    .vtabs button { font-size:10px; letter-spacing:0; }
+  }
   .kitstatus { margin-top:12px; }
   .revlist[tabindex]:focus { outline:none; }
   .card:focus-visible,.rstep:focus-visible,.rsub:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
@@ -375,6 +391,7 @@
   .subcat { font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
             color: var(--dim); margin: 14px 0 6px; }
   .screenhint { color: var(--dim); font-size: 13px; margin: -4px 0 14px; }
+  .screenhint a { color: var(--accent-small); text-decoration: underline; text-underline-offset: .16em; }
   .corrgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; }
   .corrcard { background:var(--panel2); border:1px solid var(--line); border-radius: var(--radius); padding:12px 14px; cursor:pointer; transition:.14s; }
   .corrcard:hover { border-color:var(--dim); }
@@ -425,6 +442,19 @@
      Apple HIG accessible variants, per mode. Do not redefine them here. */
   #entry,#library,#quick,#pipeline{position:fixed;left:0;right:0;bottom:0;top:var(--topbar-height);overflow-y:auto;background:var(--bg);z-index:40;display:none}
   #entry.on,#library.on,#quick.on,#pipeline.on{display:block}
+  #footnotes { display:none; position:fixed; inset:var(--topbar-height) 0 0; z-index:40;
+    background:var(--bg); grid-template-rows:auto minmax(0,1fr); }
+  #footnotes.on { display:grid; }
+  #footnotes .archive-tools { display:flex; align-items:center; justify-content:space-between;
+    gap:8px; padding:4px clamp(12px,3vw,40px); background:var(--panel); border-bottom:1px solid var(--line); }
+  #footnotes .archive-tools span { font:600 12px var(--font-mono); color:var(--dim); }
+  #footnotes a { display:inline-flex; align-items:center; min-height:36px; font-size:14px;
+    color:var(--accent-small); text-underline-offset:3px; }
+  #footnotes iframe { display:block; width:100%; height:100%; border:0; }
+  @media(max-width:540px) {
+    #footnotes .archive-tools span { font-size:11px; }
+    #footnotes a { font-size:13px; }
+  }
   /* Fly Now */
   .qwrap { max-width:1440px; margin:0 auto; padding:44px 24px 48px; }
   .qhead { margin:0 0 30px; }
@@ -821,6 +851,7 @@
     <button data-v="library" onclick="showView('library')">Library</button>
     <button data-v="pipeline" onclick="showView('pipeline')">Train</button>
     <button data-v="builder" onclick="showView('builder')">Builder</button>
+    <button data-v="footnotes" onclick="showView('footnotes')" aria-label="Footnotes of History">Footnotes<span class="footnotes-suffix">&nbsp;of History</span></button>
   </nav>
   <div class="tblinks">
     <a href="/guide">User guide</a>
@@ -844,6 +875,14 @@
   <p>Mission options could not be loaded. Check your connection and try again.</p>
   <button type="button" id="loadretry" onclick="init()">Retry</button>
 </div>
+<section id="footnotes" aria-label="Footnotes of History">
+  <div class="archive-tools">
+    <span>Historical documents</span>
+    <a id="footnotes-source" href="https://robgrady.github.io/footnotes-of-history/" target="_blank" rel="noopener noreferrer">Open in new tab&nbsp;↗</a>
+  </div>
+  <iframe title="Footnotes of History" referrerpolicy="no-referrer"
+    sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+</section>
 <section id="entry"><div class="entrywrap home-v2">
   <div class="home-feature">
     <div class="home-feature-copy">

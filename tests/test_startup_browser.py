@@ -125,3 +125,42 @@ def test_train_retries_courses_and_loads_full_options_only_for_a_lesson(site):
         assert page.locator('#pipeline.on').is_visible()
         assert not errors
         browser.close()
+
+
+def test_footnotes_loads_on_demand_and_keeps_search_and_history(site):
+    pw = pytest.importorskip("playwright.sync_api")
+    url = "https://robgrady.github.io/footnotes-of-history/"
+    with pw.sync_playwright() as driver:
+        browser = driver.chromium.launch()
+        page = browser.new_page()
+        requests = []
+        page.on("request", lambda req: requests.append(req.url))
+        page.route(url, lambda r: r.fulfill(content_type="text/html",
+                                          body='<input type="search" aria-label="Search">'))
+        page.goto(site)
+        assert url not in requests
+        for width in [1440, 1241, 1141, 1001, 768, 390, 320]:
+            page.set_viewport_size(dict(width=width, height=860))
+            assert page.locator(".topbar").evaluate("""bar => {
+                const boxes = [...bar.querySelectorAll('h1, .vtabs button, .tblinks a, .account_tools')]
+                    .map(e => e.getBoundingClientRect());
+                return boxes.every((r,i) => r.width && r.left >= 0 && r.right <= innerWidth &&
+                    boxes.slice(i+1).every(t=> r.bottom<=t.top || t.bottom<=r.top ||
+                                                r.right<=t.left || t.right<=r.left));
+            }"""), width
+        tab(page,"footnotes").click()
+        assert page.url.endswith("/?v=footnotes")
+        assert page.locator("#footnotes-source").get_attribute("href") == url
+        assert tab(page,"footnotes").get_attribute("aria-current") == "page"
+        search = page.frame_locator("#footnotes iframe").get_by_role("searchbox")
+        search.fill("Egypt")
+        assert requests.count(url) == 1
+        assert not any("/api/options" in r for r in requests)
+        page.go_back()
+        assert page.locator("#entry.on").is_visible()
+        page.go_forward()
+        assert search.input_value() == "Egypt"
+        assert requests.count(url) == 1
+        page.reload()
+        assert page.locator("#footnotes.on").is_visible()
+        browser.close()

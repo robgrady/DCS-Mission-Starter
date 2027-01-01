@@ -1,14 +1,14 @@
 {
-  "version": "2.16.0",
+  "version": "2.17.0",
   "documentation_required": true,
-  "reason": "Document flight start selection, static stand checks and live editing, layout recovery and separate upload layers.",
+  "reason": "Explain Footnotes navigation, the online archive and the per-aircraft stores on Proud Phantom crew cards.",
   "sections_reviewed": [
     "Start here",
-    "Choose start stands",
-    "Set up Squadron Operations",
-    "Plan an airfield",
-    "Enhance an existing mission"
+    "Find a mission in the Library",
+    "Explore Footnotes of History",
+    "Fly a Proud Phantom group mission",
+    "Historical map coverage and symbols"
   ],
-  "source_sha256": "22cded984842f657ba6120d8f0c0ac47a01e1e9be1d21c802b5381b095eb450b",
-  "previous_source_sha256": "25861697831a50bb77e000260dfea6bc9f341b41754b78c6d54a9ec049b46453"
+  "source_sha256": "07ad3862f57445a46527dd7408918c8c1bc7c5d44f8b2c1f9437b2662de75ccc",
+  "previous_source_sha256": "22cded984842f657ba6120d8f0c0ac47a01e1e9be1d21c802b5381b095eb450b"
 }

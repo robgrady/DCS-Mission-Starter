@@ -1,5 +1,12 @@
 # Changelog — DCS Sortie Starter
 
+## [2.17.0] — Footnotes of History
+
+- Browse the live Footnotes of History map, timeline and source documents in a dedicated tab. The archive loads on demand and keeps its filters while you switch views.
+- Improve the contrast of the Builder’s historical coverage link in night mode.
+- Clarify per-aircraft quantities in the Proud Phantom campaign. Check the abbreviated crew cards and PDF briefs against the flight and its stores while retaining the original exercise checks.
+- Refresh the release branch from GitHub before pushing and check the current Footnotes publication.
+
 ## [2.16.0] — Visual Aircraft Placement
 
 - Preview and export now use the same parking exclusions. Editing a placed aircraft immediately updates its heading, type and livery in the draft. An untouched chart keeps automatic dressing.

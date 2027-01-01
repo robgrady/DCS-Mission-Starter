@@ -215,3 +215,13 @@ def test_collection_actions_share_typography_and_keep_titles_readable(page,width
         assert page.locator('#dcardinner').evaluate('(el)=>el.scrollWidth<=el.clientWidth')
         assert row.get_by_role('button',name='Save mission',exact=False).count()==1
         assert row.get_by_role('link',name='Download mission',exact=False).get_attribute('download') is not None
+
+
+def test_per_aircraft_note_is_specific_to_proud_phantom_campaign(page):
+    page.evaluate("""const p=OPT.templates.pack_wk_proud_phantom.pack;
+        p.events[0].id='ppc_01_redflag';
+        openDetail('pack_wk_proud_phantom');""")
+    assert "each Phantom carries six Mk-82s" not in page.inner_text("#dcardinner")
+    page.evaluate("""OPT.templates.pack_wk_proud_phantom.pack.id='pp_campaign';
+        openDetail('pack_wk_proud_phantom');""")
+    assert "each Phantom carries six Mk-82s" in page.inner_text("#dcardinner")

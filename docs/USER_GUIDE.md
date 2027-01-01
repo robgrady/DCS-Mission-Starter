@@ -5,6 +5,7 @@
 - **Flying with a group?** [Pick a Proud Phantom sortie](#fly-a-proud-phantom-group-mission).
 - **Flying different aircraft together?** [Set up Squadron Operations](#set-up-squadron-operations).
 - **Planning with a squadron in DKS?** [Prepare and compare a mission](#importing-a-mission-into-digital-kneeboard-simulator).
+- **Researching an event?** [Explore Footnotes of History](#explore-footnotes-of-history).
 - **Checking a campaign?** [Review its sorties and find your exact file](#review-a-campaign).
 - **Checking flight routes?** [Compare flights on the mission map](#compare-flights-on-the-mission-map).
 - **Changing weapons?** [Choose stores by station](#choose-stores-by-station).
@@ -90,6 +91,20 @@ sequence if the collection calls for one. Where entries offer solo and group
 versions, select the version you plan to fly. A configurable mission lets you
 generate from its details or open its settings in **Builder**. Use
 **Save to My missions** to keep a mission or setup.
+
+In the 18-sortie **Proud Phantom** campaign, the mission data card lists
+**Exercise stores** for each aircraft. In Red Flag, **6 × MK-82** means six
+Mk-82s on each Phantom’s centerline rack.
+
+### Explore Footnotes of History
+
+Choose **Footnotes of History** in the top bar. On smaller screens the tab
+reads **Footnotes**. Search by place or subject, explore the map and timeline,
+then open a find to read the linked source.
+
+Switch back to Builder to continue your mission. The archive keeps your
+filters while this page stays open. It needs an internet connection. If it
+doesn’t appear, choose **Open in new tab** to visit the archive directly.
 
 ### Fly a Proud Phantom group mission
 

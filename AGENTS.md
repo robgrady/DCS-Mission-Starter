@@ -38,3 +38,13 @@ and source hash in `docs/manual-release-review.json` before release generation.
 An internal-only change may record that no prose update is needed, with a
 reason. Do not stamp an unread manual as reviewed. The PDF is generated from
 this Markdown source; do not maintain a separate prose copy in its renderer.
+
+## Refresh from GitHub before pushing
+
+Pull the current project branch from GitHub with `--ff-only` before every
+push. Preserve local edits and reconcile divergent history before publishing.
+Use the matching branch in `https://github.com/robgrady/DCS-Mission-Starter.git`.
+Check out the latest Footnotes of History main branch separately and compare
+the published page and data. Run `bash scripts/push_release.sh` on the clean
+tagged release to perform both checks and push the branch and tag atomically.
+Fly deployment still requires an explicit instruction.

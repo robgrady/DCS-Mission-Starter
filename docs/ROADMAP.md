@@ -46,6 +46,8 @@ Keep Fly Now quick. Offer deeper planning from the Builder, Library and uploaded
 
 ## Where the product is today
 
+**v2.17.0** adds a Footnotes of History tab for source research, clarifies Proud Phantom crew cards and improves night mode link contrast.
+
 **v2.16.0** adds solo and squadron stand selection, live rotation, placement checks, named layouts and per-stand review for Builder and uploaded missions.
 
 **v2.15.0** adds local SimTeam private imports, DKS audit capture and package previews. Campaign review separates direct document conflicts from planning warnings. Flight-test the terrain, timing and trigger findings before replacing any published file.

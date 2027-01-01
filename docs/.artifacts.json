@@ -1,6 +1,6 @@
 {
  "docs/DCS_Mission_Starter_Guide.pdf": {
-  "docs/USER_GUIDE.md": "22cded984842f657",
+  "docs/USER_GUIDE.md": "07ad3862f57445a4",
   "docs/img/guide-campaign.png": "eaf858502d76175a",
   "docs/img/guide-dks.png": "b9d990190dbaafae",
   "docs/img/guide-first-flight-0.3.0.png": "15b29db1a1aaad9f",
@@ -8,9 +8,9 @@
   "docs/img/guide-stands.png": "e7642addc8a35942",
   "docs/img/guide-start-stands.png": "86f62527c0c32e74",
   "docs/img/guide-workspace.png": "5dfb8f247c2b168a",
-  "docs/img/hero.png": "e84e925c2c946551",
-  "docs/img/review.png": "e63c34364090b8b7",
-  "missiongen/__init__.py": "fd65496bff2756f4",
+  "docs/img/hero.png": "88bbbd7ed59ce85b",
+  "docs/img/review.png": "e147d8109dc05b73",
+  "missiongen/__init__.py": "8494ced1759bfaee",
   "missiongen/authentic.py": "bb016757ea3cf784",
   "missiongen/data/brand/LICENSE-lucide.txt": "b495047bd93a9b06",
   "missiongen/data/brand/authentic_media.png": "2911b84231788ed2",
@@ -45,7 +45,7 @@
   "scripts/build_wk_voiceover_sheet.py": "054021c012eda7a4"
  },
  "docs/historical_coverage.html": {
-  "missiongen/__init__.py": "fd65496bff2756f4",
+  "missiongen/__init__.py": "8494ced1759bfaee",
   "missiongen/corridor_chart.py": "d98a5d9f8e7edfd7",
   "missiongen/data/eras.json": "3ca3c51d40275450",
   "missiongen/data/historical_coverage.json": "71262d9d7725d130",
@@ -58,7 +58,7 @@
  },
  "docs/historical_library.html": {
   "frontend/assets/historical-library.js": "97726417a3436634",
-  "missiongen/__init__.py": "fd65496bff2756f4",
+  "missiongen/__init__.py": "8494ced1759bfaee",
   "missiongen/data/historical_library.json": "e22b7145e869741b",
   "missiongen/data/maps.json": "7af05a830d97b3ae",
   "missiongen/historical_library.py": "3a01123f594a6aed",
@@ -72,7 +72,7 @@
  "docs/img/hero.png": {
   "frontend/assets/accounts.css": "05dab03dcf7e4bb8",
   "frontend/assets/accounts.js": "1d5432ed64cc410f",
-  "frontend/assets/app.js": "6ad44b680669e700",
+  "frontend/assets/app.js": "e12e6320b48ec625",
   "frontend/assets/charts/afghanistan.json": "cf9d59430c12415d",
   "frontend/assets/charts/afghanistan.webp": "5cf7748f77e325c8",
   "frontend/assets/charts/caucasus.json": "5865df7894d4e53f",
@@ -112,7 +112,7 @@
   "frontend/assets/fly-now.js": "43f567162048fed9",
   "frontend/assets/historical-library.js": "97726417a3436634",
   "frontend/assets/library-catalog.js": "1021892a5fdd0c91",
-  "frontend/assets/library-controller.js": "ae9588622a2b6ee0",
+  "frontend/assets/library-controller.js": "f9a68b0c503dc1d1",
   "frontend/assets/library-experience.css": "6dc44dda3e51ff17",
   "frontend/assets/local-chart.js": "fb9f516d488fe473",
   "frontend/assets/mission-layers.css": "87274a666c681f50",
@@ -136,7 +136,7 @@
   "frontend/assets/visual-airfields.js": "8f847f6d4cf99594",
   "frontend/assets/workspace.css": "3fdcd5bfd6931360",
   "frontend/assets/workspace.js": "cb4d0d7db6260a43",
-  "frontend/index.html": "f0d35d1dfc2b8a01",
+  "frontend/index.html": "c18aeec2182284ba",
   "scripts/artifacts.py": "a28c2c8fc2e3fe46",
   "scripts/capture_screenshots.py": "3111226f0e517577"
  },
@@ -152,7 +152,7 @@
   "scripts/build_corridor_charts.py": "9963c541e9f4a3ab"
  },
  "docs/research/HISTORICAL_AIRSPACE_RESEARCH.md": {
-  "missiongen/__init__.py": "fd65496bff2756f4",
+  "missiongen/__init__.py": "8494ced1759bfaee",
   "missiongen/data/historical_coverage.json": "71262d9d7725d130",
   "missiongen/historical_coverage.py": "e658a6f672a6c9db",
   "scripts/artifacts.py": "a28c2c8fc2e3fe46",
@@ -182,7 +182,7 @@
   "scripts/build_wk_coach_cards.py": "94c929ceb10266c6"
  },
  "packs/wk_proud_phantom.sspack": {
-  "missiongen/__init__.py": "fd65496bff2756f4",
+  "missiongen/__init__.py": "8494ced1759bfaee",
   "missiongen/_determinism.py": "06395ce0d27e8e62",
   "missiongen/aar.py": "aa86bfe82da61e81",
   "missiongen/aar_grade.py": "7b289c17d8184251",

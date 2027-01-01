@@ -1063,7 +1063,9 @@ function collectionMissions(t){
  const requested=new URLSearchParams(location.search).get('sortie');
  const heading=ordered?count+(count===1?' mission in flying order':' missions in flying order'):'Missions in this collection';
  const editable=(pack.events||[]).some(event=>localAppPath(event.builder_url));
+ const hasRedFlag=pack.id==='pp_campaign' && pack.events?.[0]?.id==='ppc_01_redflag';
  return '<h3 class="sechead">'+heading+'</h3>'+
+  (hasRedFlag?'<p class="collection-edit-note"><strong>Exercise stores are per aircraft.</strong> In Red Flag, “6 × MK-82” means each Phantom carries six Mk-82s on its centerline rack.</p>':'')+
   (editable?'<p class="collection-edit-note">Edit in Builder opens a customizable starter based on the mission settings. Download the original mission to fly the published scenario.</p>':'')+
   (pack.events||[]).map((event,index)=>{
    const facts=[dateMark(event.scenario_date,event.date_precision),esc(event.context_label)].filter(Boolean);

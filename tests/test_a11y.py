@@ -8,6 +8,7 @@ Two layers:
     a minimal CI without a browser still passes the rest of the suite.
 """
 from ui_source import ui_source, server_source
+import os
 import re
 import shutil
 import socket
@@ -95,7 +96,8 @@ def test_the_global_focus_ring_exists():
 def test_small_accent_text_uses_the_accessible_blue():
     """The tokens exist so the site can be wrong with them. These selectors are
     the ones axe caught at 4.02:1 — pin them to the accessible variant."""
-    for sel_pat in (r"\.eyebrow\{[^}]*color:var\(--accent-small\)",
+    for sel_pat in (r"\.screenhint a\s*\{[^}]*color:\s*var\(--accent-small\)",
+                    r"\.eyebrow\{[^}]*color:var\(--accent-small\)",
                     r"\.topbar h1 span \{ color: var\(--accent-small\)",
                     r"\.lnew\{[^}]*background:var\(--accent-solid\)"):
         assert re.search(sel_pat, FRONTEND), f"missing: /{sel_pat}/"
@@ -111,7 +113,7 @@ def _free_port():
 
 
 @pytest.mark.skipif(
-    shutil.which("node") is None or not Path("/opt/pw-browsers/chromium").exists(),
+    shutil.which("node") is None or not Path(os.getenv("CHROMIUM", "/opt/pw-browsers/chromium")).is_file(),
     reason="axe gate needs node + chromium (runs on dev boxes and in release preflight)")
 def test_axe_reports_zero_serious_or_critical():
     port = _free_port()

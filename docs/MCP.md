@@ -1,6 +1,6 @@
 # Sortie Starter MCP
 
-Guide release **v2.16.0** · reviewed **2027-01-01**. Check the live server
+Guide release **v2.17.0** · reviewed **2027-01-01**. Check the live server
 version and canonical schema before authoring. Offline
 knowledge packs retain their own snapshot versions and cannot update themselves.
 

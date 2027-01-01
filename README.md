@@ -5,6 +5,9 @@ Kneeboard Simulator (DKS) for planning, or use **Edit in Builder** to customize
 a copy. **Proud Phantom** opens the historical group Library with three F-4E
 sorties set in Egypt in 1980. Each sortie can be flown independently.
 
+**Footnotes of History** opens the [live research archive](https://robgrady.github.io/footnotes-of-history/)
+inside Sortie Starter. Search by place or subject and follow a find to its original document.
+
 **Visual Aircraft Placement** offers two starting points. Use **Flight → Choose
 start stands** for pilots and wingmen. Use **Airfields → Place parked aircraft**
 or **Upload a .miz** to place scenery. [Plan an airfield](docs/USER_GUIDE.md#plan-an-airfield).

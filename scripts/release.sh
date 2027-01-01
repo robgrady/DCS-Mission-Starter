@@ -119,9 +119,10 @@ cat <<EOF
   Built and verified v$VERSION.
 
   Next:
-    1. git add -A && git commit    (or ask Claude to)
-    2. fly deploy                  from the unzipped folder
-    3. check /api/health says "version": "$VERSION"
+    1. Review and commit the validated files, then tag v$VERSION.
+    2. Run bash scripts/push_release.sh to refresh from GitHub and publish.
+    3. When authorized, deploy from the verified ZIP.
+    4. Check /api/health on each machine for version $VERSION.
 
   NOT automated, because it lives outside this repository:
     - claude/build-status.md in the Claude project. It was 27 releases behind

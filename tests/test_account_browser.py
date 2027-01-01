@@ -91,7 +91,7 @@ def test_personal_page_is_browsable_and_sharing_requires_an_explicit_action(site
         page.locator('#auto_save').uncheck()
         page.keyboard.press('Escape');page.goto(site);page.wait_for_function('SortieAccount.signedIn')
         assert page.evaluate('SortieAccount.generationRequest().url')=='/api/generate'
-        assert page.locator('#viewtabs button').count()==4
+        assert page.locator('#viewtabs button').count()==5
         page.locator('#account_button').click();page.wait_for_url('**/my-missions')
         assert page.locator('body').evaluate('(el)=>el.scrollWidth<=window.innerWidth+1')
         assert not errors

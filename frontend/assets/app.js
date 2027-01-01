@@ -1807,7 +1807,7 @@ document.getElementById('share').onclick = async ()=>{
 
 function normalizeView(v){
   if(v==='train') return 'pipeline';
-  return ['quick','library','builder','pipeline','entry'].includes(v) ? v : 'entry';
+  return ['quick','library','builder','pipeline','footnotes','entry'].includes(v) ? v : 'entry';
 }
 function writeNavigation(v, screen, mode='push'){
   if(mode==='none') return;
@@ -1905,7 +1905,7 @@ function renderCurrentView() {
   const build = visible === 'builder';
   const params = new URLSearchParams(location.search);
   document.getElementById('shareerror').hidden = true;
-  for (const name of ['entry', 'library', 'quick', 'pipeline']) {
+  for (const name of ['entry', 'library', 'quick', 'pipeline', 'footnotes']) {
     document.getElementById(name).classList.toggle('on', visible === name);
   }
   let dismissed = false;
@@ -1919,7 +1919,7 @@ function renderCurrentView() {
     if (active) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   });
-  const title = {quick:'Fly Now', library:'Mission Library', builder:'Builder', pipeline:'Training Pipeline'}[view];
+  const title = {quick:'Fly Now', library:'Mission Library', builder:'Builder', pipeline:'Training Pipeline', footnotes:'Footnotes of History'}[view];
   document.title = title ? title + ' · DCS Sortie Starter' : 'DCS Sortie Starter';
   updateOptionsStatus();
 
@@ -1934,6 +1934,11 @@ function renderCurrentView() {
       || libState.cur!==mission
       || (mission==='pack_proud_phantom_groups'&&
         (libState.sortie!==params.get('sortie')||libState.revision!==params.get('revision')))))openDetail(mission);
+  }
+  if (visible === 'footnotes') {
+    // Defer GitHub Pages until requested. Keep the reader's filters on tab switches.
+    const frame = document.querySelector('#footnotes iframe');
+    if (!frame.hasAttribute('src')) frame.src = document.getElementById('footnotes-source').href;
   }
   if (visible === 'quick') qfOpen();
   if (visible === 'pipeline') {
