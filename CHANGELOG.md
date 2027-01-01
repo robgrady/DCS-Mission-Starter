@@ -1,5 +1,12 @@
 # Changelog — DCS Sortie Starter
 
+## [2.12.0] — Mission workspace and visual charts
+
+- Preview a Builder mission or inspect an uploaded original. Compare flights, waypoint times, threats, objectives, drawings and sourced historical references.
+- Add local charts for all 13 terrains, route measurement, airfield search, flight focus, grid headings, undo and redo.
+- Locate human parking stands, zoom into free stand clusters and check optional modern runway and street references.
+- Choose date-filtered stores for individual stations in the Builder. Fixed exercise loadouts stay protected.
+
 ## [2.11.0] — Visual Airfields
 
 - Plan fixed-wing static aircraft on real parking stands in Builder and uploaded missions. Inspect occupied stands, reserve space, choose aircraft and liveries, rotate, undo and auto-fill a squadron.

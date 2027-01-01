@@ -794,6 +794,9 @@
 <link rel="stylesheet" href="/assets/deck-preview.css?v={{APP_VERSION}}">
 <link rel="stylesheet" href="/assets/route-editor.css?v={{APP_VERSION}}">
 <link rel="stylesheet" href="/assets/mission-layers.css?v={{APP_VERSION}}">
+<link rel="stylesheet" href="/assets/route-chart.css?v={{APP_VERSION}}">
+<link rel="stylesheet" href="/assets/station-editor.css?v={{APP_VERSION}}">
+<link rel="stylesheet" href="/assets/workspace.css?v={{APP_VERSION}}">
 <link rel="stylesheet" href="/assets/visual-airfields.css?v={{APP_VERSION}}">
 </head>
 <body data-mode="paper">
@@ -1123,6 +1126,7 @@
 <nav id="rail">
   <div id="railsteps"></div>
   <div class="railfoot">
+    <button type="button" id="ws-open" aria-haspopup="dialog">Mission workspace</button>
     <button id="share" title="Copy a link that regenerates this exact starter">Copy share link</button>
     <button id="brief" title="Printable pre-flight brief: theater chart, comms, forces (PDF + MD)">Briefing pack</button>
     <button id="railreset" title="Clear saved state and start over">Reset wizard</button>
@@ -1521,7 +1525,8 @@
     <div id="builder_readiness" class="readiness"></div>
     <div id="review_box" class="revlist"></div>
     <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:14px">
-      <button id="gen2">GENERATE .MIZ</button>
+      <button type="button" id="ws-review" aria-haspopup="dialog">Preview mission map</button>
+    <button id="gen2">GENERATE .MIZ</button>
       <button type="button" id="save_builder">Save to My missions</button>
       <button id="share2">Copy share link</button>
     </div>
@@ -1572,10 +1577,12 @@
 <script src="/assets/library-controller.js"></script>
 <script src="/assets/recipe-state.js"></script>
 <script src="/assets/readiness.js"></script>
+<script src="/assets/local-chart.js?v={{APP_VERSION}}"></script>
 <script src="/assets/route-editor.js?v={{APP_VERSION}}"></script>
 <script src="/assets/fly-now.js"></script>
 <script src="/assets/terrain-bases.js"></script>
 <script src="/assets/deck-preview.js?v={{APP_VERSION}}"></script>
+<script src="/assets/station-editor.js?v={{APP_VERSION}}"></script>
 <script src="/assets/app.js"></script>
 <dialog id="layers" aria-labelledby="layers-title">
   <div class="layer-top"><h2 id="layers-title">Enhance a mission</h2><button type="button" id="layer-close" aria-label="Close mission upload">✕</button></div>
@@ -1586,6 +1593,7 @@
   <button type="button" id="layer-retry" hidden>Retry upload</button>
   <fieldset id="layer-options" hidden>
     <legend id="layer-title"></legend>
+    <button type="button" id="ws-upload" aria-haspopup="dialog">View original mission map</button>
     <section>
       <label class="layer-choice"><input id="layer-park" type="checkbox">Parked aircraft</label>
       <p id="layer-park-note"></p>
@@ -1612,16 +1620,60 @@
     <a id="layer-save" hidden>Download enhanced .miz</a>
   </div>
 </dialog>
+<dialog id="workspace" aria-labelledby="ws-title">
+  <div class="ws-top"><div><small>MISSION WORKSPACE</small><h2 id="ws-title">Mission map</h2></div>
+    <button type="button" id="ws-switch" hidden>Show list</button>
+    <button type="button" id="ws-close" aria-label="Close mission workspace">Close</button>
+  </div>
+  <p id="ws-status" role="status"></p>
+  <div id="ws-body" hidden>
+    <div class="ws-map">
+      <div class="ws-bar">
+        <button id="ws-out" aria-label="Zoom out">−</button><button id="ws-in" aria-label="Zoom in">+</button>
+        <button id="ws-fit">Fit mission</button><button id="ws-focus">Focus</button>
+        <button id="ws-ruler" aria-pressed="false">Measure</button>
+      </div>
+      <svg id="ws-chart" role="group" aria-label="Drag to pan. Select any flight or object in the list to focus it here."></svg>
+      <div class="ws-scale"><span id="ws-scale"></span><span id="ws-readout" role="status"></span><span>↑ Grid N</span></div>
+      <div id="ws-layers" aria-label="Map layers"></div>
+      <div id="ws-summary"></div>
+    </div>
+    <section id="ws-objects" aria-label="Mission objects">
+      <div class="ws-bar">
+        <label for="ws-category" class="ws-label">Show objects</label>
+        <select id="ws-category"></select>
+        <input id="ws-search" type="search" aria-label="Search mission" placeholder="Find name or type">
+      </div>
+      <div class="ws-bar" id="ws-compare">
+        <button id="ws-isolate" disabled>Fit selected</button>
+        <button id="ws-reset" disabled>Show all flights</button>
+      </div>
+      <div id="ws-list"></div>
+      <div id="ws-detail"></div>
+    </section>
+    <div class="ws-bottom">
+      <div id="ws-notes"></div>
+      <div class="ws-bar" id="ws-actions"><button id="ws-flight">Edit flight</button><button id="ws-route">Route planning</button></div>
+    </div>
+  </div>
+</dialog>
+<script src="/assets/workspace.js?v={{APP_VERSION}}"></script>
 <dialog id="va" aria-labelledby="va-title">
   <header><div><small>VISUAL AIRFIELDS</small><h2 id="va-title">Stand plan</h2></div><button id="va-close" type="button" aria-label="Close stand plan">✕</button></header>
   <div id="va-body" hidden>
     <div class="va-work">
       <section>
-        <div class="va-tools"><b id="va-count"></b><button id="va-out" aria-label="Zoom out">−</button><button id="va-in" aria-label="Zoom in">+</button><button id="va-fit">Fit</button></div>
-        <div class="va-chart">
-          <svg id="va-map" role="group" aria-label="Interactive parking stands. Drag to pan or select a stand from the list."></svg>
-          <span class="va-north">↑ N</span><span id="va-scale"></span>
+        <div class="va-tools"><b id="va-count"></b><button id="va-out" aria-label="Zoom out">−</button><button id="va-in" aria-label="Zoom in">+</button><button id="va-fit">Fit field</button></div>
+        <div class="va-views"><button id="va-flight">Find my flight</button><button id="va-plan">Fit plan</button>
+          <label><input type="checkbox" id="va-strips" checked> Runways</label><label title="Fetch visible tiles from OpenStreetMap"><input type="checkbox" id="va-street"> Street map</label>
         </div>
+        <div class="va-chart">
+          <div id="va-tiles" aria-hidden="true"></div>
+          <svg id="va-map" role="group" aria-label="Interactive parking stands. Drag to pan or select a stand from the list."></svg>
+        </div>
+        <div class="va-strip"><span id="va-scale"></span><span id="va-position"></span><span class="va-north">↑ Grid N</span></div>
+        <p id="va-attribution" hidden>Modern context · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p>
+        <p id="va-selection"></p>
         <div class="va-legend"><span>○ Free</span><span class="va-player">◆ Player</span><span class="va-AI">▲ AI</span><span>× Blocked</span><span class="va-reserve">▧ Reserved</span><span class="va-added"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-plane"/></svg> Planned</span></div>
         <p id="va-context"></p>
         <div class="va-tools"><button id="va-save">Save layout</button><button id="va-load">Load saved</button><button id="va-undo">Undo</button><button id="va-clear">Clear plan</button></div>

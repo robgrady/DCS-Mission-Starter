@@ -93,6 +93,31 @@ def capture_fly_now(browser):
         page.close()
 
 
+def capture_planning(browser):
+    """Use real generated data, including projected local chart layers."""
+    page = browser.new_page(viewport={"width": 1280, "height": 970})
+    try:
+        page.goto(BASE + "/?v=builder")
+        page.wait_for_function("NAV_READY")
+        page.evaluate("""() => {
+            applyRecipe({map:'caucasus',era:'modern',aircraft:'FA_18C_hornet',
+                home_airbase:'Kutaisi',seed:127,bb_targets:true,bb_route:true});
+            showView('builder');
+            showScreen('review');
+        }""")
+        page.click('#ws-review')
+        page.wait_for_selector('#ws-chart .local-chart')
+        page.wait_for_load_state('networkidle')
+        page.locator('#workspace').screenshot(path=str(OUT / 'guide-workspace.png'))
+        page.click('#ws-close')
+        page.evaluate("showScreen('airfields')")
+        page.click('#va-builder')
+        page.wait_for_selector('#va-map .va-player')
+        page.locator('#va').screenshot(path=str(OUT / 'guide-stands.png'))
+    finally:
+        page.close()
+
+
 def main():
     with sync_playwright() as pw:
         browser = pw.chromium.launch(
@@ -217,6 +242,7 @@ def main():
         page.wait_for_timeout(300)
         clip_ids(["dress_place_row", "dress_obj_row"], "airfields_place.png")
 
+        capture_planning(browser)
         browser.close()
     print("screenshots ->", OUT)
 

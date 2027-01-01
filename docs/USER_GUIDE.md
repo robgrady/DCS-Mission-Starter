@@ -3,6 +3,8 @@
 ## Start here
 
 - **Flying with a group?** [Pick a Proud Phantom sortie](#fly-a-proud-phantom-group-mission).
+- **Planning a group flight?** [Compare flights on the mission map](#compare-flights-on-the-mission-map).
+- **Changing weapons?** [Choose stores by station](#choose-stores-by-station).
 - **Planning a ramp?** [Choose individual parking stands](#plan-an-airfield).
 - **Want to add scenery?** [Enhance an existing mission](#enhance-an-existing-mission).
 - **Already have a mission file?** [Install and fly a .miz](#install-a-miz-mission).
@@ -678,11 +680,13 @@ WP1 → IP → TARGET → home with a kneeboard leg card to fly it off.
 Open **Builder → Support & presentation → Your flight plan** and choose
 **Author an exact route**. Add up to 32 waypoints after the aircraft start.
 Select a numbered marker or list row to edit its name, coordinates, altitude
-and speed. Click the schematic or drag a marker to move the selected point.
-Use **Move up**, **Move down**, **Delete point** and **Undo** to revise it.
-Choose **Fit route** to zoom around your points or **Show theatre** to return.
-The schematic loads only when needed and shows airfields and the map's
-coordinate envelope; it contains no terrain, threats or historical boundaries.
+and speed. Drag empty space to pan. Drag a marker or choose **Move point**
+and tap its destination. Use **Undo** and **Redo** to reverse or restore edits.
+**Fit route** frames your points. Find an airfield to center the chart without
+changing bases. Use **Measure** to pick two points and read nautical miles
+and grid heading. The chart shows departure and recovery when available.
+Route leg times accumulate from WP1 at planned speed and exclude departure,
+recovery, climb and wind. The background uses modern geography.
 Changing the map retains your coordinates; review any out-of-bounds errors.
 Builder context changes retain your route; opening another Library mission
 replaces the recipe.
@@ -711,9 +715,53 @@ and requested TAS, excluding wind/climb allowance; no automatic timing coach,
 package or arrival-time locks are added. Review terrain clearance and aircraft
 performance in DCS. Existing missions keep their previous routing by default.
 
+### Compare flights on the mission map
+
+In **Builder**, open **Mission workspace** or use **Review → Preview mission map**.
+For an existing file choose **Upload a .miz → View original mission map**.
+The upload preview shows the original file before parking or scenery changes.
+
+1. Select a flight. Its route, radio frequency and waypoint table appear together.
+   On a phone, use **Show list** and **Show map** to switch views.
+2. Check two or more flights and choose **Fit selected** to compare their routes
+   and start times. Choose **Show all flights** to restore the other routes.
+3. Search by name or type. Change the list to **All objects** to search across
+   layers. Choose an airfield, aircraft, ship or objective to focus the chart.
+   Drag to pan. **Measure** gives the distance and grid heading between two taps.
+4. Use **Drawings** for supported shapes and labels saved in the mission.
+   **History** shows separately sourced period references where available.
+   Select a reference in the list for its source and confidence. These references
+   do not add drawings to the download. Threat rings show estimated ranges for
+   recognized batteries. Check planning notes for gaps.
+5. In Builder use **Edit flight** or **Route planning**, then reopen the map
+   to preview your changes. The uploaded mission map is read-only.
+
+![Mission workspace. Select flights on the right and use the layer controls below the chart to compare routes.](img/guide-workspace.png)
+
+**Read the time columns.** NM accumulates from the first point. Elapsed time
+starts at mission start and includes a known launch delay. Local shows the
+mission clock. An asterisk marks a locked time. A tilde marks an estimate from
+straight-line distance and the incoming point's speed. Estimates omit taxi,
+climb, turns, holds and wind. A dash means unknown. Triggered flights may have
+no time until activation. Preview estimates never change the mission clock.
+
+Background coastlines, towns and relief use modern Natural Earth data. Use
+DCS to check terrain clearance and the actual view from the cockpit.
+
+### Choose stores by station
+
+In **Builder → Flight**, enable armament and select **Edit stations**.
+Choose a starting loadout or **Empty all**, then select a store on each
+numbered station. Use **Apply loadout** for the whole player flight. An empty
+station stays empty. **Use automatic loadout** restores the normal presets.
+
+The list follows the aircraft and date. Fixed training exercises can prescribe
+the loadout. Changing aircraft or date can clear a custom selection. Verify
+combined weight, clearance and installed module compatibility in DCS.
+
 ### Plan an airfield
 
-Open **Visual Airfields** to place parked aircraft on a stand schematic.
+Open **Visual Airfields** to place parked aircraft on a parking chart.
 Choose either starting point.
 
 - **Builder → Airfields** uses the land base selected in Flight. Applying a
@@ -724,9 +772,10 @@ Choose either starting point.
   and era. Turn on any scenery layer first. Existing objects are protected.
   Choose **Use density** to return to automatic placement.
 
-1. Select a stand on the schematic or in the list. Drag to pan, zoom for
-   stand labels or choose **Fit**. The runway direction is a reference.
-   The schematic does not show pavement, taxiways or building outlines.
+1. Select a stand from the list or chart. Tap a cluster to zoom in.
+   **Find my flight** frames human starts that have assigned stands.
+   **Fit plan** frames your additions and reservations. **Fit field** restores
+   the overview. The scale is outside the plot. Stand boxes show parking limits.
 2. Choose an aircraft and an available livery. DCS default uses the installed
    skin. Select **Place aircraft**. Use **Reserve** on an empty stand to
    exclude it from this plan. This does not create a player slot.
@@ -740,6 +789,14 @@ Choose either starting point.
    this browser. **Load saved** checks it against current occupancy.
    **Apply plan** returns to the mission. In Builder use Review to generate
    the mission. For uploads choose Preview additions, then download the copy.
+
+![Visual Airfields. Find my flight locates the pilot. Numbered circles group nearby free stands.](img/guide-stands.png)
+
+**Runways** shows modern OurAirports references where both runway ends
+match. **Street map** requests visible map tiles from OpenStreetMap, revealing
+the approximate area to that service. It sends no mission file. Leave it off
+for local charts only. Neither layer moves stands. Check pavement, taxiways
+and clearances in DCS, especially on historical maps.
 
 Changing the field, era or side can clear the active plan. Save a layout
 before switching. Verify clearance and any scripted spawns in Mission Editor.

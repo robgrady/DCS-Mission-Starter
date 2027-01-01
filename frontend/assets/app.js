@@ -1109,6 +1109,8 @@ const SCREENS = [
       // Say the loadout only when it is NOT the shipped default: the rail is a
       // summary, and a line that always ends the same way stops being read.
       const a = !arm ? '' : (!arm.checked ? ' · unarmed'
+                : S.engineSettings?.player_stores != null
+                  ? (Object.keys(S.engineSettings.player_stores).length ? ' · custom stores' : ' · clean')
                 : (ld && ld.value !== 'standard' ? ` · ${ld.value} load` : ''));
       return k ? `${document.getElementById('coalition').value} · ${flightModeLabel()} · ${acLabel(k)}`
                  + (h ? ` · ${h.text.replace('⚓ ','')}` : '') + a : null; }},
@@ -1572,6 +1574,7 @@ function sum(){
   globalThis.routeEditor?.sync();
   globalThis.deckPreview?.sync();
   if(!OPT) return;
+  globalThis.stationEditor?.sync();
   terrainBases.sync();
   syncCarrierName();
   refreshWingmen();

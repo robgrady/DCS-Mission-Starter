@@ -794,3 +794,13 @@ The compact MCP discovery publishes open nested waypoint/map_view objects to fit
 the existing tool-list budget; canonical schema and runtime constraints stay strict.
 Guards: test_authored_route.py, test_authored_route_browser.py; fault injection:
 `scripts/mutate_authored_route.py <evidence-dir>`.
+
+### Local charts and mission inspection (v2.12.0)
+
+Read [the SimTeam map review](SIMTEAM_MAP_REVIEW.md) before revising map
+layers. Preview the generated archive with missiongen/workspace.py. For
+uploads use the isolated worker on the original archive. Preserve separate
+saved and estimated times, identify historical references independently of
+mission drawings, and keep local chart data lazy. Workspace and route
+coordinates are north X, east Y. The stand view and runway reference pairs
+use east X, south Y. Never move a stand or waypoint to match a modern tile.

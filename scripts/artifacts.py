@@ -139,7 +139,7 @@ ARTIFACTS = [
         "generator": ["scripts/build_user_guide_html.py"],
         "inputs": ["docs/USER_GUIDE.md", "scripts/guide_source.py", "scripts/build_user_guide_html.py",
                    "scripts/build_sources_html.py", "missiongen/__init__.py",
-                   "docs/img/guide-fly-now.png", "docs/img/guide-first-flight-0.3.0.png", "docs/img/review.png"],
+                   "docs/img/guide-fly-now.png", "docs/img/guide-first-flight-0.3.0.png", "docs/img/guide-workspace.png", "docs/img/guide-stands.png", "docs/img/review.png"],
         "why": "The browser guide, its direct links and its release label come from the reviewed manual.",
     },
     {
@@ -150,7 +150,7 @@ ARTIFACTS = [
         # so it is downstream of both the UI and the release.
         "inputs": ["docs/USER_GUIDE.md", "scripts/build_guide_pdf.py", "scripts/guide_source.py", "missiongen/authentic.py", "missiongen/data/brand/**/*", "missiongen/__init__.py",
                    "docs/img/hero.png", "docs/img/review.png", "docs/img/guide-fly-now.png",
-                   "docs/img/guide-first-flight-0.3.0.png"],
+                   "docs/img/guide-first-flight-0.3.0.png", "docs/img/guide-workspace.png", "docs/img/guide-stands.png"],
         "why": "Downloaded from /api/guide. Its cover prints the version, so a "
                "stale one is visibly, embarrassingly wrong.",
     },
@@ -159,7 +159,7 @@ ARTIFACTS = [
         "rule": "stamp",
         "generator": ["scripts/capture_screenshots.py"],
         "inputs": ["frontend/index.html", "frontend/assets/mission-results.js",
-                   "frontend/assets/*.js", "frontend/assets/*.css", "scripts/capture_screenshots.py"],
+                   "frontend/assets/*.js", "frontend/assets/*.css", "frontend/assets/charts/*", "scripts/capture_screenshots.py"],
         "why": "Every screenshot in the guide comes from this run. The Builder "
                "was rebuilt across v1.45-1.47 and these still showed the old "
                "eight-step wizard.",

@@ -1,0 +1,68 @@
+#station_tools,.station-head,.station-start,.station-actions {
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+#station_tools {margin-top:12px}
+#station_tools button,#station_editor button {
+  background:var(--panel2); color:var(--text); font:inherit; font-size:15px; font-weight:600;
+  border:1px solid var(--line); border-radius:var(--radius); padding:9px 13px; cursor:pointer;
+}
+#station_open {color:var(--accent-small)}
+#station_tools button:disabled,#station_editor button:disabled {opacity:.55; cursor:default}
+#station_tools button:enabled:hover,#station_editor button:enabled:hover {border-color:var(--accent)}
+#station_editor {
+  width:min(980px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); margin:auto;
+  border:1px solid var(--line); border-radius:var(--radius); padding:0; overflow:hidden;
+  background:var(--panel); color:var(--text); font:inherit;
+}
+#station_editor[open] {display:flex; flex-direction:column}
+#station_editor::backdrop {background:rgba(0,0,0,.57)}
+.station-head,.station-actions {padding:15px 20px; flex:none}
+.station-head {justify-content:space-between; border-bottom:1px solid var(--line)}
+.station-head h2 {margin:0; font-size:24px}
+#station_context,#station_count {font:500 14px var(--font-mono)}
+.station-body {overflow:auto; padding:16px 20px; overscroll-behavior:contain}
+.station-start {align-items:flex-end}
+.station-start div {flex:1; min-width:0}
+.station-body label {margin:0 0 5px}
+.station-body select {min-width:0; text-overflow:ellipsis; font:inherit; font-size:15px; height:42px}
+.station-body p,#station_summary {font-size:15px; line-height:1.4; color:var(--dim)}
+.station-body p {margin:12px 0}
+#station_message:empty {display:none}
+#station_board {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr)); gap:8px}
+#station_board>div {min-width:0; padding:10px; border:1px solid var(--line); border-radius:var(--radius)}
+#station_board label {display:flex; align-items:center; gap:7px; font-weight:600}
+#station_board label::before {content:''; width:9px; height:9px; border:1px solid; border-radius:50%}
+#station_board .loaded label {color:var(--accent-small)}
+#station_board .loaded label::before {background:currentColor}
+#station_board .loaded {background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+#station_board .unavailable {border-color:var(--strike)}
+#station_board .unavailable label {color:var(--strike)}
+#player_arm_desc[hidden] {display:none !important}
+.station-choice {position:relative; min-height:44px; display:flex; align-items:center;
+  padding:9px 26px 9px 10px; font-size:15px; line-height:1.25; background:var(--panel);
+  border:1px solid var(--line); border-radius:var(--radius); overflow-wrap:anywhere}
+.station-choice::after {content:''; width:6px; height:6px; position:absolute; right:11px;
+  top:calc(50% - 5px); border:solid currentColor; border-width:0 2px 2px 0;
+  transform:rotate(45deg); pointer-events:none}
+.station-choice:focus-within {outline:2px solid var(--accent); outline-offset:2px}
+#station_board select {position:absolute; inset:0; height:100%; opacity:0; cursor:pointer}
+#station_board select:disabled {cursor:default}
+.station-choice select:disabled + span {color:var(--dim)}
+.station-body .station-caption {font-size:14px; margin-bottom:0}
+.station-actions {border-top:1px solid var(--line)}
+#station_count {margin-right:auto}
+#station_editor #station_apply {color:var(--accent-text); background:var(--accent-solid); border-color:var(--accent-solid)}
+@media(max-width:620px) {
+  .station-head,.station-body,.station-actions {padding:12px; gap:6px}
+  #station_board {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #station_board>div {padding:6px}
+  .station-choice {padding-left:7px; font-size:14px}
+  #station_editor button {padding:9px; min-height:44px}
+  .station-body select {font-size:16px; height:44px}
+  #station_count {font-size:12px}
+}
+@media(max-width:380px) {
+  #station_count {width:100%}
+  .station-actions {justify-content:flex-end}
+  #station_board {grid-template-columns:minmax(0,1fr)}
+}

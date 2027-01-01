@@ -2,6 +2,7 @@
 import math
 from pathlib import Path
 
+from .chart_context import runway_references, street_frame
 from .dressing import (_measured_slot_heading, _verified_static_liveries,
                        airframe_box, stand_fits)
 from .miz_edit import InvalidMission
@@ -28,7 +29,7 @@ def inventory(world, options):
         models[cls.id] = cls
         length, span = airframe_box(cls)
         aircraft[cls.id] = dict(label=catalog.get(ref.split('.')[1], {}).get('name', cls.id),
-                                radius=math.hypot(length, span)/2+2,
+                                length=length, span=span, radius=math.hypot(length, span)/2+2,
                                 paints=_verified_static_liveries(cls.id, country['name'], era, a.name))
     ko = AirfieldKeepOut(a, map_key=world.key)
     estimates = ko.slot_headings()
@@ -54,11 +55,15 @@ def inventory(world, options):
             allowed = []
         if not allowed and not owner:
             owner = 'clearance'
-        stands.append(dict(id=key, name=str(s.slot_name), x=xy[1], y=-xy[0],
+        unit = (world.parking_units.get((a.id, 'parking', str(s.crossroad_idx)))
+                or world.parking_units.get((a.id, 'parking_id', str(s.slot_name))))
+        stands.append(dict(length=s.length, width=s.width, shelter=s.shelter, unit=unit, id=key, name=str(s.slot_name), x=xy[1], y=-xy[0],
                            heading=angle if angle is not None else estimates.get(key, ko.runway_axis_heading()) % 360,
                            surveyed=angle is not None, owner=owner, fits=allowed))
     return dict(map=world.key, field=a.id, name=a.name, era=era, country=options['country'],
                 preferred=[resolve(ref).id for ref in default_refs],
+                street=street_frame(world.key, a.position.x, a.position.y),
+                references=runway_references(world.key, a.id),
                 bearing=ko.runway_axis_heading() if a.runways else None,
                 stands=stands, aircraft=aircraft, runways=[r.name for r in a.runways])
 

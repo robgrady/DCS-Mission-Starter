@@ -242,6 +242,7 @@ def options():
                    # rides OUT of the loose grid — without it every ride shows
                    # twice, once in its track and once alphabetically.
                    "track": v.get("track"),
+                   "fixed_stores": bool(v.get("wk_ride") or v.get("formation")),
                    "kind": (v.get("library") or {}).get("kind", "open"),
                    "tasked": bool(v.get("brief")),
                    # quick: owned by the Quick Flight picker, hidden in Library

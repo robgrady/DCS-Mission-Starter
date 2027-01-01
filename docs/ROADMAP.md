@@ -31,9 +31,10 @@ somebody finishes the first one.
 Keep Fly Now quick. Offer deeper planning from the Builder, Library and uploaded missions. These are proposed milestones, subject to simulator testing, usage and terrain coverage.
 
 - **2.11.0 · Visual Airfields.** Select stands, reserve space, choose aircraft and available liveries, rotate statics, fill a squadron and reuse a layout. Use the same eligibility and clearance checks for uploads and Builder exports.
-- **2.12 · Mission workspace.** Pair the map with an editable flight and object list. Toggle routes, threats, objectives, dated corridors and borders. Add search, measurement, coalition drawings, multiselect, move, undo and redo. On phones switch between map and list without losing selection. Surface terrain coverage, slope, stand and dependency warnings beside affected objects. Label schematic terrain separately from verified ground data.
+- **2.12.0 · Mission workspace.** Compare flights, search mission objects, measure distances and inspect supported drawings and historical overlays on 13 local charts. Edit the Builder route, undo and redo waypoint changes, select individual stores and focus the pilot's stand.
+- **Next · Editing safeguards.** Support moving multiple objects and editing coalition drawings after mapping dependencies. Check slope, terrain coverage and stand conflicts for each object. Expand surveyed field geometry, date-specific corridors and borders. Keep imported logic intact.
 - **2.13 · Squadron operations.** Give each player flight its own aircraft, crew slots, role, parking, callsign, radios, liveries, departure, route and support. Coordinate escort, cover, tanker and other AI flights on a common timeline from start through recovery. Add session length, time on target, cumulative waypoint times, delays, endurance warnings and a group readiness view.
-- **2.14 · Mission authoring.** Add a visual pylon and mass editor with era and compatibility checks. Copy settings across a flight. Edit briefing sections with per-flight and host-only notes. Offer plain-language native trigger suggestions, editable zones, radio audio and completion conditions. Preview ground installations, convoys and ship formations before placing them. Flag imported logic that will be preserved but cannot be edited.
+- **2.14 · Mission authoring.** Extend station selection with a mass calculation and combined-load compatibility checks. Edit briefing sections with per-flight and host-only notes. Offer plain-language native trigger suggestions, editable zones, radio audio and completion conditions. Preview ground installations, convoys and ship formations before placing them. Flag imported logic that will be preserved but cannot be edited.
 - **2.15 · Historical operations.** Add date-driven airfield populations, documented squadrons, period orders of battle, liveries, combat boundaries and airspace. Attach sources and distinguish verified, reconstructed and fictional content. Extend period chart and kneeboard generation. Warn on anachronisms and protect authored campaign objectives when adapting settings.
 - **2.16 · Campaign operations.** Generate a separate rehearsal variant with the same flights and weather. Carry selected results into subsequent nights, retain join-any-night starts and test shared DKS planning, editable handoff files and group distribution. Track structural validation, in-simulator acceptance and actual flight testing separately.
 - **Later experiments.** Evaluate 3D placement, verified ground and road data, terrain-aware generation, reusable formation templates and local browser processing for private or offline editing. Assess installation size, terrain licensing and mobile performance before committing.
@@ -41,6 +42,8 @@ Keep Fly Now quick. Offer deeper planning from the Builder, Library and uploaded
 **Architecture.** Use one versioned mission model across map, timeline, validation, brief, kneeboards and export. Preserve original imported data and compare exported coordinates, IDs and timings against previews. Gate new editing features on repeatable readback tests and DCS checks.
 
 ## Where the product is today
+
+**v2.12.0** adds mission comparison, local terrain charts, airfield references and individual loadout station selection.
 
 **v2.11.0** adds visual stand planning to uploaded missions and the Builder.
 

@@ -1,12 +1,15 @@
 {
-  "version": "2.11.0",
+  "version": "2.12.0",
   "documentation_required": true,
-  "reason": "Document the shared stand editor, reservations, heading sources and layout reuse.",
+  "reason": "Document reference layers, mission previews, timing estimates, flight comparison and station editing.",
   "sections_reviewed": [
     "Start here",
+    "Authoring your flight plan (v1.123.0)",
+    "Compare flights on the mission map",
+    "Choose stores by station",
     "Plan an airfield",
     "Enhance an existing mission"
   ],
-  "source_sha256": "23fc0f248b46d935b4c4e353770d0d00956ce72ba8143b48af03b5cd643ca529",
-  "previous_source_sha256": "56d56f516a6155e4b8c6f2b9899f61b7ba5a734a84c851d070e04f412e1db4d5"
+  "source_sha256": "019564a88814d9785a5b334e02c8b0170471e75800aae6212f4a40d82cb36684",
+  "previous_source_sha256": "23fc0f248b46d935b4c4e353770d0d00956ce72ba8143b48af03b5cd643ca529"
 }

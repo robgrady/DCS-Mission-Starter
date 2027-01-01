@@ -1,0 +1,360 @@
+// Inspect the actual mission table, never run imported scripts or insert imported HTML.
+(() => {
+  const dialog=document.getElementById('workspace'), el=id=>document.getElementById('ws-'+id);
+  const chart=el('chart'), list=el('list'), category=el('category');
+  const layers={flights:'Flights',airfields:'Airfields',ships:'Ships',threats:'Threats',
+    objectives:'Objectives',drawings:'Drawings',history:'History'};
+  const ink={airfields:'var(--dim)',ships:'var(--accent-small)',threats:'var(--strike)',
+    objectives:'var(--training)',drawings:'var(--sead)',history:'var(--historic)'};
+  const nm=1852;
+  const human=s=>s.replaceAll('_',' ').replace(/^FA-18C hornet$/i,'F/A-18C Hornet');
+  const timeLabel=(p,key)=>p[key]!=null?formatTime(p[key],key==='eta')
+    : p['estimated_'+key]!=null?'~'+formatTime(p['estimated_'+key],key==='eta'):'—';
+  const pinned=new Set();
+  let redraw, pending,mission,objects,active,visible,checks,view,drag,measure,marks,waypoint;
+  const title=o=>o.name||o.type||o.kind||layers[o.layerKey];
+  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const points=o=>o.points?.length?o.points:[o];
+  const formatTime=(n,elapsed=false)=>{
+    if(!Number.isFinite(n))return '—';
+    const s=Math.round(n), h=Math.floor(s/3600),two=i=>String(i).padStart(2,'0');
+    return [elapsed?h:h%24,Math.floor(s/60)%60,s%60].map(two).join(':')+(!elapsed&&h>=24?' +1':'');
+  };
+  function make(parent,tag,text){
+    const n=document.createElement(tag);
+    if(text!=null)n.textContent=text;
+    parent.append(n);return n;
+  }
+  const xy=p=>[chart.clientWidth/2+(p.y-view.y)*view.k,chart.clientHeight/2+(view.x-p.x)*view.k];
+  const coords=(x,y)=>({x:view.x-(y-chart.clientHeight/2)/view.k,y:view.y+(x-chart.clientWidth/2)/view.k});
+  const color=o=>ink[o.layerKey]||(o.side==='red'?'var(--strike)':o.side==='blue'?'var(--accent-small)':'var(--dim)');
+  function fit(group){
+    if(!group.length)group=mission.airfields;
+    let left=Infinity,top=-Infinity,right=-Infinity,bottom=Infinity;
+    for(const o of group)for(const p of points(o)){
+      const r=group.length===1?Math.max(0,o.radius||0):0;
+      left=Math.min(left,p.y-r);right=Math.max(right,p.y+r);
+      bottom=Math.min(bottom,p.x-r);top=Math.max(top,p.x+r);
+    }
+    if(!isFinite(top))return;
+    view={x:(top+bottom)/2,y:(right+left)/2,
+      k:Math.max(.00004,Math.min((chart.clientWidth-110)/Math.max(22000,right-left),
+        (chart.clientHeight-102)/Math.max(22000,top-bottom)))};
+    draw();
+  }
+  const inView=o=>visible.has(o.layerKey)&&(o.layerKey!=='flights'||!pinned.size||pinned.has(o.idx));
+  function compare(){
+    el('isolate').disabled=el('reset').disabled=!pinned.size;
+    el('isolate').textContent=pinned.size?'Fit selected ('+pinned.size+')':'Fit selected';
+    if(pinned.size){
+      if(active?.layerKey==='flights'){
+        visible.add('flights');checks.flights.checked=true;
+      }
+      if(active?.layerKey==='flights'&&!pinned.has(active.idx)){
+        active=objects[[...pinned][0]];waypoint=null;
+        for(const btn of list.querySelectorAll('button'))btn.setAttribute('aria-current',String(+btn.dataset.index===active.idx));
+      }
+    }
+    details();draw();
+  }
+  function overview(){
+    const core=objects.filter(o=>['flights','ships','objectives','threats'].includes(o.layerKey)&&inView(o));
+    fit(core.length?core:mission.airfields);
+  }
+  function zoom(factor,x=chart.clientWidth/2,y=chart.clientHeight/2){
+    if(!view)return;
+    const prev=coords(x,y);
+    view.k=Math.max(.00004,Math.min(.09,view.k*factor));
+    const next=coords(x,y);
+    view.x+=prev.x-next.x;view.y+=prev.y-next.y;draw();
+  }
+  function legText(start,end){
+    const course=(Math.round(Math.atan2(end.y-start.y,end.x-start.x)*180/Math.PI)+360)%360;
+    return String(course).padStart(3,'0')+'°G · '+(distance(start,end)/nm).toFixed(1)+' NM';
+  }
+  function draw(){
+    if(!mission||!dialog.open||!view||!chart.clientWidth)return;
+    const w=chart.clientWidth,h=chart.clientHeight;
+    chart.replaceChildren();
+    window.drawLocalChart(chart,mission.map,xy);
+    const step=[.5,1,2,5,10,20,50,100,200,500,1000].find(i=>i*nm*view.k>43)||1000;
+    el('scale').textContent=step+' NM';el('scale').style.width=step*nm*view.k+'px';
+    const frag=document.createDocumentFragment(),labels=[],boxes=[];
+    const detail=view.k>.003, fine=view.k>.007;
+    function svg(tag,attrs,text){
+      const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
+      for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+      if(text!=null)n.textContent=text;
+      frag.append(n);return n;
+    }
+    const inside=(x,y)=>x>=-8&&y>=-8&&x<w+8&&y<h+8;
+    function badge(x,y,text,o,priority,fill=color(o)){
+      if(text && inside(x,y))labels.push({x,y,text:text.length>26?text.slice(0,25)+'…':text,o,priority,fill});
+    }
+    function marker(o,x,y,d,stroke,fill){
+      if(!inside(x,y))return;
+      boxes.push([x-7,y-7,14,14]);
+      const attrs={'data-index':o.idx};
+      svg('circle',{...attrs,cx:x,cy:y,r:11,fill:'transparent'});
+      svg('path',{...attrs,transform:'translate('+x+' '+y+')',d,stroke,fill,'stroke-width':1.8});
+    }
+    const order=['drawings','history','airfields','ships','threats','objectives','flights'];
+    const ordered=objects.filter(inView).sort((a,b)=>
+      (a===active?20:order.indexOf(a.layerKey))-(b===active?20:order.indexOf(b.layerKey)));
+    for(const o of ordered){
+      const [x,y]=xy(o),stroke=color(o),focus=o===active,layer=o.layerKey;
+      const attrs={stroke,'stroke-width':focus?3:1.5,'data-index':o.idx,opacity:focus?1:.77};
+      if(o.radius>0)svg('circle',{...attrs,cx:x,cy:y,r:o.radius*view.k,fill:stroke,'fill-opacity':.07,'stroke-dasharray':'6 4'});
+      if(layer==='drawings'||layer==='history'){
+        if(o.points?.length>1)svg(o.kind==='polygon'?'polygon':'polyline',{...attrs,points:o.points.map(p=>xy(p).join(',')).join(' '),
+          fill:o.kind==='polygon'?stroke:'none','fill-opacity':.1,'stroke-dasharray':layer==='history'?'7 3':'none'});
+        if(focus||(o.kind==='text'&&detail)||layer==='history')badge(...xy(points(o)[0]),title(o),o,focus?10:2);
+      }else if(layer==='flights'){
+        const track=points(o).map(xy);
+        if(track.length>1){
+          const path=track.map(p=>p.join(',')).join(' ');
+          if(focus)svg('polyline',{points:path,fill:'none',stroke:'var(--panel)','stroke-width':5,opacity:.85});
+          svg('polyline',{...attrs,points:path,fill:'none','stroke-dasharray':focus||o.player?'none':'5 4',opacity:focus?1:.55});
+        }
+        if(focus)for(let i=1;i<track.length;i++){
+          const [ax,ay]=track[i-1],[bx,by]=track[i];
+          if(Math.hypot(bx-ax,by-ay)<145)continue;
+          const mx=(ax+bx)/2,my=(ay+by)/2;
+          if(!inside(mx,my))continue;
+          const angle=Math.atan2(by-ay,bx-ax)*180/Math.PI;
+          svg('path',{d:'M-6 -5L5 0L-6 5Z',transform:'translate('+mx+' '+my+') rotate('+angle+')',
+            stroke:'var(--panel)',fill:stroke,'stroke-width':1,'pointer-events':'none'});
+          badge(mx,my,legText(o.points[i-1],o.points[i]),o,8);
+        }
+        const shared=focus && track.length>1 &&
+          Math.hypot(track[0][0]-track.at(-1)[0],track[0][1]-track.at(-1)[1])<16;
+        for(const [i,[cx,cy]] of track.entries()){
+          if(shared&&i===track.length-1)continue;
+          if(!inside(cx,cy)||(!focus&&i))continue;
+          const combined=shared&&i===0;
+          const hot=focus&&(i===waypoint||(combined&&waypoint===track.length-1));
+          if(hot)svg('circle',{cx,cy,r:14,fill:'none',stroke,'stroke-width':2});
+          svg('circle',{cx,cy,r:focus?9:5,stroke:'var(--panel)','stroke-width':1.6,fill:stroke,'data-index':o.idx,'data-point':i});
+          if(focus)svg('text',{x:cx,y:cy+3.7,'text-anchor':'middle',fill:'var(--panel)','font-size':11,'pointer-events':'none'},i);
+          boxes.push([cx-9,cy-9,18,18]);
+          if(focus||o.player||detail||pinned.has(o.idx))badge(cx,cy,combined?title(o)+' · 0 / '+(track.length-1):i?o.points[i].name:title(o),o,hot?12:focus?9:o.player?6:3);
+        }
+      }else if(layer==='airfields'&&fine&&o.references?.length){
+        // Strip coordinates use the east/south display convention from the stand chart.
+        for(const strip of o.references){
+          const [[x1,y1],[x2,y2]]=strip.ends.map(p=>xy({x:-p.y,y:p.x}));
+          svg('line',{...attrs,x1,y1,x2,y2,'stroke-width':Math.max(3,(strip.width||20)*view.k)});
+        }
+        badge(x,y,title(o),o,focus?10:1);
+      }else if(inside(x,y)){
+        const d={airfields:'M-5 5L-2 7L6 -5L3 -7Z',ships:'M0 -8L5 3L0 6L-5 3Z',threats:'M0 -7L7 6H-7Z',objectives:'M0 -7L7 0L0 7L-7 0Z'};
+        marker(o,x,y,d[layer],stroke,'var(--panel)');
+        if(focus)svg('circle',{cx:x,cy:y,r:12,fill:'none',stroke,'stroke-width':2});
+        if(focus||layer==='objectives'||layer==='ships'||(layer==='airfields'&&detail)||fine)
+          badge(x,y,title(o),o,focus?10:layer==='airfields'?1:4);
+      }
+    }
+    for(const l of labels.sort((a,b)=>b.priority-a.priority)){
+      const len=Math.min(205,Math.ceil(l.text.length*6.8)+14);
+      const choices=[[l.x+14,l.y-11],[l.x-len-14,l.y-11],[l.x-len/2,l.y+14],[l.x-len/2,l.y-34]];
+      const pos=choices.find(([x,y])=>x>=2&&y>=1&&x+len<w-1&&y+20<h&&
+        !boxes.some(([a,b,width,height])=>a<x+len+2&&a+width+2>x&&b<y+22&&b+height+2>y));
+      if(!pos)continue;
+      const [x,y]=pos;boxes.push([x,y,len,20]);
+      const attrs={'data-index':l.o.idx},highlight=l.priority>8;
+      svg('rect',{...attrs,x,y,width:len,height:20,rx:4,fill:'var(--panel)',opacity:highlight?.98:.82,stroke:highlight?l.fill:'none'});
+      svg('text',{...attrs,x:x+len/2,y:y+14,'font-size':12,'text-anchor':'middle',fill:l.fill},l.text);
+    }
+    if(measure){
+      if(marks.length===2)svg('line',{x1:xy(marks[0])[0],y1:xy(marks[0])[1],x2:xy(marks[1])[0],y2:xy(marks[1])[1],
+        stroke:'var(--historic)','stroke-width':2.5,'stroke-dasharray':'5 3'});
+      for(const p of marks)svg('circle',{cx:xy(p)[0],cy:xy(p)[1],r:6,stroke:'var(--historic)',fill:'var(--panel)','stroke-width':3});
+    }
+    chart.append(frag);
+  }
+  function summary(o){
+    if(o.layerKey==='flights'){
+      const t=mission.timeline.find(t=>t.id===o.id);
+      const last=o.points.at(-1);
+      const times=t?.start==null?'Unscheduled':formatTime(t.start)+(last?.index>1&&timeLabel(last,'clock')!=='—'?' – '+timeLabel(last,'clock'):'');
+      return (o.player?'Pilot · ':'')+o.count+' × '+human(o.type)+' · '+o.side+' · '+o.role+' · '+times;
+    }
+    if(o.layerKey==='history')return [o.confidence,o.era,o.date].filter(Boolean).join(' · ');
+    return [o.layer||layers[o.layerKey],o.type,o.side,o.radius>0?(o.radius/nm).toFixed(1)+' NM radius':''].filter(Boolean).join(' · ');
+  }
+  function renderList(){
+    const q=el('search').value.trim().toLowerCase();
+    el('compare').hidden=category.value!=='flights'||mission.flights.length<2;
+    list.replaceChildren();
+    let count=0;
+    for(const o of objects){
+      if(category.value&&category.value!==o.layerKey)continue;
+      if(q&&!(title(o)+' '+summary(o)).toLowerCase().includes(q))continue;
+      const line=make(list,'div');line.className='ws-line';
+      if(o.layerKey==='flights'&&!el('compare').hidden){
+        const pin=make(line,'input');pin.type='checkbox';
+        pin.setAttribute('aria-label','Compare '+title(o));
+        pin.checked=pinned.has(o.idx);
+        pin.onchange=()=>{
+          if(pin.checked){pinned.add(o.idx);visible.add('flights');checks.flights.checked=true;}
+          else pinned.delete(o.idx);
+          compare();
+        };
+      }
+      const btn=make(line,'button',title(o));btn.className='ws-object';btn.dataset.index=o.idx;
+      btn.setAttribute('aria-current',String(o===active));make(btn,'span',summary(o));
+      count++;
+    }
+    if(!count)make(list,'p','No matches. Try another name or choose All objects.');
+  }
+  function details(){
+    const o=active,h=el('detail');
+    h.replaceChildren();
+    el('focus').disabled=!o;
+    el('summary').textContent=o?title(o)+' · '+summary(o):'Select a flight or object to see its details.';
+    if(!o)return;
+    make(h,'small',layers[o.layerKey].toUpperCase()+(inView(o)?'':' · HIDDEN'));
+    make(h,'strong',title(o));make(h,'div',summary(o));
+    if(o.layerKey==='flights'){
+      if(o.frequency)make(h,'div',o.frequency+' MHz');
+      const selected=o.points[waypoint];
+      if(selected)make(h,'div',[selected.name,selected.action,
+        selected.altitude!=null?Math.round(selected.altitude/.3048)+' ft '+(selected.altitude_type==='RADIO'?'AGL':'MSL'):'',
+        selected.speed!=null?Math.round(selected.speed*3600/nm)+' kt':''].filter(Boolean).join(' · '));
+      const table=make(h,'table'),row=make(table,'tr');
+      for(const head of ['Waypoint','NM','Elapsed','Local'])make(row,'th',head);
+      let miles=0;
+      for(const [i,p] of o.points.entries()){
+        if(i)miles+=distance(o.points[i-1],p)/nm;
+        const r=make(table,'tr'),btn=make(make(r,'td'),'button',i+' · '+p.name);
+        btn.setAttribute('aria-pressed',String(i===waypoint));
+        btn.onclick=()=>{waypoint=i;view.x=p.x;view.y=p.y;toggleMobile(false);details();draw();};
+        make(r,'td',miles.toFixed(1));make(r,'td',timeLabel(p,'eta'));make(r,'td',timeLabel(p,'clock')+(p.locked&&p.clock!=null?' *':''));
+      }
+      make(h,'p','Distance from launch · Time from mission start. ~ Estimated · * Locked · — Unknown.');
+    }else if(o.layerKey==='airfields'&&o.references?.length){
+      make(h,'p',o.references.map(strip=>strip.ends.map(p=>p.name).join('/')).join(' · ')+
+        ' · Modern runway references from OurAirports. Check DCS pavement.');
+    }else if(o.layerKey==='history'){
+      for(const v of [o.geometry_accuracy,o.validity,o.source])if(v)make(h,'p',typeof v==='string'&&!v.includes('/')?v.replaceAll('_',' '):v);
+      make(h,'p','Reference only. A source date does not establish continuous use.');
+    }else if(o.layerKey==='threats')make(h,'p',o.radius?'Estimated range for a recognized battery.':'Range unknown.');
+  }
+  function choose(o,focus=false,i=null){
+    if(!o)return;
+    active=o;waypoint=i;
+    if(o.layerKey==='flights'&&pinned.size)pinned.add(o.idx);
+    visible.add(o.layerKey);checks[o.layerKey].checked=true;
+    if(category.value&&category.value!==o.layerKey)category.value=o.layerKey;
+    el('search').value='';renderList();
+    const row=list.querySelector('[aria-current=true]');
+    if(row)list.scrollTop=row.parentNode.offsetTop-list.firstElementChild.offsetTop;
+    compare();
+    if(focus){toggleMobile(false);fit([o]);}
+  }
+  function toggleMobile(show){
+    el('body').classList.toggle('show-list',show);
+    el('switch').textContent=show?'Show map':'Show list';
+  }
+  function ruler(on){
+    measure=on;marks=[];chart.dataset.ruler=String(on);
+    el('ruler').setAttribute('aria-pressed',String(on));
+    el('readout').textContent=on?'Pick first point':'Drag to pan';
+    draw();
+  }
+  function setup(data,base,uploaded){
+    pinned.clear();mission=data;objects=[];view=null;active=null;checks={};drag=null;waypoint=null;
+    visible=new Set(['flights','ships','threats','objectives','airfields']);
+    el('title').textContent=[mission.theatre.replace(/Map$/,''),mission.date,formatTime(mission.start_time)].filter(Boolean).join(' · ');
+    el('layers').replaceChildren();category.replaceChildren(new Option('All objects',''));
+    for(const [key,label] of Object.entries(layers)){
+      const group=mission[key]||[];
+      if(!group.length)continue;
+      if(key==='flights')group.sort((a,b)=>Number(b.player)-Number(a.player));
+      category.add(new Option(label+' ('+group.length+')',key));
+      for(const obj of group)objects.push({...obj,idx:objects.length,layerKey:key});
+      const node=make(el('layers'),'label'),check=checks[key]=make(node,'input');
+      check.type='checkbox';check.checked=visible.has(key);
+      node.append(label+' '+group.length);
+      check.onchange=()=>{if(check.checked)visible.add(key);else visible.delete(key);details();draw();};
+    }
+    category.value=checks.flights?'flights':'';
+    el('search').value='';
+    el('notes').replaceChildren();
+    make(el('notes'),'div',(uploaded?'Original upload':'Builder preview')+' · '+(base?'Natural Earth / OurAirports · modern references':'Geography unavailable · schematic only'));
+    if(mission.warnings?.length){
+      const notes=make(el('notes'),'details');make(notes,'summary',mission.warnings.length+' planning notes');
+      for(const warning of mission.warnings)make(notes,'div',warning);
+    }
+    el('status').hidden=true;el('switch').hidden=false;el('body').hidden=false;
+    el('actions').hidden=uploaded;toggleMobile(false);ruler(false);
+    renderList();details();overview();
+    const first=objects.find(o=>o.player)||objects[0];
+    if(first)choose(first);
+  }
+  async function open(file){
+    const request=pending=new AbortController();
+    mission=null;view=null;el('body').hidden=el('switch').hidden=true;
+    el('status').hidden=false;el('status').textContent=file?'Reading your original mission…':'Building the preview from your current settings…';
+    el('title').textContent='Mission map';dialog.showModal();
+    try{
+      const response=await fetch(file?'/api/mission-layers':'/api/workspace-preview',{
+        signal:request.signal,method:'POST',
+        headers:file?{'Content-Type':'application/octet-stream','X-Mission-Layers':'{"workspace":true}'}:{'Content-Type':'application/json'},
+        body:file||JSON.stringify({recipe:recipe()})});
+      const data=await response.json();
+      if(!response.ok)throw new Error(typeof data.detail==='string'?data.detail:'Review your mission settings.');
+      const base=await window.loadLocalChart(data.map);
+      if(pending===request)setup(data,base,!!file);
+    }catch(e){
+      if(pending===request)el('status').textContent='Preview unavailable. '+e.message;
+    }
+  }
+  el('close').onclick=()=>dialog.close();
+  dialog.onclose=()=>{
+    pending?.abort();pending=null;mission=null;objects=[];active=null;view=null;
+    for(const n of [chart,list,el('summary'),el('notes'),el('detail'),el('layers')])n.replaceChildren();
+  };
+  el('switch').onclick=()=>toggleMobile(!el('body').classList.contains('show-list'));
+  el('open').onclick=el('review').onclick=()=>open();
+  el('upload').onclick=()=>open(document.getElementById('layer-file').files[0]);
+  el('flight').onclick=()=>{dialog.close();showScreen('flight');};
+  el('route').onclick=()=>{dialog.close();showScreen('world');document.getElementById('route_mode').focus();};
+  el('ruler').onclick=()=>ruler(!measure);
+  el('in').onclick=()=>zoom(1.55);el('out').onclick=()=>zoom(1/1.55);
+  el('isolate').onclick=()=>{toggleMobile(false);compare();fit(objects.filter(o=>pinned.has(o.idx)));};
+  el('reset').onclick=()=>{pinned.clear();visible.add('flights');checks.flights.checked=true;renderList();compare();overview();};
+  el('fit').onclick=overview;el('focus').onclick=()=>choose(active,true);
+  category.onchange=renderList;el('search').oninput=renderList;
+  list.onclick=e=>{const row=e.target.closest('[data-index]');if(row)choose(objects[row.dataset.index],true);};
+  chart.onwheel=e=>{
+    e.preventDefault();const box=chart.getBoundingClientRect();
+    zoom(e.deltaY<0?1.25:.8,e.clientX-box.left,e.clientY-box.top);
+  };
+  chart.onpointerdown=e=>{
+    const {index,point}=e.target.dataset;
+    drag={x:e.clientX,y:e.clientY,view:{...view},index,point};
+    chart.setPointerCapture(e.pointerId);
+  };
+  chart.onpointermove=e=>{
+    if(!drag||!view)return;
+    view.x=drag.view.x+(e.clientY-drag.y)/view.k;
+    view.y=drag.view.y-(e.clientX-drag.x)/view.k;
+    if(!redraw)redraw=requestAnimationFrame(()=>{redraw=null;draw();});
+  };
+  chart.onpointercancel=()=>{drag=null;};
+  chart.onpointerup=e=>{
+    const d=drag;drag=null;
+    if(!d||Math.hypot(e.clientX-d.x,e.clientY-d.y)>5)return;
+    if(measure){
+      if(marks.length===2)marks=[];
+      const box=chart.getBoundingClientRect();
+      marks.push(coords(e.clientX-box.left,e.clientY-box.top));
+      const [a,b]=marks;
+      el('readout').textContent=b?(distance(a,b)/nm).toFixed(1)+' NM · '+
+        (Math.round(Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI)+360)%360+'° grid':'Pick second point';
+      draw();
+    }else if(d.index!=null)choose(objects[d.index],false,d.point==null?null:+d.point);
+  };
+  new ResizeObserver(draw).observe(chart);
+})();

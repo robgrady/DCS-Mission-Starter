@@ -73,6 +73,7 @@ class Layers:
             if 'name' in t:
                 self.names.add(t['name'])
         self.claims = {}
+        self.parking_units = {}
         preferred = None
         for side in ('blue', 'red', 'neutrals'):
             for c in m['coalition'].get(side, {}).get('country', {}).values():
@@ -87,6 +88,10 @@ class Layers:
                             if u.get(attr) is not None:
                                 claim = (start, attr, str(u[attr]))
                                 self.reserved.add(claim)
+                                self.parking_units[claim] = dict(
+                                    name=str(u.get('name', ''))[:64], model=str(u.get('type', ''))[:40],
+                                    heading=round(math.degrees(u['heading']) % 360, 1)
+                                    if type(u.get('heading')) in (float, int) and math.isfinite(u['heading']) else None)
                                 self.claims[claim] = 'player' if u.get('skill') in ('Player','Client') else 'AI'
                         if (u.get('skill') in ('Client', 'Player') and side != 'neutrals'
                                 and (preferred is None or u['skill'] == 'Player')):
@@ -256,6 +261,9 @@ def process(raw, opts):
         doc = Document(z.read('mission').decode())
         if 'theatre' in z.namelist() and z.read('theatre').decode().strip() != doc.mission['theatre']:
             raise InvalidMission("Terrain identifiers disagree. Re-save in the Mission Editor.")
+        if opts and opts.get('workspace') is True:
+            from .workspace import mission_workspace
+            return mission_workspace(doc.mission), b''
         layers = Layers(doc)
         if opts is None:
             return layers.inspect(), b''
