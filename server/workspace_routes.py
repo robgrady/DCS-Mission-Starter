@@ -48,11 +48,12 @@ def squadron_catalog(request: SquadronCatalogRequest):
     from missiongen.squadron_flights import available_stands
     from missiongen.squadron import parking_hint, select_home
     from missiongen.recipe import RecipeError
+    from missiongen.visual_airfields import flight_chart
     from .catalog_routes import flyable_aircraft
     from .generation import capacity
     try:
         with capacity.slot():
-            r = Recipe.from_dict({**request.recipe, 'squadron': None})
+            r = Recipe.from_dict({**request.recipe, 'squadron': None, 'start_parking': None})
             builder = StarterBuilder(r)
             ctx = prepare_world(builder)
             home = ctx.home if r.home_airbase else select_home(r, ctx.own_fields)
@@ -64,7 +65,8 @@ def squadron_catalog(request: SquadronCatalogRequest):
                 if field is None and request.field != 'CARRIER':
                     raise RecipeError('Select a friendly airfield on this map.')
                 stands = available_stands(field, unit, r) if field else []
-                return dict(stands=[dict(id=s.crossroad_idx, name=str(s.slot_name)) for s in stands],
+                return dict(**flight_chart(r.map, field, stands, unit), home=home.name,
+                            lead_callsign=lead_call(r, ctx.own_country.use_western_callsigns),
                             hint=parking_hint(ctx.own_fields, field, unit, 1, r) if field and not stands else None,
                             liveries=liveries(r, request.aircraft))
             aircraft = [dict(key=a['key'], label=a['id']) for a in flyable_aircraft()

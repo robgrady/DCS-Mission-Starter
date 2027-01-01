@@ -55,7 +55,7 @@ const RECIPE_DEFAULTS = {map:"caucasus",era:"coldwar",terrain_base:null,coalitio
 // Engine settings without Builder controls must survive opening a shared
 // recipe. Do not add their defaults to a template recipe: omission lets the
 // template supply its own defaults on the server.
-const RECIPE_ENGINE_FIELDS = ['squadron','visual_airfield','waypoints','route_recovery','mission_date','start_position','start_altitude','start_speed','start_time','player_stores','allow_anachronistic_stores','player_slot','separate_client_groups','map_view','lineup','coach_gates','coach_ring','cq_ride',
+const RECIPE_ENGINE_FIELDS = ['squadron','start_parking','visual_airfield','waypoints','route_recovery','mission_date','start_position','start_altitude','start_speed','start_time','player_stores','allow_anachronistic_stores','player_slot','separate_client_groups','map_view','lineup','coach_gates','coach_ring','cq_ride',
   'formation','tanker_type','bb_branding','bb_dtc','bb_bfm','bfm_setup',
   'target_packages','published_corridors','check_ride','player_fit'];
 
@@ -126,6 +126,8 @@ function retainAuthoredRoute(){
   const current=S.engineSettings||{};
   const retained=Array.isArray(current.waypoints)
     ? {waypoints:JSON.parse(JSON.stringify(current.waypoints)),route_recovery:current.route_recovery??null} : {};
+  if(current.visual_airfield) retained.visual_airfield=current.visual_airfield;
+  if(current.start_parking) retained.start_parking=current.start_parking;
   if(current.squadron){
     retained.squadron = current.squadron;
     if(current.start_time) retained.start_time = current.start_time;
@@ -717,6 +719,7 @@ function defaultSelection(){
   card.click();
 }
 function applyRecipe(r){
+  globalThis.visualAirfields?.clearDrafts();
   // Imported/shared recipes may omit defaults; normalize before touching selects.
   r = {...(typeof RECIPE_DEFAULTS === 'object' ? RECIPE_DEFAULTS : {}), ...r};
   S.terrainBase = null;

@@ -40,6 +40,14 @@ def pos(u):
     return float(u['x']), float(u['y'])
 
 
+def _stand_unit(u):
+    angle = u.get('heading')
+    return dict(name=str(u.get('name', ''))[:64], model=str(u.get('type', ''))[:40],
+                livery=str(u.get('livery_id') or '')[:160],
+                heading=round(math.degrees(angle) % 360, 1) % 360
+                if type(angle) in (float, int) and math.isfinite(angle) else None)
+
+
 def scenery(source):
     for side in ('blue', 'red'):
         for country in source['coalition'].get(side, {}).get('country', {}).values():
@@ -74,6 +82,7 @@ class Layers:
                 self.names.add(t['name'])
         self.claims = {}
         self.parking_units = {}
+        self.parked_statics = {}
         preferred = None
         for side in ('blue', 'red', 'neutrals'):
             for c in m['coalition'].get(side, {}).get('country', {}).values():
@@ -84,14 +93,16 @@ class Layers:
                     start = g.get('route', {}).get('points', {}).get(1, {}).get('airdromeId')
                     for u in g['units'].values():
                         self.occupied.append((pos(u), 20))
+                        # Statics have no parking ID. A prior editor export is
+                        # anchored at the native stand coordinates. Never infer
+                        # occupancy from a label alone or unlock the aircraft.
+                        if u.get('category') == 'Planes':
+                            self.parked_statics[pos(u)] = _stand_unit(u)
                         for attr in ('parking', 'parking_id'):
                             if u.get(attr) is not None:
                                 claim = (start, attr, str(u[attr]))
                                 self.reserved.add(claim)
-                                self.parking_units[claim] = dict(
-                                    name=str(u.get('name', ''))[:64], model=str(u.get('type', ''))[:40],
-                                    heading=round(math.degrees(u['heading']) % 360, 1)
-                                    if type(u.get('heading')) in (float, int) and math.isfinite(u['heading']) else None)
+                                self.parking_units[claim] = _stand_unit(u)
                                 self.claims[claim] = 'player' if u.get('skill') in ('Player','Client') else 'AI'
                         if (u.get('skill') in ('Client', 'Player') and side != 'neutrals'
                                 and (preferred is None or u['skill'] == 'Player')):

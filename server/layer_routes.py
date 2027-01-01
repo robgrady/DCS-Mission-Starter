@@ -100,16 +100,18 @@ def builder_airfield(recipe: dict):
     from missiongen.miz_edit import Document, InvalidMission, archive
     from missiongen.mission_layers import Layers
     from missiongen.visual_airfields import inventory
-    from .artifact_service import USER_ERRORS, generate
+    from missiongen.artifacts import save_before_airfield
+    from .artifact_service import USER_ERRORS, generation_capacity
 
     try:
-        r = Recipe.from_dict({**recipe, 'visual_airfield': None})
+        r = Recipe.from_dict(recipe)
         if not r.home_airbase or r.home_airbase == 'CARRIER':
             raise InvalidMission('Choose a land airfield in Flight.')
         r.dress_overrides = {**r.dress_overrides, r.home_airbase: 0}
         with TemporaryDirectory() as folder:
             path = Path(folder) / 'preview.miz'
-            generate(r, str(path))
+            with generation_capacity.slot():
+                save_before_airfield(r, str(path))
             with archive(path.read_bytes()) as z:
                 world = Layers(Document(z.read('mission').decode()))
         airport = next((a for a in world.fields.values() if a.name == r.home_airbase), None)

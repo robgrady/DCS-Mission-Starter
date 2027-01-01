@@ -15,7 +15,7 @@ from .phases.player import START_TYPES
 from .placement import slot_key
 from .precision import point
 from .recipe import RecipeError
-from .resolver import load_json
+from .player_seats import face_stands
 
 
 _TASKS = {
@@ -147,11 +147,7 @@ def place_flights(builder, ctx, player):
             group = ctx.mission.flight_group_from_airport(
                 country, name, aircraft, field, start_type=START_TYPES[flight["start"]],
                 parking_slots=stands.copy(), **params)
-            measured = load_json("parking_headings").get(recipe.map, {}).get(field.name)
-            for unit, stand in zip(group.units, stands):
-                heading = dressing._measured_slot_heading(measured, stand)
-                if heading is not None:
-                    unit.heading, unit.psi = heading, -radians(heading)
+            face_stands(group, field, recipe)
         _equip(builder, ctx, flight, group, aircraft, country)
         groups.append(group)
     return groups

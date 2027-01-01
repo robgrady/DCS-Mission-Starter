@@ -5,17 +5,24 @@ from dcs.unit import Skill
 
 
 def ready_group_edit(group, home, recipe):
-    from .dressing import _measured_slot_heading
     from .recipe import RecipeError
-    from .resolver import load_json
 
     if len(group.units) != recipe.slots:
         raise RecipeError("This aircraft cannot allocate all requested parking slots for separate_client_groups.")
-    standings = {slot.crossroad_idx: slot for slot in home.parking_slots}
-    measured = load_json("parking_headings").get(recipe.map, {}).get(home.name)
     for unit in group.units:
         unit.reset_loadout()
         unit.gun = unit.chaff = unit.flare = 0
+    face_stands(group, home, recipe)
+
+
+def face_stands(group, home, recipe):
+    """Apply surveyed stand directions without changing weapons or crew roles."""
+    from .dressing import _measured_slot_heading
+    from .resolver import load_json
+
+    standings = {slot.crossroad_idx: slot for slot in home.parking_slots}
+    measured = load_json("parking_headings").get(recipe.map, {}).get(home.name)
+    for unit in group.units:
         stand = standings.get(unit.parking)
         heading = _measured_slot_heading(measured, stand) if stand else None
         if heading is not None:

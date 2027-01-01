@@ -25,7 +25,7 @@ def _type_description(expected):
     if get_origin(expected) is Union:
         return " or ".join(_type_description(part) for part in get_args(expected))
     if get_origin(expected) is list:
-        return "a list of strings"
+        return "a list of integers" if get_args(expected)[0] is int else "a list of strings"
     return {int: "an integer", bool: "true or false", str: "a string",
             dict: "an object", type(None): "null"}.get(expected, str(expected))
 
@@ -338,6 +338,7 @@ class Recipe:
 
     seed: int = 1
     terrain_base: Optional[str] = None  # edition-specific local terrain, independent of scenario
+    start_parking: Optional[List[int]] = None  # standalone flight, DCS crossroad IDs in unit order
 
     def to_dict(self):
         return asdict(self)

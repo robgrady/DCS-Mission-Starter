@@ -1,5 +1,14 @@
 # Changelog — DCS Sortie Starter
 
+## [2.16.0] — Visual Aircraft Placement
+
+- Preview and export now use the same parking exclusions. Editing a placed aircraft immediately updates its heading, type and livery in the draft. An untouched chart keeps automatic dressing.
+- Choose ramp stands in Flight for a solo pilot, wingmen or a squadron. Assign pilots and AI individually on the map or from a list. Detect competing claims on the same airfield.
+- Place parked scenery in Builder or on a copy of an uploaded mission. See suitable stands by aircraft, preview orientation, check rotated stand limits and review every change.
+- Drag, move, duplicate, undo and redo. Check the nearby stands before filling a group. Keep named layouts in the browser, including support for existing unnamed layouts.
+- Preserve applied layouts when switching fields during an edit. Show protected aircraft on re-upload. Dark_S3ntry scenery remains optional.
+- Updated the browser guide, PDF and recipe documentation. The existing mission packs are unchanged.
+
 ## [2.15.0] — DKS Mission Intelligence
 
 - Open Campaign review from the Library or the DKS panel. Search the 18-sortie Proud Phantom audit, open a local SimTeam report or identify an exact .miz by its file digest in the browser.

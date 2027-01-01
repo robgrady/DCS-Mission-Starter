@@ -5,6 +5,10 @@ Kneeboard Simulator (DKS) for planning, or use **Edit in Builder** to customize
 a copy. **Proud Phantom** opens the historical group Library with three F-4E
 sorties set in Egypt in 1980. Each sortie can be flown independently.
 
+**Visual Aircraft Placement** offers two starting points. Use **Flight → Choose
+start stands** for pilots and wingmen. Use **Airfields → Place parked aircraft**
+or **Upload a .miz** to place scenery. [Plan an airfield](docs/USER_GUIDE.md#plan-an-airfield).
+
 Open **Library → Campaign review** to inspect all 18 original single-player
 Proud Phantom sorties or check a local SimTeam audit. The operator workflow
 is in [DKS Mission Intelligence](docs/MCP.md#dks-mission-intelligence-2150).

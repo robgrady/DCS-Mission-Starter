@@ -136,3 +136,189 @@ def test_street_tiles_manual_only_and_local_fallback(chart, site):
     assert 'local stand chart' in page.inner_text('#va-status')
     assert page.is_hidden('#va-attribution') and page.input_value('#va-stand') == selected
     assert page.locator('#va-map .va-player').first.get_attribute('transform') == transform
+
+
+def test_last_visible_heading_is_exported_and_draft_restored(chart,site):
+    import math
+    from test_mission_layers import read
+    open_field(chart, site, True)
+    chart.select_option('#va-type','F-4E')
+    chart.select_option('#va-stand','x2')
+    chart.fill('#va-angle','145')
+    chart.click('#va-add')
+    chart.fill('#va-angle','215')
+    chart.click('#va-apply')
+    chart.click('#layer-preview')
+    with chart.expect_download() as download:
+        chart.click('#layer-save')
+    saved=read(download.value.path().read_bytes())
+    groups=saved['coalition']['blue']['country'][1]['static']['group']
+    unit=next(iter(groups.values()))['units'][1]
+    assert math.degrees(unit['heading']) == pytest.approx(215)
+    field=chart.input_value('#layer-field')
+    chart.select_option('#layer-field',value=chart.locator('#layer-field option:not(:checked)').first.get_attribute('value'))
+    chart.select_option('#layer-field',value=field)
+    assert '1 aircraft' in chart.inner_text('#va-upload-summary')
+    chart.click('#va-upload')
+    chart.wait_for_selector('#va-map:visible')
+    assert chart.input_value('#va-angle') == '215'
+
+
+def test_opening_chart_does_not_replace_automatic_dressing(chart,site):
+    open_field(chart, site)
+    assert chart.is_disabled('#va-apply')
+    chart.keyboard.press('Escape')
+    assert chart.evaluate('recipe().visual_airfield == null')
+
+
+@pytest.mark.parametrize('width', [1280, 390])
+def test_aircraft_filters_chart_clusters_and_stand_list(chart, site, width):
+    from missiongen.mission_layers import process
+
+    chart.set_viewport_size({'width': width, 'height': 844})
+    open_field(chart, site, upload=True)
+    chart.evaluate('document.fonts.ready')
+    # The inspector must be usable before scrolling, even with sticky actions.
+    assert chart.eval_on_selector('#va', '''dialog => {
+        const top = dialog.querySelector('header').getBoundingClientRect().bottom;
+        const bottom = dialog.querySelector('footer').getBoundingClientRect().top;
+        return ['#va-type', '#va-stand', '#va-map', '#va-add'].every(id => {
+            const box = dialog.querySelector(id).getBoundingClientRect();
+            return box.height > 0 && box.top >= top && box.bottom <= bottom;
+        });
+    }''')
+    assert chart.evaluate('document.activeElement.id') == 'va-type'
+    chart.keyboard.press('Tab')
+    assert chart.evaluate('document.activeElement.id') == 'va-stand'
+    inventory, _ = process(miz(mission()), dict(layout=True, field=4, country='blue-2', era='coldwar'))
+    stands = inventory['stands']
+    free_count = sum(not s['owner'] for s in stands)
+    for model in ('B-52H', 'F-4E'):
+        chart.select_option('#va-type', model)
+        chart.click('#va-fit')
+        suitable = {s['id'] for s in stands if model in s['fits']}
+        assert 0 < len(suitable) <= free_count
+        assert chart.inner_text('#va-fits').startswith(f'{len(suitable)} of {free_count} free stands')
+        assert set(chart.locator('#va-stand optgroup[label="Suitable stands"] option')
+                   .evaluate_all('options => options.map(o => o.value)')) == suitable
+        counts = chart.eval_on_selector('#va-map', '''map => {
+            const clustered = [...map.querySelectorAll('.va-group text')]
+                .reduce((total, t) => total + Number(t.textContent), 0);
+            const boxes = [...map.querySelectorAll('text')].map(t => t.getBoundingClientRect());
+            const overlap = boxes.some((a, i) => boxes.slice(i + 1).some(b =>
+                a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom));
+            return {total: clustered + map.querySelectorAll('g[data-id][class]').length,
+                    fits: clustered + map.querySelectorAll('.va-free').length, overlap};
+        }''')
+        assert counts == {'total': len(stands), 'fits': len(suitable), 'overlap': False}
+        assert chart.eval_on_selector('#va', 'd => d.scrollWidth <= d.clientWidth')
+        if model == 'B-52H':
+            chart.select_option('#va-stand', 'x2')  # F162 fits a Phantom, not a B-52H.
+            assert chart.is_disabled('#va-add')
+            assert 'width' in chart.inner_text('#va-state')
+            chart.click('#va-nearest')
+            assert chart.input_value('#va-stand') in suitable
+            assert chart.is_enabled('#va-add')
+
+
+def test_drag_parked_aircraft_undo_redo_and_review(chart, site):
+    open_field(chart, site, upload=True)
+    chart.select_option('#va-type', 'F-4E')
+    chart.select_option('#va-stand', 'x3')
+    chart.fill('#va-angle', '130')
+    assert chart.locator('.va-free[data-id="x3"] .va-silhouette').get_attribute(
+        'transform').startswith('rotate(130)')
+    chart.click('#va-add')
+    chart.locator('#va-map').scroll_into_view_if_needed()
+
+    def point(key):
+        # Use the actual centre of the stand, independent of labels and aircraft heading.
+        return chart.eval_on_selector(f'#va-map g[data-id="{key}"][class]',
+                                      'g => {const m=g.getScreenCTM(); return [m.e, m.f]}')
+
+    def assert_placement(key, name):
+        assert chart.locator('#va-map .va-added').get_attribute('data-id') == key
+        assert chart.inner_text('#va-count') == '1 planned · 0 reserved'
+        assert name in chart.inner_text('#va-review')
+        assert '130.0° manual' in chart.inner_text('#va-review')
+
+    assert_placement('x3', 'F174')
+    # Adjacent stands are too close for a duplicate. Moving must release the source.
+    start, finish = point('x3'), point('x4')
+    chart.mouse.move(*start)
+    chart.mouse.down()
+    chart.mouse.move(*finish, steps=8)
+    chart.mouse.up()
+    assert_placement('x4', 'F173')
+    chart.click('#va-undo')
+    assert_placement('x3', 'F174')
+    chart.click('#va-redo')
+    assert_placement('x4', 'F173')
+    chart.click('#va-apply')
+    assert 'F173' in chart.inner_text('#va-upload-list')
+
+
+def test_builder_export_keeps_solo_pilot_and_last_static_edit(chart, site):
+    import math
+    import zipfile
+    from dcs import lua
+    chart.goto(site+'/?v=builder')
+    chart.wait_for_function('NAV_READY')
+    chart.evaluate("""()=>{
+        applyRecipe({map:'caucasus',era:'modern',aircraft:'F_16C_50',home_airbase:'Kutaisi',
+                     start:'cold',slots:1,player_slot:'player'});
+        showScreen('flight');sum();
+    }""")
+    chart.click('#fs-open')
+    chart.select_option('#fs-stand','35')
+    chart.click('#fs-use')
+    chart.click('.rstep[data-key="airfields"]')
+    chart.click('#va-builder')
+    chart.wait_for_selector('#va-map .va-player')
+    assert chart.locator('#va-map .va-player').get_attribute('data-id') == 'x35'
+    chart.click('#va-add')
+    chart.fill('#va-angle','145')
+    chart.click('#va-copy')
+    assert '2 planned' in chart.inner_text('#va-count')
+    chart.click('#va-undo')
+    chart.select_option('#va-stand',chart.evaluate("document.querySelector('#va-map .va-added').dataset.id"))
+    chart.fill('#va-angle','215')
+    chart.click('#va-apply')
+    assert '215.0° manual' in chart.inner_text('#va-builder-list')
+    planned=chart.evaluate('recipe().visual_airfield.items[0]')
+    chart.click('.rstep[data-key="review"]')
+    with chart.expect_download(timeout=20000) as result:
+        chart.click('#gen2')
+    with zipfile.ZipFile(result.value.path()) as z:
+        mission=lua.loads(z.read('mission').decode())['mission']
+    countries=mission['coalition']['blue']['country'].values()
+    pilots=[u for c in countries for g in c.get('plane',{}).get('group',{}).values()
+            for u in g['units'].values() if u['skill'] in ('Player','Client')]
+    assert [(u['skill'],u['parking']) for u in pilots] == [('Player',35)]
+    parked=[g for c in countries for g in c.get('static',{}).get('group',{}).values()
+            if g['name'].startswith('SS Ramp ')]
+    assert len(parked)==1 and parked[0]['name'].endswith(' '+planned[0])
+    u=parked[0]['units'][1]
+    assert u['type']==planned[1]
+    assert math.degrees(u['heading'])==pytest.approx(215)
+
+
+def test_layout_names_are_reusable_and_livery_survives_change(chart,site):
+    open_field(chart,site,upload=True)
+    chart.select_option('#va-type','F-4E')
+    chart.select_option('#va-paint','')
+    chart.select_option('#va-stand','x3')
+    assert chart.input_value('#va-paint')==''
+    chart.click('#va-add')
+    for name,heading in [('Visitors',120),('Home',145)]:
+        chart.fill('#va-angle',str(heading))
+        chart.fill('#va-layout-name',name)
+        chart.click('#va-save')
+    chart.click('#va-clear')
+    chart.fill('#va-layout-name','Visitors')
+    chart.click('#va-load')
+    assert '120.0° manual' in chart.inner_text('#va-review')
+    chart.click('#va-move')
+    chart.select_option('#va-stand','x4')
+    assert 'F173' in chart.inner_text('#va-review')
+    assert 'DCS default' in chart.inner_text('#va-review')

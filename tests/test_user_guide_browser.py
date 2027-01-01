@@ -17,6 +17,10 @@ def test_web_guide_is_primary_and_existing_pdf_url_still_downloads():
         assert 'href="/api/guide"' in guide.text
         assert 'href="/dks-inspector"' in guide.text and 'id="review-a-campaign"' in guide.text
         assert client.get('/guide/images/guide-campaign.png').headers['content-type'] == 'image/png'
+        assert 'id="choose-start-stands"' in guide.text
+        for name in ("guide-start-stands", "guide-stands"):
+            assert f'/guide/images/{name}.png' in guide.text
+            assert client.get(f'/guide/images/{name}.png').headers['content-type'] == 'image/png'
         pdf = client.get("/api/guide")
         assert pdf.headers["content-type"] == "application/pdf"
         assert pdf.headers["content-disposition"].startswith("attachment;")

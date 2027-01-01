@@ -250,7 +250,8 @@ def place_player(builder: StarterBuilder, ctx: WorldContext, carrier: CarrierPla
                 # with a counterpart is built as a TWO-SHIP, and the old
                 # scripted second flight is gone.
                 _n_ship = max(2 if _wk_two_ship else 1, min(4, r.slots))
-                if r.squadron and r.start in ("cold", "warm"):
+                # The same allocations feed the flight picker, ramp preview and export.
+                if (r.squadron or r.start_parking or r.visual_airfield) and r.start in ("cold", "warm"):
                     from ..squadron import lead_stands
                     parking_slots = lead_stands(field, aircraft, r, _n_ship, own_fields)
                 else:
@@ -275,12 +276,15 @@ def place_player(builder: StarterBuilder, ctx: WorldContext, carrier: CarrierPla
             raise UnknownUnitError(
                 f"no friendly airbase on this preset has free parking for {aircraft.id}")
     if player_group is not None:
-        if r.squadron and len(player_group.units) != r.slots:
+        if (r.squadron or r.start_parking) and len(player_group.units) != r.slots:
             from ..recipe import RecipeError
             raise RecipeError("Lead aircraft count could not be assigned. Check group size and available parking.")
         if r.separate_client_groups:
             from ..player_seats import ready_group_edit
             ready_group_edit(player_group, home, r)
+        elif r.start_parking or (r.squadron and r.squadron['lead_parking']):
+            from ..player_seats import face_stands
+            face_stands(player_group, home, r)
         from ..precision import apply_air_start
         apply_air_start(r, m, player_group)
         # The callsign the FILE carries is the one the paperwork prints.

@@ -139,7 +139,7 @@ ARTIFACTS = [
         "generator": ["scripts/build_user_guide_html.py"],
         "inputs": ["docs/USER_GUIDE.md", "scripts/guide_source.py", "scripts/build_user_guide_html.py",
                    "scripts/build_sources_html.py", "missiongen/__init__.py",
-                   "docs/img/guide-fly-now.png", "docs/img/guide-first-flight-0.3.0.png", "docs/img/guide-workspace.png", "docs/img/guide-stands.png", "docs/img/guide-dks.png", "docs/img/guide-campaign.png", "docs/img/review.png"],
+                   "docs/img/guide-fly-now.png", "docs/img/guide-first-flight-0.3.0.png", "docs/img/guide-workspace.png", "docs/img/guide-stands.png", "docs/img/guide-start-stands.png", "docs/img/guide-dks.png", "docs/img/guide-campaign.png", "docs/img/review.png"],
         "why": "The browser guide, its direct links and its release label come from the reviewed manual.",
     },
     {
@@ -150,7 +150,7 @@ ARTIFACTS = [
         # so it is downstream of both the UI and the release.
         "inputs": ["docs/USER_GUIDE.md", "scripts/build_guide_pdf.py", "scripts/guide_source.py", "missiongen/authentic.py", "missiongen/data/brand/**/*", "missiongen/__init__.py",
                    "docs/img/hero.png", "docs/img/review.png", "docs/img/guide-fly-now.png",
-                   "docs/img/guide-first-flight-0.3.0.png", "docs/img/guide-workspace.png", "docs/img/guide-stands.png", "docs/img/guide-dks.png", "docs/img/guide-campaign.png"],
+                   "docs/img/guide-first-flight-0.3.0.png", "docs/img/guide-workspace.png", "docs/img/guide-stands.png", "docs/img/guide-start-stands.png", "docs/img/guide-dks.png", "docs/img/guide-campaign.png"],
         "why": "Downloaded from /api/guide. Its cover prints the version, so a "
                "stale one is visibly, embarrassingly wrong.",
     },

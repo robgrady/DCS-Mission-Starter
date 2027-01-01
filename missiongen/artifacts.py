@@ -7,7 +7,12 @@ The public generate signature and result dictionary remain compatible.
 from .recipe import Recipe
 
 
-def generate(recipe: Recipe, out_path: str, brief_dir: str = None) -> dict:
+def save_before_airfield(recipe: Recipe, out_path: str):
+    """Save through the terrain layer, including all parking allocations.
+
+    Both the editable ramp preview and the final export use this file. Manual
+    statics are drawn by the editor and only merged into the exported copy.
+    """
     from .builder import StarterBuilder
     if recipe.terrain_base is not None:
         recipe.validate()
@@ -27,6 +32,11 @@ def generate(recipe: Recipe, out_path: str, brief_dir: str = None) -> dict:
     if recipe.terrain_base:
         from .terrain_bases import apply_base
         apply_base(recipe, out_path, b.stats)
+    return b, m
+
+
+def generate(recipe: Recipe, out_path: str, brief_dir: str = None) -> dict:
+    b, m = save_before_airfield(recipe, out_path)
     if recipe.visual_airfield:
         from .visual_airfields import apply_builder
         apply_builder(recipe, out_path, b.stats)

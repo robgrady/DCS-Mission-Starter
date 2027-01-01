@@ -35,15 +35,18 @@ Keep Fly Now quick. Offer deeper planning from the Builder, Library and uploaded
 - **2.13.0 · Squadron Operations.** Configure a lead and up to five independent flights. Coordinate Client and AI aircraft on a shared clock, check arrivals, endurance and parking, and brief the group from one schedule.
 - **2.14.0 · DKS Squadron Integration.** Prepare an exact mission, check the playable roster, adjust timing, rehearse group movement and compare a DKS return against the original. Test linked planning and crew pages before distribution.
 - **2.15.0 · DKS Mission Intelligence.** Inspect the original file, match a campaign report, review squadron readiness and compare privately prepared DKS plans. The first report covers the 18 single-player Proud Phantom sorties.
+- **2.16.0 · Visual Aircraft Placement.** Choose flight starts and parked scenery separately. Review compatible stands, orientation and exact assignments before generating or downloading a copy.
 - **Next · Editing safeguards.** Support moving multiple objects and editing coalition drawings after mapping dependencies. Check slope, terrain coverage and stand conflicts for each object. Expand surveyed field geometry, date-specific corridors and borders. Keep imported logic intact.
 - **Proposed · Mission authoring.** Extend station selection with a mass calculation and combined-load compatibility checks. Edit briefing sections with per-flight and host-only notes. Offer plain-language native trigger suggestions, editable zones, radio audio and completion conditions. Preview ground installations, convoys and ship formations before placing them. Flag imported logic that will be preserved but cannot be edited.
 - **Planned · Historical operations.** Add date-driven airfield populations, documented squadrons, period orders of battle, liveries, combat boundaries and airspace. Attach sources and distinguish verified, reconstructed and fictional content. Extend period chart and kneeboard generation. Warn on anachronisms and protect authored campaign objectives when adapting settings.
-- **2.16 · Campaign operations.** Generate a separate rehearsal variant with the same flights and weather. Carry selected results into subsequent nights, retain join-any-night starts and test shared DKS planning, editable handoff files and group distribution. Track structural validation, in-simulator acceptance and actual flight testing separately.
+- **Proposed · Campaign operations.** Generate a separate rehearsal variant with the same flights and weather. Carry selected results into subsequent nights, retain join-any-night starts and test shared DKS planning, editable handoff files and group distribution. Track structural validation, in-simulator acceptance and actual flight testing separately.
 - **Later experiments.** Evaluate 3D placement, verified ground and road data, terrain-aware generation, reusable formation templates and local browser processing for private or offline editing. Assess installation size, terrain licensing and mobile performance before committing.
 
 **Architecture.** Use one versioned mission model across map, timeline, validation, brief, kneeboards and export. Preserve original imported data and compare exported coordinates, IDs and timings against previews. Gate new editing features on repeatable readback tests and DCS checks.
 
 ## Where the product is today
+
+**v2.16.0** adds solo and squadron stand selection, live rotation, placement checks, named layouts and per-stand review for Builder and uploaded missions.
 
 **v2.15.0** adds local SimTeam private imports, DKS audit capture and package previews. Campaign review separates direct document conflicts from planning warnings. Flight-test the terrain, timing and trigger findings before replacing any published file.
 

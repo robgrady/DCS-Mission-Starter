@@ -1,6 +1,6 @@
 # Sortie Starter MCP
 
-Guide release **v2.15.0** · reviewed **2027-01-01**. Check the live server
+Guide release **v2.16.0** · reviewed **2027-01-01**. Check the live server
 version and canonical schema before authoring. Offline
 knowledge packs retain their own snapshot versions and cannot update themselves.
 
@@ -44,6 +44,22 @@ Transport: **Streamable HTTP**, stateless with JSON responses. Starting with
 an HTTP redirect. Hosts may normalize the saved URL by dropping its slash. Uses official Python MCP SDK 2.3.0. Both current
 protocol and legacy initialization clients are tested. Public abilities match
 the anonymous website; no account, API token or administrative tools.
+
+## Visual Aircraft Placement (2.16.0)
+
+For a regular land flight using a named home base and a cold or warm start,
+set `start_parking` to one distinct integer crossroad ID per aircraft in
+unit order. Omit for automatic assignment. A stand label can differ from
+its ID and IDs are local to each field. Keep the original crew and slot
+settings. In Squadron Operations use `squadron.lead_parking` and each
+flight's `parking` instead.
+
+The web endpoint `POST /api/squadron-catalog` accepts `recipe`, `aircraft`
+and `field` for a compatible stand list with IDs and measured headings
+where available. Check all flight claims on the field. Use the Builder
+chart for visual placement. Parked scenery in `visual_airfield` is separate
+from pilot assignments and does not add playable slots. Check the generated
+archive and verify clearances in Mission Editor.
 
 ## DKS Mission Intelligence (2.15.0)
 

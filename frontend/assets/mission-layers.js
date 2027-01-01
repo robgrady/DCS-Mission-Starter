@@ -4,6 +4,8 @@
   const file = el('file'), preview = el('preview'), save = el('save');
   const parking = el('park'), scenery = el('scenery'), options = el('options');
   let meta, link, pending, visual;
+  const drafts = new Map();
+  const layoutKey = () => [el('field').value,el('era').value,el('country').value].join('/');
   const settings = () => ({
     parking:parking.checked, scenery:scenery.checked, estimate:el('estimate').checked,
     era:el('era').value, field:Number(el('field').value), country:el('country').value,
@@ -12,10 +14,11 @@
   const va = id => document.getElementById('va-'+id);
   va('upload').onclick = () => window.visualAirfields.openUpload(file.files[0],settings(),visual,p=>{
     visual=p;
+    drafts.set(layoutKey(),p);
     el('estimate').checked=p.estimate;
     update();
   });
-  va('auto').onclick = () => {visual=null;update();};
+  va('auto').onclick = () => {drafts.delete(layoutKey());visual=null;update();};
   const say = text => { el('status').textContent = text; };
 
   function resetCopy() {
@@ -35,6 +38,7 @@
       'No fixed-wing stands available on this terrain.';
     if (field) el('survey').textContent = field.surveyed + ' of ' + field.total + ' stands have surveyed headings.';
     va('auto').hidden = !visual;
+    window.visualAirfields.manifest(va('upload-list'),parking.checked&&visual);
     va('upload-summary').textContent = visual ? window.visualAirfields.title(visual) : 'Choose stands and aircraft.';
     el('density').disabled = el('estimate').disabled = !!visual;
     const unavailable = !visual && parking.checked && !field?.surveyed && !el('estimate').checked;
@@ -45,7 +49,7 @@
   }
 
   function populate(data) {
-    visual=null;
+    drafts.clear();visual=null;
     meta = data;
     el('title').textContent = [data.terrain, data.year].filter(Boolean).join(' · ');
     el('field').replaceChildren(...data.fields.map(f => new Option(f.name, f.id, false, f.id === data.field)));
@@ -126,7 +130,7 @@
   el('close').onclick = () => dialog.close();
   dialog.onclose = () => {
     pending?.abort();
-    pending = meta = null;
+    pending = meta = visual = null;drafts.clear();
     resetCopy();
     file.value = '';
     options.hidden = preview.hidden = el('retry').hidden = true;
@@ -134,7 +138,10 @@
   };
   file.onchange = el('retry').onclick = () => send(true);
   options.onchange = event => {
-    if (['layer-field','layer-country','layer-era'].includes(event.target.id)) visual=null;
+    if (['layer-field','layer-country','layer-era'].includes(event.target.id)){
+      visual=drafts.get(layoutKey())||null;
+      el('estimate').checked=!!visual?.estimate;
+    }
     update();
   };
   preview.onclick = () => send(false);

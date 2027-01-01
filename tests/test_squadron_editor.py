@@ -206,3 +206,114 @@ def test_squadron_timing_markers_recalculate_and_reject_impossible_drags(flight)
     page.wait_for_selector('#sq-editor', state='hidden')
     plan = page.evaluate('recipe().squadron')
     assert plan['tot'] == '10:00:01' and plan['flights'][0]['offset'] == -89
+
+
+def open_land_flight(page, slots=1):
+    setup = {**route(), 'aircraft': 'F_16C_50', 'start': 'cold', 'slots': slots}
+    for name in ('start_position', 'start_altitude'):
+        setup.pop(name)
+    page.evaluate('r=>{ applyRecipe(r); showScreen("flight"); sum(); }', setup)
+    page.click('#fs-open')
+    page.wait_for_selector('#fs-stand')
+
+
+def test_solo_stand_map_keeps_player_and_restores_link(flight):
+    page = flight
+    open_land_flight(page)
+    # An empty selection cannot replace the original automatic allocation.
+    assert page.is_disabled('#fs-use')
+    assert page.locator('#fs-map line').count() >= 2
+    page.locator('#fs-map g').first.click()
+    if page.is_disabled('#fs-use'):  # a numbered marker zooms into its stands
+        page.locator('#fs-map [data-stand]').first.click()
+    assert page.locator('#fs-map .va-silhouette').count() == 1
+    chosen = int(page.input_value('#fs-stand'))
+    page.click('#fs-use')
+    saved = page.evaluate('recipe()')
+    assert saved['start_parking'] == [chosen]
+    assert not saved.get('squadron') and saved.get('player_slot') != 'client'
+    code = page.evaluate('encodeRecipe(recipe())')
+    page.goto(page.url.split('?')[0]+'?r='+code)
+    page.wait_for_function('NAV_READY')
+    page.evaluate('showScreen("flight")')
+    assert page.evaluate('recipe().start_parking') == [chosen]
+    page.click('#fs-open')
+    page.wait_for_selector('#fs-stand')
+    assert int(page.input_value('#fs-stand')) == chosen
+    page.click('#fs-close')
+    page.select_option('#start', 'warm')
+    assert page.evaluate('recipe().start_parking') == [chosen]
+    page.select_option('#home', 'Batumi')
+    assert page.evaluate('recipe().start_parking==null')
+    assert 'automatic' in page.inner_text('#fs-summary')
+    page.select_option('#start', 'air')
+    assert not page.is_visible('#fs-open')
+
+
+def test_start_stands_mobile_roster_claims_and_automatic(flight):
+    page = flight
+    page.set_viewport_size({'width': 390, 'height': 844})
+    open_land_flight(page, slots=2)
+    assert page.eval_on_selector('#fs-picker', 'e=>e.scrollWidth<=e.clientWidth')
+    a = page.select_option('#fs-stand', index=1)[0]
+    assert page.input_value('#fs-seat') == '1'
+    assert page.locator(f'#fs-stand option[value="{a}"]').count() == 0
+    b = page.select_option('#fs-stand', index=1)[0]
+    page.click('#fs-use')
+    assert page.evaluate('recipe().start_parking') == [int(a), int(b)]
+    page.click('#sq-open')
+    page.select_option('#sq-start', 'warm')
+    page.click('#sq-stands')
+    assert page.locator(f'#fs-stand option[value="{a}"]').count() == 0
+    assert page.locator(f'#fs-stand option[value="{b}"]').count() == 0
+    assert page.inner_text('#fs-occupied')
+    c = page.select_option('#fs-stand', index=1)[0]
+    d = page.select_option('#fs-stand', index=1)[0]
+    page.click('#fs-use')
+    assert page.input_value('#sq-stand-0') == c
+    assert page.input_value('#sq-stand-1') == d
+    page.click('[data-flight="0"]')
+    page.wait_for_selector('#sq-stand-0')
+    assert page.locator(f'#sq-stand-0 option[value="{c}"]').count() == 0
+    assert page.input_value('#sq-stand-0') == a
+    check_timing(page)
+    page.click('#sq-apply')
+    page.wait_for_selector('#sq-editor', state='hidden')
+    saved = page.evaluate('recipe()')
+    assert saved['squadron']['lead_parking'] == [int(a), int(b)]
+    assert saved['squadron']['flights'][0]['parking'] == [int(c), int(d)]
+    assert not saved.get('start_parking')
+    page.click('#sq-clear')
+    assert page.evaluate('recipe().start_parking') == [int(a), int(b)]
+    page.click('#fs-open')
+    page.click('#fs-auto')
+    assert page.evaluate('recipe().start_parking==null')
+
+
+def test_changing_aircraft_during_catalog_load_queues_latest_stands(flight):
+    """The generator admits one request at a time, even on quick mobile edits."""
+    page = flight
+    held, seen = [], []
+
+    def hold_initial_chart(route):
+        payload = route.request.post_data_json
+        if payload.get("aircraft"):
+            seen.append(payload["aircraft"])
+            if len(seen) == 1:
+                held.append(route)
+                return
+        route.continue_()
+
+    page.route("**/api/squadron-catalog", hold_initial_chart)
+    with page.expect_request(lambda r: r.url.endswith("/api/squadron-catalog")
+                             and r.post_data_json.get("aircraft")):
+        page.click("#sq-open")
+    page.select_option("#sq-aircraft", "F_16C_50")
+    page.select_option("#sq-home_airbase", "Kutaisi")
+    page.select_option("#sq-start", "warm")
+    assert len(seen) == 1
+    held[0].continue_()
+    page.wait_for_selector("#sq-stands")
+    assert seen == [seen[0], "F_16C_50"]
+    page.click("#sq-stands")
+    assert page.locator("#fs-stand option").count() > 2

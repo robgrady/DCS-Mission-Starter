@@ -78,6 +78,13 @@ def recipe_json_schema() -> dict:
             'center':position_json_schema(), 'zoom':{'type':'number','minimum':1000,'maximum':5000000},
             'visibility':{'type':'string','enum':list(VIEWS)}}}, {'type':'null'}],
         'default':None, 'description':'Initial saved map framing and forced F10 unit visibility; independent of map_layers graphics. zoom uses native DCS map units.'}
+    schema['properties']['start_parking'] = {
+        'anyOf': [{'type':'array', 'maxItems':4, 'uniqueItems':True,
+                   'items':{'type':'integer', 'minimum':0, 'maximum':2147483647}}, {'type':'null'}],
+        'default': None,
+        'description': 'Ordered DCS crossroad IDs from the airfield catalog, one per aircraft. '
+                       'Requires a named land airfield and cold or warm start. Empty means automatic. '
+                       'For Squadron Operations use squadron.lead_parking.'}
     schema['properties']['squadron'] = _squadron_schema(schema['properties']['waypoints'])
     schema['x-engine-version'] = __version__
     schema['x-share-schema'] = SHARE_SCHEMA

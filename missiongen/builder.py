@@ -49,7 +49,7 @@ class StarterBuilder(FlightOperations, MissionBriefing):
 
     def build(self) -> dcs.Mission:
         r = self.recipe
-        if r.separate_client_groups or r.squadron is not None:
+        if r.separate_client_groups or r.squadron is not None or r.start_parking is not None:
             r.validate()
         ctx = prepare_world(self)
         self.context = ctx

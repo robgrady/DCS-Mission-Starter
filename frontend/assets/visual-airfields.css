@@ -9,16 +9,16 @@
 #va-status { flex:1; min-width:160px }
 #va small,#va-count,#va-state,.va-north,#va-scale { font:600 13px var(--font-mono); color:var(--accent-small) }
 #va h2 { font:700 24px var(--font-display); margin:0 }
-#va button,.va-entry button { border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); color:var(--accent-small); padding:8px 11px; font:600 14px var(--font-body); min-height:38px; cursor:pointer }
+#va button,.va-entry button { border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); color:var(--accent-small); padding:8px 11px; font:600 14px var(--font-body); min-height:44px; cursor:pointer }
 #va button:hover,.va-entry button:hover { border-color:var(--accent-small) }
 #va button:disabled { opacity:.46; cursor:default }
 #va button.va-primary,.va-entry button.va-primary { background:var(--accent-solid); color:var(--accent-text); border-color:transparent }
 .va-entry { margin:10px 0; padding:12px; font-size:14px; background:var(--panel2) }
 .va-entry span { flex:1; min-width:130px }
-.va-work { display:grid; grid-template-columns:minmax(0,1fr) 316px; gap:22px; padding:14px 20px }
+.va-work { display:grid; grid-template-columns:minmax(0,1fr) 344px; grid-template-rows:auto 1fr auto; gap:6px 20px;grid-template-areas:"plot pick" "plot place" "details batch"; padding:14px 20px }
 .va-work section { min-width:0 }
 #va label { font:600 14px var(--font-body); margin:0 0 8px; color:inherit }
-#va select,#va input[type=number] { display:block; font:15px var(--font-body); margin-top:3px; min-height:38px }
+#va select,#va input[type=number] { display:block; font:15px var(--font-body); margin-top:3px; min-height:44px }
 #va-state { display:block; margin:8px 0; color:var(--text) }
 #va p { font:14px/1.35 var(--font-body); color:var(--dim); margin:8px 0 }
 #va hr { border:0; border-top:1px solid var(--line); margin:14px 0 }
@@ -26,7 +26,7 @@
 #va .va-tools label { width:82px; margin:0 }
 #va-count { margin:auto auto auto 0 }
 .va-chart { position:relative; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--panel2) }
-#va-map { display:block; width:100%; position:relative; height:clamp(320px,49vh,630px); touch-action:none; cursor:grab }
+#va-map { display:block; width:100%; position:relative; height:clamp(300px,39vh,460px); touch-action:none; cursor:grab }
 #va-map [data-id],#va-map .va-group {cursor:pointer}
 #va-map .va-group,#va-groups {color:var(--accent-small)}
 #va-groups {display:inline-flex;align-items:center;gap:4px}
@@ -40,12 +40,6 @@
 .va-AI { color:var(--sead) }
 .va-reserve { color:var(--strike) }
 .va-added { color:var(--green-small) }
-@media(max-width:780px) {
-  .va-work { grid-template-columns:minmax(0,1fr); gap:8px; padding:8px 12px }
-  #va header,#va footer { padding:8px 12px }
-  #va .va-tools { gap:5px }
-  #va button { padding:7px 9px }
-}
 .va-views,.va-strip {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:7px 0}
 #va .va-views label {margin:0;display:flex;align-items:center;gap:6px;min-height:32px}
 .va-views label:first-of-type {margin-left:auto!important}
@@ -61,41 +55,76 @@ body[data-mode=night] #va-tiles {filter:invert(1) hue-rotate(180deg);opacity:.58
 #va-map .va-badge {pointer-events:none}
 #va-map .va-runway {cursor:inherit;pointer-events:none}
 .va-chart {background-color:color-mix(in srgb,var(--panel2) 92%,var(--accent-small))}
-@media(max-width:780px) {
- #va .va-views {gap:5px 12px}
- #va-count {font-size:12px}
- #va .va-work section:first-child .va-tools {align-items:center}
- #va .va-work section:first-child .va-tools button {padding:6px 8px}
- #va #va-in,#va #va-out {width:36px;font-size:18px}
- #va #va-selection {font-size:13px}
- #va #va-context {font-size:13px}
- #va #va-status {font-size:14px}
- #va .va-views label {cursor:pointer}
- #va .va-views label:first-of-type {margin-left:0!important}
- #va-map {height:36dvh;min-height:235px}
- #va-position {font-size:10px}
- #va .va-legend {gap:5px 10px}
+#va {max-width:98vw;overscroll-behavior:contain}
+#va header,#va footer {padding:10px 18px}
+#va header button,#va .va-plot button {min-width:44px}
+#va-count {margin:0 auto 0 16px}
+.va-pick{grid-area:pick}
+.va-place{grid-area:place}
+.va-plot{grid-area:plot}
+.va-batch{grid-area:batch}
+.va-details{grid-area:details}
+.va-batch,.va-details{border-top:1px solid var(--line);padding-top:6px}
+#va .va-views label:first-of-type{margin-left:0!important}
+#va .va-plot .va-tools{margin:0 0 8px}
+#va-flight{margin-left:auto}
+#va-fits{font-size:15px;font-weight:600;color:var(--green-small);margin-bottom:7px}
+#va-state{font:600 15px/1.25 var(--font-body);margin:3px 0 8px}
+#va .va-warning{color:var(--strike)}
+#va .va-heading,#va .va-stand-row{display:flex;gap:6px;align-items:end}
+#va .va-heading label,#va .va-stand-row label{flex:1;min-width:0;margin:0}
+#va select,#va input[type=number]{width:100%;min-width:0;font-size:16px;padding:7px}
+#va .va-heading button{padding:8px 10px}
+.va-paint{margin-top:7px}
+#va .va-place button:not(.va-heading button){flex:auto}
+#va .va-est{display:flex;align-items:center;gap:8px;min-height:35px;margin:0}
+#va .va-batch button{flex:1}
+.va-manifest {font:15px/1.4 var(--font-body);margin:8px 0;overflow-wrap:anywhere}
+.va-manifest summary{color:var(--accent-small);cursor:pointer;font-weight:600;padding:6px 0}
+.va-manifest ul{list-style:none;padding:0;margin:0;max-height:180px;overflow:auto}
+.va-manifest li{padding:6px 0;border-top:1px solid var(--line)}
+#va .va-edits:has(button:not([hidden])){margin-top:6px}
+#va p#va-batch{overflow-wrap:anywhere;max-height:100px;overflow:auto}
+#va :is(button,input,select,summary):focus-visible{outline:2px solid var(--accent-small);outline-offset:2px}
+#va :is(button,input,select,summary){scroll-margin-block:96px}
+@media(max-width:880px) {
+  .va-work{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"pick" "plot" "place" "batch" "details";gap:5px;padding:8px 12px}
+  #va header,#va footer{padding:6px 12px;gap:5px}
+  #va h2{font-size:20px}
+  #va button{padding:6px 8px}
+  #va .va-tools{gap:5px}
+  #va-map{height:clamp(162px,26dvh,310px)}
+  #va .va-plot .va-tools{margin-bottom:5px}
+  #va #va-selection{font-size:13px;margin:0}
+  #va .va-strip{margin:1px 0;gap:4px}
+  #va-position{font-size:10px}
+  #va .va-pick>label,#va .va-stand-row label,#va .va-paint label{display:flex;align-items:center;gap:8px;margin:0}
+  #va select{margin:0;flex:1}
+  #va-fits,#va-state{margin:3px 0;font-size:14px}
+  #va-count{font-size:12px}
+  #va-status{font-size:13px}
+  #va .va-plot button{padding:4px 6px;font-size:13px;flex:auto}
+  #va .va-heading button{padding:5px 8px}
+  #va .va-legend {gap:5px 10px}
+  #va .va-est {min-height:30px}
+  #va .va-paint {margin-top:5px}
+  #va .va-views {gap:7px 12px}
 }
-
-@media(max-width:500px) {
- #va .va-views {display:grid;grid-template-columns:auto auto auto auto;justify-content:space-between;gap:4px;margin:4px 0 7px}
- #va .va-views button,#va .va-views label {font-size:13px;white-space:nowrap;gap:4px;min-height:38px}
- #va .va-views button {padding:6px}
- #va .va-views input {margin:0}
- #va .va-work section:first-child .va-tools:last-of-type button {font-size:13px;padding:6px 7px}
+@media(max-width:540px) {
+  #va{width:100vw;max-width:100vw;max-height:100dvh;border-radius:0}
+  #va header>div{flex:1;min-width:0}
+  #va header small{font-size:11px}
+  #va h2{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  #va-count{order:5;width:100%;margin:0}
+  #va footer{flex-wrap:nowrap}
+  #va-status{min-width:0}
+  #va-apply{max-width:44%}
 }
-@media(max-width:373px) {
- #va-count {width:100%}
- #va .va-views {grid-template-columns:1fr 1fr}
- #va .va-views label {justify-content:center}
- #va .va-work section:first-child .va-tools button {flex:1}
+@media(max-width:355px){
+  .va-work{padding-inline:7px}
+  #va .va-plot .va-tools{gap:3px}
+  #va .va-plot button{padding:4px;font-size:12px;min-width:36px}
 }
-
-@media(min-width:1170px) {
- .va-work section:first-child {display:grid;grid-template-columns:1fr auto;column-gap:14px;align-content:start}
- .va-work section:first-child > :nth-child(n+3) {grid-column:1/-1}
- #va .va-work section:first-child .va-tools:first-child {margin:0 0 10px}
- #va .va-views {margin:0 0 10px}
- #va #va-selection,#va #va-context {margin:4px 0}
- #va .va-legend {margin:4px 0}
-}
+#va label.va-layout{display:flex;align-items:center;gap:10px;max-width:420px}
+#va-layout-name{min-width:0;flex:1;min-height:44px;font:16px var(--font-body)}
+#va-add:has(+ #va-reserve[hidden]){background:var(--panel);color:var(--accent-small);border-color:var(--line)}

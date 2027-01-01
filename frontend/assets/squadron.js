@@ -35,6 +35,7 @@
     <button type="button" id="sq-workspace" hidden>Map &amp; timeline</button>
     <button type="button" id="sq-clear" hidden>Keep lead only</button>`;
   function sync(state) {
+    window.flightStands.sync(state);
     const sq = state.engineSettings?.squadron;
     $('sq-clear').hidden = $('sq-workspace').hidden = !sq;
     $('sq-open').textContent = sq ? 'Edit squadron' : 'Squadron Operations';
@@ -107,6 +108,14 @@
       delay: Math.min(43200, (copy ? flight.delay : draft.flights.length*120) + 120)});
     active = draft.flights.push(flight);
   }
+  // The catalog and timing preview use the same generator slot. Serialize
+  // requests from this editor so rapid edits cannot reject one another.
+  let generatorIdle = Promise.resolve();
+  function queueBuild(build) {
+    const task = generatorIdle.then(build);
+    generatorIdle = task.catch(()=>{});
+    return task;
+  }
   async function request(body) {
     const res = await fetch('/api/squadron-catalog', {method:'POST',
       headers:{'Content-Type':'application/json'}, body:JSON.stringify({recipe:base,...body})});
@@ -126,8 +135,9 @@
     const token = ++generation;
     base = clone(recipe());
     draft = base.squadron || {session_minutes:120, tot:null, lead_delay:0, lead_target:null,
-      lead_parking:[], lead_livery:null, lead_endurance:null, flights:[]};
+      lead_parking:base.start_parking||[], lead_livery:null, lead_endurance:null, flights:[]};
     delete base.squadron;
+    delete base.start_parking;
     active = 1; revision = 0; checked = null; options = new Map();
     $('sq-context').textContent = base.map + ' · ' + base.era;
     $('sq-total').textContent = '';
@@ -141,7 +151,7 @@
     }
     status('Loading flights and airfields…');
     try {
-      const data = await request({});
+      const data = await queueBuild(()=>token===generation ? request({}) : null);
       if (token !== generation) return;
       if (!data.aircraft.length) throw new Error('No available aircraft in this era. Change the era in the Builder.');
       catalog = data;
@@ -310,22 +320,56 @@
     const cache = options;
     host.textContent = 'Loading liveries and parking…';
     try {
-      if (!cache.has(key)) cache.set(key,request({aircraft:f.aircraft,field:f.home_airbase==='home' ? catalog.home : f.home_airbase}));
-      const {stands,liveries,hint} = await cache.get(key);
-      if (!host.isConnected) return;
-      const parked = f.start!=='air' && f.home_airbase!=='CARRIER';
+      const data = await queueBuild(async()=>{
+        // Skip intermediate selections while the previous chart loads.
+        if (!host.isConnected || cache!==options || !dlg.open) return null;
+        if (!cache.has(key)) {
+          const chart = await request({aircraft:f.aircraft,field:f.home_airbase==='home' ? catalog.home : f.home_airbase});
+          cache.set(key,chart);
+        }
+        return cache.get(key);
+      });
+      if (!data || !host.isConnected || cache!==options || !dlg.open) return;
+      const {stands,liveries,hint}=data;
+      const parked = ['cold','warm'].includes(f.start) && f.home_airbase!=='CARRIER';
+      const occupied=window.flightStands.claims([lead(),...draft.flights],active,catalog.home);
       const automatic = !f.parking?.length;
       let html = select('livery','Livery',f.livery,[['','Automatic'],...liveries.map(l => [l.id,l.label])]);
       if (parked && (stands.length || !automatic)) {
         html += select('custom-parking','Parking',automatic?'auto':'exact',
           {auto:'Automatic',exact:'Choose stands'});
         if (!automatic) for (let i=0; i<f.slots; i++) {
-          const choices = stands.filter(s => f.parking[i]===s.id || !f.parking.includes(s.id));
+          const choices = stands.filter(s => !occupied.has(s.id) &&
+            (f.parking[i]===s.id || !f.parking.includes(s.id)));
           html += select('stand-'+i,'Stand · '+(i+1),f.parking[i],[['','Pick a stand'],
-            ...choices.map(s => [s.id,s.name && s.name!==String(s.id) ? s.name + ' · #' + s.id : '#' + s.id])],'required');
+            ...choices.map(s => [s.id,window.flightStands.slotLabel(s)])],'required');
         }
       }
       host.innerHTML = '<div class="sq-grid">'+html+'</div>';
+      if (parked && (stands.length || !automatic)) {
+        const open=document.createElement('button');
+        open.type='button'; open.id='sq-stands'; open.textContent='Choose start stands';
+        open.setAttribute('aria-haspopup','dialog');
+        open.onclick=e=>{
+          e.stopPropagation();
+          const flight=current()||lead();
+          window.flightStands.show(data,flight,occupied,values=>{
+            if(active)flight.parking=values;
+            else draft.lead_parking=values;
+            changed();
+            loadFlightOptions(current()||lead()).then(()=>$('sq-stands')?.focus({preventScroll:true}));
+          },flight.home_airbase==='home'?catalog.home:flight.home_airbase);
+        };
+        host.append(open);
+      }
+      if(parked&&occupied.size){
+        const note=document.createElement('p');
+        note.textContent='Assigned elsewhere · '+[...occupied].map(([id,name])=>{
+          const stand=stands.find(s=>s.id===id);
+          return name+' on '+(stand?window.flightStands.slotLabel(stand):'ID '+id);
+        }).join(' / ');
+        host.append(note);
+      }
       if (parked && hint && active) {
         const note=document.createElement('p');note.className='sq-conflict';
         note.textContent='No compatible parking at this field. '+hint;
@@ -495,7 +539,7 @@
     const sliders=result.querySelectorAll('input[data-index]');
     sliders.forEach(s=>s.disabled=true);
     try {
-      const schedule=await window.previewSquadron({...base,squadron:clone(proposed)});
+      const schedule=await queueBuild(()=>token===generation ? window.previewSquadron({...base,squadron:clone(proposed)}) : null);
       if(token!==generation) return;
       // Keep the existing per-flight objects (and their unsaved custom routes).
       draft.tot=proposed.tot;
@@ -535,13 +579,22 @@
   }
   async function rehearse(apply) {
     if (!form.reportValidity()) return;
+    const roster=[lead(),...draft.flights];
+    for(const [i,flight] of roster.entries()){
+      if(!flight.parking?.length)continue;
+      const others=window.flightStands.claims(roster,i,catalog.home);
+      for(const id of flight.parking){
+        if(others.has(id))return status(flight.callsign+' shares stand ID '+id+' with '+others.get(id)+'. Choose another stand.',true);
+        if(id==null)return status('Finish choosing stands for '+flight.callsign+' or use Automatic.',true);
+      }
+    }
     if (!draft.tot) draft.flights.forEach(g=>g.offset=0);
     const token=generation;
     busy(true); form.inert=true;
     try {
       if (checked?.revision!==revision) {
         status('Building a preview to check routes and timing…');
-        const schedule=await window.previewSquadron({...base,squadron:clone(draft)});
+        const schedule=await queueBuild(()=>token===generation ? window.previewSquadron({...base,squadron:clone(draft)}) : null);
         if (token!==generation) return;
         checked={revision,schedule};
       }
@@ -549,6 +602,7 @@
       if (apply) {
         S.engineSettings ||= {};
         S.engineSettings.squadron=clone(draft);
+        delete S.engineSettings.start_parking;
         if (base.start_time) S.engineSettings.start_time=base.start_time;
         else delete S.engineSettings.start_time;
         sum();
@@ -561,6 +615,8 @@
     }
   }
   $('sq-clear').onclick=()=>{
+    const exact=S.engineSettings.squadron?.lead_parking;
+    if(Array.isArray(exact)&&exact.length)S.engineSettings.start_parking=exact;
     delete S.engineSettings.squadron;
     // Shared squadron recipes serialize the effective Client mode. Restore
     // ordinary automatic seating when the roster is removed.

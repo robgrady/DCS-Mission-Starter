@@ -10,6 +10,21 @@ from .placement import AirfieldKeepOut, slot_key
 from .resolver import load_json, resolve
 
 
+def flight_chart(map_key, field, stands, aircraft):
+    """Flight picker uses the same east/south chart axes as the static editor."""
+    length, span = airframe_box(aircraft)
+    dimensions = dict(length=length, span=span)
+    if not field:
+        return dict(stands=[], references=[], dimensions=dimensions)
+    measured = load_json("parking_headings").get(map_key, {}).get(field.name)
+    rows = []
+    for s in stands:
+        angle = _measured_slot_heading(measured, s)
+        rows.append(dict(id=s.crossroad_idx, name=str(s.slot_name), x=s.position.y, y=-s.position.x,
+                         heading=angle, surveyed=angle is not None, length=s.length, width=s.width))
+    return dict(stands=rows, references=runway_references(map_key, field.id), dimensions=dimensions)
+
+
 def inventory(world, options):
     a = world.fields.get(options.get('field'))
     country = world.countries.get(options.get('country'))
@@ -56,6 +71,7 @@ def inventory(world, options):
         if not allowed and not owner:
             owner = 'clearance'
         unit = (world.parking_units.get((a.id, 'parking', str(s.crossroad_idx)))
+                or world.parked_statics.get(xy)
                 or world.parking_units.get((a.id, 'parking_id', str(s.slot_name))))
         stands.append(dict(length=s.length, width=s.width, shelter=s.shelter, unit=unit, id=key, name=str(s.slot_name), x=xy[1], y=-xy[0],
                            heading=angle if angle is not None else estimates.get(key, ko.runway_axis_heading()) % 360,

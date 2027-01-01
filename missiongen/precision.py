@@ -70,6 +70,18 @@ def validate_precision(r):
         raise RecipeError('start_altitude must be 1–25000 metres MSL; terrain clearance is the author\'s responsibility.')
     if r.start_speed is not None and (not _number(r.start_speed) or not 1 <= r.start_speed <= 1000):
         raise RecipeError('start_speed must be 1–1000 metres/second TAS; check the aircraft flight envelope.')
+    if r.start_parking:
+        from .build_context import CREW_OPS_TEMPLATES, _scenario_templates
+        tpl = _scenario_templates().get(r.template, {})
+        if r.squadron is not None:
+            raise RecipeError('Use squadron.lead_parking instead of start_parking for Squadron Operations.')
+        if (r.start not in ('cold', 'warm') or not r.home_airbase or r.home_airbase == 'CARRIER'
+                or r.formation or r.cq_ride or r.pattern_lineup or r.template in CREW_OPS_TEMPLATES
+                or tpl.get('wk_ride') or tpl.get('formation')):
+            raise RecipeError('start_parking requires a named land airfield and a regular cold or warm start.')
+        if (len(r.start_parking) != r.slots or len(set(r.start_parking)) != r.slots
+                or any(i < 0 or i > 2147483647 for i in r.start_parking)):
+            raise RecipeError('start_parking requires one distinct stand ID per aircraft.')
     if r.player_slot is not None:
         from .build_context import CREW_OPS_TEMPLATES, _scenario_templates
         tpl = _scenario_templates().get(r.template, {})

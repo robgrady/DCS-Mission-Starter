@@ -8,6 +8,7 @@
 - **Checking a campaign?** [Review its sorties and find your exact file](#review-a-campaign).
 - **Checking flight routes?** [Compare flights on the mission map](#compare-flights-on-the-mission-map).
 - **Changing weapons?** [Choose stores by station](#choose-stores-by-station).
+- **Choosing where to start?** [Assign flight parking](#choose-start-stands).
 - **Planning a ramp?** [Choose individual parking stands](#plan-an-airfield).
 - **Want to add scenery?** [Enhance an existing mission](#enhance-an-existing-mission).
 - **Already have a mission file?** [Install and fly a .miz](#install-a-miz-mission).
@@ -432,6 +433,22 @@ formation procedures. Fixed crew-ops flights and authored Case III recovery
 rides do not offer this option. Existing training rides retain their authored
 wingmen when no custom AI count is selected.
 
+### Choose start stands
+
+Use **Builder → Flight → Choose start stands** to park your own flight.
+To add background aircraft, use [Place parked aircraft](#plan-an-airfield).
+
+1. Choose a land airfield and a regular cold or hot ramp start. Fixed
+   exercises, airborne, runway and carrier starts have their own placement.
+2. Select each pilot or AI wingman. Choose a stand on the chart or in the
+   list. A numbered group zooms in. **Fit field** returns to the overview.
+   Use the stand ID to tell repeated labels apart.
+3. Choose **Use stands** once each aircraft has a position. **Automatic**
+   restores normal allocation. A solo pilot can keep the Player slot.
+   Recheck parking after changing the field, aircraft or flight size.
+
+![Flight starts. Assign a pilot to a compatible stand at Kutaisi.](img/guide-start-stands.png)
+
 ### Set up Squadron Operations
 
 In **Builder → Flight**, set up your lead flight first. Choose **Add a flight**
@@ -446,7 +463,9 @@ routes and seats.
    pilots who will join. AI flies the rest. For a pilot and WSO sharing one
    jet, count one human aircraft. Check rear-seat access in the DCS module.
 3. Choose a **Loadout**, friendly **Airfield** and **Start**. For ramp starts,
-   leave **Parking** on **Automatic** or choose a distinct stand per aircraft.
+   leave **Parking** on **Automatic** or open **Choose start stands** for the
+   selected flight. Assign each aircraft and choose **Use stands**, then
+   **Apply flights**. Other flights on that field can already hold stands.
    The editor suggests another field when there are no compatible stands.
    Change the lead airfield in Builder. Available liveries depend on the model and era.
 4. Under **Navigation**, choose **Shared · Lead route**, **Local circuit** or
@@ -847,45 +866,54 @@ combined weight, clearance and installed module compatibility in DCS.
 
 ### Plan an airfield
 
-Open **Visual Airfields** to place parked aircraft on a parking chart.
-Choose either starting point.
+Choose **Place parked aircraft** to add static scenery. Existing aircraft
+are protected. [Assign a pilot or wingman](#choose-start-stands) in Flight.
 
-- **Builder → Airfields** uses the land base selected in Flight. Applying a
-  plan replaces automatic dressing at this base, including equipment and
-  infrastructure. Other fields keep their settings. Choose **Use automatic
-  layout** to restore normal dressing.
-- **Upload a .miz → Parked aircraft** uses the selected airfield, country
-  and era. Turn on any scenery layer first. Existing objects are protected.
-  Choose **Use density** to return to automatic placement.
+- **Builder → Airfields** opens the home field. A custom plan replaces
+  automatic aircraft, equipment and infrastructure there. Other fields
+  keep their settings. **Use automatic layout** restores normal dressing.
+- **Upload a .miz → Parked aircraft** uses the selected field, era and
+  country. Choose any Dark_S3ntry scenery first so the chart can check
+  existing objects. **Use density** restores automatic placement.
 
-1. Select a stand from the list or chart. Tap a cluster to zoom in.
-   **Find my flight** frames human starts that have assigned stands.
-   **Fit plan** frames your additions and reservations. **Fit field** restores
-   the overview. The scale is outside the plot. Stand boxes show parking limits.
-2. Choose an aircraft and an available livery. DCS default uses the installed
-   skin. Select **Place aircraft**. Use **Reserve** on an empty stand to
-   exclude it from this plan. This does not create a player slot.
-3. To rotate a planned static, enter a heading or use the 15-degree buttons
-   and select **Update**. Clear the angle for the stand heading. Unsurveyed
-   stands require manual headings or explicit permission to use estimates.
-4. Choose a quantity and **Auto-fill squadron** to place matching aircraft
-   near the selected stand. This uses stand headings and skips conflicts.
-   A plan can hold up to 64 aircraft. Use **Undo** to reverse a change.
-5. **Save layout** stores one reusable plan per field, era and country in
-   this browser. **Load saved** checks it against current occupancy.
-   **Apply plan** returns to the mission. In Builder use Review to generate
-   the mission. For uploads choose Preview additions, then download the copy.
+1. Choose an **Aircraft**. The chart counts stands that fit. Pick one from
+   the list or chart, or choose **Nearest fit**. Tap a numbered group to zoom.
+   **Find my flight** locates assigned human starts at this field.
+2. Check the aircraft outline, livery and grid heading. Choose **Add**.
+   Editing a placed aircraft updates the draft immediately. **Reset** restores
+   the stand heading. A warning means the rotated footprint may extend
+   outside the box. Verify pavement and clearances in Mission Editor.
+3. Drag a planned aircraft to another stand or choose **Move**, then select
+   a destination. **Duplicate** copies it to a nearby suitable stand. For
+   a group, check **Quantity** and the proposed stands before **Auto-fill
+   squadron**. Group placement uses stand headings. **Undo** reverses one
+   change or the whole group. **Redo** restores it.
+4. Choose **Keep clear** to exclude an empty stand. In Builder this can
+   redirect automatic flight starts. Choose exact pilot stands in Flight
+   to pin them. For uploads, exclusions affect this plan only. At least
+   one parked aircraft is needed to apply an uploaded parking plan.
+5. Check the stand list and choose **Use** with the aircraft count. In
+   Builder, generate through **Review**. For uploads choose **Preview
+   additions**, review the details and download the copy.
 
-![Visual Airfields. Find my flight locates the pilot. Numbered circles group nearby free stands.](img/guide-stands.png)
+![Parked scenery. Use Fit plan to review the parked group and Fit field to see the runway.](img/guide-stands.png)
 
-**Runways** shows modern OurAirports references where both runway ends
-match. **Street map** requests visible map tiles from OpenStreetMap, revealing
-the approximate area to that service. It sends no mission file. Leave it off
-for local charts only. Neither layer moves stands. Check pavement, taxiways
-and clearances in DCS, especially on historical maps.
+**Save a layout** in this browser with **Layout name → Save layout**.
+The same name replaces the previous layout for that field, era and
+country. Leave the name blank for the default layout. Use **Load saved**
+to check it against current occupancy. Applied plans stay available when
+switching fields during an edit. Only the active field is included in the
+mission. Save a reusable layout before leaving or closing the upload.
 
-Changing the field, era or side can clear the active plan. Save a layout
-before switching. Verify clearance and any scripted spawns in Mission Editor.
+**Heading sources.** Surveyed headings come from stand measurements.
+On unsurveyed stands, set a manual grid heading or allow estimates.
+A plan can contain up to 64 aircraft.
+
+**Map references.** Runways use matching modern OurAirports references.
+Street map requests visible tiles from OpenStreetMap and reveals the
+approximate area to that service. It sends no mission file. Leave it off
+for a local chart. Neither layer moves stands. Check scripted spawns and
+taxi clearance in DCS, especially on historical maps.
 
 ### Enhance an existing mission
 

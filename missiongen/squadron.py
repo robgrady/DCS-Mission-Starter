@@ -176,12 +176,22 @@ def validate(r):
 def lead_stands(field, aircraft, r, count, fields):
     from .squadron_flights import available_stands
     stands = {s.crossroad_idx: s for s in available_stands(field, aircraft, r)}
-    for flight in r.squadron['flights']:
+    exact = r.squadron['lead_parking'] if r.squadron else r.start_parking
+    claims = {n: lead_call(r) for n in exact or []}
+    for flight in (r.squadron or {}).get('flights', []):
         if flight['home_airbase'] in ('home', field.name):
             for number in flight['parking']:
+                if number in claims:
+                    raise RecipeError(f"Duplicate parking stand ID {number} at {field.name} for "
+                                      f"{claims[number]} and {flight['callsign']}. Choose another stand.")
+                claims[number] = flight['callsign']
                 stands.pop(number, None)
-    exact = r.squadron['lead_parking']
-    if len(stands) < count or any(i not in stands for i in exact):
+    if exact:
+        for number in exact:
+            if number not in stands:
+                raise RecipeError(f'Lead parking stand ID {number} at {field.name} is reserved or incompatible. '
+                                  'Choose another stand or return to automatic parking.')
+    if len(stands) < count:
         hint = parking_hint(fields, field, aircraft, count, r)
         raise RecipeError(f'Lead parking at {field.name} is occupied, reserved or incompatible. {hint}')
     return [stands[i] for i in exact] if exact else list(stands.values())[:count]

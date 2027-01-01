@@ -110,9 +110,18 @@ def capture_planning(browser):
         page.wait_for_load_state('networkidle')
         page.locator('#workspace').screenshot(path=str(OUT / 'guide-workspace.png'))
         page.click('#ws-close')
+        page.evaluate("showScreen('flight')")
+        page.select_option('#start', 'cold')
+        page.click('#fs-open')
+        page.wait_for_selector('#fs-stand')
+        page.select_option('#fs-stand', '35')
+        page.locator('#fs-picker').screenshot(path=str(OUT / 'guide-start-stands.png'))
+        page.click('#fs-use')
         page.evaluate("showScreen('airfields')")
         page.click('#va-builder')
         page.wait_for_selector('#va-map .va-player')
+        page.click('#va-fill')
+        page.click('#va-plan')
         page.locator('#va').screenshot(path=str(OUT / 'guide-stands.png'))
     finally:
         page.close()
@@ -203,6 +212,10 @@ def main():
         show(page, "airfields")
 
         def clip_ids(ids, out, pad=10, max_h=None):
+            # A changed panel height can put the next crop below the viewport.
+            # Scroll its containing pane before measuring viewport-relative bounds.
+            page.evaluate("""ids => ids.map(id => document.getElementById(id))
+                .find(e => e?.offsetParent)?.scrollIntoView({block:'start',behavior:'instant'})""", ids)
             box = page.evaluate(
                 """(ids)=>{const rs=ids.map(i=>document.getElementById(i))
                      .filter(Boolean).filter(e=>e.offsetParent)
