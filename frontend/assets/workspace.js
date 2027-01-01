@@ -72,6 +72,126 @@
     const course=(Math.round(Math.atan2(end.y-start.y,end.x-start.x)*180/Math.PI)+360)%360;
     return String(course).padStart(3,'0')+'°G · '+(distance(start,end)/nm).toFixed(1)+' NM';
   }
+  // One scrubber for the board and chart. Clock seconds stay monotonic across
+  // midnight. Move only the small overlay, never repaint terrain on every tick.
+  let playback;
+  function groupPlayback(plan){
+    const {start,session_end,flights}=plan;
+    const tracks=flights.map(f=>({f,o:objects.find(o=>o.layerKey==='flights'&&o.id===f.id)}))
+      .filter(({f,o})=>o && f.points.length===o.points.length && f.points.length>1);
+    if(!tracks.length)return;
+    const first=Math.min(...tracks.map(({f})=>f.start));
+    const last=Math.max(...tracks.map(({f})=>f.points.at(-1).clock));
+    const limit=Math.max(session_end,last);
+    const bar=document.createElement('section');
+    bar.id='ws-playback';bar.setAttribute('aria-label','Group playback');
+    el('plan').before(bar);
+    const play=make(bar,'button','Play 60×');
+    play.id='ws-play';play.type='button';
+    const label=make(bar,'label','Local');
+    const clock=make(label,'input');clock.id='ws-clock';clock.type='time';clock.step='1';
+    const day=make(label,'span','+1');
+    const scrub=make(bar,'input');scrub.type='range';scrub.id='ws-scrub';
+    scrub.min=start;scrub.max=limit;scrub.step='1';
+    scrub.setAttribute('aria-label','Group timeline, local time');
+    const frame=make(bar,'button','Fit group');frame.type='button';
+    frame.onclick=()=>{
+      showPlan(false);toggleMobile(false);
+      visible.add('flights');checks.flights.checked=true;
+      pinned.clear();renderList();compare();fit(tracks.map(t=>t.o));
+    };
+    const note=make(bar,'small','Estimated positions between planned fixes. Tracks stop at the last timed point.');
+    note.id='ws-playback-note';scrub.setAttribute('aria-describedby',note.id);
+    let timer,time,blocked=[];
+    const overlay=document.createElementNS(chart.namespaceURI,'g');
+    overlay.setAttribute('class','ws-positions');
+    // Waiting on the ramp is distinct from flying the first leg. Do not
+    // extend tanker orbits past the known track, or infer a recovery.
+    function paint(boxes){
+      if(boxes)blocked=boxes;
+      if(!view||!el('plan').hidden||!chart.clientWidth)return;
+      overlay.replaceChildren();
+      const labels=blocked.map(([x,y,w,h])=>[x,y+h-4,w]);
+      for(const {f,o} of tracks){
+        if(!inView(o)||time<f.start||time>f.points.at(-1).clock)continue;
+        const i=f.points.findIndex((p,i)=>i>0&&p.clock>=time);
+        if(i<1)continue;
+        const at=i===1?f.takeoff:f.points[i-1].clock, until=f.points[i].clock;
+        if(until<=at)continue;
+        const fraction=Math.max(0,(time-at)/(until-at));
+        const a=o.points[i-1],b=o.points[i];
+        const [x,y]=xy({x:a.x+(b.x-a.x)*fraction,y:a.y+(b.y-a.y)*fraction});
+        if(x<0||y<0||x>chart.clientWidth||y>chart.clientHeight)continue;
+        const marker=document.createElementNS(chart.namespaceURI,'g');
+        marker.dataset.flight=f.name;
+        marker.setAttribute('transform','translate('+x+' '+y+')');
+        const icon=document.createElementNS(chart.namespaceURI,'path');
+        icon.setAttribute('d',time<f.takeoff?'M-6 -6H6V6H-6Z':'M0 -12L8 9L0 5L-8 9Z');
+        if(time>=f.takeoff)icon.setAttribute('transform','rotate('+Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+')');
+        marker.append(icon);
+        const text=document.createElementNS(chart.namespaceURI,'text');
+        text.textContent=f.name;
+        const w=Math.min(135,8*f.name.length+10);
+        // Keep the callsign off permanent map badges, including its own gate.
+        for(const left of [false,true]){
+          const cx=left?x-12-w:x+12;
+          if(cx<0||cx+w>chart.clientWidth)continue;
+          const cy=[4,-17,25,-38,46,-59].map(d=>y+d).find(bottom=>
+            bottom>13&&bottom<chart.clientHeight-3&&
+            !labels.some(([u,v,width])=>cx<u+width&&cx+w>u&&Math.abs(bottom-v)<19));
+          if(cy==null)continue;
+          labels.push([cx,cy,w]);
+          text.setAttribute('x',left?-12:12);text.setAttribute('y',cy-y);
+          text.setAttribute('text-anchor',left?'end':'start');
+          marker.append(text);break;
+        }
+        overlay.append(marker);
+      }
+      chart.append(overlay);
+    }
+    function pause(){
+      clearInterval(timer);timer=null;play.textContent='Play 60×';
+    }
+    function seek(t){
+      time=Math.max(start,Math.min(limit,Math.round(t)));
+      const stamp=formatTime(time);
+      clock.value=stamp.slice(0,8);day.hidden=time<86400;
+      clock.setCustomValidity('');
+      scrub.value=time;scrub.setAttribute('aria-valuetext',stamp+' local');
+      el('plan').style.setProperty('--playhead',(time-start)/(limit-start)*100+'%');
+      paint();
+    }
+    function jump(t){pause();seek(t);}
+    scrub.oninput=()=>jump(scrub.valueAsNumber);
+    clock.onfocus=pause;
+    clock.onchange=()=>{
+      let value=clock.valueAsNumber/1000;
+      if(value<start&&limit>=86400)value+=86400;
+      if(!Number.isFinite(value)||value<start||value>limit){
+        clock.setCustomValidity('Enter a local time between '+formatTime(start)+' and '+formatTime(limit)+'.');
+        clock.reportValidity();return;
+      }
+      jump(value);
+    };
+    clock.onblur=()=>{if(!clock.validity.valid)seek(time);};
+    play.onclick=()=>{
+      if(timer!=null){pause();return;}
+      if(time>=last||time<first)seek(first);
+      const from=time, epoch=performance.now();
+      play.textContent='Pause';
+      timer=setInterval(()=>{
+        if(!dialog.open||document.hidden){pause();return;}
+        seek(Math.min(last,from+(performance.now()-epoch)*.06));
+        if(time>=last)pause();
+      },50);
+    };
+    document.addEventListener('visibilitychange',pause);
+    seek(plan.tot??first);
+    return {limit,paint,jump,dispose(){
+      pause();document.removeEventListener('visibilitychange',pause);
+      bar.remove();overlay.remove();el('plan').style.removeProperty('--playhead');
+    }};
+  }
   function draw(){
     if(!mission||!dialog.open||!view||!chart.clientWidth)return;
     const w=chart.clientWidth,h=chart.clientHeight;
@@ -170,7 +290,7 @@
         stroke:'var(--historic)','stroke-width':2.5,'stroke-dasharray':'5 3'});
       for(const p of marks)svg('circle',{cx:xy(p)[0],cy:xy(p)[1],r:6,stroke:'var(--historic)',fill:'var(--panel)','stroke-width':3});
     }
-    chart.append(frag);
+    chart.append(frag);playback?.paint(boxes);
   }
   function summary(o){
     if(o.layerKey==='flights'){
@@ -292,6 +412,7 @@
     el('group').hidden=!mission.squadron;
     el('status').hidden=true;el('switch').hidden=false;el('body').hidden=false;
     el('actions').hidden=uploaded;toggleMobile(false);ruler(false);
+    if(mission.squadron)playback=groupPlayback(mission.squadron);
     renderList();details();overview();
     const first=objects.find(o=>o.player)||objects[0];
     if(first)choose(first);
@@ -301,10 +422,11 @@
     board.hidden=!show;el('body').hidden=el('switch').hidden=show;
     el('group').setAttribute('aria-expanded',String(show));
     el('group').textContent=show?'Mission map':'Group timeline';
+    if(!show)playback?.paint();
     if(!show || board.childElementCount)return;
     const plan=mission.squadron, flights=plan.flights;
     const {start,session_end:end,tot}=plan;
-    const limit=Math.max(end,...flights.map(f=>f.end??f.on_station??f.takeoff));
+    const limit=playback?.limit??Math.max(end,...flights.map(f=>f.end??f.on_station??f.takeoff));
     const percent=t=>(t-start)/(limit-start)*100;
     const clients=flights.reduce((n,f)=>n+f.clients,0);
     const count=flights.reduce((n,f)=>n+f.slots,0);
@@ -332,6 +454,14 @@
       make(head,'span',f.clients+' Client'+(f.clients===1?'':'s')+' / '+(f.slots-f.clients)+' AI');
       make(head,'span',f.frequency.toFixed(3)+' MHz'+(f.radio_call?' · '+f.radio_call:''));
       const track=make(card,'div');track.className='gt-track';track.setAttribute('aria-hidden','true');
+      if(playback){
+        track.classList.add('gt-scrubbable');
+        track.title='Jump to this local time';
+        track.onclick=e=>{
+          const box=track.getBoundingClientRect();
+          playback.jump(start+(limit-start)*(e.clientX-box.left)/box.width);
+        };
+      }
       const mark=(key,t,until)=>{
         if(t==null)return;
         const node=make(track,'i');node.className='gt-'+key;
@@ -407,6 +537,7 @@
   }
   el('close').onclick=()=>dialog.close();
   dialog.onclose=()=>{
+    playback?.dispose();playback=null;
     el('plan').replaceChildren();
     pending?.abort();pending=null;mission=null;objects=[];active=null;view=null;
     for(const n of [chart,list,el('summary'),el('notes'),el('detail'),el('layers')])n.replaceChildren();

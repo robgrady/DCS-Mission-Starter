@@ -22,9 +22,12 @@ function kitRows(kit, fname, warn, rc, savedId){
       +'<svg class="icon"><use href="#i-'+ico+'"/></svg></span>'+
       '<div class="kitbody"><b>'+title+'</b><small>'+sub+'</small></div>'+(right||'')+'</div>');
   row('archive', esc(fname),
-    n > 1 ? 'Multiplayer — '+n+' client seats. Host it: Multiplayer → New Server, or drop it on your dedicated server. No single-player slot.'
+    n > 1 || rc.player_slot === 'client' || rc.squadron
+          ? 'Multiplayer · '+n+' Client aircraft. Host via Multiplayer → New Server or use your dedicated server. No single-player slot.'
           : 'Single-player. Install path: <span class="kitpath">Saved Games\\DCS\\Missions</span> — then Mission → fly.',
     '<span class="kitok">DOWNLOAD STARTED ✓</span>');
+  row('compass', 'Plan with your squadron', 'Take this exact mission into Digital Kneeboard Simulator and compare the exported flight plan.',
+    '<button type="button" class="kitbtn kit_dks" aria-haspopup="dialog">Prepare for DKS</button>');
   if(kit.flight) row('plane', 'Your flight', esc(kit.flight.text));
   if(kit.terrain_credit) row('compass', 'Terrain template', esc(kit.terrain_credit));
   row('file', savedId ? 'Original Mission Kit — mission + documents' : 'Briefing pack — PDF + Markdown',
@@ -81,6 +84,10 @@ function kitRows(kit, fname, warn, rc, savedId){
 }
 
 function wireKitButtons(box, result){
+  const prepare = box.querySelector('.kit_dks');
+  if (prepare && result.blob) prepare.onclick = () => globalThis.DksHandoff.open({
+    blob: result.blob, filename: result.fname, label: 'Generated mission'
+  });
   const brief = box.querySelector('.kit_brief');
   if (brief) brief.onclick = ()=>{
     if(result.savedId && globalThis.SortieAccount){
@@ -162,7 +169,7 @@ async function generateMission(btn, options={}){
     const blob=await res.blob();
     let kit={}; try { kit=JSON.parse(res.headers.get('X-Kit')||'{}'); } catch(e){}
     const fname=((res.headers.get('Content-Disposition')||'').match(/filename="?([^";]+)/)||[])[1]||'starter.miz';
-    const result=Object.freeze({rc,source,kit,fname,warn:res.headers.get('X-Warnings'),savedId:res.headers.get('X-Saved-Mission')});
+    const result=Object.freeze({rc,source,kit,fname,blob,warn:res.headers.get('X-Warnings'),savedId:res.headers.get('X-Saved-Mission')});
     saveDownload(blob,fname);
     MISSION_RESULTS[source]=result; LAST_GEN_RECIPE=rc;
     ga('generate',{source}); showKit(result,box);

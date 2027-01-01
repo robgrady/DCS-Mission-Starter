@@ -18,7 +18,7 @@ const ROLES={
 let libState={shelf:'historical',role:"all",own:false,era:null,crew:"qualified",seed:1,cur:null,module:null,initd:false,aircraft:null};
 const SHELVES={historical:'Historical missions',practice:'Practice missions',all:'All missions'};
 const GROUP_COLLECTION='proud_phantom_groups';
-const DKS_HOME='https://www.digitalkneeboardsimulator.com/';
+const exerciseCopies=new WeakMap();
 const ARCHIVE_SOURCE='https://commons.wikimedia.org/wiki/File:F-4E_Egypt_347TFW.JPEG';
 
 const historyDateFormat=new Intl.DateTimeFormat('en-GB',{
@@ -395,8 +395,9 @@ function renderHistoricalStarters(){
   '<p>'+esc(row.description)+'</p>'+
   '<div class="history-links"><a href="'+esc(row.builder_url)+'">Open '+esc(row.base)+' starter in Builder</a>'+
   '<a href="'+esc(row.source_url)+'">View historical sources</a>'+
-  '<a href="https://www.digitalkneeboardsimulator.com/" target="_blank" rel="noopener noreferrer" data-dks-download="'+esc(row.mission_url)+'">Download .miz &amp; open DKS</a></div>'+
-  '<p class="history-facts">In DKS, open a design and choose <strong>Mission → Import MIZ</strong>. Select the downloaded file.</p></article>').join('');
+  '<button type="button" aria-haspopup="dialog" data-dks-source="'+esc(row.mission_url)+'">Prepare for DKS</button>'+
+  '<a href="https://www.digitalkneeboardsimulator.com/missions" target="_blank" rel="noopener noreferrer" data-dks-download="'+esc(row.mission_url)+'">Download .miz &amp; open DKS</a></div>'+
+  '</article>').join('');
  return starters.length;
 }
 function collectionLink(t, event){
@@ -454,6 +455,14 @@ function ordinaryClick(event){
  return event.button===0&&!event.ctrlKey&&!event.shiftKey&&!event.metaKey&&!event.altKey;
 }
 function triggerDksDownload(event){
+ const prepare=event.target.closest('[data-dks-source]');
+ if(prepare){
+  // Read the live download URL so the selected overlay and revision travel with the file.
+  const link=prepare.closest('.evrow')?.querySelector('[data-map-download]');
+  const url=localAppPath(link?.getAttribute('href')||prepare.dataset.dksSource);
+  if(url)globalThis.DksHandoff.open({url,label:link?'Collection mission':'Library mission'});
+  return true;
+ }
  const href=localAppPath(event.target.closest('[data-dks-download]')?.dataset.dksDownload);
  if(!href||!ordinaryClick(event))return false;
  const download=document.createElement('a');
@@ -861,6 +870,7 @@ function exerciseSettingsPanel(event){
   '<option value="original">Published weather</option><option value="clear">Clear</option>'+
   '<option value="scattered">Scattered</option><option value="overcast">Overcast</option>'+
   '</select></label><button type="submit">Download mission copy</button>'+
+  '<button type="submit" data-dks-copy aria-haspopup="dialog">Prepare copy for DKS</button>'+
   '<p class="group-status" role="status"></p></form></details>';
 }
 async function downloadExercise(event){
@@ -868,11 +878,18 @@ async function downloadExercise(event){
  if(!form)return;
  event.preventDefault();
  const url=localAppPath(form.dataset.exerciseSettings);
- const button=form.querySelector('button');
+ const buttons=form.querySelectorAll('button');
  const status=form.querySelector('[role="status"]');
- if(!url||button.disabled)return;
+ if(!url||form.elements.weather.disabled)return;
  const weather=form.elements.weather.value;
- button.disabled=true;
+ const prepare=event.submitter?.hasAttribute('data-dks-copy');
+ const prior=exerciseCopies.get(form);
+ if(prepare && weather===prior?.weather){
+  globalThis.DksHandoff.open(prior);
+  return;
+ }
+ form.elements.weather.disabled=true;
+ buttons.forEach(b=>b.disabled=true);
  status.textContent='Preparing your copy…';
  try{
   const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
@@ -882,10 +899,19 @@ async function downloadExercise(event){
    throw new Error(typeof info.detail==='string'?info.detail:'This copy could not be prepared. Try again or download the published mission.');
   }
   const name=response.headers.get('Content-Disposition')?.match(/filename="?([^";]+)"?/i)?.[1];
-  const blobUrl=window.URL.createObjectURL(await response.blob());
+  const copy={blob:await response.blob(),filename:name||form.dataset.filename+'.miz',weather,
+   label:'Mission copy · '+form.elements.weather.selectedOptions[0].textContent};
+  if(!form.isConnected)return;
+  exerciseCopies.set(form,copy);
+  if(prepare){
+   status.textContent='';
+   globalThis.DksHandoff.open(copy);
+   return;
+  }
+  const blobUrl=window.URL.createObjectURL(copy.blob);
   const link=document.createElement('a');
   link.href=blobUrl;
-  link.download=name||form.dataset.filename+'.miz';
+  link.download=copy.filename;
   document.body.append(link);
   link.click();
   link.remove();
@@ -894,7 +920,8 @@ async function downloadExercise(event){
  }catch(error){
   status.textContent=error.message;
  }finally{
-  button.disabled=false;
+  form.elements.weather.disabled=false;
+  buttons.forEach(b=>b.disabled=false);
  }
 }
 function savePackSortie(pack,event){
@@ -970,12 +997,12 @@ function groupCollectionActions(t,event,index){
  const brief=event.brief_pdf?packFile(pack,event.brief_pdf):'';
  return '<div class="group-actions">'+
   '<a class="primary" href="'+esc(url)+'" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download original .miz</a>'+
-  '<a href="'+DKS_HOME+'" target="_blank" rel="noopener noreferrer" data-dks-download="'+esc(url)+'">Download .miz &amp; open DKS</a>'+
+  '<button type="button" aria-haspopup="dialog" data-dks-source="'+esc(url)+'">Prepare for DKS</button>'+
   builderLink(event,false)+(brief?'<a href="'+esc(brief)+'" download>Briefing PDF</a>':'')+
   '<button type="button" id="group-copy-link">Copy mission link</button>'+
   '<button type="button" id="group-save-event" data-save-event="'+index+'">Save to My missions</button>'+
   '</div>'+exerciseSettingsPanel(event)+
-  '<p class="group-guidance">In DKS, use <strong>Mission → Import MIZ</strong> for the first flight. Convert to a package, then use <strong>Add Flight → From Miz</strong> for the other flight.</p>'+
+  (exerciseSettingsUrl(event)?'<p class="group-guidance">Prepare for DKS uses the original. For a weather change, choose <strong>Prepare copy for DKS</strong> under Edit mission settings.</p>':'')+
   (event.builder_url?'<p class="group-guidance"><strong>'+ (exerciseSettingsUrl(event)?'Open as Builder starter':'Edit in Builder')+
   '</strong> uses this sortie’s setup to build a new scenario.</p>':'')+
   '<p class="group-status" id="group-action-status" role="status"></p>';
@@ -1044,7 +1071,8 @@ function collectionMissions(t){
    const active=requested===String(event.id||event.miz);
    return '<div class="evrow'+(ordered?' ordered':'')+'"'+(active?' data-active-sortie tabindex="-1" aria-current="true"':'')+'>'+number+
     '<div class="evt">'+esc(event.label)+(facts.length?'<p class="history-facts">'+facts.join(' · ')+'</p>':'')+
-    '<small>'+esc(event.premise||'')+'</small></div>'+
+    '<small>'+esc(event.premise||'')+'</small>'+
+    '<button type="button" aria-haspopup="dialog" data-dks-source aria-label="Prepare for DKS · '+esc(event.label)+'">Prepare for DKS</button></div>'+
     '<div class="evlinks"><button type="button" data-save-event="'+index+'" aria-label="Save mission '+esc(event.label)+'">Save</button>'+
     '<a data-map-download href="'+esc(packFile(pack,event.miz))+'" aria-label="Download mission '+esc(event.label)+'" download>Mission</a>'+
     (event.brief_pdf?'<a href="'+esc(packFile(pack,event.brief_pdf))+'" aria-label="Download briefing '+esc(event.label)+'" download>Briefing</a>':'')+

@@ -175,3 +175,34 @@ def test_cold_war_custom_route_and_catalog_retry(flight):
     assert cover['waypoints'][2]['speed'] == pytest.approx(185.2)
     assert cover['route_recovery'] == 'Kobuleti'
     assert [p['name'] for p in cover['waypoints']] == ['JOIN', 'OUT', 'TURN SOUTH']
+
+
+def test_squadron_timing_markers_recalculate_and_reject_impossible_drags(flight):
+    page = flight
+    page.click('#sq-open')
+    page.wait_for_selector('#sq-aircraft')
+    page.fill('#sq-start_time', '09:00:00')
+    page.fill('#sq-tot', '10:00:00')
+    page.fill('#sq-offset', '-90')
+    check_timing(page)
+
+    def move(index, key):
+        marker = page.locator(f'#sq-marker-{index}')
+        marker.press(key)
+        page.wait_for_function("!document.querySelector('#sq-preview').disabled", timeout=30000)
+
+    move(0, 'ArrowRight')
+    assert page.input_value('#sq-tot') == '10:00:01'
+    assert page.input_value('#sq-offset') == '-90'
+    assert '09:58:31' in page.inner_text('#sq-result')
+    move(1, 'ArrowRight')
+    assert page.input_value('#sq-offset') == '-89'
+    assert '09:58:32' in page.inner_text('#sq-result')
+    move(0, 'Home')
+    assert 'Previous times kept' in page.inner_text('#sq-adjust-status')
+    assert page.input_value('#sq-tot') == '10:00:01'
+    assert page.input_value('#sq-marker-0') == '36001'
+    page.click('#sq-apply')
+    page.wait_for_selector('#sq-editor', state='hidden')
+    plan = page.evaluate('recipe().squadron')
+    assert plan['tot'] == '10:00:01' and plan['flights'][0]['offset'] == -89

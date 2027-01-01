@@ -1,17 +1,17 @@
 {
-  "version": "2.13.0",
+  "version": "2.14.0",
   "documentation_required": true,
-  "reason": "Explain how to add independent flights, assign multiplayer aircraft, coordinate waypoint arrivals and check the group timeline.",
+  "reason": "Explain DKS import and comparison, retaining the original with new kneeboard pages, recovery of empty inherited routes, retiming and group playback.",
   "sections_reviewed": [
     "Start here",
-    "Build a custom mission",
-    "Configure a Builder sortie",
-    "Flying with veteran AI wingmen",
     "Set up Squadron Operations",
     "Coordinate a shared time on target",
     "Compare flights on the mission map",
-    "Missions through an AI assistant (MCP)"
+    "Importing a mission into Digital Kneeboard Simulator",
+    "Build one linked plan",
+    "Check a returned file",
+    "Historical starters"
   ],
-  "source_sha256": "306f4c409c332aad679fc5221b0043316a9e32a57be1529e204b39899cf6a134",
-  "previous_source_sha256": "019564a88814d9785a5b334e02c8b0170471e75800aae6212f4a40d82cb36684"
+  "source_sha256": "65cb9948850637c0ac1fffadbe1787b6410f5bd978e0bb622e053934c09da262",
+  "previous_source_sha256": "306f4c409c332aad679fc5221b0043316a9e32a57be1529e204b39899cf6a134"
 }

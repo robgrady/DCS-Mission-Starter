@@ -10,9 +10,19 @@ def main():
         resource.setrlimit(resource.RLIMIT_DATA, (cap, cap))
         resource.setrlimit(resource.RLIMIT_CPU, (18, 20))
     from missiongen.miz_edit import InvalidMission
-    from missiongen.mission_layers import process
     try:
-        info, payload = process(sys.stdin.buffer.read(), json.loads(sys.argv[1]))
+        # Only the server can select this branch. Layer options remain data.
+        if sys.argv[2:] in (['dks'], ['dks-pages']):
+            from .dks_review import review
+            original = sys.stdin.buffer.read(int(sys.argv[1]))
+            returned = sys.stdin.buffer.read() or None
+            if sys.argv[2] == 'dks-pages':
+                info, payload = review(original, returned, pages_only=True)
+            else:
+                info, payload = review(original, returned), b''
+        else:
+            from missiongen.mission_layers import process
+            info, payload = process(sys.stdin.buffer.read(), json.loads(sys.argv[1]))
     except InvalidMission as exc:
         info, payload = {'error': str(exc)}, b''
     except Exception:

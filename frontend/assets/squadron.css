@@ -96,3 +96,17 @@
   .sq-crew {grid-template-columns:1fr 1.5fr 1fr}
   .sq-assignment {grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+#sq-editor .sq-axis,#sq-editor .sq-adjust {
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;
+  font:500 14px var(--font-mono);
+}
+#sq-editor .sq-axis {font-size:12px;color:var(--dim);margin:12px 0 4px}
+#sq-editor .sq-adjust {border-top:1px solid var(--line);padding-top:10px}
+#sq-editor .sq-adjust label {font:600 15px var(--font-body);color:var(--text);margin:0}
+#sq-editor .sq-adjust output {color:var(--accent-small)}
+#sq-editor .sq-adjust input[type="range"] {
+  appearance:auto;grid-column:1/-1;accent-color:var(--accent-solid);cursor:pointer;
+  height:36px;border:0;padding:0;margin:0;background:none
+}
+#sq-editor .sq-adjust input:focus-visible {outline:2px solid var(--accent-small);outline-offset:1px}
+#sq-editor #sq-adjust-status.sq-error {color:var(--strike)}

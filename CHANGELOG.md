@@ -1,5 +1,13 @@
 # Changelog — DCS Sortie Starter
 
+## [2.14.0] — DKS Squadron Integration
+
+- Prepare the actual Builder, Fly Now or Library mission for DKS. See Client and AI counts, support, radios and timed routes. Open DKS Missions for guided private import.
+- Compare a returned .miz in a bounded worker. Flag missing routes, gate times, slot changes, altered presets, stores, triggers and resources. Offer a separate download with matching DKS kneeboard pages added to the original mission.
+- Adjust starts, the shared TOT or an individual target with timeline markers. Rehearse the group across the map and timeline at 60×. Planned positions are estimates.
+- Correct delayed takeoff intervals in the Markdown brief. Explain how to recover an empty inherited DKS route and check a linked export in the browser and offline guides.
+- The four-flight DKS test retained the planned arrivals but its updated .miz cleared three REJOIN times. Check the exported file before hosting.
+
 ## [2.13.0] — Squadron Operations
 
 - Set up a lead and up to five additional Client or AI flights in Builder. Select crew, aircraft, task, start, airfield, parking, loadout, radio, available livery and independent routes. Add airborne tanker and AWACS groups.

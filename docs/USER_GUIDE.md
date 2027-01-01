@@ -4,6 +4,7 @@
 
 - **Flying with a group?** [Pick a Proud Phantom sortie](#fly-a-proud-phantom-group-mission).
 - **Flying different aircraft together?** [Set up Squadron Operations](#set-up-squadron-operations).
+- **Planning with a squadron in DKS?** [Prepare and compare a mission](#importing-a-mission-into-digital-kneeboard-simulator).
 - **Checking flight routes?** [Compare flights on the mission map](#compare-flights-on-the-mission-map).
 - **Changing weapons?** [Choose stores by station](#choose-stores-by-station).
 - **Planning a ramp?** [Choose individual parking stands](#plan-an-airfield).
@@ -447,8 +448,8 @@ routes and seats.
    leave **Parking** on **Automatic** or choose a distinct stand per aircraft.
    The editor suggests another field when there are no compatible stands.
    Change the lead airfield in Builder. Available liveries depend on the model and era.
-4. Under **Navigation**, choose **Follow lead route**, **Local circuit** or
-   **Own waypoints**. Select **Recovery** separately. Following the lead copies
+4. Under **Navigation**, choose **Shared · Lead route**, **Local circuit** or
+   **Custom · Own waypoints**. Select **Recovery** separately. Following the lead copies
    navigation points. If the lead has no route or target, the Builder adds
    a rendezvous and recovery.
 5. Use **+ Add flight** or **Duplicate** for another group. Check its callsign,
@@ -487,7 +488,10 @@ use delay only. To retime the lead, choose the takeoff anchor and turn off
 the timing coach and AI timing package.
 
 1. Choose **Check timing**. If a flight cannot arrive in time, move the TOT
-   later, adjust its offset or shorten its minimum delay.
+   later, adjust its offset or shorten its minimum delay. Under **Adjust the
+   timeline**, drag the shared TOT to shift linked arrivals together, or drag
+   a single flight’s target to change just its offset. Use arrow keys for
+   one-second steps. An impossible change leaves the previous plan intact.
 2. Check departures, support coverage and recovery against **Session** (120
    minutes by default). Enter **Endurance** in minutes for a warning if the
    plan exceeds your estimate. Allow fuel for a diversion and reserve.
@@ -813,6 +817,12 @@ The upload preview shows the original file before parking or scenery changes.
 
 ![Mission workspace. Select flights on the right and use the layer controls below the chart to compare routes.](img/guide-workspace.png)
 
+**Rehearse a squadron plan.** Choose **Fit group**, then **Play 60×** or
+move the time slider. **Pause** at a rendezvous and compare positions with
+the group timeline. Locations are estimates between planned points. Each
+track ends at the last timed point, even for a continuing support orbit.
+Playback leaves the downloaded mission unchanged.
+
 **Read the time columns.** NM accumulates from the first point. Elapsed time
 starts at mission start and includes a known launch delay. Local shows the
 mission clock. An asterisk marks a locked time. A tilde marks an estimate from
@@ -1072,25 +1082,72 @@ inside the affected application.
 
 ### Importing a mission into Digital Kneeboard Simulator
 
-Choose **Download .miz & open DKS** where offered. Keep the downloaded file
-handy for manual import in the DKS tab. You can also use a Library `.miz` or
-extract `mission.miz` from a generated Mission Kit.
+**Choose Prepare for DKS and keep the original mission.** In Builder or
+Fly Now, generate the mission first and open the action in the results.
+In Library, choose the original sortie or prepare your edited copy. Check
+the filename, map, flights and crew. Choose **Download .miz**.
 
-1. Sign in to DKS and create a design in the intended wing. For Proud Phantom,
-   choose the F-4E and Sinai.
-2. From the design’s menu, choose **Mission → Import MIZ…**. Select the file
-   and the first flight you want to plan. To add the second flight, choose
-   **Organize → Convert to Package**, then **Add Flight → From Miz**. Select
-   the same file and the other flight.
-   See the [DKS Designs manual](https://www.digitalkneeboardsimulator.com/manual/designs).
-3. Compare each flight’s start, route and radios against the sortie brief.
-   Assign the pilots and WSOs in DKS. The signed-in import check found both
-   F-4E flights under Sinai and imported one selected flight from each
-   original mission. Members of the selected wing can see its designs before
-   they are published.
+![Prepare for DKS. The preview separates the AI tanker from the three playable flights. Compare each REJOIN time and the recovery below it.](img/guide-dks.png)
 
-Use the original `.miz` in DCS and the DKS design for planning. If you apply
-changes from DKS to a new `.miz`, review that file with your group before flying.
+### Build one linked plan
+
+1. Choose **Open DKS**. In [DKS Missions](https://www.digitalkneeboardsimulator.com/missions)
+   choose **Open .miz** and select that download. Choose **Only me** before
+   **Open in editor** for a private mission. DKS may default to your wing.
+2. Choose **More → Plan flights**. Select playable flights on one side.
+   **Add flights** shows the number selected. Check the wing before choosing
+   **Create Package**. Members of that wing may see the plan before publication.
+   Choose **Open plan** to return to a linked package.
+3. Check crew positions, navigation, radios and loadouts. Count one Client
+   aircraft for a pilot and WSO sharing a jet. Keep the tanker under support.
+   Check the package defaults and give flights with different routes or
+   departure fields their own waypoints or home field in DKS.
+4. In **Plan → Waypoints**, compare **Since mission start** for each flight.
+   For example, a 09:00 local mission can start a jet at 09:18:23, schedule
+   takeoff at 09:26:23 and reach REJOIN at 09:30. That is 30 minutes from
+   mission start and 3 minutes 37 seconds from takeoff. A ground start point
+   in DKS may represent activation. Use the brief for wheels-up.
+5. Review the coordination card and each pilot’s pages before distributing
+   the package. [DKS package planning](https://www.digitalkneeboardsimulator.com/manual/package-flights)
+   explains shared data, crew selection and the pilot link.
+
+**Empty route in a flight?** Check whether it inherited an empty master.
+For an existing flight with no points, open that flight’s **More options →
+Import MIZ…**. Select the same mission and matching flight. Check the preview
+and import **Waypoints** only. If the flight still inherits the empty plan,
+choose **Waypoints → Use custom → Keep Local**. Check each point and recovery.
+Retain a copy before replacing existing work. A route with no authored times
+may show DKS estimates.
+
+### Check a returned file
+
+Keep the handoff panel open. In DKS, choose **Update MIZ → Use linked mission**,
+review the assignments and save a separate download. Select **Compare DKS export**
+in Sortie Starter. The server reads both files for this comparison, up to
+32 MiB each. It never sends them to DKS. Review changes to flight slots,
+routes, times, stores, radios, support, triggers and resources. The check
+cannot see a live DKS design or verify what DCS will fly.
+
+**Needs review** means a time or route is missing or a checked value differs.
+New kneeboard pages can explain a resource change. Missing gate times deserve
+a closer look. Preserve the original for hosting until changes are verified.
+
+In the tested Caucasus package, DKS Plan retained all three REJOIN and
+recovery times. The separate Mission Editor timeline recalculated arrivals
+and displayed multi-day recoveries for zero-speed landing points. The
+downloaded DKS update reset all three REJOIN ETAs to zero. Check the
+download even if the planning screen looks correct. The F-14B(U) return
+also omitted radio 2 channels 21–30.
+
+**Keep the original exercise with DKS pages.** When the files match and
+DKS has embedded compatible aircraft pages, choose **Download original + DKS
+pages**. The button shows the page count. Open the new copy to check each
+aircraft’s pages against its route and radios. This copies the extra
+kneeboard images only. The mission keeps its original ETAs, radio presets,
+stores, triggers, existing pages and cartridge. If no compatible pages appear,
+check that you selected **Embed kneeboard pages** in DKS and chose the
+matching original and returned files. A page may describe a DKS edit that
+you have not applied to the original, so read it before sharing.
 
 The v1.112.0 F-14B(U)/Caucasus test retained the player aircraft, takeoff and
 route coordinates, route altitude/speed/elapsed times, radio frequencies,
@@ -1244,7 +1301,7 @@ record. The citation distinguishes publication date from observation date.
 
 Search for **Kandahar** and select **Open Kandahar starter in Builder** to load
 the 1 January 2010 setup. It starts two A-10Cs with empty pylons at Kandahar
-for multiplayer. For waypoint planning, choose **Download .miz & open DKS**
+for multiplayer. For waypoint planning, choose **Prepare for DKS**
 on the starter card in the main Library, then import the downloaded mission in DKS.
 The historical square is a reference and adds no waypoints or scoring.
 Archive readback has verified the marker and client slots. DCS flight and
@@ -1255,7 +1312,7 @@ Search for **Balad** in the main Library to find the Iraq planning starter for
 two unarmed multiplayer aircraft cold at Balad. The Air Force records the
 14th EFS and its Block 50 deployment. The DCS airfield layout, parking stands
 and aircraft markings are simulator choices. Use **View historical sources**
-for the deployment record or **Download .miz & open DKS** to plan your route.
+for the deployment record or **Prepare for DKS** to plan your route.
 
 The 1990–91 Gulf War research period is a reading category, not a new Builder era.
 

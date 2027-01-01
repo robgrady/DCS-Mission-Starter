@@ -1,6 +1,6 @@
 # Sortie Starter MCP
 
-Guide release **v2.13.0** · reviewed **2027-01-01**. Check the live server
+Guide release **v2.14.0** · reviewed **2027-01-01**. Check the live server
 version and canonical schema before authoring. Offline
 knowledge packs retain their own snapshot versions and cannot update themselves.
 
@@ -44,6 +44,22 @@ Transport: **Streamable HTTP**, stateless with JSON responses. Starting with
 an HTTP redirect. Hosts may normalize the saved URL by dropping its slash. Uses official Python MCP SDK 2.3.0. Both current
 protocol and legacy initialization clients are tested. Public abilities match
 the anonymous website; no account, API token or administrative tools.
+
+## DKS Squadron Integration (2.14.0)
+
+Prepare for DKS uses the exact generated file. The stateless web endpoint
+`POST /api/dks-review` accepts multipart file fields `mission` and optional
+`comparison`, each a .miz up to 32 MiB. Check `needs_review`, `issues` and
+each flight on both the original and the nested `comparison`. Clocks are local
+seconds from midnight. Point `elapsed` starts at mission start and `cum_s`
+at planned takeoff. Missing times stay null. Do not infer a successful DKS
+import from a clean file check. DKS access, package publication and DCS
+flight checks are separate. No DKS credentials or live writes are involved.
+
+When the review offers extra pages, `POST /api/dks-pages` accepts the same
+pair of mission files and returns a separate .miz with matching aircraft
+kneeboard PNGs added to the original. Review page content against the flight
+data. Never treat the updated DKS export as a lossless replacement.
 
 ## Squadron Operations (2.13.0)
 

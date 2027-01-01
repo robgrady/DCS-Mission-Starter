@@ -14,15 +14,15 @@ from .generation import capacity
 from missiongen.miz_edit import LIMIT
 
 router = APIRouter()
-_capacity = BoundedSemaphore(1)
+upload_capacity = BoundedSemaphore(1)
 
 
-def run_worker(raw, options):
+def run_worker(raw, options, operation="layers"):
     # Prevent a cancelled request from releasing the worker slot too early.
     try:
         with capacity.slot():
             result = subprocess.run(
-                [sys.executable, '-m', 'server.layer_worker', options],
+                [sys.executable, '-m', 'server.layer_worker', options, operation],
                 cwd=ROOT, input=raw, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                 timeout=25, check=True,
                 env={k: os.environ[k] for k in ('PATH', 'SYSTEMROOT', 'SORTIE_TERRAIN_DIR',
@@ -30,7 +30,7 @@ def run_worker(raw, options):
         line, _, data = result.stdout.partition(b'\n')
         return json.loads(line), data
     finally:
-        _capacity.release()
+        upload_capacity.release()
 
 
 @router.post('/api/mission-layers')
@@ -48,7 +48,7 @@ async def mission_layers(request: Request):
     if not length.isdecimal() or len(length) > 5 or int(length) > 24000:
         raise HTTPException(400, 'Invalid plan length.')
     size = int(length)
-    if not _capacity.acquire(blocking=False):
+    if not upload_capacity.acquire(blocking=False):
         raise HTTPException(429, 'Another mission is processing. Try again shortly.')
     handed_off = False
     try:
@@ -80,7 +80,7 @@ async def mission_layers(request: Request):
         raise HTTPException(422, 'Could not process this mission within the upload limits.')
     finally:
         if not handed_off:
-            _capacity.release()
+            upload_capacity.release()
     if 'error' in info:
         raise HTTPException(422, info['error'])
     headers = {'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'}

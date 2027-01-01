@@ -271,6 +271,13 @@ def apply_to_group(group, tl: dict, locked: bool = False, offset_s: int = 0) -> 
     return n
 
 
+def takeoff_elapsed(tl: dict) -> str:
+    """Time from mission start to wheels-up, including any scheduled delay."""
+    if tl["takeoff_s"] == tl["ground_s"]:
+        return f"{tl['ground_s'] // 60} min"
+    return mmss(tl["takeoff_s"])
+
+
 def brief_lines(tl: dict, home_name: str = "HOME") -> list[str]:
     """The timing block for the in-game brief and the PDF. Plain text."""
     if not tl:
@@ -278,10 +285,8 @@ def brief_lines(tl: dict, home_name: str = "HOME") -> list[str]:
     a = tl["anchor"]
     L = ["TIMING"]
     if a == "takeoff":
-        elapsed = (f"{tl['ground_s'] // 60} min" if tl['takeoff_s'] == tl['ground_s']
-                   else mmss(tl['takeoff_s']))
         L.append(f"  Anchor: TAKEOFF. Wheels up {tl['takeoff_clock'] or mmss(tl['takeoff_s'])} "
-                 f"({elapsed} after the mission clock starts, "
+                 f"({takeoff_elapsed(tl)} after the mission clock starts, "
                  f"{'cold' if tl['ground_s'] >= 480 else 'quick'} start). Every ETA counts from there.")
     else:
         L.append(f"  Anchor: {a.upper()} {tl['anchor_clock']} at {tl['anchor_wp']}, "

@@ -865,13 +865,13 @@ def brief_markdown(ctx, comms, nav_points, qnh_hpa):
     if stats.get("timing"):
         # THE CLOCK ON THE CARD — the same plan the kneeboard and the in-game
         # text print, so the three cannot disagree.
-        from .timing import mmss as _mmss
+        from .timing import mmss as _mmss, takeoff_elapsed
         t = stats["timing"]
         a = t.get("anchor", "takeoff")
         L += ["", "## Timing", ""]
         if a == "takeoff":
             L.append(f"**Anchor: TAKEOFF.** Wheels up {t.get('takeoff_clock')} "
-                     f"({t.get('ground_s', 0) // 60} min after the mission clock starts).")
+                     f"({takeoff_elapsed(t)} after the mission clock starts).")
         else:
             L.append(f"**Anchor: {a.upper()} {t.get('anchor_clock')} at {t.get('anchor_wp')}**, "
                      f"tolerance ±{t.get('tolerance_s')} s. Wheels up {t.get('takeoff_clock')}; "

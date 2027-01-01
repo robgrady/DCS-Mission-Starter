@@ -155,3 +155,21 @@ def test_early_offset_respects_secondary_minimum_delay():
     data["squadron"]["flights"][0].update(delay=1500, offset=-300)
     with pytest.raises(RecipeError, match="Colt.*Earliest"):
         StarterBuilder(Recipe.from_dict(data)).build()
+
+
+@pytest.mark.parametrize(('delay', 'elapsed'), [(0, '8 min'), (1103, '26:23')])
+def test_takeoff_elapsed_in_markdown_and_native_brief_includes_lead_delay(tmp_path, delay, elapsed):
+    from missiongen import generate
+
+    data = _recipe(lead_delay=delay)
+    data.update(waypoints=None, route_recovery=None, start='cold', start_position=None,
+                start_altitude=None, bb_targets=True, bb_route=True, bb_briefing=True)
+    path = tmp_path / 'delay.miz'
+    generate(Recipe.from_dict(data), str(path), brief_dir=str(tmp_path))
+    with ZipFile(path) as archive:
+        native = dcs.lua.loads(archive.read('mission').decode())['mission']
+        dictionary = dcs.lua.loads(archive.read('l10n/DEFAULT/dictionary').decode())['dictionary']
+    wheels_up = hhmmss(native['start_time'] + delay + 480)
+    expected = f'Wheels up {wheels_up} ({elapsed} after the mission clock starts'
+    assert expected in dictionary[native['descriptionText']]
+    assert expected in (tmp_path / 'Mission_Brief.md').read_text()

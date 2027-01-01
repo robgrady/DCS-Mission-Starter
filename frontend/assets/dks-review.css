@@ -1,0 +1,111 @@
+/* Inherit the application type scale, palette and keyboard focus conventions. */
+.history-links [data-dks-source], .evt [data-dks-source] {
+  appearance: none; background: none; color: var(--accent-small); border: 0;
+  font: 600 14px/1.4 var(--font-body); cursor: pointer; min-height: 34px;
+  padding: 4px 0; text-underline-offset: 3px;
+}
+.history-links [data-dks-source] { min-height: 44px; font-size: inherit; }
+[data-dks-source]:hover { text-decoration: underline; }
+.kitrow:has(.kit_dks) { flex-wrap: wrap; align-items: center; }
+.kitrow:has(.kit_dks) .kitbody { flex-basis: 175px; }
+.kitrow .kit_dks { min-height: 44px; font: 700 14px/1.3 var(--font-body); }
+
+#dks-review {
+  margin: auto; padding: 0; width: min(1010px, calc(100vw - 24px)); max-width: none;
+  max-height: calc(100dvh - 24px); color: var(--text); background: var(--panel);
+  border: 1px solid var(--line); border-radius: var(--radius); overflow-wrap: anywhere;
+  font: 400 16px/1.45 var(--font-body); overscroll-behavior: contain;
+  --pad: clamp(13px, 2.4vw, 24px);
+}
+#dks-review [hidden] { display: none !important; }
+#dks-review::backdrop { background: rgb(0 0 0 / .48); }
+#dks-review .dks-flex, #dks-review .dks-source, #dks-review .dks-actions {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+#dks-review header {
+  position: sticky; top: 0; z-index: 1; padding: 10px var(--pad);
+  border-bottom: 1px solid var(--line); background: var(--panel);
+}
+#dks-review h2, #dks-review h3, #dks-review h4 { margin: 0; letter-spacing: -.015em; color: var(--text); }
+#dks-review h2 { font: 750 26px/1.1 var(--font-display); }
+#dks-review h3 { font: 750 22px/1.3 var(--font-body); }
+#dks-review h4 { font: 700 18px/1.35 var(--font-body); }
+#dks-review .dks-body { padding: var(--pad); }
+#dks-review p { margin: 3px 0; font-size: 15px; line-height: 1.4; }
+#dks-review .dks-source > div:first-child { min-width: 0; flex: 1 1 240px; }
+#dks-review .dks-source strong { font-size: 18px; }
+#dks-review [data-file] { font: 500 13px/1.5 var(--font-mono); }
+#dks-review :is(button,a,select,.dks-upload) {
+  min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--panel); color: var(--text); cursor: pointer; max-width: 100%;
+  padding: 8px 13px; font: 650 15px/1.3 var(--font-body); text-decoration: none;
+}
+#dks-review :is(button,a,.dks-upload) { display: inline-flex; align-items: center; justify-content: center; }
+#dks-review [data-download] { background: var(--accent-solid); color: var(--accent-text); border-color: transparent; }
+#dks-review select { width: auto; }
+#dks-review [data-close] { color: var(--accent-small); }
+#dks-review :is(button,a,select,.dks-upload):hover { border-color: var(--accent); }
+#dks-review :is(button,a,select,summary):focus-visible, #dks-review .dks-upload:focus-within {
+  outline-offset: 2px; outline: 3px solid var(--accent);
+}
+#dks-review ol { padding-left: 21px; font-size: 15px; margin: 14px 0; }
+#dks-review ol li { margin: 4px 0; padding-left: 3px; }
+#dks-review ol li::marker { color: var(--accent-small); font-weight: 700; }
+#dks-review [data-controls] { border-block: 1px solid var(--line); padding: 12px 0; margin: 12px 0 15px; }
+#dks-review label { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font: 600 15px/1.35 var(--font-body); }
+#dks-review .dks-upload { position: relative; overflow: hidden; color: var(--accent-small); }
+#dks-review input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+#dks-review .dks-upload:has(input:disabled) { opacity: .6; }
+#dks-review .dks-help { color: var(--dim); font-size: 14px; margin: 6px 0 0; }
+#dks-review .dks-flag { font: 650 14px/1.4 var(--font-body); color: var(--accent-small); }
+#dks-review .dks-warning { color: var(--strike); font-weight: 700; }
+#dks-review .dks-issues {
+  max-height: 180px; overflow: auto; margin: 8px 0; padding: 9px 12px 9px 30px;
+  border-inline-start: 3px solid var(--strike); background: var(--panel2); font-size: 15px;
+}
+#dks-review .dks-cards {
+  display: grid; gap: 10px; align-items: start; margin: 12px 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+}
+#dks-review .dks-flight {
+  min-width: 0; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 13px; background: var(--panel);
+}
+#dks-review .dks-side { text-transform: uppercase; color: var(--dim); font: 600 12px var(--font-mono); }
+#dks-review .dks-flight p { font-size: 14px; }
+#dks-review dl {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
+  gap: 6px; margin: 10px 0 3px; padding-top: 8px; border-top: 1px solid var(--line);
+}
+#dks-review .dks-pair { grid-template-columns: minmax(0,1fr) repeat(2, auto); }
+#dks-review dt, #dks-review th { text-align: left; font: 550 14px/1.4 var(--font-body); }
+#dks-review dd, #dks-review td { text-align: right; margin: 0; font: 500 13px/1.4 var(--font-mono); }
+#dks-review .dks-gate { font-weight: 700; color: var(--accent-small); }
+#dks-review small { display: block; font: 600 12px/1.2 var(--font-body); }
+#dks-review summary { cursor: pointer; color: var(--accent-small); font-weight: 650; font-size: 15px; padding: 10px 0 3px; }
+#dks-review table { width: 100%; border-collapse: collapse; }
+#dks-review th, #dks-review td { padding: 6px 0; border-bottom: 1px solid var(--line); }
+#dks-review td, #dks-review thead th:not(:first-child) { padding-left: 6px; text-align: right; white-space: nowrap; }
+#dks-review table th:first-child { max-width: 20ch; }
+#dks-review .dks-support {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 10px;
+  font-size: 14px; padding: 8px 12px; border-radius: var(--radius); background: var(--bg);
+}
+#dks-review .dks-support p { font-size: 14px; margin: 0; }
+#dks-review table th[scope=row] { width: 100%; }
+@media (max-width: 570px) {
+  #dks-review .dks-actions, #dks-review .dks-actions a, #dks-review [data-controls] label { flex: 1 1 auto; }
+  #dks-review [data-controls] label:first-child { width: 100%; justify-content: space-between; }
+  #dks-review [data-controls] select { flex: 1 1 auto; }
+  #dks-review .dks-flight { padding: 10px; }
+  #dks-review dd, #dks-review td { font-size: 12px; }
+}
+
+#dks-review [data-pages] {
+  margin: 12px 0 16px; padding: 14px; border-radius: var(--radius); background: var(--bg);
+}
+#dks-review [data-pages] .dks-flex > div { flex: 1 1 340px; }
+#dks-review [data-pages] p { font-size: 14px; margin: 4px 0 0; }
+#dks-review [data-pages] p:empty { margin: 0; }
+#dks-review [data-copy-pages] { color: var(--accent-small); }
+#dks-review [data-copy-pages]:disabled { opacity: .65; cursor: wait; }

@@ -17,7 +17,7 @@ from . import ga as _ga
 router = APIRouter()
 
 GUIDE_HTML = Path(__file__).parent.parent / "docs" / "user-guide.html"
-GUIDE_IMAGES = {"guide-workspace.png", "guide-stands.png", "guide-fly-now.png", "guide-first-flight-0.3.0.png", "review.png"}
+GUIDE_IMAGES = {"guide-dks.png", "guide-workspace.png", "guide-stands.png", "guide-fly-now.png", "guide-first-flight-0.3.0.png", "review.png"}
 
 DOCS_PDF = Path(__file__).parent.parent / "docs" / "DCS_Mission_Starter_Guide.pdf"
 MCP_GUIDE = Path(__file__).parent.parent / 'docs' / 'MCP.md'

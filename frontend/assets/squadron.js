@@ -234,10 +234,10 @@
     const wp = f.waypoints;
     return `<h4>Route</h4>
       <div class="sq-grid">
-        ${select('route','Navigation',f.route,{lead:'Follow lead route',local:'Local circuit',custom:'Own waypoints'})}
+        ${select('route','Navigation',f.route,{lead:'Shared · Lead route',local:'Local circuit',custom:'Custom · Own waypoints'})}
         ${select('route_recovery','Recovery',f.route_recovery,[['home','Departure field'],['','No landing point'],...fieldChoices()])}
       </div>
-      ${f.route === 'lead' ? '<p>Follows the lead’s navigation points. Without targets or a lead route, the Builder adds a rendezvous waypoint and recovery.</p>' : ''}
+      ${f.route === 'lead' ? '<p>Follows the lead’s navigation points. Choose Custom for an independent copy. Without targets or a lead route, the Builder adds a rendezvous waypoint and recovery.</p>' : ''}
       ${f.route === 'custom' ? `
         <p>Enter decimal degrees or DCS metres. Check terrain and speed limits. Purpose labels add no actions.</p>
         ${wp.map((w,i)=>point(w,i,wp.length)).join('')}
@@ -280,10 +280,10 @@
         ${select('loadout','Loadout',f.loadout,{light:'Light',standard:'Standard',heavy:'Heavy',clean:'Clean'})}` : ''}
     </div>
     <p>${ai ? 'One airborne AI support aircraft. Check for existing support in the Builder.' :
-      'Each human aircraft gets one client slot. Remaining aircraft fly as AI.'}</p>
+      'Each human aircraft gets one client slot. Remaining aircraft fly as AI. The package shares the tactical net. Each flight sets its own radio and loadout.'}</p>
     <h4>Departure</h4>
     <div class="sq-grid">
-      ${select('home_airbase','Airfield',f.home_airbase,base.home_airbase==='CARRIER'?fieldChoices():[['home','Lead airfield'],...fieldChoices()])}
+      ${select('home_airbase','Airfield',f.home_airbase,base.home_airbase==='CARRIER'?fieldChoices():[['home','Shared · Lead airfield'],...fieldChoices()])}
       ${!ai ? select('start','Start',f.start,{cold:'Cold ramp',warm:'Hot ramp',air:'Airborne'}) : ''}
     </div>
     ${f.start==='air'?airStart(f):''}`;
@@ -448,7 +448,76 @@
     }
   });
 
-  function showSchedule(schedule) {
+  // A slider changes only the same published recipe fields as the form.
+  // Rehearse a copy first so an impossible drag can't spoil a checked plan.
+  function adjustments(plan) {
+    const rows=plan.flights.map((flight,index)=>{
+      const spec=index ? draft.flights[index-1] : lead();
+      const gate=plan.tot!=null && (index===0 || (!support(spec) && spec.route!=='local'));
+      const at=gate ? flight.target : flight.start;
+      if (!Number.isInteger(at)) return '';
+      const mode=gate ? (index ? 'offset':'tot') : 'delay';
+      const label=mode==='tot' ? 'Shared TOT' : gate ? 'Target' : 'Start';
+      return `<div class="sq-adjust">
+        <label for="sq-marker-${index}">${esc(flight.name || flight.callsign)} · ${label}</label>
+        <output for="sq-marker-${index}">${clock(at)}</output>
+        <input id="sq-marker-${index}" type="range" data-index="${index}" data-mode="${mode}"
+          min="${plan.start}" max="${Math.max(plan.session_end,at)}" value="${at}" step="1"
+          aria-valuetext="${clock(at)} local"></div>`;
+    }).join('');
+    return `<h4>Adjust the timeline</h4>
+      <p>Drag a marker or use the arrow keys for one-second steps. ${plan.tot==null ?
+        'Move each start independently.' : 'Moving the shared TOT shifts every linked flight. Move a target to change only that offset. Local and support flights use start times.'}
+        Apply flights to save.</p>
+      <div class="sq-axis"><span>${clock(plan.start)}</span><span>${clock(plan.session_end)}</span></div>
+      ${rows}<p id="sq-adjust-status" role="status"></p>`;
+  }
+  function markerTime(el, at) {
+    el.previousElementSibling.textContent=clock(at);
+    el.setAttribute('aria-valuetext',clock(at)+' local');
+  }
+  result.addEventListener('input',e=>{
+    if(e.target.matches('input[data-index]')) markerTime(e.target,+e.target.value);
+  });
+  result.addEventListener('change',async e=>{
+    const el=e.target;
+    if(!el.matches('input[data-index]') || !checked || form.inert) return;
+    const token=generation, original=checked.schedule, proposed=clone(draft);
+    const index=+el.dataset.index, at=+el.value;
+    if(el.dataset.mode==='tot') proposed.tot=clock(at%86400);
+    else if(el.dataset.mode==='offset') proposed.flights[index-1].offset=at-original.tot;
+    else if(index) proposed.flights[index-1].delay=at-original.start;
+    else proposed.lead_delay=at-original.start;
+    const note=$('sq-adjust-status');
+    note.textContent='Recalculating all flights…';
+    note.classList.remove('sq-error');
+    busy(true); form.inert=true;
+    const sliders=result.querySelectorAll('input[data-index]');
+    sliders.forEach(s=>s.disabled=true);
+    try {
+      const schedule=await window.previewSquadron({...base,squadron:clone(proposed)});
+      if(token!==generation) return;
+      // Keep the existing per-flight objects (and their unsaved custom routes).
+      draft.tot=proposed.tot;
+      draft.lead_delay=proposed.lead_delay;
+      if(index) Object.assign(draft.flights[index-1],proposed.flights[index-1]);
+      checked={revision:++revision,schedule};
+      session(); render(); showSchedule(schedule,false);
+      $('sq-adjust-status').textContent='Recalculated all flights. Review the times before applying.';
+    } catch(err) {
+      if(token!==generation) return;
+      el.value=el.defaultValue; markerTime(el,+el.value);
+      note.classList.add('sq-error');
+      note.textContent=err.message+' Previous times kept.';
+    } finally {
+      if(token===generation) {
+        sliders.forEach(s=>s.disabled=false);
+        busy(false); form.inert=false;
+        $(el.id)?.focus({preventScroll:true});
+      }
+    }
+  });
+  function showSchedule(schedule, scroll=true) {
     result.innerHTML = `<h3>Flight plan · local time</h3>
       <p>Mission start ${clock(schedule.start)} · ${schedule.session_minutes} min.
       Client starts are crew cues. Pilots fly the plan.</p>
@@ -457,8 +526,10 @@
           <td>${clock(f.start ?? (schedule.start+f.delay))}</td><td>${clock(f.target ?? f.on_station)}</td><td>${clock(f.end)}</td>
         </tr>`).join('')}</tbody></table>
       ${schedule.warnings.length ? '<h4>Review before flying</h4><ul>'+
-        schedule.warnings.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>' : '<p>No timing warnings.</p>'}`;
+        schedule.warnings.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>' : '<p>No timing warnings.</p>'}
+      ${adjustments(schedule)}`;
     result.hidden=false;
+    if (!scroll) return;
     result.focus({preventScroll:true});
     result.scrollIntoView({block:'start'});
   }

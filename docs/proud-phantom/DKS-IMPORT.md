@@ -17,3 +17,26 @@ and WSO fields for manual entry. Use a separate flight selection for the other
 aircraft. The recorded check covers guided import into a standalone design.
 DKS package import, automatic crew mapping, every radio value, replacement
 mission export, and Windows DCS flight acceptance need their own observations.
+
+## Two-night campaign · Night 2 flight plans
+
+The two-night campaign uses a different source from the three original
+sorties above. For Field Survey & Joint Recheck, the carried-forward file
+is `02-joint-recheck.miz`, SHA-256
+`e3d07c566bf2c86192828b9f69ec0966f66ebe2b50cbd6d882140da4488fc131`.
+Keep the completed first turn and the second turn’s mission intact.
+
+On a separate draft planning package for Turn 2, DKS listed both F-4Es but
+returned empty routes while both flights inherited the empty master. Its
+design check returned success with two missing recovery warnings. In each
+flight’s own menu, use **Import MIZ**, select that same flight, review
+**Waypoints** only, and keep the local flight data via **Use custom**.
+This retains the two different ramp starts.
+
+A signed-in v2.14.0 recheck returned both routes with MEET, SHARED VIEW,
+HANDOVER and Cairo West. Both plans showed an estimated 07:41 to recovery.
+The file supplies no authored waypoint arrival times. DKS flagged the
+source speeds on three legs of each flight as below its cruise threshold.
+Check the exercise and allow for taxi before briefing those estimates.
+No live turn publication, mission replacement or simulator flight was part
+of this check.

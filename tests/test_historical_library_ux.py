@@ -28,7 +28,7 @@ def test_home_and_library_promote_the_historical_starter(site, width, tmp_path):
         assert 'Kandahar' in starter.inner_text()
         page.screenshot(path=str(tmp_path / f'historical-library-{width}.png'))
 
-        dks = 'https://www.digitalkneeboardsimulator.com/'
+        dks = 'https://www.digitalkneeboardsimulator.com/missions'
         page.context.route(dks, lambda route: route.fulfill(status=200, body='DKS planner'))
         handoff = starter.get_by_role('link', name='Download .miz & open DKS')
         with page.expect_popup() as popup, page.expect_download() as download:
