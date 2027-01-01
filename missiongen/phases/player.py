@@ -250,7 +250,11 @@ def place_player(builder: StarterBuilder, ctx: WorldContext, carrier: CarrierPla
                 # with a counterpart is built as a TWO-SHIP, and the old
                 # scripted second flight is gone.
                 _n_ship = max(2 if _wk_two_ship else 1, min(4, r.slots))
-                parking_slots = _fitting_slots(field, aircraft, _n_ship)
+                if r.squadron and r.start in ("cold", "warm"):
+                    from ..squadron import lead_stands
+                    parking_slots = lead_stands(field, aircraft, r, _n_ship, own_fields)
+                else:
+                    parking_slots = _fitting_slots(field, aircraft, _n_ship)
                 if r.separate_client_groups and parking_slots is None:
                     continue  # Reserve the whole flight before consuming the first stand.
                 player_group = m.flight_group_from_airport(
@@ -271,6 +275,9 @@ def place_player(builder: StarterBuilder, ctx: WorldContext, carrier: CarrierPla
             raise UnknownUnitError(
                 f"no friendly airbase on this preset has free parking for {aircraft.id}")
     if player_group is not None:
+        if r.squadron and len(player_group.units) != r.slots:
+            from ..recipe import RecipeError
+            raise RecipeError("Lead aircraft count could not be assigned. Check group size and available parking.")
         if r.separate_client_groups:
             from ..player_seats import ready_group_edit
             ready_group_edit(player_group, home, r)
@@ -394,6 +401,8 @@ def place_player(builder: StarterBuilder, ctx: WorldContext, carrier: CarrierPla
         liv = dressing.player_livery(
             aircraft.id, r.era, getattr(own_country, "name", None),
             getattr(r, "dress_livery_style", "squadron"))
+        if r.squadron and r.squadron["lead_livery"]:
+            liv = r.squadron["lead_livery"]
         if liv:
             for u in player_group.units:
                 u.livery_id = liv

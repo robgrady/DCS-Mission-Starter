@@ -66,7 +66,7 @@ def install_unit_dtc():
     FlyingUnit.dict = dict_with_dtc
 
 
-def tag_player_cartridge(m, name: str = _CARTRIDGE_NAME) -> int:
+def tag_player_cartridge(m, name: str = _CARTRIDGE_NAME, *, group_id=None) -> int:
     """Attach the cartridge reference to every player/client F-14B(U) unit in the
     built mission, so `m.save()` writes the unit-level DTC link that pairs with the
     injected `DTC/*.dtc` sidecar. Returns the number of units tagged."""
@@ -75,6 +75,8 @@ def tag_player_cartridge(m, name: str = _CARTRIDGE_NAME) -> int:
     for coal in m.coalition.values():
         for country in coal.countries.values():
             for pg in getattr(country, "plane_group", []):
+                if group_id is not None and pg.id != group_id:
+                    continue  # The cartridge follows the lead route and radios.
                 for u in pg.units:
                     tid = getattr(getattr(u, "unit_type", None), "id", None) \
                         or getattr(u, "type", None)

@@ -202,6 +202,8 @@ def _smea(ctx):
                    "Purpose labels are planning references; they add no targets or tasks. "
                    "ETAs are advisory estimates without wind or climb allowance. "
                    "Review terrain clearance and recovery access in DCS.")
+    elif stats.get("squadron") and stats.get("route_target") == "Rendezvous":
+        mission = "Join the group at REJOIN and return to base. Use the group timeline for individual start and rendezvous times."
     elif stats.get("route"):
         mission = (f"Conduct a routed strike: {stats['route']}. "
                    f"Your flight plan is loaded — fly the black line, hit your "
@@ -857,6 +859,9 @@ def brief_markdown(ctx, comms, nav_points, qnh_hpa):
                 continue
             L.append(("- " if not ln.startswith("  ") else "  ") + ln.strip())
         L.append("")
+    if stats.get("squadron"):
+        from .squadron_cards import lines
+        L += ["", "## Squadron Operations", "", "```text", *lines(stats["squadron"], detailed=True), "```", ""]
     if stats.get("timing"):
         # THE CLOCK ON THE CARD — the same plan the kneeboard and the in-game
         # text print, so the three cannot disagree.
@@ -960,6 +965,10 @@ def build_brief(brief_ctx, kb_ctx, pdf_path, md_path=None):
     # and named enemy fields with no actionable data; its useful half (diverts,
     # owners) now lives in page 3's ADMIN block. Three pages, no filler.
     pages = [page_mission_data(ctx, comms)]
+    if ctx["stats"].get("squadron"):
+        from .squadron_cards import draw_schedule
+        pages.append(draw_schedule(_page("Squadron Operations", "GROUP TIMELINE"), ctx["stats"]["squadron"],
+                                   INK, NAVY, DIM, GOLD, print_size=True))
     if not ctx['stats'].get('planning_starter'):
         pages.extend([
             page_theater_chart(ctx),

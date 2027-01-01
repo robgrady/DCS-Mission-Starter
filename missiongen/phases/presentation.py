@@ -170,6 +170,9 @@ def place_presentation(builder: StarterBuilder, ctx: WorldContext, targets: Scen
             brief += "\n" + airspace_brief
         if r.terrain_base:
             brief += "\n\n" + "\n".join(stats['terrain_notes'])
+        if r.squadron:
+            from ..squadron_cards import lines
+            brief += "\n\nSQUADRON OPERATIONS\n" + "\n".join(lines(stats["squadron"]))
         m.set_description_text(brief)
     elif r.terrain_base:
         m.set_description_text("\n".join(stats['terrain_notes']))

@@ -259,6 +259,11 @@ def prepare_world(builder: "StarterBuilder") -> WorldContext:
                 f"{', '.join(a.name for a in own_fields)}.")
     else:
         home = own_fields[0]
+        if r.squadron and not carrier_home:
+            from .squadron import select_home
+            home = select_home(r, own_fields)
+            if home != own_fields[0]:
+                builder.warnings.append(f"Automatic basing selected {home.name} for compatible squadron parking.")
     own_center = _centroid([a.position for a in own_fields], m.terrain)
     enemy_center = _centroid([a.position for a in enemy_fields], m.terrain)
     # Air Corridors (v2): a selected lane re-anchors the enemy focus down its

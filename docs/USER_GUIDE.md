@@ -3,7 +3,8 @@
 ## Start here
 
 - **Flying with a group?** [Pick a Proud Phantom sortie](#fly-a-proud-phantom-group-mission).
-- **Planning a group flight?** [Compare flights on the mission map](#compare-flights-on-the-mission-map).
+- **Flying different aircraft together?** [Set up Squadron Operations](#set-up-squadron-operations).
+- **Checking flight routes?** [Compare flights on the mission map](#compare-flights-on-the-mission-map).
 - **Changing weapons?** [Choose stores by station](#choose-stores-by-station).
 - **Planning a ramp?** [Choose individual parking stands](#plan-an-airfield).
 - **Want to add scenery?** [Enhance an existing mission](#enhance-an-existing-mission).
@@ -176,7 +177,8 @@ campaign setups available in Sortie Starter.
 
 Open **Builder**, choose the theater, era, side and aircraft, then
 generate from **Review**. Set support, opposition and airfield details
-before you review the setup.
+before you review the setup. For two to six flights in one download,
+[set up Squadron Operations](#set-up-squadron-operations).
 
 ![Builder Review. Check Mission readiness and the setup summary before selecting Generate .miz.](img/review.png)
 
@@ -395,7 +397,8 @@ This does not delete your Discord account or data in another Authentic app.
    not offer you a Hornet, and a modern starter will not offer a Spitfire.
 2. Pick **who's flying** (just you, or a 2-4 ship), your side, home airfield,
    and aircraft. Choose **Veteran AI wingmen** to replace some human seats
-   with AI pilots in your flight.
+   with AI pilots in your flight. To add another group, open
+   [Squadron Operations](#set-up-squadron-operations).
 3. Toggle **building blocks** (everything is optional — defaults are sensible).
 4. **Generate** — your Mission Kit appears and the `.miz` downloads. Drop it in
    `Saved Games/DCS/Missions/` and fly, or open it in the Mission Editor.
@@ -408,8 +411,9 @@ type) to decide what to build next — never who generated them.*
 ### Flying with veteran AI wingmen
 
 In **Builder → Flight → Who's flying**, choose **4-ship** and set **Veteran AI
-wingmen** to **3** for your aircraft plus three AI wingmen. This creates a
-single-player mission: put the `.miz` in `Saved Games/DCS/Missions/` and fly.
+wingmen** to **3** for your aircraft plus three AI wingmen. With just this flight,
+put the single-player `.miz` in `Saved Games/DCS/Missions/` and fly. Squadron
+Operations makes every human aircraft a multiplayer **Client**.
 The wingmen use DCS **High** skill, the level labelled veteran here, and belong
 to your own flight. Use the wingman radio menu to command them.
 
@@ -425,6 +429,77 @@ follow native DCS behavior; this option does not script attack geometry or
 formation procedures. Fixed crew-ops flights and authored Case III recovery
 rides do not offer this option. Existing training rides retain their authored
 wingmen when no custom AI count is selected.
+
+### Set up Squadron Operations
+
+In **Builder → Flight**, set up your lead flight first. Choose **Add a flight**
+or **Squadron Operations** to add up to five independent groups to the same
+mission. Use a regular sortie. Fixed training exercises control their own
+routes and seats.
+
+1. Select the new flight in the roster. The editor starts with a two-aircraft
+   escort. Choose its **Role**, **Aircraft**, unique **Callsign** and **Radio**
+   frequency in MHz.
+2. Set **Aircraft count** to 1–4. Set **Human aircraft** to the number of
+   pilots who will join. AI flies the rest. For a pilot and WSO sharing one
+   jet, count one human aircraft. Check rear-seat access in the DCS module.
+3. Choose a **Loadout**, friendly **Airfield** and **Start**. For ramp starts,
+   leave **Parking** on **Automatic** or choose a distinct stand per aircraft.
+   The editor suggests another field when there are no compatible stands.
+   Change the lead airfield in Builder. Available liveries depend on the model and era.
+4. Under **Navigation**, choose **Follow lead route**, **Local circuit** or
+   **Own waypoints**. Select **Recovery** separately. Following the lead copies
+   navigation points. If the lead has no route or target, the Builder adds
+   a rendezvous and recovery.
+5. Use **+ Add flight** or **Duplicate** for another group. Check its callsign,
+   frequency, parking and timing. **Tanker** and **AWACS** each add one
+   airborne AI aircraft where available. Check for existing support first.
+
+**Host through Multiplayer → New Server**, even if you are the only human.
+Every human aircraft gets a Client slot. Brief each pilot on their callsign,
+radio and start cue. **Keep lead only** removes the extra groups and their
+shared schedule.
+
+### Coordinate a shared time on target
+
+Set **Start · local** to choose the exact mission clock. **Auto start** uses
+the Builder time of day. Set **Session (min)** to the time available. Choose
+**No TOT** to clear an arrival time. The F-14B(U) cartridge follows the
+lead flight only. Add specific AI bombing actions in the Mission Editor.
+
+Leave **Shared TOT · local** blank to stagger launches by **Start delay** in
+seconds from mission start. To coordinate arrivals, set a local time on target
+(TOT) and choose **Target WP** for each participating flight. WP 1 is the first
+point after departure. Pick an in-flight point before landing. Check that
+each route reaches the intended location.
+
+**Example for a 12:30 local rendezvous at WP 1**
+
+| Flight | TOT offset in seconds | Planned arrival |
+| --- | --- | --- |
+| Ford | -120 | 12:28:00 |
+| Dodge (lead) | 0 | 12:30:00 |
+| Colt | +90 | 12:31:30 |
+
+The Builder works back from each arrival, allowing for ground time and treating
+the delay as the earliest permitted start. Local circuits and support flights
+use delay only. To retime the lead, choose the takeoff anchor and turn off
+the timing coach and AI timing package.
+
+1. Choose **Check timing**. If a flight cannot arrive in time, move the TOT
+   later, adjust its offset or shorten its minimum delay.
+2. Check departures, support coverage and recovery against **Session** (120
+   minutes by default). Enter **Endurance** in minutes for a warning if the
+   plan exceeds your estimate. Allow fuel for a diversion and reserve.
+3. Select **Apply flights → Map & timeline → Group timeline**. Expand each
+   flight to compare waypoint clocks and cumulative time since takeoff.
+   **+1** means the following day. An open orbit has no planned end time.
+4. Use **Edit squadron** to revise the plan. Check [flight routes on the
+   map](#compare-flights-on-the-mission-map), then generate the mission
+   from **Review**.
+
+Client times are planning cues. Pilots control their actual departures and
+arrivals. Check terrain, fuel, runway use and separation in DCS.
 
 ## Fix common problems
 
@@ -956,7 +1031,8 @@ fits for an aircraft, era and optional date. The **liveries** catalog lists only
 source-backed IDs for the exact model. Coverage is partial: an empty list means
 the inventory has no verified choices, not that DCS has no skins for that jet.
 Neither catalog certifies a user's installed content or an exact historical unit
-assignment. Livery selection remains in the Mission Editor.
+assignment. Squadron Operations offers listed liveries by flight. Use the
+Mission Editor for other installed skins.
 
 Published packs remain authored downloads: the assistant retrieves their
 pack link rather than rebuilding a `pack_` template. Missions are not saved
@@ -965,9 +1041,9 @@ what survived. This connection does not place files in its ATO.
 
 Exact radio **frequencies** are already supported through `comms`, and the
 applicable plan is programmed into both F-14 UHF radios. Channel numbers follow
-the fixed ladder; custom channel assignments are not recipe controls yet. An
-independent second human flight, country/flight naming and
-custom enemy groups/triggers/F10 menus remain outside the published recipe.
+the fixed ladder. The `squadron` recipe setting adds independent flights
+and a shared schedule. Custom channel numbers, arbitrary country and group
+names, custom enemies, triggers and F10 menus remain outside the recipe.
 `player_fit`/`player_load` still select presets when no exact fit is supplied.
 Check the agent guide's
 capability table rather than assume unsupported fields will be accepted.

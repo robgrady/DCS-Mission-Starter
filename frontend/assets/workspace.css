@@ -59,3 +59,48 @@
 #ws-compare button {flex:1}
 #ws-detail th {font-size:12px}
 #workspace .ws-label {position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+
+/* Same time scale for every scheduled flight. */
+#ws-plan {overflow:auto;overscroll-behavior:contain;flex:1;padding:20px max(15px,calc((100% - 1070px)/2)) 35px;overflow-wrap:anywhere}
+#ws-plan h2 {font:700 30px/1.1 var(--font-display);margin:0}
+#ws-plan p {margin:.5em 0 1em;color:var(--dim)}
+.gt-flight,.gt-notes {border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+.gt-head,.gt-legend,.gt-axis,.gt-times,.gt-legend>span {display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}
+.gt-head span,.gt-legend {color:var(--dim)}
+.gt-head span:last-child {margin-left:auto;font:500 14px var(--font-mono)}
+.gt-axis,.gt-times {justify-content:space-between}
+.gt-axis {margin:16px 18px 4px;font:500 13px var(--font-mono);color:var(--dim)}
+.gt-legend>span {gap:6px;font-size:14px}
+.gt-legend i {width:24px;height:10px;border-radius:2px}
+.gt-track {position:relative;height:12px;margin:16px 0;background:var(--panel2);border-radius:3px}
+.gt-track i {position:absolute;top:0;bottom:0;border-radius:2px}
+.gt-taxi {background:var(--dim)}
+.gt-leg,.gt-gate {background:var(--accent-solid)}
+.gt-orbit {background:repeating-linear-gradient(120deg,var(--accent-small) 0 3px,transparent 3px 6px)}
+.gt-track .gt-tot,.gt-track .gt-limit {border-left:1px dashed var(--text);top:-6px;bottom:-6px}
+.gt-track .gt-limit {border-color:var(--strike)}
+.gt-track .gt-gate,.gt-legend .gt-gate {width:13px;height:13px;box-sizing:border-box;border:2px solid var(--text);transform:rotate(45deg);border-radius:2px}
+.gt-track .gt-gate {margin-left:-6px}
+.gt-times {justify-content:start;gap:5%;font:500 16px var(--font-mono)}
+.gt-times small {display:block;color:var(--dim);font:600 14px var(--font-body)}
+#ws-plan details {margin:10px 0 0}
+#ws-plan summary {color:var(--accent-small);font-weight:600;cursor:pointer}
+#ws-plan table {width:100%;border-collapse:collapse;font:500 14px var(--font-mono);margin-top:8px}
+#ws-plan :is(td,th) {text-align:right;padding:6px;border-bottom:1px solid var(--line)}
+#ws-plan th {font:600 15px var(--font-body)}
+#ws-plan th:first-child {text-align:left}
+.gt-fix {color:var(--accent-small);background:var(--panel2)}
+.gt-notes {margin-top:16px;background:var(--panel2)}
+.gt-notes h3,.gt-notes ul {margin:4px 0}
+@media(max-width:650px) {
+ #workspace .ws-top:has(#ws-group:not([hidden]))>div {flex-basis:100%}
+ #ws-plan {padding:12px 9px 22px}
+ .gt-flight {padding:10px}
+ .gt-head {gap:6px 9px;font-size:14px}
+ .gt-head span:last-child {margin-left:0;font-size:12px}
+ .gt-times {display:grid;grid-template-columns:repeat(2,1fr);gap:6px 10px;font-size:14px}
+ .gt-axis {margin-inline:10px;font-size:11px}
+ .gt-axis span:nth-child(even) {display:none}
+ #ws-plan :is(th,td) {padding:6px 2px;font-size:12px}
+ #ws-plan td {white-space:nowrap}
+}

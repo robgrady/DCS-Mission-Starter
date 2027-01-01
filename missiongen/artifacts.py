@@ -19,7 +19,8 @@ def generate(recipe: Recipe, out_path: str, brief_dir: str = None) -> dict:
     _dtc_on = recipe.bb_dtc if recipe.bb_dtc is not None else _dtc0.is_bu(recipe.aircraft)
     if _dtc_on:
         try:
-            b.stats["dtc_units_tagged"] = _dtc0.tag_player_cartridge(m)
+            lead_id = b.stats["squadron"]["flights"][0]["id"] if recipe.squadron else None
+            b.stats["dtc_units_tagged"] = _dtc0.tag_player_cartridge(m, group_id=lead_id)
         except Exception as e:
             b.warnings.append(f"DTC unit tag failed: {e}")
     m.save(out_path)
@@ -102,7 +103,7 @@ def _normalize_zip_times(path):
     a failure leaves a valid (merely time-stamped) mission."""
     import zipfile as _zf
     try:
-        tmp = path + ".ztmp"
+        tmp = str(path) + ".ztmp"
         with _zf.ZipFile(path, "r") as src, \
              _zf.ZipFile(tmp, "w", _zf.ZIP_DEFLATED) as out:
             for i in src.infolist():

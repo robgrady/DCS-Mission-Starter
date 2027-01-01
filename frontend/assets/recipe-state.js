@@ -120,6 +120,10 @@ function recipe(){
   }
   r.corridors = (S.corridors||[]).slice();
   r.comms = commOverrides();
+  if (r.squadron){
+    r.player_slot = 'client';
+    delete r.separate_client_groups;
+  }
   if(r.separate_client_groups){
     if(r.slots === 1) delete r.player_slot;
     const rampCopy = r.player_slot === 'client' && ['cold','warm'].includes(r.start)

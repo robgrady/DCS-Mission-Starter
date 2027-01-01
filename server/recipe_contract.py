@@ -78,6 +78,7 @@ def recipe_json_schema() -> dict:
             'center':position_json_schema(), 'zoom':{'type':'number','minimum':1000,'maximum':5000000},
             'visibility':{'type':'string','enum':list(VIEWS)}}}, {'type':'null'}],
         'default':None, 'description':'Initial saved map framing and forced F10 unit visibility; independent of map_layers graphics. zoom uses native DCS map units.'}
+    schema['properties']['squadron'] = _squadron_schema(schema['properties']['waypoints'])
     schema['x-engine-version'] = __version__
     schema['x-share-schema'] = SHARE_SCHEMA
     return schema
@@ -92,3 +93,33 @@ def position_json_schema():
          'required': ['lat', 'lon'], 'additionalProperties': False},
         {'type': 'object', 'properties': {'x': {'type': 'number'}, 'y': {'type': 'number'}},
          'required': ['x', 'y'], 'additionalProperties': False}]}
+
+
+def _squadron_schema(waypoints):
+    from missiongen.squadron import ROLES, callsign
+    def integer(lo, hi):
+        return {'type':'integer', 'minimum':lo, 'maximum':hi}
+    def nullable(item):
+        return {'anyOf':[item, {'type':'null'}]}
+    text = {'type':'string', 'minLength':1, 'maxLength':120}
+    matching = dict(delay=integer(0,43200), target=nullable(integer(1,64)), endurance=nullable(integer(1,1440)),
+                    parking={'type':'array', 'maxItems':4, 'uniqueItems':True, 'items':integer(0, 2147483647)},
+                    livery=nullable({'type':'string'}))
+    flight = dict(type='object', additionalProperties=False, required=['callsign','aircraft'],
+                  properties=dict(**matching, callsign={'type':'string','enum':callsign.pool()}, aircraft=text,
+                     role={'type':'string','enum':list(ROLES)}, slots=integer(1,4), clients=integer(0,4),
+                     home_airbase=nullable(text), start={'type':'string','enum':['air','warm','cold']},
+                     frequency={'type':'number','description':'MHz, on the 25 kHz grid'},
+                     route={'type':'string','enum':['lead','local','custom']},
+                     loadout={'type':'string','enum':['light','standard','heavy','clean']},
+                     route_recovery=nullable(text), waypoints={'anyOf':waypoints['anyOf']},
+                     offset=integer(-3600,3600), start_position=nullable(position_json_schema()),
+                     start_altitude={'type':'number','minimum':1,'maximum':25000},
+                     start_speed={'type':'number','minimum':1,'maximum':1000}))
+    fields = {'lead_'+k:v for k,v in matching.items()}
+    fields.update(session_minutes=integer(15,720),
+                  tot=nullable({'type':'string','pattern':r'^([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$'}),
+                  flights=dict(type='array', minItems=1, maxItems=5, items=flight))
+    return dict(**nullable(dict(type='object', required=['flights'], additionalProperties=False, properties=fields)),
+                default=None, description='Multiplayer. Root settings describe the lead. Delay and offset in seconds, '
+                'endurance in minutes, local TOT, target is native WP number after start. See the integration guide.')

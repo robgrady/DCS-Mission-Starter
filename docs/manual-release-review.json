@@ -1,15 +1,17 @@
 {
-  "version": "2.12.0",
+  "version": "2.13.0",
   "documentation_required": true,
-  "reason": "Document reference layers, mission previews, timing estimates, flight comparison and station editing.",
+  "reason": "Explain how to add independent flights, assign multiplayer aircraft, coordinate waypoint arrivals and check the group timeline.",
   "sections_reviewed": [
     "Start here",
-    "Authoring your flight plan (v1.123.0)",
+    "Build a custom mission",
+    "Configure a Builder sortie",
+    "Flying with veteran AI wingmen",
+    "Set up Squadron Operations",
+    "Coordinate a shared time on target",
     "Compare flights on the mission map",
-    "Choose stores by station",
-    "Plan an airfield",
-    "Enhance an existing mission"
+    "Missions through an AI assistant (MCP)"
   ],
-  "source_sha256": "019564a88814d9785a5b334e02c8b0170471e75800aae6212f4a40d82cb36684",
-  "previous_source_sha256": "23fc0f248b46d935b4c4e353770d0d00956ce72ba8143b48af03b5cd643ca529"
+  "source_sha256": "306f4c409c332aad679fc5221b0043316a9e32a57be1529e204b39899cf6a134",
+  "previous_source_sha256": "019564a88814d9785a5b334e02c8b0170471e75800aae6212f4a40d82cb36684"
 }

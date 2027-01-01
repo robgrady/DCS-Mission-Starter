@@ -128,6 +128,8 @@ def discovery_recipe_schema():
     # Nested routes are published in full by get_recipe_schema. Keeping their
     # item schema open here bounds discovery for hosts with small tool budgets;
     # RecipeInput and Recipe retain the strict canonical/runtime validation.
+    schema['properties']['squadron'] = {'type': 'object',
+        'description': 'Client flights and common TOT. See get_recipe_schema.'}
     schema['properties']['map_view'] = {'type': 'object',
         'description': 'Center (lat/lon or x/y), zoom, visibility. See get_recipe_schema.'}
     schema['properties']['waypoints'] = {'type': 'array', 'maxItems': 32,

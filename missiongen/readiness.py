@@ -5,6 +5,11 @@ from .resolver import load_json
 from .dressing import _measured_slot_heading
 
 
+def _roster(clients, total, flights):
+    return dict(human_aircraft=clients, ai_aircraft=total-clients, groups=flights,
+                text=f'{flights} flights · {clients} multiplayer Client aircraft + {total-clients} AI aircraft. Host in Multiplayer.')
+
+
 def selection_report(recipe, builder=None, context=None):
     recipe.validate()
     builder = builder or StarterBuilder(recipe)
@@ -71,6 +76,15 @@ def selection_report(recipe, builder=None, context=None):
     elif recipe.separate_client_groups:
         from .player_seats import flight_summary
         flight['text'] = flight_summary(recipe)
+    if recipe.squadron:
+        flights = recipe.squadron['flights']
+        for f in flights:
+            key = f['aircraft']
+            if f['clients'] and not any(item['key'] == key for item in requirements):
+                requirements.append(dict(kind='aircraft', key=key, label=builder._resolve_aircraft(key).id,
+                                         free=key in ('TF_51D', 'Su_25T')))
+        flight = _roster(human+sum(f['clients'] for f in flights),
+                         recipe.slots+sum(f['slots'] for f in flights), 1+len(flights))
     return {'schema_version':1, 'app_version':__version__, 'stage':'selection',
             'requirements':requirements, 'flight':flight, 'parking':parking,
             'crew': 'Aircraft counts exclude cockpit crew positions. Consult the authored briefing and module for crew-seat and multiplayer join settings.',
@@ -96,7 +110,10 @@ def generated_report(recipe, builder):
                         'text':f'{humans} human aircraft + {ai} AI aircraft in the player flight. ' + ('Single-player.' if humans==1 else 'Multiplayer clients.')}
     if recipe.separate_client_groups:
         report['flight']['text'] = f'{humans} multiplayer client aircraft in separate groups. The lead group has {ai} AI aircraft.'
-    report['stage'] = 'generated'
+    if recipe.squadron:
+        roster = builder.stats['squadron']['flights']
+        report['flight'] = _roster(humans, sum(f['slots'] for f in roster), len(roster))
+    report['stage'] = "generated"
     report['validation']['generated_file'] = 'generated'
     report['equipment'] = builder.stats.get('player_loadout') or 'Consult the authored mission briefing for stores.'
     report['warnings'] = list(builder.warnings)

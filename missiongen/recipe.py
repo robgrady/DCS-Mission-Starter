@@ -164,6 +164,7 @@ class Recipe:
     dress_gse: bool = True             # ground support equipment by occupied stands
     dress_infra: bool = True           # fuel farm / tents / barracks cluster
     dress_overrides: dict = field(default_factory=dict)
+    squadron: Optional[dict] = None  # additional multiplayer groups and common clock
     visual_airfield: Optional[dict] = None
                                        # per-base fill overrides {airbase: 0-100}.
                                        # 0 = leave empty; an entry on a CIVILIAN
@@ -553,6 +554,9 @@ class Recipe:
             if v["errors"]:
                 raise RecipeError("comms: " + " ".join(e["msg"] for e in v["errors"]))
             self.comms = v["clean"] or None
+        if self.squadron is not None:
+            from .squadron import validate as validate_squadron
+            validate_squadron(self)
         from .precision import validate_precision
         validate_precision(self)
         from .authoring import validate_authoring

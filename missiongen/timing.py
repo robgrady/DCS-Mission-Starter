@@ -278,8 +278,10 @@ def brief_lines(tl: dict, home_name: str = "HOME") -> list[str]:
     a = tl["anchor"]
     L = ["TIMING"]
     if a == "takeoff":
+        elapsed = (f"{tl['ground_s'] // 60} min" if tl['takeoff_s'] == tl['ground_s']
+                   else mmss(tl['takeoff_s']))
         L.append(f"  Anchor: TAKEOFF. Wheels up {tl['takeoff_clock'] or mmss(tl['takeoff_s'])} "
-                 f"({tl['ground_s'] // 60} min after the mission clock starts, "
+                 f"({elapsed} after the mission clock starts, "
                  f"{'cold' if tl['ground_s'] >= 480 else 'quick'} start). Every ETA counts from there.")
     else:
         L.append(f"  Anchor: {a.upper()} {tl['anchor_clock']} at {tl['anchor_wp']}, "

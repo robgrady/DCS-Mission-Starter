@@ -1,5 +1,13 @@
 # Changelog — DCS Sortie Starter
 
+## [2.13.0] — Squadron Operations
+
+- Set up a lead and up to five additional Client or AI flights in Builder. Select crew, aircraft, task, start, airfield, parking, loadout, radio, available livery and independent routes. Add airborne tanker and AWACS groups.
+- Set local session start and duration, shared time on target, individual gates, offsets, minimum delays and endurance. Check impossible arrivals, separation and recovery before export.
+- Compare group times in Mission workspace, expand leg and cumulative times, and focus a flight on the map. Save the roster in recipes and share links.
+- Include the group plan in the mission description, briefing, kneeboard and navigation manifest. Limit the F-14B(U) cartridge to the lead and keep deterministic mission timestamps with path-like filenames.
+- Update the browser and offline guides and publish the canonical squadron schema. Client times are planning cues. Multiplayer and AI behavior still require DCS acceptance.
+
 ## [2.12.0] — Mission workspace and visual charts
 
 - Preview a Builder mission or inspect an uploaded original. Compare flights, waypoint times, threats, objectives, drawings and sourced historical references.

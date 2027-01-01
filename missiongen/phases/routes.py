@@ -171,13 +171,20 @@ def place_routes(builder: StarterBuilder, ctx: WorldContext, gfx: dict, player: 
         return RoutePlacement(_wk_ride, _wk_rows, _cq_rows, route_rows)
     wants_route = (not _wk_ride) and (bool(getattr(r, "bb_route", False)) or (
         r.template and _scenario_templates().get(r.template, {}).get("route") == "strike"))
-    if player_group is not None and wants_route and gfx["targets"]:
+    rendezvous = bool(r.squadron and wants_route and not gfx["targets"])
+    if player_group is not None and wants_route and (gfx["targets"] or rendezvous):
         from .. import routing
         from types import SimpleNamespace
         carrier_home = self._csg.units[0] if ctx.carrier_home and self._csg else None
         route_home = (SimpleNamespace(position=carrier_home.position, name="CARRIER")
                       if carrier_home is not None else home)
-        tgt_pos, tgt_label = gfx["targets"][0]
+        if rendezvous:
+            origin = player_group.points[-1].position
+            tgt_pos = routing._offset(origin, 40000, ctx.threat_bearing)
+            tgt_label = "Rendezvous"
+            route_home = SimpleNamespace(position=origin, name="START")
+        else:
+            tgt_pos, tgt_label = gfx["targets"][0]
         # Where the map has published corridors (corridors.py: Nevada,
         # Syria) the plan is threaded through them - departure, corridor,
         # entry gate as WP1, IP, TARGET, exit gate, recovery. Everywhere
@@ -186,10 +193,14 @@ def place_routes(builder: StarterBuilder, ctx: WorldContext, gfx: dict, player: 
         from .. import corridors as _nttr
         self._nttr = _nttr.plan_route(home.position, tgt_pos, r.era,
                                       self.rng, m.terrain, r.map,
-                                      home_name=home.name) if r.published_corridors and carrier_home is None else None
+                                      home_name=home.name) if r.published_corridors and carrier_home is None and not rendezvous else None
         legs = (self._nttr["legs"] if self._nttr else
                 routing.route_for(route_home.position, tgt_pos, r.era, self.rng,
                                   m.terrain))
+        if rendezvous:
+            altitude, _, _, speed = routing.ERA_PROFILE.get(r.era, routing.DEFAULT_PROFILE)
+            legs = [dict(name="REJOIN", point=tgt_pos, alt=altitude, speed=speed)]
+            self.warnings.append("Squadron Operations added a rendezvous and planned recovery. Review the route and terrain clearance.")
         if legs:
             landed = routing.apply(legs=legs, player_group=player_group,
                                    home_airport=home if carrier_home is None else None,

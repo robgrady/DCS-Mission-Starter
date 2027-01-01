@@ -176,6 +176,9 @@
     if(o.layerKey==='flights'){
       const t=mission.timeline.find(t=>t.id===o.id);
       const last=o.points.at(-1);
+      const flight=mission.squadron?.flights.find(f=>f.id===o.id);
+      if(flight) return [flight.slots+' × '+human(o.type),flight.clients+' Client',flight.role,
+        formatTime(flight.start)+' – '+(flight.on_station!=null?'on station '+formatTime(flight.on_station):formatTime(flight.end))].join(' · ');
       const times=t?.start==null?'Unscheduled':formatTime(t.start)+(last?.index>1&&timeLabel(last,'clock')!=='—'?' – '+timeLabel(last,'clock'):'');
       return (o.player?'Pilot · ':'')+o.count+' × '+human(o.type)+' · '+o.side+' · '+o.role+' · '+times;
     }
@@ -286,14 +289,106 @@
       const notes=make(el('notes'),'details');make(notes,'summary',mission.warnings.length+' planning notes');
       for(const warning of mission.warnings)make(notes,'div',warning);
     }
+    el('group').hidden=!mission.squadron;
     el('status').hidden=true;el('switch').hidden=false;el('body').hidden=false;
     el('actions').hidden=uploaded;toggleMobile(false);ruler(false);
     renderList();details();overview();
     const first=objects.find(o=>o.player)||objects[0];
     if(first)choose(first);
   }
+  function showPlan(show){
+    const board=el('plan');
+    board.hidden=!show;el('body').hidden=el('switch').hidden=show;
+    el('group').setAttribute('aria-expanded',String(show));
+    el('group').textContent=show?'Mission map':'Group timeline';
+    if(!show || board.childElementCount)return;
+    const plan=mission.squadron, flights=plan.flights;
+    const {start,session_end:end,tot}=plan;
+    const limit=Math.max(end,...flights.map(f=>f.end??f.on_station??f.takeoff));
+    const percent=t=>(t-start)/(limit-start)*100;
+    const clients=flights.reduce((n,f)=>n+f.clients,0);
+    const count=flights.reduce((n,f)=>n+f.slots,0);
+    make(board,'h2','Group timeline');
+    make(board,'p',flights.length+' flights · '+clients+' Client aircraft · '+(count-clients)+
+      ' AI · '+formatTime(start)+' – '+formatTime(end)+' local'+(tot!=null?' · Common TOT '+formatTime(tot):''));
+    const legend=make(board,'div');legend.className='gt-legend';
+    for(const [key,label] of [['taxi','Ground'],['leg','Airborne'],['gate','Gate / station'],['orbit','Open orbit']]){
+      const l=make(legend,'span');make(l,'i').className='gt-'+key;make(l,'span',label);
+    }
+    const axis=make(board,'div');axis.className='gt-axis';
+    for(let i=0;i<=4;i++)make(axis,'span',formatTime(start+(limit-start)*i/4).slice(0,8));
+    for(const [index,f] of flights.entries()){
+      const card=make(board,'article');card.className='gt-flight';
+      const head=make(card,'div');head.className='gt-head';
+      const btn=make(head,'button',f.name);btn.title='Show '+f.name+' on the map';
+      btn.setAttribute('aria-label',btn.title);
+      btn.onclick=()=>{
+        showPlan(false);
+        const obj=objects.find(o=>o.layerKey==='flights' && o.id===f.id);
+        choose(obj,true);el('group').focus();
+      };
+      const role=index?f.role:'Lead';
+      make(head,'b',role.toUpperCase()+' · '+f.slots+' × '+(f.designation||human(f.aircraft)));
+      make(head,'span',f.clients+' Client'+(f.clients===1?'':'s')+' / '+(f.slots-f.clients)+' AI');
+      make(head,'span',f.frequency.toFixed(3)+' MHz'+(f.radio_call?' · '+f.radio_call:''));
+      const track=make(card,'div');track.className='gt-track';track.setAttribute('aria-hidden','true');
+      const mark=(key,t,until)=>{
+        if(t==null)return;
+        const node=make(track,'i');node.className='gt-'+key;
+        node.style.left=percent(t)+'%';
+        if(until!=null)node.style.width=Math.max(.25,percent(until)-percent(t))+'%';
+      };
+      if(f.takeoff>f.start)mark('taxi',f.start,f.takeoff);
+      if(f.end!=null||f.on_station!=null)mark('leg',f.takeoff,f.end??f.on_station);
+      if(f.on_station!=null)mark('orbit',f.on_station,limit);
+      if(end<limit)mark('limit',end);
+      if(tot!=null && tot<=limit)mark('tot',tot);
+      mark('gate',f.target??f.on_station);
+      const info=make(card,'div');info.className='gt-times';
+      for(const [label,t] of [['Start',f.start],['Airborne',f.takeoff],
+            [f.on_station!=null?'On station':f.target_index?'WP'+f.target_index+' gate':'Gate',f.target??f.on_station],
+            [f.recovery!=null?'Recover':'Last fix',f.end]]){
+        if(t==null)continue;
+        const cell=make(info,'div');
+        make(cell,'small',label);make(cell,'b',formatTime(t));
+      }
+      const more=make(card,'details');
+      make(more,'summary','Waypoint times · '+(f.start_type==='air'?'Air start':f.base+' / '+f.start_type)+
+        (f.parking?.length?' · Stand IDs '+f.parking.join(', '):''));
+      if(f.livery)make(more,'p','Livery · '+f.livery);
+      const table=make(more,'table'),h=make(make(table,'thead'),'tr'),body=make(table,'tbody');
+      for(const col of ['Fix','Leg','Cumulative','Local'])make(h,'th',col).scope='col';
+      for(const p of f.points){
+        const row=make(body,'tr');
+        if(p.index===f.target_index)row.className='gt-fix';
+        make(row,'th',p.name).scope='row';
+        for(const val of [p.leg_s,p.cum_s])make(row,'td',p.index?formatTime(val,true):'—');
+        make(row,'td',formatTime(p.clock));
+      }
+      make(more,'p','Cumulative time from takeoff · '+(f.endurance?f.endurance+' min planned endurance':'Endurance unspecified'));
+    }
+    const stock=mission.timeline.filter(t=>!flights.some(f=>f.id===t.id) &&
+      t.side===mission.flights.find(o=>o.id===flights[0].id)?.side && /refuel|awacs|tanker|escort|cap/i.test(t.role));
+    if(stock.length){
+      const extra=make(board,'details');
+      make(extra,'summary','Other friendly flights · '+stock.length);
+      for(const t of stock) make(extra,'p',[t.name,t.role,'Start '+formatTime(t.start)].join(' · '));
+    }
+    if(plan.warnings.length){
+      const alerts=make(board,'section');alerts.className='gt-notes';
+      make(alerts,'h3','Check before flight');
+      const ul=make(alerts,'ul');
+      for(const note of plan.warnings)make(ul,'li',note);
+    }
+    make(board,'p','All times are planned. Client crews fly the schedule. +1 marks the next day. Check spacing and fuel before launch.');
+    const edit=make(board,'button','Edit flights');
+    edit.onclick=()=>{dialog.close();window.squadronEditor.open();};
+  }
+  el('group').onclick=()=>showPlan(el('plan').hidden);
   async function open(file){
     const request=pending=new AbortController();
+    showPlan(false);
+    el('group').hidden=true;
     mission=null;view=null;el('body').hidden=el('switch').hidden=true;
     el('status').hidden=false;el('status').textContent=file?'Reading your original mission…':'Building the preview from your current settings…';
     el('title').textContent='Mission map';dialog.showModal();
@@ -312,11 +407,22 @@
   }
   el('close').onclick=()=>dialog.close();
   dialog.onclose=()=>{
+    el('plan').replaceChildren();
     pending?.abort();pending=null;mission=null;objects=[];active=null;view=null;
     for(const n of [chart,list,el('summary'),el('notes'),el('detail'),el('layers')])n.replaceChildren();
   };
   el('switch').onclick=()=>toggleMobile(!el('body').classList.contains('show-list'));
-  el('open').onclick=el('review').onclick=()=>open();
+  window.previewSquadron = async input => {
+    const response = await fetch('/api/workspace-preview', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({recipe:{...input, player_slot:'client', separate_client_groups:false}})
+    });
+    const data = await response.json();
+    if (!response.ok || !data.squadron) throw new Error(typeof data.detail==='string'?data.detail:'Review your flight settings.');
+    return data.squadron;
+  };
+  window.openSquadronWorkspace = () => open();
+  el('open').onclick=el('review').onclick=window.openSquadronWorkspace;
   el('upload').onclick=()=>open(document.getElementById('layer-file').files[0]);
   el('flight').onclick=()=>{dialog.close();showScreen('flight');};
   el('route').onclick=()=>{dialog.close();showScreen('world');document.getElementById('route_mode').focus();};

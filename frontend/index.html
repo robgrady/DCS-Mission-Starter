@@ -796,6 +796,7 @@
 <link rel="stylesheet" href="/assets/mission-layers.css?v={{APP_VERSION}}">
 <link rel="stylesheet" href="/assets/route-chart.css?v={{APP_VERSION}}">
 <link rel="stylesheet" href="/assets/station-editor.css?v={{APP_VERSION}}">
+<link rel="stylesheet" href="/assets/squadron.css?v={{APP_VERSION}}">
 <link rel="stylesheet" href="/assets/workspace.css?v={{APP_VERSION}}">
 <link rel="stylesheet" href="/assets/visual-airfields.css?v={{APP_VERSION}}">
 </head>
@@ -1163,6 +1164,7 @@
   <div class="step" id="sec_basing"><h2><span class="n">3</span>Coalition &amp; basing<span class="hdrval" id="hv_basing"></span><span class="chev">▾</span></h2>
     <div class="subcat" style="margin-top:0">Who's flying</div>
     <div class="cards" id="flightmode"></div>
+    <div id="squadron-tools"></div>
     <p id="training_world" class="dnote" hidden>Falklands Peacetime Training by Dark_S3ntry · Blue air start at 14:50 local, 11 October 2026. The template sets the airfield, weather and services. Choose your aircraft and crew below. Change the base template on Mission to unlock the environment.</p>
     <p class="dnote" id="library-copy-layout" role="status" hidden></p>
     <input type="hidden" id="slots" value="1">
@@ -1583,6 +1585,7 @@
 <script src="/assets/terrain-bases.js"></script>
 <script src="/assets/deck-preview.js?v={{APP_VERSION}}"></script>
 <script src="/assets/station-editor.js?v={{APP_VERSION}}"></script>
+<script src="/assets/squadron.js?v={{APP_VERSION}}"></script>
 <script src="/assets/app.js"></script>
 <dialog id="layers" aria-labelledby="layers-title">
   <div class="layer-top"><h2 id="layers-title">Enhance a mission</h2><button type="button" id="layer-close" aria-label="Close mission upload">✕</button></div>
@@ -1622,10 +1625,12 @@
 </dialog>
 <dialog id="workspace" aria-labelledby="ws-title">
   <div class="ws-top"><div><small>MISSION WORKSPACE</small><h2 id="ws-title">Mission map</h2></div>
+    <button type="button" id="ws-group" aria-controls="ws-plan" aria-expanded="false" hidden>Group timeline</button>
     <button type="button" id="ws-switch" hidden>Show list</button>
     <button type="button" id="ws-close" aria-label="Close mission workspace">Close</button>
   </div>
   <p id="ws-status" role="status"></p>
+  <section id="ws-plan" aria-label="Squadron timeline" hidden></section>
   <div id="ws-body" hidden>
     <div class="ws-map">
       <div class="ws-bar">

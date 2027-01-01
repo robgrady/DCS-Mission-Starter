@@ -1,6 +1,6 @@
 # Sortie Starter MCP
 
-Guide release **v2.12.0** · reviewed **2026-12-31**. Check the live server
+Guide release **v2.13.0** · reviewed **2027-01-01**. Check the live server
 version and canonical schema before authoring. Offline
 knowledge packs retain their own snapshot versions and cannot update themselves.
 
@@ -44,6 +44,59 @@ Transport: **Streamable HTTP**, stateless with JSON responses. Starting with
 an HTTP redirect. Hosts may normalize the saved URL by dropping its slash. Uses official Python MCP SDK 2.3.0. Both current
 protocol and legacy initialization clients are tested. Public abilities match
 the anonymous website; no account, API token or administrative tools.
+
+## Squadron Operations (2.13.0)
+
+Keep the lead in the root recipe and use multiplayer Client seats. Omit
+`squadron` for an ordinary mission. Start with a regular Builder sortie.
+Fixed training, independent ramp groups and solo Player seats are incompatible.
+Read the canonical recipe schema for bounds and accepted keys.
+
+```json
+{
+  "map":"caucasus", "era":"modern", "aircraft":"F_14B_U", "callsign":"Dodge",
+  "start":"cold", "start_time":"12:00", "home_airbase":"Kutaisi",
+  "slots":2, "player_slot":"client", "bb_tanker":false, "bb_awacs":false,
+  "bb_targets":false, "bb_range":false,
+  "squadron":{"session_minutes":90,"tot":"12:30","flights":[
+    {"aircraft":"F_16C_50","callsign":"Ford","role":"cover","slots":2,"clients":1,
+     "frequency":252.0,"start":"warm","route":"lead","offset":-120},
+    {"aircraft":"F_14B_U","callsign":"Colt","role":"escort","frequency":253.0,
+     "route":"lead","offset":90}
+  ]}
+}
+```
+
+POST `{"recipe": ...}` to `/api/squadron-catalog` for compatible airfields,
+aircraft, AI support and callsigns. Include top-level `field` (name) and
+`aircraft` (key) for stand IDs and source-backed livery IDs. Use one distinct
+stand per aircraft in order, or omit `parking`. A named base stays fixed.
+Omit the lead home and exact stand IDs to let the generator select a
+compatible airfield for groups based at home. Locations use the selected
+terrain and lineup. Human seats count aircraft. Remaining aircraft use High AI.
+
+Flight `route` can follow the lead's navigation, use a local circuit, or use
+`custom` with its own `waypoints`. Recovery uses the flight's home by default,
+a friendly airfield name or null for no recovery. Tanker and AWACS require one
+airborne AI aircraft on a local orbit with null recovery. Omit their other
+settings to use support defaults. Flights use preset loads, with exact stores
+and the F-14B(U) cartridge scoped to the lead. A role or a waypoint alone
+does not specify a bombing action.
+
+Use local `tot` in HH:MM[:SS]. Delays are minimum start times in seconds from
+mission start. Signed `offset` seconds shift a participating flight's target.
+Use native waypoint numbers starting at 1 for `lead_target` or `target`.
+Local routes and AI support use delay only. Use a takeoff anchor without
+the timing coach or timing package when retiming the lead. Enter endurance
+in minutes for a planning check. This does not estimate fuel consumption.
+
+POST the same recipe envelope to `/api/workspace-preview` to generate a
+temporary archive and check timing and parking. Read `squadron.flights` and
+`squadron.warnings`. The kit navigation manifest also carries this plan.
+Clocks are local seconds from midnight, including values over 86400 on
+the next day. Point `leg_s` and `cum_s` are seconds for the leg and since
+takeoff. Clients fly the schedule. Actual join times, AI behavior and
+terrain clearance require simulator checks.
 
 ## Connect and generate
 
@@ -230,8 +283,8 @@ Phoenix training layer.
 | Radio frequencies | `comms` accepts exact agency frequencies in MHz on the radio's 25 kHz raster. Both F-14 UHF sets receive the applicable ladder. Fixed Guard remains 243.000 MHz. |
 | Radio channel numbers | Fixed ladder: Flight 1, Carrier 2, AWACS 3, Tanker 4, Plane guard 5, CAP 6, Tactical 7, AEW 8 (or 3 without AWACS), Guard last on each set. Arbitrary channel assignments and independent per-radio plans are not recipe inputs yet. Absent agencies do not create transmitters. |
 | Start speed/clock | `start_speed` sets airborne TAS in m/s; `start_time` sets the exact local clock. `timing_at` still schedules push/TOT and is separate. |
-| Additional human flights | `slots`/`veteran_wingmen` configure one human flight. No second independently authored human flight (for example Colt) yet. |
-| Waypoints | `waypoints` accepts an ordered exact single-flight route; see the contract below. No executable waypoint tasks. |
+| Additional human flights | Root settings configure the lead. Add up to five independent Client or AI groups with `squadron.flights` (v2.13.0). |
+| Waypoints | `waypoints` accepts an ordered route on the lead and on each additional flight with `route:"custom"`; see the contract below. No executable waypoint tasks. |
 | Country/flight name | No country override or independent flight-name input. `callsign` selects a supported spoken callsign. |
 | Player/map | `player_slot: "player"`, `slots: 1`, `veteran_wingmen: 0` emits one solo Player aircraft. Set `map_view.center` to the start coordinates for saved map framing; this is not a runtime camera-follow command. |
 | Cartridge/kit | Native cartridge integration is currently specific to supported F-14B(U) DTM data. The kit includes only artifacts actually produced; inspect manifest files/warnings. It does not synthesize a cartridge format for every DCS module. |
@@ -245,8 +298,8 @@ Exact frequency example (agencies must be enabled to generate their stations):
 
 Do not invent fields such as `exact_stores`, `pylons` or `radio_channels` and
 assume they work. Fetch the canonical schema and inspect validation errors.
-Custom radio channel maps with both-radio readback, independent flights
-and a bounded native training layer remain future authoring work.
+Custom radio channel maps with both-radio readback and a bounded native
+training layer remain future authoring work.
 
 ### Exact single-flight routes (1.123.0)
 
@@ -350,7 +403,7 @@ x/y, altitude/type, speed, action, airfield/carrier links and ETA/lock.
 Leg-card `kt`/`alt_ft` fields retain their labelled units. No requested route is invented.
 
 `readiness.stage: generated` reports terrain/player-aircraft/known ship-module
-requirements, actual human/AI aircraft within human flights, allocation notes,
+requirements, crew counts (including AI-only groups on a squadron roster), allocation notes,
 stores and warnings. Aircraft counts exclude cockpit crew seats. Validation
 reports `selection: checked`, `generated_file: generated`, `dcs_flight: unverified`,
 with null DCS/module revisions. File generation is not a simulator-flight pass.

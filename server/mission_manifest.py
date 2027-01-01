@@ -43,6 +43,11 @@ def kit_manifest(stats: dict) -> dict:
     # shed enemy_air rows until it fits instead of slicing the string.
     while len(json.dumps(kit)) > 1800 and kit["enemy_air"]:
         kit["enemy_air"].pop()
+    if stats.get("squadron"):
+        plan = stats["squadron"]
+        from missiongen.squadron_cards import clock
+        kit["timing"] = (f"Group TOT {clock(plan['tot'])}" if plan['tot'] is not None
+                         else f"Session {plan['session_minutes']} min")
     return kit
 
 
@@ -78,7 +83,8 @@ def navigation_manifest(stats, miz):
                     points=[{k:p.get(k) for k in ('name','x','y','alt','alt_type','speed','action','airdromeId','linkUnit','helipadId','ETA','ETA_locked')}
                             for p in values(group.get('route',{}).get('points'))]
                     flights.append({'name':group.get('name'),'coalition':side,'points':points})
-    return {'route_mode': stats.get('route_mode'), 'authored_waypoints': stats.get('authored_waypoints'),
+    return {**({'squadron': plain(stats['squadron'])} if stats.get('squadron') else {}),
+            'route_mode': stats.get('route_mode'), 'authored_waypoints': stats.get('authored_waypoints'),
             'route_recovery': stats.get('route_recovery'),
             'route':plain(stats.get('route_legs') or stats.get('wk_route') or stats.get('cq_route') or []),
             'target':stats.get('route_target'), 'timing':plain(stats.get('timing')),

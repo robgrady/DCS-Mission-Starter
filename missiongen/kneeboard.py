@@ -637,13 +637,17 @@ def build_kneeboard(miz_path, comms, own_fields, enemy_fields, bullseye,
                     loadout_role=None, aircraft_id=None, card=None,
                     card_title=None, diagram=None, diagram_caption=None,
                     timing=None, nttr_plan=None, map_key=None, historical_notes=None,
-                    planning_only=False):
+                    planning_only=False, squadron=None):
     home_pos = next((a.position for a in own_fields if a.name == home_name), None)
     pages = [
         page_comms(comms, map_label, era_label, home_name, qnh_hpa,
                    own_fields=own_fields, home_pos=home_pos, fuel_max_kg=fuel_max_kg,
                    routed=bool(route), show_diverts=not planning_only),
     ]
+    if squadron:
+        from .squadron_cards import draw_schedule
+        pages.append(draw_schedule(_page("Squadron Operations", "GROUP TIMELINE"), squadron,
+                                   FG, NAVY, DIM, LINE))
     if not planning_only:
         pages.extend([
             page_airfields(own_fields, enemy_fields, era_year, enemy_air=enemy_air, map_key=map_key),

@@ -32,7 +32,7 @@ QUICK_TESTS = (
 TARGETS = {
     'accounts': 'accounts account_browser mission_sharing contact credits',
     'aircraft': 'f104g pending_aircraft loadout_shape loadouts player_loadout static_liveries pydcs_patches',
-    'builder': 'builder_ux recipe_contract architecture_contracts readiness exact_authoring precision_recipe veteran_wingmen separate_client_groups',
+    'builder': 'squadron_operations squadron_flights squadron_timing squadron_editor builder_ux recipe_contract architecture_contracts readiness exact_authoring precision_recipe veteran_wingmen separate_client_groups',
     'carrier': 'boat_card case3 iraq_carrier intruder_deck',
     'comms': 'commplan comms_truth fieldguide saydo',
     'docs': 'admin_docs user_guide_browser docs_fresh sources release_identity theater_chart',
@@ -46,10 +46,11 @@ TARGETS = {
     'parking': 'field_chart visual_airfields mission_layers parking_directions parking_headings player_parking alignment_ramps ramp_heavies static_liveries lineup',
     'refueling': 'aar aar_academy aar_hud aar_wizard',
     'release': 'packaging preflight_parallel test_runner release_identity docs_fresh',
-    'routes': 'route_chart workspace chart_workspace routing authored_route authored_route_browser precision_recipe timing map_bounds',
+    'routes': 'squadron_timing route_chart workspace chart_workspace routing authored_route authored_route_browser precision_recipe timing map_bounds',
     'templates': 'templates library_promises terrain_bases',
+    'squadron': 'squadron_operations squadron_flights squadron_timing squadron_editor readiness workspace',
     'training': 'bcourse checkride courses first_flight formation pattern squadron_cap',
-    'ui': 'station_editor chart_workspace field_chart route_chart a11y branding_and_beta builder_ux flightline ga refactor_browser startup_browser time_to_first_action',
+    'ui': 'squadron_editor station_editor chart_workspace field_chart route_chart a11y branding_and_beta builder_ux flightline ga refactor_browser startup_browser time_to_first_action',
     'white-knights': 'wk wk_coach proud_phantom_lineup repair_phantom',
 }
 

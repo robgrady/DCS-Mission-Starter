@@ -49,7 +49,7 @@ class StarterBuilder(FlightOperations, MissionBriefing):
 
     def build(self) -> dcs.Mission:
         r = self.recipe
-        if r.separate_client_groups:
+        if r.separate_client_groups or r.squadron is not None:
             r.validate()
         ctx = prepare_world(self)
         self.context = ctx
@@ -67,10 +67,20 @@ class StarterBuilder(FlightOperations, MissionBriefing):
         self._csg, self._brc, self._hull_key = csg, brc, hull_key
 
         player = place_player(self, ctx, carrier)
+        if r.squadron:
+            from .squadron_flights import place_flights
+            groups = place_flights(self, ctx, player)
         environment = place_environment(self, ctx, player)
         threats_support = place_threats_support(self, ctx, player, gfx)
         targets = place_targets(self, ctx, player, gfx)
         routes = place_routes(self, ctx, gfx, player)
+        if r.squadron:
+            from .squadron_flights import route_flights
+            from .squadron_timing import coordinate
+            route_flights(self, ctx, player, groups)
+            from .squadron_cards import complete
+            stats['squadron'] = complete(coordinate(self, ctx, player, groups), r, player, groups)
+            self.warnings.extend(stats['squadron']['warnings'])
         training = place_training(self, ctx, routes, carrier, gfx, player)
         presentation = place_presentation(self, ctx, targets, training, carrier, gfx, player)
         if r.separate_client_groups:

@@ -55,7 +55,7 @@ const RECIPE_DEFAULTS = {map:"caucasus",era:"coldwar",terrain_base:null,coalitio
 // Engine settings without Builder controls must survive opening a shared
 // recipe. Do not add their defaults to a template recipe: omission lets the
 // template supply its own defaults on the server.
-const RECIPE_ENGINE_FIELDS = ['visual_airfield','waypoints','route_recovery','mission_date','start_position','start_altitude','start_speed','start_time','player_stores','allow_anachronistic_stores','player_slot','separate_client_groups','map_view','lineup','coach_gates','coach_ring','cq_ride',
+const RECIPE_ENGINE_FIELDS = ['squadron','visual_airfield','waypoints','route_recovery','mission_date','start_position','start_altitude','start_speed','start_time','player_stores','allow_anachronistic_stores','player_slot','separate_client_groups','map_view','lineup','coach_gates','coach_ring','cq_ride',
   'formation','tanker_type','bb_branding','bb_dtc','bb_bfm','bfm_setup',
   'target_packages','published_corridors','check_ride','player_fit'];
 
@@ -126,6 +126,10 @@ function retainAuthoredRoute(){
   const current=S.engineSettings||{};
   const retained=Array.isArray(current.waypoints)
     ? {waypoints:JSON.parse(JSON.stringify(current.waypoints)),route_recovery:current.route_recovery??null} : {};
+  if(current.squadron){
+    retained.squadron = current.squadron;
+    if(current.start_time) retained.start_time = current.start_time;
+  }
   if(current.separate_client_groups){
     retained.separate_client_groups=true;
     retained.player_slot=current.player_slot;
@@ -388,17 +392,8 @@ function initFlightMode(){
     c.onclick = ()=>{ setFlightMode(n); sum(); };
     box.appendChild(c);
   }
-  // Mixed flight is real demand from feedback but has no engine support yet —
-  // the builder makes ONE group of ONE airframe. Show it grayed so people stop
-  // hunting for it, and log the click as a demand signal for the flights[] work.
-  const mixed = el(`<div class="card dis" id="fm_mixed" data-vote="true"><b>Mixed flight</b>` +
-                   `<small>Different aircraft in one flight — not yet</small></div>`);
-  mixed.style.pointerEvents = 'auto';       // .dis kills clicks; we want this one
-  mixed.style.cursor = 'not-allowed';
-  mixed.onclick = ()=>{
-    track('want_mixed_flight');
-    mixed.querySelector('small').textContent = 'Noted — logged as a vote for this';
-  };
+  const mixed = el(`<button type="button" class="card" id="fm_mixed"><b>Add a flight</b><small>Squadron Operations · aircraft, routes and timing</small></button>`);
+  mixed.onclick = () => globalThis.squadronEditor?.open();
   box.appendChild(mixed);
   setFlightMode(1);
 }
@@ -498,7 +493,10 @@ function supportSummary(max){
 function postGenNote(){
   const n = +document.getElementById('slots').value || 1;
   const ai = +document.getElementById('veteran_wingmen').value || 0;
-  const humans = n-ai;
+  const plan = S.engineSettings?.squadron;
+  const extras = globalThis.squadronEditor?.usable(plan) ? plan.flights : [];
+  const humans = n-ai+extras.reduce((n,f)=>n+f.clients,0);
+  if (extras.length) return `${extras.length+1} flights · ${humans} Client aircraft. Host via Multiplayer → New Server. Brief each crew on the group timeline before joining.`;
   const side = document.getElementById('coalition').value;
   let s = humans > 1
     ? `${humans} client seats — host it (Multiplayer → New Server) or put it on your server; there's no single-player slot.`
@@ -1101,6 +1099,8 @@ const SCREENS = [
   {key:"flight", num:2, label:"Flight", steps:["sec_basing","carrierstep"], val:()=>{
       const k = document.getElementById('aircraft').value;
       const h = document.getElementById('home').selectedOptions[0];
+      const plan = S.engineSettings?.squadron;
+      if (globalThis.squadronEditor?.usable(plan)) return `${1+plan.flights.length} flights · ${plan.tot ? 'TOT '+String(plan.tot).replace(/[^0-9:]/g,'') : 'Independent starts'}`;
       // Mode goes ahead of the airbase: the rail truncates with an ellipsis, and
       // "4-ship" is the thing this screen now exists to confirm. The airbase is
       // the one part that can afford to be the first casualty.
@@ -1574,6 +1574,7 @@ function sum(){
   globalThis.routeEditor?.sync();
   globalThis.deckPreview?.sync();
   if(!OPT) return;
+  globalThis.squadronEditor?.sync(S);
   globalThis.stationEditor?.sync();
   terrainBases.sync();
   syncCarrierName();

@@ -72,6 +72,7 @@ def document_facts(builder, ctx: WorldContext, home, carrier: CarrierPlacement,
         "route_target": stats.get("route_target"),
         # The clock column on the flight-plan page (timing.py).
         "timing": stats.get("timing"),
+        "squadron": stats.get("squadron"),
         # The NTTR corridor chart page (nttr_chart.py) when the plan flew
         # the corridors.
         "nttr_plan": getattr(self, "_nttr", None),
