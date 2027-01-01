@@ -1,5 +1,11 @@
 # Changelog — DCS Sortie Starter
 
+## [2.11.0] — Visual Airfields
+
+- Plan fixed-wing static aircraft on real parking stands in Builder and uploaded missions. Inspect occupied stands, reserve space, choose aircraft and liveries, rotate, undo and auto-fill a squadron.
+- Recheck clearance at export. Carry the home-field plan in the Builder recipe and save reusable layouts in this browser.
+- Add the visual planning, squadron and historical campaign milestones to the roadmap.
+
 ## [2.10.0] — Enhance an existing mission
 
 - Upload a .miz from Home or Builder, preview additions and download a separate copy.

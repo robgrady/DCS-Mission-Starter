@@ -794,6 +794,7 @@
 <link rel="stylesheet" href="/assets/deck-preview.css?v={{APP_VERSION}}">
 <link rel="stylesheet" href="/assets/route-editor.css?v={{APP_VERSION}}">
 <link rel="stylesheet" href="/assets/mission-layers.css?v={{APP_VERSION}}">
+<link rel="stylesheet" href="/assets/visual-airfields.css?v={{APP_VERSION}}">
 </head>
 <body data-mode="paper">
 <!-- Lucide icon sprite (ISC license, lucide.dev) — the site's icon
@@ -1328,6 +1329,7 @@
   <div class="step" id="dressstep"><h2><span class="n">3</span>Airfields<span class="hdrval" id="hv_dress"></span></h2>
     <p class="screenhint">Fill your side's ramps with parked aircraft, ground equipment and infrastructure.</p>
     <div class="blocks" id="tog_dress" style="margin-bottom:12px"></div>
+    <div class="va-entry"><span id="va-summary">Plan individual stands at your home airfield.</span><button type="button" id="va-builder" class="va-primary">Visual Airfields</button><button id="va-discard" hidden>Use automatic layout</button></div>
     <div id="dress_body">
     <div class="row" id="dress_mode_row" style="margin-bottom:4px"><div>
       <label id="dmode_label">How to fill your ramps</label>
@@ -1595,6 +1597,7 @@
           <label>Ramp density<select id="layer-density"><option value="sparse">Sparse · up to 10</option><option value="normal" selected>Normal · up to 18</option><option value="busy">Busy · up to 28</option></select></label>
         </div>
         <p id="layer-survey"></p>
+        <div class="va-entry"><span id="va-upload-summary">Choose stands and aircraft.</span><button type="button" id="va-upload" class="va-primary">Visual Airfields</button><button id="va-auto" hidden>Use density</button></div>
         <label class="layer-choice"><input type="checkbox" id="layer-estimate">Allow estimated headings on unsurveyed stands</label>
       </div>
     </section>
@@ -1609,6 +1612,39 @@
     <a id="layer-save" hidden>Download enhanced .miz</a>
   </div>
 </dialog>
+<dialog id="va" aria-labelledby="va-title">
+  <header><div><small>VISUAL AIRFIELDS</small><h2 id="va-title">Stand plan</h2></div><button id="va-close" type="button" aria-label="Close stand plan">✕</button></header>
+  <div id="va-body" hidden>
+    <div class="va-work">
+      <section>
+        <div class="va-tools"><b id="va-count"></b><button id="va-out" aria-label="Zoom out">−</button><button id="va-in" aria-label="Zoom in">+</button><button id="va-fit">Fit</button></div>
+        <div class="va-chart">
+          <svg id="va-map" role="group" aria-label="Interactive parking stands. Drag to pan or select a stand from the list."></svg>
+          <span class="va-north">↑ N</span><span id="va-scale"></span>
+        </div>
+        <div class="va-legend"><span>○ Free</span><span class="va-player">◆ Player</span><span class="va-AI">▲ AI</span><span>× Blocked</span><span class="va-reserve">▧ Reserved</span><span class="va-added"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-plane"/></svg> Planned</span></div>
+        <p id="va-context"></p>
+        <div class="va-tools"><button id="va-save">Save layout</button><button id="va-load">Load saved</button><button id="va-undo">Undo</button><button id="va-clear">Clear plan</button></div>
+        <p>One layout per field, era and country in this browser. Reservations keep stands clear of new statics only.</p>
+      </section>
+      <section>
+        <label>Stand<select id="va-stand"></select></label>
+        <strong id="va-state"></strong>
+        <label>Aircraft<select id="va-type"></select></label>
+        <label>Livery<select id="va-paint"></select></label>
+        <label>Heading in degrees · clockwise from grid north<input type="number" id="va-angle" min="0" max="359.99" step="any" placeholder="Use stand heading"></label>
+        <div class="va-tools"><button id="va-left">−15°</button><button id="va-right">+15°</button><button id="va-reset">Stand heading</button></div>
+        <div class="va-tools"><button class="va-primary" id="va-add">Place aircraft</button><button id="va-reserve">Reserve</button><button id="va-remove">Remove</button></div>
+        <hr>
+        <label class="va-est"><input type="checkbox" id="va-estimate"> Allow estimated headings</label>
+        <div class="va-tools"><label>Quantity<input type="number" id="va-qty" value="12" min="1" max="64"></label><button id="va-fill">Auto-fill squadron</button></div>
+        <p>Uses the selected aircraft and livery on clear stands. Maximum 64 aircraft. Rotations apply to individual stands.</p>
+      </section>
+    </div>
+  </div>
+  <footer><div id="va-status" role="status"></div><button class="va-primary" id="va-apply" hidden>Apply plan</button></footer>
+</dialog>
+<script src="/assets/visual-airfields.js?v={{APP_VERSION}}"></script>
 <script src="/assets/mission-layers.js?v={{APP_VERSION}}"></script>
 <script src="/assets/accounts.js"></script>
 

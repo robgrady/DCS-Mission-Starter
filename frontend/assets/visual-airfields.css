@@ -1,0 +1,45 @@
+#va, .va-entry { color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:14px }
+#va { margin:auto; padding:0; width:min(1040px,96vw); max-height:94dvh; font:15px var(--font-body) }
+#va::backdrop { background:rgb(0 0 0 / .58) }
+#va [hidden] { display:none }
+#va header, #va footer, .va-tools, .va-legend, .va-entry { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+#va header,#va footer { position:sticky; z-index:2; background:var(--panel); padding:14px 20px; justify-content:space-between }
+#va header { top:0; border-bottom:1px solid var(--line) }
+#va footer { bottom:0; border-top:1px solid var(--line) }
+#va-status { flex:1; min-width:160px }
+#va small,#va-count,#va-state,.va-north,#va-scale { font:600 13px var(--font-mono); color:var(--accent-small) }
+#va h2 { font:700 24px var(--font-display); margin:0 }
+#va button,.va-entry button { border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); color:var(--accent-small); padding:8px 11px; font:600 14px var(--font-body); min-height:38px; cursor:pointer }
+#va button:hover,.va-entry button:hover { border-color:var(--accent-small) }
+#va button:disabled { opacity:.46; cursor:default }
+#va button.va-primary,.va-entry button.va-primary { background:var(--accent-solid); color:var(--accent-text); border-color:transparent }
+.va-entry { margin:10px 0; padding:12px; font-size:14px; background:var(--panel2) }
+.va-entry span { flex:1; min-width:130px }
+.va-work { display:grid; grid-template-columns:minmax(0,1fr) 316px; gap:22px; padding:14px 20px }
+.va-work section { min-width:0 }
+#va label { font:600 14px var(--font-body); margin:0 0 8px; color:inherit }
+#va select,#va input[type=number] { display:block; font:15px var(--font-body); margin-top:3px; min-height:38px }
+#va-state { display:block; margin:8px 0; color:var(--text) }
+#va p { font:14px/1.35 var(--font-body); color:var(--dim); margin:8px 0 }
+#va hr { border:0; border-top:1px solid var(--line); margin:14px 0 }
+#va .va-tools { margin:6px 0; align-items:end }
+#va .va-tools label { width:82px; margin:0 }
+#va-count { margin:auto auto auto 0 }
+.va-chart { position:relative; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--panel2) }
+#va-map { display:block; width:100%; height:clamp(300px,47vh,520px); touch-action:none; cursor:grab }
+#va-map g { cursor:pointer }
+.va-north,#va-scale { position:absolute; pointer-events:none; padding:4px; background:var(--panel); border-radius:4px }
+.va-north { top:6px; right:6px }
+#va-scale { left:8px; bottom:8px; text-align:center; border-bottom:2px solid currentColor; font-size:11px }
+.va-legend { font-size:13px; margin-top:8px; font-weight:600; gap:12px }
+.va-player { color:var(--accent-small) }
+.va-AI { color:var(--sead) }
+.va-reserve { color:var(--strike) }
+.va-added { color:var(--green-small) }
+@media(max-width:780px) {
+  .va-work { grid-template-columns:minmax(0,1fr); gap:8px; padding:8px 12px }
+  #va-map { height:32dvh; min-height:215px }
+  #va header,#va footer { padding:8px 12px }
+  #va .va-tools { gap:5px }
+  #va button { padding:7px 9px }
+}

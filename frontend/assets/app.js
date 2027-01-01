@@ -55,7 +55,7 @@ const RECIPE_DEFAULTS = {map:"caucasus",era:"coldwar",terrain_base:null,coalitio
 // Engine settings without Builder controls must survive opening a shared
 // recipe. Do not add their defaults to a template recipe: omission lets the
 // template supply its own defaults on the server.
-const RECIPE_ENGINE_FIELDS = ['waypoints','route_recovery','mission_date','start_position','start_altitude','start_speed','start_time','player_stores','allow_anachronistic_stores','player_slot','separate_client_groups','map_view','lineup','coach_gates','coach_ring','cq_ride',
+const RECIPE_ENGINE_FIELDS = ['visual_airfield','waypoints','route_recovery','mission_date','start_position','start_altitude','start_speed','start_time','player_stores','allow_anachronistic_stores','player_slot','separate_client_groups','map_view','lineup','coach_gates','coach_ring','cq_ride',
   'formation','tanker_type','bb_branding','bb_dtc','bb_bfm','bfm_setup',
   'target_packages','published_corridors','check_ride','player_fit'];
 
@@ -1168,6 +1168,8 @@ function syncPlayerArm(){
   if (sel) { sel.disabled = !on; sel.style.opacity = on ? '' : '.5'; }
 }
 function airfieldsSummary(){
+  const plan=S.engineSettings?.visual_airfield;
+  if(plan)return plan.name+' · '+plan.items.length+' static · '+plan.reserve.length+' reserved';
   if (!document.getElementById('bb_dressing')?.checked) return "Dressing off";
   if (typeof dressMode==='function' && dressMode()==='compose'){
     const tot = Object.values(composerMix()).reduce((a,b)=>a+b,0);
@@ -1566,6 +1568,7 @@ function onThemeChange(){
 }
 
 function sum(){
+  if (OPT) globalThis.visualAirfields?.sync(S);
   globalThis.routeEditor?.sync();
   globalThis.deckPreview?.sync();
   if(!OPT) return;

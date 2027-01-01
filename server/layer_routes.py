@@ -43,6 +43,11 @@ async def mission_layers(request: Request):
             raise ValueError
     except (ValueError, RecursionError):
         raise HTTPException(400, 'Invalid layer settings.')
+    # Large visual plans travel in the request body, never in a URL or log.
+    length = request.headers.get('x-plan-bytes', '0')
+    if not length.isdecimal() or len(length) > 5 or int(length) > 24000:
+        raise HTTPException(400, 'Invalid plan length.')
+    size = int(length)
     if not _capacity.acquire(blocking=False):
         raise HTTPException(429, 'Another mission is processing. Try again shortly.')
     handed_off = False
@@ -50,9 +55,20 @@ async def mission_layers(request: Request):
         raw = bytearray()
         async with asyncio.timeout(60):
             async for part in request.stream():
-                if len(raw) + len(part) > LIMIT:
+                if len(raw) + len(part) > LIMIT + size:
                     raise HTTPException(413, 'Choose a mission up to 32 MiB.')
                 raw.extend(part)
+        if size:
+            try:
+                plan = json.loads(raw[:size])
+                if not isinstance(plan, dict):
+                    raise ValueError
+                options = json.dumps(plan, ensure_ascii=True)
+                if len(options) > 30000:
+                    raise ValueError
+                del raw[:size]
+            except (ValueError, RecursionError):
+                raise HTTPException(400, 'Invalid mission plan.')
         if not raw.startswith(b'PK\x03\x04'):
             raise HTTPException(400, 'Choose a DCS .miz archive.')
         task = asyncio.get_running_loop().run_in_executor(None, run_worker, raw, options)
@@ -73,3 +89,35 @@ async def mission_layers(request: Request):
     headers.update({'Content-Disposition': 'attachment; filename="mission-enhanced.miz"',
                     'X-Mission-Report': json.dumps(info)})
     return Response(data, media_type='application/octet-stream', headers=headers)
+
+
+@router.post('/api/visual-airfield')
+def builder_airfield(recipe: dict):
+    """Preview the actual flight and AI claims without recording a download."""
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+    from missiongen.recipe import Recipe
+    from missiongen.miz_edit import Document, InvalidMission, archive
+    from missiongen.mission_layers import Layers
+    from missiongen.visual_airfields import inventory
+    from .artifact_service import USER_ERRORS, generate
+
+    try:
+        r = Recipe.from_dict({**recipe, 'visual_airfield': None})
+        if not r.home_airbase or r.home_airbase == 'CARRIER':
+            raise InvalidMission('Choose a land airfield in Flight.')
+        r.dress_overrides = {**r.dress_overrides, r.home_airbase: 0}
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / 'preview.miz'
+            generate(r, str(path))
+            with archive(path.read_bytes()) as z:
+                world = Layers(Document(z.read('mission').decode()))
+        airport = next((a for a in world.fields.values() if a.name == r.home_airbase), None)
+        if not airport:
+            raise InvalidMission('No fixed-wing stands at the selected airfield.')
+        country = world.info['country']
+        if not country or not country.startswith(r.coalition+'-'):
+            country = next((key for key in world.countries if key.startswith(r.coalition+'-')), None)
+        return inventory(world, dict(field=airport.id, country=country, era=r.era))
+    except (*USER_ERRORS, InvalidMission) as exc:
+        raise HTTPException(400, str(exc)) from exc

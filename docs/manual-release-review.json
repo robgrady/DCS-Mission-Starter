@@ -1,12 +1,12 @@
 {
-  "version": "2.10.0",
+  "version": "2.11.0",
   "documentation_required": true,
-  "reason": "Explain private mission uploads, independent layers, limits and copy review.",
+  "reason": "Document the shared stand editor, reservations, heading sources and layout reuse.",
   "sections_reviewed": [
     "Start here",
-    "Enhance an existing mission",
-    "Uploading an authored mission pack"
+    "Plan an airfield",
+    "Enhance an existing mission"
   ],
-  "source_sha256": "56d56f516a6155e4b8c6f2b9899f61b7ba5a734a84c851d070e04f412e1db4d5",
-  "previous_source_sha256": "6067672e04e666dc035bda8dfcc470eb6569561da6514f9cfff3899807fc2eb9"
+  "source_sha256": "23fc0f248b46d935b4c4e353770d0d00956ce72ba8143b48af03b5cd643ca529",
+  "previous_source_sha256": "56d56f516a6155e4b8c6f2b9899f61b7ba5a734a84c851d070e04f412e1db4d5"
 }

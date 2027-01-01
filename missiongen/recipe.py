@@ -164,6 +164,7 @@ class Recipe:
     dress_gse: bool = True             # ground support equipment by occupied stands
     dress_infra: bool = True           # fuel farm / tents / barracks cluster
     dress_overrides: dict = field(default_factory=dict)
+    visual_airfield: Optional[dict] = None
                                        # per-base fill overrides {airbase: 0-100}.
                                        # 0 = leave empty; an entry on a CIVILIAN
                                        # base force-populates it ("populate
@@ -419,6 +420,17 @@ class Recipe:
         side ('blue' if coalition=='blue' else red), and weather='banana' was
         applied as nothing. Returns self so it can be chained."""
         self._validate_field_types(vars(self))
+        if self.visual_airfield is not None:
+            from .visual_airfields import validate_shape
+            plan = self.visual_airfield
+            try:
+                validate_shape(plan)
+            except ValueError as exc:
+                raise RecipeError(str(exc)) from exc
+            if (plan['map'] != self.map or plan['era'] != self.era
+                    or plan['name'] != self.home_airbase
+                    or not plan['country'].startswith(self.coalition + '-')):
+                raise RecipeError("Reopen Visual Airfields for the selected map, home base, era and side.")
         if self.carrier_air_wing is not None:
             from .resolver import load_json as load_catalog
             if self.carrier_air_wing not in load_catalog("carrier_wings").get(self.carrier_hull, {}):

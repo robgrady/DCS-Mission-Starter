@@ -26,6 +26,9 @@ def generate(recipe: Recipe, out_path: str, brief_dir: str = None) -> dict:
     if recipe.terrain_base:
         from .terrain_bases import apply_base
         apply_base(recipe, out_path, b.stats)
+    if recipe.visual_airfield:
+        from .visual_airfields import apply_builder
+        apply_builder(recipe, out_path, b.stats)
     if recipe.bb_kneeboard:
         try:
             from .kneeboard import build_kneeboard

@@ -109,16 +109,16 @@ def discovery_recipe_schema():
     # prose; retain unit/override semantics here so a loader cannot guess units.
     descriptions = {
         'waypoints': 'Ordered route after start; altitude=metres MSL, speed=m/s TAS. Read canonical schema; advisory ETA, no tasks.',
-        'route_recovery': 'With waypoints: omit=end at last point; home or exact map airfield name adds landing.',
+        'route_recovery': 'Land at home or named field. Omit to end at last waypoint.',
         'start_position': 'Airborne WGS84 lat/lon degrees OR DCS x/y metres.',
         'start_altitude': 'Airborne metres MSL/BARO; check terrain clearance.',
-        'start_speed': 'Airborne TAS in metres/second, not knots or IAS.',
+        'start_speed': 'Airborne TAS in metres/second.',
         'start_time': 'Local HH:MM[:SS]; timing_anchor=takeoff.',
         'mission_date': 'YYYY-MM-DD within era; timing_anchor=takeoff.',
-        'player_stores': 'Complete station-string:CLSID fit; {}=clean. Use stores catalog; omitted stations empty.',
-        'allow_anachronistic_stores': 'Fictional player_stores year override; station checks remain.',
+        'player_stores': 'Station key to CLSID. Unlisted empty, {} clean. See stores.',
+        'allow_anachronistic_stores': 'Bypass store year only. Station limits apply.',
         'map_view': 'Saved map center/zoom/F10 visibility, not cockpit camera.',
-        'player_slot': 'Native player/client; player needs one human.',
+        'player_slot': 'Player needs one human.',
         'veteran_wingmen': 'Trailing High AI; less than slots.',
     }
     for name, prop in schema['properties'].items():
@@ -129,9 +129,9 @@ def discovery_recipe_schema():
     # item schema open here bounds discovery for hosts with small tool budgets;
     # RecipeInput and Recipe retain the strict canonical/runtime validation.
     schema['properties']['map_view'] = {'type': 'object',
-        'description': 'Optional center (lat/lon or x/y), zoom, visibility. Read canonical schema for bounds/enums.'}
+        'description': 'Center (lat/lon or x/y), zoom, visibility. See get_recipe_schema.'}
     schema['properties']['waypoints'] = {'type': 'array', 'maxItems': 32,
-        'items': {'type': 'object'}, 'description': 'Ordered points: id, name, position, altitude (m MSL), speed (m/s TAS). Read get_recipe_schema first.'}
+        'items': {'type': 'object'}, 'description': 'Ordered points (m MSL, m/s TAS). See get_recipe_schema.'}
     return schema
 
 

@@ -3,6 +3,7 @@
 ## Start here
 
 - **Flying with a group?** [Pick a Proud Phantom sortie](#fly-a-proud-phantom-group-mission).
+- **Planning a ramp?** [Choose individual parking stands](#plan-an-airfield).
 - **Want to add scenery?** [Enhance an existing mission](#enhance-an-existing-mission).
 - **Already have a mission file?** [Install and fly a .miz](#install-a-miz-mission).
 - **New to DCS?** [Start the First Flight campaign](#install-the-first-flight-campaign).
@@ -709,6 +710,39 @@ require DCS verification. Waypoint ETAs are advisory estimates from distance
 and requested TAS, excluding wind/climb allowance; no automatic timing coach,
 package or arrival-time locks are added. Review terrain clearance and aircraft
 performance in DCS. Existing missions keep their previous routing by default.
+
+### Plan an airfield
+
+Open **Visual Airfields** to place parked aircraft on a stand schematic.
+Choose either starting point.
+
+- **Builder → Airfields** uses the land base selected in Flight. Applying a
+  plan replaces automatic dressing at this base, including equipment and
+  infrastructure. Other fields keep their settings. Choose **Use automatic
+  layout** to restore normal dressing.
+- **Upload a .miz → Parked aircraft** uses the selected airfield, country
+  and era. Turn on any scenery layer first. Existing objects are protected.
+  Choose **Use density** to return to automatic placement.
+
+1. Select a stand on the schematic or in the list. Drag to pan, zoom for
+   stand labels or choose **Fit**. The runway direction is a reference.
+   The schematic does not show pavement, taxiways or building outlines.
+2. Choose an aircraft and an available livery. DCS default uses the installed
+   skin. Select **Place aircraft**. Use **Reserve** on an empty stand to
+   exclude it from this plan. This does not create a player slot.
+3. To rotate a planned static, enter a heading or use the 15-degree buttons
+   and select **Update**. Clear the angle for the stand heading. Unsurveyed
+   stands require manual headings or explicit permission to use estimates.
+4. Choose a quantity and **Auto-fill squadron** to place matching aircraft
+   near the selected stand. This uses stand headings and skips conflicts.
+   A plan can hold up to 64 aircraft. Use **Undo** to reverse a change.
+5. **Save layout** stores one reusable plan per field, era and country in
+   this browser. **Load saved** checks it against current occupancy.
+   **Apply plan** returns to the mission. In Builder use Review to generate
+   the mission. For uploads choose Preview additions, then download the copy.
+
+Changing the field, era or side can clear the active plan. Save a layout
+before switching. Verify clearance and any scripted spawns in Mission Editor.
 
 ### Enhance an existing mission
 

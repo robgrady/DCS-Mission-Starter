@@ -103,6 +103,8 @@ def place_environment(builder: StarterBuilder, ctx: WorldContext, player: Player
         # (Tinian 1944 is a bomber base; Tinian today is a civil field).
         civilian = set(preset.get("civilian_airbases", []))
         overrides = r.dress_overrides or {}
+        if r.visual_airfield:
+            overrides = {**overrides, r.visual_airfield['name']: 0}
         # measured painted-line headings for THIS map (parking_headings.json);
         # static aircraft at a listed field face the exact heading instead of
         # the geometric guess. Absent map/field => geometric guess (no change).

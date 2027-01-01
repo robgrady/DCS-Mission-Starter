@@ -72,6 +72,7 @@ class Layers:
                     self.last_id = max(t[k], self.last_id)
             if 'name' in t:
                 self.names.add(t['name'])
+        self.claims = {}
         preferred = None
         for side in ('blue', 'red', 'neutrals'):
             for c in m['coalition'].get(side, {}).get('country', {}).values():
@@ -84,7 +85,9 @@ class Layers:
                         self.occupied.append((pos(u), 20))
                         for attr in ('parking', 'parking_id'):
                             if u.get(attr) is not None:
-                                self.reserved.add((start, attr, str(u[attr])))
+                                claim = (start, attr, str(u[attr]))
+                                self.reserved.add(claim)
+                                self.claims[claim] = 'player' if u.get('skill') in ('Player','Client') else 'AI'
                         if (u.get('skill') in ('Client', 'Player') and side != 'neutrals'
                                 and (preferred is None or u['skill'] == 'Player')):
                             preferred = (identity, start, pos(u))
@@ -188,6 +191,18 @@ class Layers:
                 report['statics'] += 1
         report['skipped'] = len(self.objects)+len(self.statics)-report['statics']-report['drawings']
 
+    def add_plane(self, country, field_id, key, xy, model, angle, paint, radius):
+        point = dict(x=xy[0], y=xy[1], alt=0, speed=0, action='', name='',
+                     formation_template='', type='')
+        g = dict(x=xy[0], y=xy[1], heading=0, dead=False, hidden=False,
+                 linkOffset=False, hiddenOnPlanner=False, hiddenOnMFD=False,
+                 route={'points': {1: point}})
+        u = dict(x=xy[0], y=xy[1], heading=math.radians(angle),
+                 canCargo=False, category='Planes', type=model)
+        if paint:
+            u['livery_id'] = paint
+        return self.place(country, g, u, f'SS Ramp {field_id} {key}', radius)
+
     def park(self, opts, report):
         a = self.fields.get(opts.get('field'))
         identity = opts.get('country')
@@ -228,17 +243,8 @@ class Layers:
                 radius = math.hypot(*airframe_box(plane))/2 + 2
                 if not stand_fits(plane,s) or not self.clear(xy, radius):
                     continue
-                point = dict(x=xy[0], y=xy[1], alt=0, speed=0, action='', name='',
-                             formation_template='', type='')
-                g = dict(x=xy[0], y=xy[1], heading=0, dead=False, hidden=False,
-                         linkOffset=False, hiddenOnPlanner=False, hiddenOnMFD=False,
-                         route={'points': {1: point}})
-                u = dict(x=xy[0], y=xy[1], heading=math.radians(angle),
-                         canCargo=False, category='Planes', type=plane.id)
                 paint = _pick_livery(plane.id, country['name'], rng, era=era, base=a.name)
-                if paint:
-                    u['livery_id'] = paint
-                if self.place(country, g, u, prefix+slot_key(s), radius):
+                if self.add_plane(country, a.id, slot_key(s), xy, plane.id, angle, paint, radius):
                     report['parked'] += 1
                     report['estimated'] += int(estimated)
                     remaining -= 1
@@ -256,8 +262,19 @@ def process(raw, opts):
         report = dict(parked=0, estimated=0, drawings=0, statics=0, skipped=0)
         if opts.get('scenery') is True:
             layers.add_scenery(report)
+        if opts.get('layout') is True:
+            from .visual_airfields import inventory
+            return inventory(layers, opts), b''
         if opts.get('parking') is True:
-            layers.park(opts, report)
+            if 'visual' in opts:
+                from .visual_airfields import apply_plan
+                plan = opts['visual']
+                if not isinstance(plan, dict) or any(k in opts and opts[k] != plan.get(k)
+                                                     for k in ('country','field','era','estimate')):
+                    raise InvalidMission('Settings changed. Reopen Visual Airfields.')
+                apply_plan(layers, plan, report)
+            else:
+                layers.park(opts, report)
         elif opts.get('scenery') is not True:
             raise InvalidMission("Select at least one layer.")
         if not any(report[k] for k in ('parked','drawings','statics')):
